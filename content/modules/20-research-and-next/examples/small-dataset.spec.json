@@ -1,0 +1,6 @@
+{
+  "title": "A small dataset, analysed",
+  "turns": [
+    "This is a small made-up dataset (I invented it for practice; it isn't real data). Two sections of an introductory statistics course: Section A had weekly low-stakes quizzes, Section B didn't. Both took the same pretest in week 1 and the same final exam, each out of 100.\n\nstudent,section,pretest,final\nA01,A,62,78\nA02,A,70,85\nA03,A,75,91\nA04,A,58,72\nA05,A,71,88\nA06,A,66,8\nA07,A,68,83\nA08,A,80,95\nA09,A,55,69\nA10,A,64,80\nB01,B,60,74\nB02,B,63,81\nB03,B,57,70\nB04,B,72,86\nB05,B,50,65\nB06,B,61,\nB07,B,65,79\nB08,B,59,77\nB09,B,74,90\nB10,B,52,68\n\nDid the weekly quizzes improve final exam scores? Give me the mean and standard deviation of the final for each section, run a t-test, give an effect size, and tell me what I can and can't conclude."
+  ]
+}

@@ -1,0 +1,146 @@
+draw: 5
+pass: 4
+questions:
+  - id: m20-web-search
+    type: single
+    prompt: Claude found five papers with web search on, each with a link. What should you still do before citing them?
+    options:
+      - Open each one, check the DOI lands on the same paper, and find the sentence the claim rests on
+      - Nothing, because references found with web search are always correct
+      - Ask Claude whether it's sure, and cite them if it says yes
+      - Check that the years look recent
+    answer: [0]
+    explanation: A link is a big improvement over memory, but a real paper can still be summarized wrongly or cited for something it doesn't say. Module 3's citation test makes the same point.
+    section: finding-literature
+
+  - id: m20-only-pasted
+    type: single
+    prompt: Why tell Claude to work only from the text you pasted, and to say when a point depends on something that isn't there?
+    options:
+      - So the gaps are marked, and the summary becomes a list of questions to take back to the paper
+      - So it writes a shorter summary
+      - Because Claude can't read more than an abstract
+      - So it won't mention any limitations
+    answer: [0]
+    explanation: In the example, most of the points it marked as missing were answered later in the paper, so you knew exactly what to look up.
+    section: summarizing-and-critiquing-a-paper
+
+  - id: m20-table
+    type: single
+    prompt: In the critical summary example, what did Claude notice about the paper's Table 1?
+    options:
+      - Some percentages don't match the counts, and checking the arithmetic showed it was right
+      - The table listed a module that doesn't exist
+      - The total number of real submissions was wrong
+      - Nothing; it ignored the table
+    answer: [0]
+    explanation: One row divides by all submissions, two by real submissions only, and two match neither. It changes no finding, but it's the kind of thing a careful reader catches.
+    section: summarizing-and-critiquing-a-paper
+
+  - id: m20-pretest
+    type: single
+    prompt: In the made-up dataset, Section A (weekly quizzes) scored higher on the final. What did Claude point out?
+    options:
+      - Section A also started 5.7 points ahead on the pretest, and both sections gained the same, so this data gives no evidence that the quizzes helped
+      - The quizzes clearly caused the higher scores
+      - Section B cheated on the final
+      - The pretest should be ignored because it came before the quizzes
+    answer: [0]
+    explanation: Both sections gained 15.33 points on average. A comparison of finals alone gets this wrong; adjusting for the pretest gives a difference near zero.
+    section: data-analysis
+
+  - id: m20-numbers
+    type: single
+    prompt: What should you do with the numbers from an AI data analysis before you rely on them?
+    options:
+      - Read the code it ran, and recompute at least one number yourself
+      - Trust them if the explanation sounds clear
+      - Ask Claude to double-check and accept its second answer
+      - Round them to whole numbers
+    answer: [0]
+    explanation: The example run had no code execution, so Claude did the arithmetic without running anything. It was right this time; checking in Python is how I know.
+    section: data-analysis
+
+  - id: m20-icmje-editing
+    type: single
+    prompt: Which use of AI do the ICMJE recommendations (updated January 2026) describe as "generally viewed as acceptable"?
+    options:
+      - Spell-checking and correcting grammar
+      - Generating the discussion section
+      - Listing the AI as a co-author
+      - Citing AI-generated text as a primary source
+    answer: [0]
+    explanation: Content generation "must be considered in the context of the work", AI can't be an author, and referencing AI-generated material as the primary source is not acceptable.
+    section: writing-and-editing
+
+  - id: m20-nih-applications
+    type: single
+    prompt: What does NIH's notice NOT-OD-25-132 (July 2025) say about grant applications substantially developed by AI?
+    options:
+      - NIH will not consider them original ideas of the applicants
+      - They are fine if the AI use is disclosed in the cover letter
+      - They get a faster review
+      - NIH has no policy on AI in applications
+    answer: [0]
+    explanation: The same notice limits each principal investigator to six applications a calendar year.
+    section: journal-and-funder-rules
+
+  - id: m20-springer-red
+    type: single
+    prompt: Under Springer Nature's AI policy for the Nature Portfolio journals (as of December 2026), which use is in the red, not-permitted category?
+    options:
+      - Fabricating data, citations or results
+      - Using an LLM to polish or refine the language
+      - Data cleaning and deduplication
+      - Recommending statistical tests, with human oversight and disclosure
+    answer: [0]
+    explanation: Polishing language and data cleaning are green; recommending statistical tests is amber, permitted with oversight and disclosure.
+    section: journal-and-funder-rules
+
+  - id: m20-nih-review
+    type: single
+    prompt: You're reviewing an NIH grant application. Can you paste it into an AI tool to help draft your critique?
+    options:
+      - No; NIH prohibits reviewers from using generative AI to analyze or critique applications
+      - Yes, if you edit what it writes
+      - Yes, if you use a paid plan
+      - Yes, if you mention it in your critique
+    answer: [0]
+    explanation: NOT-OD-23-149 (June 2023). NSF, ICMJE and Springer Nature also restrict reviewers' AI use, in different ways. The only exception NIH mentions is technology for accessibility needs, raised with the review officer first.
+    section: peer-review
+
+  - id: m20-authorship
+    type: single
+    prompt: Why does ICMJE say a chatbot can't be listed as an author?
+    options:
+      - It can't be responsible for the accuracy, integrity and originality of the work
+      - Its writing isn't good enough
+      - Journals have no way to pay it
+      - AI-generated text is always plagiarized
+    answer: [0]
+    explanation: Those responsibilities are required for authorship, so the humans are responsible for everything, including text and images the AI produced.
+    section: authorship
+
+  - id: m20-agent-risk
+    type: single
+    prompt: Anthropic's safety article on Cowork warns about prompt injection. What is it?
+    options:
+      - Instructions hidden in content the agent reads, such as a web page or a PDF, written to make it do something you didn't ask for
+      - A way to make Claude answer faster
+      - A prompt that is too long for the context window
+      - A setting that lets Claude install software
+    answer: [0]
+    explanation: Anything an agent reads can carry such instructions, and actions are riskier than reading, which is why Anthropic recommends human oversight for high-stakes tasks.
+    section: agents
+
+  - id: m20-claude-code
+    type: single
+    prompt: Which plans include Claude Code, as of December 2026?
+    options:
+      - The paid plans, Pro, Max, Ultra, Team and Enterprise
+      - Every plan, including Free
+      - Enterprise only
+      - None; it needs a separate API key
+    answer: [0]
+    explanation: Claude Code comes with the paid subscriptions; you log in with your Claude account, with no API key to look after.
+    section: claude-code
