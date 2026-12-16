@@ -1,0 +1,122 @@
+draw: 5
+pass: 4
+questions:
+  - id: m9-hepi
+    type: single
+    prompt: In HEPI's survey of UK undergraduates (December 2025), roughly what share used AI to help with assessed work?
+    options:
+      - About 94%
+      - About 50%
+      - About 25%
+      - About 10%
+    answer: [0]
+    explanation: 95% used AI in at least one way and 94% for assessed work. 12% said they put AI-generated text directly into assessed work.
+    section: the-numbers
+
+  - id: m9-direct-text
+    type: single
+    prompt: What does the module say about the 12% of UK students who put AI-generated text directly into assessed work?
+    options:
+      - It was up from 3% two years earlier, and self-reports like this are probably a floor
+      - It proves that 88% of students never use AI
+      - It is the share of students caught by detectors
+      - It has stayed the same since 2023
+    answer: [0]
+    explanation: Self-reported numbers tend to under-count things students aren't sure are allowed.
+    section: the-numbers
+
+  - id: m9-gallup
+    type: single
+    prompt: What did the Lumina Foundation and Gallup survey (April 2026) find about US college students?
+    options:
+      - A majority use AI in coursework at least weekly, about one in five daily
+      - Fewer than one in ten have ever used AI
+      - Students use AI only when their school allows it
+      - Most students use AI only for entertainment
+    answer: [0]
+    explanation: About half also said their school discourages or prohibits AI use; most use it anyway.
+    section: the-numbers
+
+  - id: m9-direct
+    type: single
+    prompt: In Anthropic's analysis of 574,740 student conversations with Claude, what were "direct" conversations?
+    options:
+      - The student wanted an answer or finished work with little back-and-forth
+      - The student worked through a problem step by step with Claude
+      - Conversations reported to the student's instructor
+      - Conversations about the AI itself
+    answer: [0]
+    explanation: Nearly half were direct. Direct isn't the same as cheating; whether a use is fine depends on the course and assignment.
+    section: what-they-use-it-for
+
+  - id: m9-skew
+    type: single
+    prompt: Why does the module caution against reading Anthropic's usage data as every student's picture?
+    options:
+      - Computer science made up 38.6% of conversations, far more than its share of students
+      - The data came from only one university
+      - The conversations were all from high school students
+      - Anthropic didn't remove personal details
+    answer: [0]
+    explanation: Claude's users skew toward coding, so this is one tool's picture.
+    section: what-they-use-it-for
+
+  - id: m9-bastani
+    type: single
+    prompt: In the high school math experiment, what happened to students who had unrestricted access to a ChatGPT-style assistant?
+    options:
+      - They did better on practice problems, then 17% worse on the exam without it
+      - They did better on both practice and the exam
+      - They did worse on practice but better on the exam
+      - Nothing changed in either
+    answer: [0]
+    explanation: They used it as a crutch. A version designed as a tutor that gave hints largely removed the harm.
+    section: does-it-help-or-hurt-learning
+
+  - id: m9-kestin
+    type: single
+    prompt: In the Harvard physics trial, what was different about the AI tutor that helped students learn more?
+    options:
+      - The course's instructors designed it to guide students step by step rather than hand over answers
+      - It gave students the answers faster than the class did
+      - It replaced the instructors entirely
+      - It was used only during exams
+    answer: [0]
+    explanation: Median learning gains were more than double those of the active-learning class. The design made students think.
+    section: does-it-help-or-hurt-learning
+
+  - id: m9-thinking
+    type: single
+    prompt: What is the module's main lesson from the two learning studies?
+    options:
+      - The question is less "AI or no AI" than "who is doing the thinking?"
+      - AI always harms learning
+      - AI always helps learning
+      - Only physics students benefit from AI
+    answer: [0]
+    explanation: When the tool does the thinking, students learn less; when it makes them think, they can learn more. Both studies are small and specific.
+    section: does-it-help-or-hurt-learning
+
+  - id: m9-gap
+    type: single
+    prompt: About half of US students say their school discourages or prohibits AI, yet most use it. How does the module read that?
+    options:
+      - Rules that don't match the tools mostly stop students telling you what they do
+      - Students are simply dishonest
+      - The surveys must be wrong
+      - Prohibitions are working well
+    answer: [0]
+    explanation: If students can't say what they do without being accused, you lose the information you need to influence it.
+    section: the-gap-between-rules-and-practice
+
+  - id: m9-ask
+    type: multiple
+    prompt: Which of these does the module suggest for finding out how your own students use AI?
+    options:
+      - A short anonymous survey in the first week
+      - Sharing the results with students the following week
+      - Trying your own assignments with Claude the way a student would
+      - Running every submission through an AI detector
+    answer: [0, 1, 2]
+    explanation: Asking, sharing back and trying it yourself are cheap and informative. Module 10 explains why detectors aren't the answer.
+    section: ask-your-own-students
