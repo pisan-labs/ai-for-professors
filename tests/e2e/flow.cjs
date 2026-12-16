@@ -74,8 +74,9 @@ async function firstWrongIndex(labels, right, n) {
   await shot(page, '01-home.png');
 
   // Jump straight to an unwritten module.
-  await page.goto(BASE + 'modules/stress-test/');
-  ok((await page.locator('h1').textContent()).includes('Stress-test'), 'can jump to module 13');
+  // Module 20 is written last. Once it exists, the 'being written' check below has no target; drop it then.
+  await page.goto(BASE + 'modules/research-and-next/');
+  ok((await page.locator('h1').textContent()).includes('Research'), 'can jump to module 20');
   ok((await page.locator('.notice').textContent()).includes('being written'), 'unwritten module says so');
 
   // Module 1: fail once, then pass.

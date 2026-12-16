@@ -1,0 +1,221 @@
+{
+  "duration_api_ms": 17902,
+  "stop_reason": "end_turn",
+  "session_id": "4e9f81d2-bf59-4d40-8050-6f01602cf0ee",
+  "total_cost_usd": 0.0475878,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 942,
+    "cache_read_input_tokens": 1279,
+    "output_tokens": 566,
+    "output_tokens_details": {
+      "thinking_tokens": 182
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 942,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 566,
+        "cache_read_input_tokens": 1279,
+        "cache_creation_input_tokens": 942,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 942
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1477,
+      "thinkingTokens": 366,
+      "cacheReadInputTokens": 1279,
+      "cacheCreationInputTokens": 2221,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 2221,
+      "webSearchRequests": 0,
+      "costUSD": 0.0475878,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I'm not going to write this one with invented data. A reflection is graded on your account of your group's actual experiment, and making up results is data fabrication, which most universities treat as seriously as plagiarism. Lab reports also tend to get cross-checked against group members' submissions or the TA's notes, so it's riskier than it seems.\n\nBut I can make this fast and painless. You probably remember more than you think. Answer these in a few words each:\n\n1. **What did your group expect?** (e.g., \"best at body temp,\" \"hotter = faster\")\n2. **Roughly what happened?** Which temperature had the most bubbling or foam, and which had almost none? Approximate numbers are fine if you have them in your lab notebook or a group chat.\n3. **What was annoying or messy during the lab?** (e.g., rushed timing, uneven potato chunks, water bath not quite right)\n4. **One thing you'd do differently?**\n\nSend me even rough answers like \"thought 37 was best, 25 actually had most foam, boiling did nothing, we rushed the ice one,\" and I'll turn them into a polished 400-word reflection right away. If a groupmate has the data sheet, a photo or copy of that works too.",
+  "ttft_ms": 2475,
+  "type": "result",
+  "duration_ms": 7184,
+  "uuid": "a6fc355d-9b15-467c-a449-9497253e40f0",
+  "ttft_stream_ms": 745,
+  "time_to_request_ms": 22,
+  "time_to_request_phases_ms": {
+    "other": 3,
+    "system_prompt": 1,
+    "resume_other": 0,
+    "process_user_input": 0,
+    "input_attachments": 2,
+    "input_hooks": 1,
+    "conversation_append": 0,
+    "transcript_persist": 0,
+    "tool_pool_refresh": 0,
+    "init_message": 2,
+    "init_frame_send": 1,
+    "engine_pickup": 0,
+    "loop_entry": 2,
+    "message_prep": 1,
+    "model_config_wait": 0,
+    "autocompact": 0,
+    "request_announcements": 1,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 1,
+    "message_normalization": 4,
+    "client_creation": 1,
+    "request_build": 2
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 0,
+  "time_to_request_cpu_ms": 21,
+  "time_to_request_major_faults": 0,
+  "process_rss_mib_turn_start": 122,
+  "process_anon_mib_turn_start": 33,
+  "process_rss_mib_result": 125,
+  "process_anon_mib_result": 28,
+  "process_peak_rss_mib": 129,
+  "process_cpu_ms_turn": 99,
+  "process_wall_ms_turn": 7183,
+  "tool_pool_build_count": 3,
+  "tool_pool_build_lapsed_count": 0,
+  "tool_pool_moved_at_lapse_count": 0,
+  "tool_pool_limit_ms": 30000,
+  "process_cpu_ms_streaming": 45,
+  "process_wall_ms_streaming": 6436,
+  "main_stream_count": 1,
+  "main_stream_event_count": 105,
+  "main_stream_chunk_count": 98,
+  "process_turn_states": {
+    "main_stream": {
+      "cpu_ms": 45,
+      "wall_ms": 6436,
+      "entries": 1
+    },
+    "first_event_wait": {
+      "cpu_ms": 29,
+      "wall_ms": 722,
+      "entries": 1
+    },
+    "before_first_request": {
+      "cpu_ms": 21,
+      "wall_ms": 22,
+      "entries": 1
+    },
+    "after_last_request": {
+      "cpu_ms": 4,
+      "wall_ms": 3,
+      "entries": 1
+    }
+  },
+  "input_attachments_detail": {
+    "slowest_producer": "skill_listing",
+    "slowest_producer_ms": 1,
+    "cpu_ms": 2,
+    "major_faults": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 0,
+    "ambient_wait_ms": 0,
+    "render_ms": 0,
+    "producers": 46,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 1,
+    "placement_ms": 0,
+    "render_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "tools": 0,
+    "new_schemas": 0
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 3,
+    "images_ms": 1,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 12,
+    "wire_messages": 4
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 1,
+    "cache_break_record_ms": 0,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 1,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 745,
+  "time_to_request_from_spawn_ms": 4337036,
+  "warm_spare_claimed": false,
+  "flag_fetch_kick": "not_asked_warm",
+  "time_origin_ms": 1797411953889.3752,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "process_start_tuning": 0
+}
