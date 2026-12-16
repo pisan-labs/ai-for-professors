@@ -1,0 +1,113 @@
+---
+number: 8
+title: Working with your own materials
+description: Uploading documents, asking good questions about them, analysis and file creation, connectors, learning mode, and small interactive pages.
+minutes: 25
+version: "0.1"
+lastChecked: "not yet (draft)"
+objectives:
+  - Ask grounded questions about a document, with quotes you can check.
+  - Use analysis, file creation and connectors on your own materials, within the privacy rules.
+  - Try learning mode, and decide whether to recommend it to students.
+inYourCourse: Upload your syllabus (or one assignment) and ask Claude what a student would find unclear or ambiguous in it. Write down the one fix you'll make.
+sources:
+  - title: Anthropic Help Center, "Upload files to Claude"
+    url: https://support.claude.com/en/articles/8241126-upload-files-to-claude
+    note: Supported file types; limits on files per chat; PDFs over 100 pages are read as text only.
+  - title: Anthropic Help Center, "What are projects?"
+    url: https://support.claude.com/en/articles/9517075-what-are-projects
+  - title: Anthropic Help Center, "Create and edit files with Claude"
+    url: https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude
+  - title: Anthropic Help Center, "Use connectors to extend Claude's capabilities"
+    url: https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities
+    note: The connectors directory; on Team and Enterprise plans an owner enables connectors first.
+  - title: Anthropic Help Center, "Use Google Workspace connectors"
+    url: https://support.claude.com/en/articles/10166901-use-google-workspace-connectors
+  - title: Anthropic Help Center, "Styles are moving to skills"
+    url: https://support.claude.com/en/articles/10181068-styles-are-moving-to-skills
+    note: Learning, formerly a default style, is now a skill you add and turn on.
+  - title: Engadget, "Anthropic brings Claude's learning mode to regular users and devs" (August 2025)
+    url: https://www.engadget.com/ai/anthropic-brings-claudes-learning-mode-to-regular-users-and-devs-170018471.html
+    note: Learning mode was limited to Claude for Education from April 2025, then offered to all users.
+---
+
+import TryIt from '../../../src/components/TryIt.astro';
+import CheckIt from '../../../src/components/CheckIt.astro';
+import Example from '../../../src/components/Example.astro';
+import syllabus from './examples/syllabus-questions.json';
+
+Module 3 said the cure for a model guessing is to give it the source. This module is about doing that with your own material: syllabi, readings, slides, data, and your own papers. It's where Claude stops being a clever stranger and starts being useful for your course in particular.
+
+Everything here is about **your** material. Module 7's rules still apply to anything with students in it.
+
+## What you can give Claude
+
+You can attach files to a chat or to a Project: PDFs, Word documents, slides, spreadsheets, plain text, and images, including photos of a whiteboard or a page of handwritten notes. Claude reads charts and figures in a PDF as well as the text, up to a length; very long PDFs are read as text only. The help center lists the current limits, which change.
+
+A few habits help:
+
+- **Give it the real thing.** The actual reading, not your summary of it.
+- **Say what the document is.** "This is my syllabus for a first-year course" helps Claude read it the way you do.
+- **Ask one document-sized question at a time.** "Summarize this book" gets a book-jacket summary. "What does chapter 3 argue about X?" gets an answer.
+
+## Asking about a document
+
+When you ask about a document, ask for **quotes**. "Quote the line you used" turns an answer you'd have to trust into one you can check in seconds. It also makes it obvious when the answer isn't in the document.
+
+Some questions that work well on your own material:
+
+- "What would a first-year student find confusing or ambiguous in this?"
+- "Summarize this paper in 150 words for a student who hasn't taken the prerequisite."
+- "What does this paper not claim, that a reader might assume it does?"
+- "Compare these two readings. Where do they disagree?"
+
+The first one is the most useful question in this module. The worked example below asks three questions about a sample syllabus and finds a hole in its late-work policy.
+
+## Analysis, charts and files
+
+Claude can write and run code on the files you give it, which means it can do real analysis: summary statistics on a spreadsheet, a chart of last year's survey results, a check of which quiz questions most students missed. It can also create files for you: a Word handout, a slide deck, a spreadsheet, a PDF.
+
+Two cautions. Check the numbers on anything you'll rely on: ask it to show the calculation, and spot-check one or two values yourself. And remember module 7: a gradebook is student data. De-identify it the way your institution requires, or use aggregate numbers, before it goes anywhere near an AI tool.
+
+## Connectors
+
+**Connectors** link Claude to other services, so it can read from them when you ask: Google Drive, Gmail and Google Calendar, among many others in the connectors directory. Instead of downloading a file and uploading it again, you ask Claude to find it.
+
+On an institutional plan, an administrator decides which connectors are available. Some universities have also connected Claude to their learning management system, such as Canvas; that's always an institutional setup, not something you switch on yourself.
+
+Think before connecting your university email. Your inbox is full of messages from students, which makes it full of student data. A connector to it is a decision your institution's rules should make for you.
+
+## Learning mode
+
+**Learning mode** changes how Claude responds: instead of handing over answers, it asks questions and nudges you toward working things out, more like a tutor. It started in Claude for Education in 2025 and was later opened to everyone. Anthropic has since moved it from a style to a **skill**: you add the Learning skill once and turn it on in any chat.
+
+Try it as a student before recommending it to one. Pick a topic outside your field, turn on learning mode, and see whether it helps you learn or just slows you down. Then ask yourself whether your students would turn it on without being asked. Module 18 comes back to this.
+
+## Small interactive pages
+
+Claude can also build small interactive pages, called artifacts: a set of flashcards from your glossary, a simple simulation of a concept, a self-check quiz. You can share them with a link. They're quick to make and easy to get slightly wrong, so check one the way you'd check a handout. Module 17 has more.
+
+## Try it
+
+<TryIt title="Try it: ask about your own document" look="Whether every answer has a quote, whether the quotes are really there, and what Claude says about the question your document doesn't answer.">
+(Attach your syllabus or an assignment.) Using only the attached document: [a question it answers], [a question that needs some reasoning], and [a question it doesn't answer]. Quote the line you used for each answer, and say so if the document doesn't answer a question.
+</TryIt>
+
+<Example title="Asking about a document" transcript={syllabus}>
+<p>A short sample syllabus, written for this example and pasted into the chat, with three questions.</p>
+<div slot="after">
+<p>Every answer comes with a quote, and the third says plainly that the syllabus doesn't answer it. The second is the interesting one. The policy never says whether a grace day covers one day or a whole late submission, or whether it can rescue work past the three-day cutoff. A student would find that hole by the second week, probably in an email to you. Better to find it now.</p>
+</div>
+</Example>
+
+<TryIt title="Try it: notes to handout" look="Whether the handout keeps your meaning, whether the file opens properly, and what you'd change before giving it to students.">
+(Attach your notes for one lecture, or a photo of them.) Turn these into a one-page handout for students as a Word document: a short summary, the three key ideas with one example each, and two questions they should be able to answer afterwards. Keep my examples; don't invent new ones.
+</TryIt>
+
+<TryIt title="Try it: learning mode as a student" look="Whether the questions helped you think, whether it ever just told you the answer, and whether you'd have kept going without being made to.">
+(Turn on the Learning skill.) I'm trying to understand [a topic outside your field]. I know [what you know]. Help me get to the point where I could explain it to someone else.
+</TryIt>
+
+<CheckIt>
+After the first Try it, open your document and find each quote Claude gave you. Are they word for word? Is each one really the line that answers the question?
+</CheckIt>
