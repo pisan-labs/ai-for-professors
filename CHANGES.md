@@ -126,3 +126,4 @@
 2026-12-16 [doc] Privacy wording after #21: sign-in also syncs progress; the certificate name is sent; clearing site data leaves the account's copy; notes never in the account
 2026-12-16 [decision] Question 27 answered by the owner: a claude.ai share link is https://claude.ai/public/artifacts/<uuid>, sometimes ending #no_universal_links; the gallery already accepts it (test added)
 2026-12-16 [decision] Question 34 defaulted to the recommendation: the gallery page accepts only https://claude.ai/public/artifacts/<id> links (the database check stays wider); to undo, add the /artifact/ and /code/artifact/ forms back to LINK_PATTERN
+2026-12-16 [code] Pages read a __AFP_LIVE__ build constant, so a .env file can't make a demo build look live; .env ignored; demo About says its pages send no visit counts

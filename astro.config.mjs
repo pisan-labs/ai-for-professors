@@ -68,6 +68,9 @@ export default defineConfig({
   },
   vite: {
     define: {
+      // Whether this build is live, for pages and scripts: read this, not import.meta.env.VITE_SUPABASE_URL, which a
+      // .env file can still set for the page templates (review of #20).
+      __AFP_LIVE__: JSON.stringify(live),
       'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(live ? backend.url : ''),
       'import.meta.env.VITE_SUPABASE_ANON_KEY': JSON.stringify(live ? backend.anonKey : ''),
     },
