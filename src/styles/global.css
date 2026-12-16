@@ -133,6 +133,8 @@ main { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
 .badge[data-state='in-progress'] { border-color: var(--accent); color: var(--text); }
 .badge[data-state='passed'] { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
 .badge[data-state='soon'] { border-style: dashed; }
+.badges { display: flex; flex-wrap: wrap; gap: 0.35rem; align-self: flex-start; }
+.badge[data-state='draft'] { border-style: dashed; color: var(--text); }
 
 /* Module page */
 .module-header .kicker { color: var(--muted); margin: 0; }

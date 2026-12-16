@@ -3,7 +3,10 @@ import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { COURSE, MODULES, PARTS } from '../data/curriculum';
 
-const written = new Set((await getCollection('modules')).map((m) => m.id));
+const entries = await getCollection('modules');
+const written = new Set(entries.map((m) => m.id));
+// Modules whose sources have not all been read yet (lastChecked "not yet (draft)").
+const drafts = new Set(entries.filter((m) => m.data.lastChecked.startsWith('not yet')).map((m) => m.id));
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -29,6 +32,7 @@ const base = import.meta.env.BASE_URL;
 
   <section id="map" aria-labelledby="map-title">
     <h2 id="map-title" class="visually-hidden">Module map</h2>
+    {drafts.size > 0 && <p class="hint">A module marked <strong>Draft</strong> is written, but I haven't yet read every source behind it.</p>}
     {
       PARTS.map((part) => (
         <section class="part" aria-labelledby={`part-${part.number}`}>
@@ -48,8 +52,15 @@ const base = import.meta.env.BASE_URL;
                   <span class="title">{m.title}</span>
                   <span class="summary">{m.summary}</span>
                   {written.has(m.slug) ? (
-                    <span class="badge" data-state="not-started" data-badge={m.slug}>
-                      Not started
+                    <span class="badges">
+                      <span class="badge" data-state="not-started" data-badge={m.slug}>
+                        Not started
+                      </span>
+                      {drafts.has(m.slug) && (
+                        <span class="badge" data-state="draft" title="Not yet fact-checked">
+                          Draft
+                        </span>
+                      )}
                     </span>
                   ) : (
                     <span class="badge" data-state="soon">
