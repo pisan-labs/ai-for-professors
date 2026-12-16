@@ -1,0 +1,221 @@
+{
+  "duration_api_ms": 13082,
+  "stop_reason": "end_turn",
+  "session_id": "96936187-970d-4bd9-8f1f-29632f247fd5",
+  "total_cost_usd": 0.026354000000000002,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2845,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1497,
+    "output_tokens_details": {
+      "thinking_tokens": 917
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2845,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1497,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2845,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2845
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 1497,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 2845,
+      "webSearchRequests": 0,
+      "costUSD": 0.026354000000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 917,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 2845,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I have a few questions before I write the table.\n\n1. **Figure 1.1 (title slide photo).** You wrote \"atmosphere\" as its purpose. Do you mean it sets the mood for the course, or that it relates to the atmosphere topic in lecture 1? If it's only mood-setting, I'll mark it decorative. If it illustrates something, such as students doing fieldwork, tell me what, and I'll write alt text for that.\n\n2. **Figure 5.2 (warning-triangle icon).** You described what it looks like but not what it does. It sits next to the \"Field safety\" heading, so I plan to mark it decorative because the heading already carries the meaning. Is that right, or does the icon signal something the heading doesn't, for example a warning marker used elsewhere in the handout?\n\n3. **Figure 3.4 (granite photo).** You haven't said where the coin is, which coin it is, or how the crystals are arranged in the photo. I can write alt text that mentions the coin for scale, but I'll have to leave the arrangement for the \"check in the image\" column. Is that okay, or can you add detail?\n\n4. **Output format.** Pasting a markdown table into a spreadsheet often puts everything in one cell. I'd suggest tab-separated text in a code block, with each long description on a single line so it stays in one cell. Would you prefer that, or a markdown table?\n\n5. **Figure 4.2 (equation screenshot).** I'll treat it as informative and write the equation out in words and symbols as the alt text. Do you want a long description for it too? You asked for one only for charts, diagrams and maps, so by default I'll leave it blank.\n\nIf you'd rather skip these, say \"go ahead\" and I'll proceed with the defaults above. For Figure 1.1, that means decorative.",
+  "ttft_ms": 8517,
+  "type": "result",
+  "duration_ms": 13144,
+  "uuid": "c1e8258a-1934-4f08-8926-02594587665b",
+  "ttft_stream_ms": 714,
+  "time_to_request_ms": 63,
+  "time_to_request_phases_ms": {
+    "other": 2,
+    "system_prompt": 0,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_attachments": 2,
+    "input_hooks": 2,
+    "conversation_append": 0,
+    "transcript_persist": 2,
+    "tool_pool_refresh": 1,
+    "init_message": 3,
+    "init_frame_send": 1,
+    "engine_pickup": 0,
+    "loop_entry": 4,
+    "message_prep": 0,
+    "model_config_wait": 35,
+    "autocompact": 1,
+    "request_announcements": 3,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 1,
+    "message_normalization": 0,
+    "client_creation": 4,
+    "request_build": 1
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 13,
+  "time_to_request_cpu_ms": 61,
+  "time_to_request_major_faults": 1,
+  "process_rss_mib_turn_start": 116,
+  "process_anon_mib_turn_start": 31,
+  "process_rss_mib_result": 124,
+  "process_anon_mib_result": 29,
+  "process_peak_rss_mib": 128,
+  "process_cpu_ms_turn": 149,
+  "process_wall_ms_turn": 13143,
+  "tool_pool_build_count": 3,
+  "tool_pool_build_lapsed_count": 0,
+  "tool_pool_moved_at_lapse_count": 0,
+  "tool_pool_limit_ms": 30000,
+  "process_cpu_ms_streaming": 68,
+  "process_wall_ms_streaming": 12425,
+  "main_stream_count": 1,
+  "main_stream_event_count": 147,
+  "main_stream_chunk_count": 140,
+  "process_turn_states": {
+    "main_stream": {
+      "cpu_ms": 68,
+      "wall_ms": 12425,
+      "entries": 1
+    },
+    "first_event_wait": {
+      "cpu_ms": 16,
+      "wall_ms": 651,
+      "entries": 1
+    },
+    "before_first_request": {
+      "cpu_ms": 61,
+      "wall_ms": 63,
+      "entries": 1
+    },
+    "after_last_request": {
+      "cpu_ms": 4,
+      "wall_ms": 4,
+      "entries": 1
+    }
+  },
+  "input_attachments_detail": {
+    "slowest_producer": "deferred_tools_delta",
+    "slowest_producer_ms": 0,
+    "cpu_ms": 2,
+    "major_faults": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 0,
+    "ambient_wait_ms": 0,
+    "render_ms": 0,
+    "producers": 46,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 0,
+    "placement_ms": 0,
+    "render_ms": 0,
+    "after_ms": 0,
+    "other_ms": 1,
+    "tools": 0,
+    "new_schemas": 0
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 0,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 8,
+    "wire_messages": 2
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 0,
+    "cache_break_record_ms": 1,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 0,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 715,
+  "time_to_request_from_spawn_ms": 976885,
+  "warm_spare_claimed": false,
+  "flag_fetch_kick": "not_asked_warm",
+  "time_origin_ms": 1797422851162.6768,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "process_start_tuning": 0
+}
