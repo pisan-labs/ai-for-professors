@@ -1,0 +1,122 @@
+draw: 5
+pass: 4
+questions:
+  - id: m3-next-token
+    type: single
+    prompt: At its core, what does a large language model do when it writes a reply?
+    options:
+      - Predicts the next small piece of text, again and again
+      - Looks the answer up in a database of documents
+      - Searches the web and copies the best page
+      - Runs a set of if-then rules written by experts
+    answer: [0]
+    explanation: It predicts one token at a time, each chosen because it is likely to follow what came before. Web search is an extra tool some assistants can use, not how the model itself works.
+    section: a-very-good-guesser-of-the-next-word
+
+  - id: m3-tokens
+    type: single
+    prompt: Why can a model write a fluent sonnet but miscount the letters in a word?
+    options:
+      - It works with tokens, pieces of words, rather than individual letters
+      - It was never trained on spelling
+      - Counting needs web search, which was turned off
+      - Its context window is too small for one word
+    answer: [0]
+    explanation: The model sees text as tokens, about 3.5 English characters each for Claude, so the letters inside a token are not directly in view.
+    section: a-very-good-guesser-of-the-next-word
+
+  - id: m3-two-answers
+    type: single
+    prompt: A student shows you what Claude said, and the same prompt gives you a different answer. What is the most likely reason?
+    options:
+      - Each next token is chosen with some randomness, so answers vary
+      - The student must have edited the answer
+      - Claude remembers each user and tailors facts to them
+      - One of you is using a broken version
+    answer: [0]
+    explanation: Replies are sampled with a bit of randomness, so two fluent answers to the same prompt are normal. It's a reason to ask twice when the answer matters.
+    section: a-very-good-guesser-of-the-next-word
+
+  - id: m3-human-feedback
+    type: single
+    prompt: What does training on human feedback (step two) do?
+    options:
+      - Turns a text predictor into an assistant that follows instructions
+      - Gives the model access to the web
+      - Removes all errors from the model's answers
+      - Lets the model remember each user between conversations
+    answer: [0]
+    explanation: People write and rank answers, and the model is trained on those judgments. In a 2022 study, a small model trained this way was preferred to a far larger one that wasn't.
+    section: training-in-three-steps
+
+  - id: m3-context
+    type: multiple
+    prompt: Which of these are true of Claude's context window?
+    options:
+      - It holds your messages, Claude's replies and any files you added
+      - Without a feature such as a Project or memory, a new chat starts without the last one
+      - It holds everything Claude has ever been told by any user
+      - A long, wandering conversation can be harder for the model to use well
+    answer: [0, 1, 3]
+    explanation: The window is what Claude can see in this conversation. It does not contain other users' chats, and starting fresh with a summary helps when a chat drifts.
+    section: context-what-it-can-see-right-now
+
+  - id: m3-cutoff
+    type: single
+    prompt: You ask Claude, with web search off, about a policy change your university made last month. What should you expect?
+    options:
+      - A possibly confident answer that is really a guess, since the change is after its training cutoff
+      - An error message saying the information is unavailable
+      - An accurate answer, because universities publish policies online
+      - A refusal, because policies are private
+    answer: [0]
+    explanation: Training stops at a cutoff date. Without a search, the model can only produce what a plausible answer looks like.
+    section: cutoffs-what-it-cant-know
+
+  - id: m3-hallucination
+    type: single
+    prompt: Claude gives you five references for a literature review. What is the best next step?
+    options:
+      - Open each one and check that it exists and says what Claude claims
+      - Use them, since the authors and journals look real
+      - Ask Claude whether the references are real, and trust its answer
+      - Use only the ones with a DOI
+    answer: [0]
+    explanation: Invented references can have real authors, real journals and plausible DOIs. Treat each as a lead until you have opened it. Asking Claude to vouch for them doesn't settle it.
+    section: hallucinations-fluent-and-wrong
+
+  - id: m3-sycophancy-what
+    type: single
+    prompt: What is sycophancy in an AI assistant?
+    options:
+      - Telling users what they want to hear, such as dropping a correct answer when pushed
+      - Refusing requests that break its principles
+      - Making up references that look real
+      - Copying text from its training data word for word
+    answer: [0]
+    explanation: A 2023 study found it in five assistants, Claude among them, and linked it partly to people rating agreeable answers higher.
+    section: sycophancy-it-agrees-with-you
+
+  - id: m3-sycophancy-help
+    type: multiple
+    prompt: Which of these help against sycophancy when you ask Claude to review your new rubric?
+    options:
+      - Not saying which answer you are hoping for
+      - Asking for the strongest objection to the rubric
+      - Telling Claude how much work went into the rubric
+      - Asking which answer it would defend, if it changes its mind when you push back
+    answer: [0, 1, 3]
+    explanation: Revealing your hopes, or your effort, invites agreement. Asking for objections and for a defended answer works against it.
+    section: sycophancy-it-agrees-with-you
+
+  - id: m3-fluency
+    type: single
+    prompt: Which sentence best sums up the module?
+    options:
+      - Fluency is not accuracy
+      - Bigger models never make mistakes
+      - AI answers should never be used in teaching
+      - The newest model is always the right one
+    answer: [0]
+    explanation: A well-written answer feels right. That's the ELIZA effect with better grammar, and it's why checking claims that matter is your job.
+    section: what-this-means-for-you

@@ -149,6 +149,21 @@ async function firstWrongIndex(labels, right, n) {
   await pp.goto(BASE + 'modules/start-here/');
   await shot(pp, '05-phone-module-1.png');
 
+  // Every written module: axe in light and dark, and no sideways scroll at 375 px.
+  const written = fs.readdirSync(path.join(__dirname, '../../content/modules'))
+    .filter((d) => /^\d\d-/.test(d) && d !== '01-start-here')
+    .map((d) => d.replace(/^\d\d-/, ''));
+  for (const slug of written) {
+    for (const theme of ['light', 'dark']) {
+      await page.evaluate((t) => localStorage.setItem('afp:theme', t), theme);
+      await page.goto(BASE + `modules/${slug}/`);
+      await axe(page, `${slug} (${theme})`);
+    }
+    await pp.goto(BASE + `modules/${slug}/`);
+    const over = await pp.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    ok(over <= 0, `375 px, no sideways scroll: /modules/${slug}/ (${over}px over)`);
+  }
+
   ok(errors.length === 0, `no console errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
   await browser.close();
   console.log(failures ? `${failures} failed` : 'all passed');
