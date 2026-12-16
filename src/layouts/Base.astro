@@ -1,0 +1,82 @@
+---
+import '../styles/global.css';
+import { COURSE } from '../data/curriculum';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: 'modules' | 'certificate' | 'capstone' | 'about';
+}
+
+const { title, description, current } = Astro.props;
+const fullTitle = title === COURSE.title ? title : `${title} | ${COURSE.title}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      // Before paint: follow the stored choice, else the device setting.
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('afp:theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="inner">
+        <a class="brand" href={base}>{COURSE.title}</a>
+        <nav class="site-nav" aria-label="Main">
+          <a href={`${base}#map`} aria-current={current === 'modules' ? 'page' : undefined}>Modules</a>
+          <a href={`${base}capstone/`} aria-current={current === 'capstone' ? 'page' : undefined}>Capstone</a>
+          <a href={`${base}certificate/`} aria-current={current === 'certificate' ? 'page' : undefined}>Certificate</a>
+          <a href={`${base}about/`} aria-current={current === 'about' ? 'page' : undefined}>About</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
+          <span aria-hidden="true" id="theme-icon">&#9790;</span>
+        </button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <script>
+      const btn = document.getElementById('theme-toggle')!;
+      const icon = document.getElementById('theme-icon')!;
+      const root = document.documentElement;
+      const sync = () => {
+        const dark = root.getAttribute('data-theme') === 'dark';
+        btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+        icon.textContent = dark ? '☀' : '☾';
+      };
+      sync();
+      btn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('afp:theme', next);
+        } catch {
+          /* the choice lasts for this page only */
+        }
+        sync();
+      });
+    </script>
+  </body>
+</html>

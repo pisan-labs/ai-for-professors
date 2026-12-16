@@ -1,0 +1,36 @@
+---
+// A prompt the reader copies into Claude. The prompt text is the slot.
+interface Props {
+  title?: string;
+  look?: string; // what to look for in Claude's answer
+}
+const { title = 'Try it in Claude', look } = Astro.props;
+---
+
+<aside class="box try" aria-label={title}>
+  <p class="box-title">{title}</p>
+  <pre class="prompt"><slot /></pre>
+  <div class="copy-row no-print">
+    <button type="button" class="button secondary copy-btn">Copy prompt</button>
+    <span class="copy-status" aria-live="polite"></span>
+  </div>
+  {look && <p><strong>What to look for:</strong> {look}</p>}
+</aside>
+
+<script>
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('.box.try .copy-btn')) {
+    if (btn.dataset.bound) continue;
+    btn.dataset.bound = '1';
+    btn.addEventListener('click', async () => {
+      const box = btn.closest('.box')!;
+      const text = box.querySelector('pre.prompt')!.textContent!.trim();
+      const status = box.querySelector('.copy-status')!;
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Copied. Paste it into a new chat in Claude.';
+      } catch {
+        status.textContent = 'Copying is blocked here: select the prompt and copy it by hand.';
+      }
+    });
+  }
+</script>

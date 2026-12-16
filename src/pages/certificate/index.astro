@@ -1,0 +1,99 @@
+---
+import Base from '../../layouts/Base.astro';
+import { COURSE, MODULES } from '../../data/curriculum';
+
+const ISSUER = { name: 'Yusuf Pisan', title: 'Chief Education Officer, HintWise' };
+const base = import.meta.env.BASE_URL;
+---
+
+<Base title="Certificate" description="Earn a certificate of completion for AI for Professors: pass all 20 module quizzes and finish the capstone." current="certificate">
+  <div class="prose">
+    <h1>Certificate of completion</h1>
+    <p>
+      Pass all {MODULES.length} module quizzes and finish the <a href={`${base}capstone/`}>capstone</a>, and the certificate is
+      yours. It certifies completion, not academic credit. Claiming it will need a free sign-in, so that the certificate rests on
+      a verified email and gets a public verification page.
+    </p>
+
+    <h2>Your progress</h2>
+    <ul class="checklist" id="checklist">
+      <li id="req-quizzes">Module quizzes passed: <span>0</span> of {MODULES.length}</li>
+      <li id="req-capstone">Capstone marked done</li>
+    </ul>
+
+    <div class="notice">
+      <strong>Preview.</strong> The course is still being written, so certificates can't be claimed yet. Pass module 1's quiz to
+      see a preview of yours, marked as a preview.
+    </div>
+
+    <div class="no-print">
+      <label class="field" for="cert-name">Your name, as it should appear</label>
+      <input class="text" id="cert-name" autocomplete="name" />
+      <p class="quiz-actions">
+        <button type="button" class="button" id="show-preview" disabled>Show the preview</button>
+        <button type="button" class="button secondary" id="print" hidden>Print or save as PDF</button>
+      </p>
+      <p class="hint" id="preview-hint" aria-live="polite">Pass module 1's quiz to unlock the preview.</p>
+    </div>
+  </div>
+
+  <div class="cert-wrap">
+    <section class="certificate preview" id="certificate" hidden aria-label="Certificate preview">
+      <p class="c-kicker">Certificate of completion</p>
+      <p class="c-small">This certifies that</p>
+      <p class="c-name" id="c-name">Your name</p>
+      <p class="c-small">has completed</p>
+      <p class="c-course">{COURSE.title}: {COURSE.subtitle}</p>
+      <p class="c-small">20 modules, {COURSE.hours} · course version {COURSE.version}</p>
+      <p class="c-small" id="c-date"></p>
+      <p class="c-sign">{ISSUER.name}<br /><span class="c-small">{ISSUER.title}</span></p>
+      <p class="c-small">Certificate ID: PREVIEW · Not a certificate. No academic credit.</p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { load, passedCount, setCertName, stateOf } from '../../scripts/progress';
+  import { MODULES } from '../../data/curriculum';
+
+  const p = load();
+  const slugs = MODULES.map((m) => m.slug);
+  const passed = passedCount(p, slugs);
+  const quizzes = document.getElementById('req-quizzes')!;
+  quizzes.querySelector('span')!.textContent = String(passed);
+  if (passed === slugs.length) quizzes.classList.add('done');
+  if (p.capstoneDone) document.getElementById('req-capstone')!.classList.add('done');
+
+  const nameInput = document.getElementById('cert-name') as HTMLInputElement;
+  const showBtn = document.getElementById('show-preview') as HTMLButtonElement;
+  const printBtn = document.getElementById('print') as HTMLButtonElement;
+  const hint = document.getElementById('preview-hint')!;
+  const cert = document.getElementById('certificate')!;
+  nameInput.value = p.certName ?? '';
+
+  const unlocked = stateOf(p, MODULES[0].slug) === 'passed';
+  if (unlocked) {
+    showBtn.disabled = false;
+    hint.textContent = 'Enter your name, then show the preview.';
+  }
+
+  const draw = () => {
+    const name = nameInput.value.trim() || 'Your name';
+    document.getElementById('c-name')!.textContent = name;
+    document.getElementById('c-date')!.textContent = new Date().toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    });
+  };
+
+  nameInput.addEventListener('change', () => setCertName(nameInput.value.trim()));
+  showBtn.addEventListener('click', () => {
+    setCertName(nameInput.value.trim());
+    draw();
+    cert.hidden = false;
+    printBtn.hidden = false;
+    hint.textContent = 'Preview shown below.';
+  });
+  printBtn.addEventListener('click', () => window.print());
+</script>

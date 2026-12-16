@@ -1,0 +1,98 @@
+draw: 5
+pass: 4
+questions:
+  - id: m1-certificate
+    type: single
+    prompt: What earns the certificate of completion?
+    options:
+      - Passing all twenty module quizzes and finishing the capstone
+      - Reading the modules in order, from 1 to 20
+      - Passing a final exam at the end of the course
+      - Scoring five out of five on every quiz
+    answer: [0]
+    explanation: All twenty quizzes passed (four of five is a pass) and the capstone marked done. The order doesn't matter, and there is no final exam.
+    section: how-the-course-works
+
+  - id: m1-jump
+    type: single
+    prompt: You came for assignment design and want to start with module 13. What happens?
+    options:
+      - It opens. Nothing is locked, and its quiz counts like any other.
+      - You must pass modules 1 to 12 first.
+      - It opens only after you sign in.
+      - It opens, but its quiz doesn't count until you finish the earlier modules.
+    answer: [0]
+    explanation: Every module stands on its own, and a module that leans on an earlier one says so.
+    section: how-the-course-works
+
+  - id: m1-storage
+    type: single
+    prompt: Before you sign in, where is your progress saved?
+    options:
+      - In this browser, on this device
+      - In HintWise's database
+      - In your Claude account
+      - Nowhere; it is lost when you close the page
+    answer: [0]
+    explanation: Until you sign in, progress, scores and notes stay in this browser. Clearing the browser's site data removes them.
+    section: how-the-course-works
+
+  - id: m1-good-at
+    type: multiple
+    prompt: Which of these jobs can an assistant usually do well, with light checking?
+    options:
+      - Rewriting a paragraph for a different audience
+      - Brainstorming discussion questions for a reading
+      - Supplying exact citations for a claim in a niche area
+      - Reporting this morning's campus news without searching the web
+    answer: [0, 1]
+    explanation: Rewriting and brainstorming play to its strength, fluent text. Citations can be invented, and anything after its training cutoff needs a web search.
+    section: what-an-assistant-is-good-and-bad-at
+
+  - id: m1-habit
+    type: single
+    prompt: Why end a request with "Ask me any questions before you start"?
+    options:
+      - So Claude asks about gaps instead of filling them with plausible guesses
+      - It makes the answer shorter
+      - It switches on web search
+      - The Free plan requires it
+    answer: [0]
+    explanation: Told to check first, Claude asks about what it doesn't know (your calendar, your audience) instead of inventing something believable.
+    section: the-one-habit
+
+  - id: m1-fluency
+    type: single
+    prompt: Claude explains your research area in a confident, well-organized paragraph. What does the fluency tell you about accuracy?
+    options:
+      - Very little; the claims still need checking
+      - It is accurate, because it is confident
+      - It is accurate if the paragraph is long enough
+      - It is accurate if it mentions a source
+    answer: [0]
+    explanation: Fluency is not accuracy. A model that is good at paragraphs writes good paragraphs whether or not they are true, and a mentioned source can be invented too.
+    section: what-an-assistant-is-good-and-bad-at
+
+  - id: m1-calendar
+    type: single
+    prompt: You asked Claude for a course schedule and got fifteen weeks. You teach an eleven-week quarter. What is the most likely cause?
+    options:
+      - It didn't have your calendar, so it filled the gap with a common default
+      - Claude cannot count weeks
+      - The Free plan limits schedules to fifteen weeks
+      - It was testing whether you would notice
+    answer: [0]
+    explanation: Missing details get filled with plausible defaults, and a fifteen-week semester is the common one. Give it the calendar, and ask it to ask questions first.
+    section: the-one-habit
+
+  - id: m1-your-call
+    type: single
+    prompt: Which decision does this course leave to you and your institution?
+    options:
+      - Whether and how students may use AI in your course
+      - Nothing; the course gives you a policy to adopt as written
+      - Which paid assistant your students must buy
+      - How the certificate is worded
+    answer: [0]
+    explanation: The course helps you decide and write it down (module 11), but the decision is yours, within your institution's rules.
+    section: what-this-course-wont-do

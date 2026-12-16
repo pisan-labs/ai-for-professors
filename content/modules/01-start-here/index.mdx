@@ -1,0 +1,114 @@
+---
+number: 1
+title: Start here
+description: How AI for Professors works, what an AI assistant is good and bad at, and the one habit the rest of the course leans on.
+minutes: 20
+version: "0.1"
+lastChecked: "not yet (draft)"
+objectives:
+  - Find your way around the course, and say what earns the certificate.
+  - Name teaching tasks an assistant does well, and the ones where its answers need checking.
+  - Use "Ask me any questions before you start", and say why it helps.
+inYourCourse: Write down the one teaching task you would most like help with this term. Be specific ("discussion questions for week 4 of my seminar", not "teaching"). Modules 17 and 18 come back to it.
+sources:
+  - title: Yusuf Pisan, Claude for STEM Professors, version of 21 August 2026
+    url: https://github.com/pisanuw/claude-for-stem-professors
+  - title: Anthropic, Claude plans and pricing
+    url: https://claude.com/pricing
+    note: Plans change often; module 5 has the current details
+---
+
+import TryIt from '../../../src/components/TryIt.astro';
+import CheckIt from '../../../src/components/CheckIt.astro';
+import Example from '../../../src/components/Example.astro';
+
+In August I wrote [a guide for STEM colleagues](https://github.com/pisanuw/claude-for-stem-professors): accounts, tokens, and three small apps you could put in front of students. It assumed you wanted to build things. Most of us don't. We want to know what our students are doing with these tools, whether last year's essay prompt still works, and whether any of this can give us back a Sunday afternoon.
+
+This course is for that. It's for anyone who teaches at a college or university, in any discipline, starting from zero. You don't need to write code, and you don't need to like AI. A healthy suspicion helps, actually.
+
+## How the course works
+
+Twenty modules in five parts, about 25 minutes each. Call it nine hours, spread over however many coffees you like.
+
+1. **Foundations**: a short history, how these models work, and how to choose one.
+2. **Working with Claude**: setup, prompting, privacy, and your own materials.
+3. **What students are doing**: the evidence, detectors, your AI policy, AI literacy.
+4. **Assignments and assessment**: stress-testing, redesign, exams, and playbooks by discipline.
+5. **Teaching, research and building**: course prep, practice and feedback, accessibility, research.
+
+**Jump anywhere.** Nothing is locked. If you came for assignment design, go straight to module 13; it says when it leans on something earlier.
+
+**Each module ends with a mini quiz**: five questions drawn from a pool, and four right to pass. Retake it as often as you like, and each retake draws new questions. The quizzes are there to check the ideas stuck, not to catch you out.
+
+**Each module has one "In your course" action**: a small thing to do for a course you actually teach. Four of them add up to the capstone, an AI action plan for next term.
+
+**The certificate** is a certificate of completion. Pass all twenty quizzes and finish the capstone, and it's yours, with a page anyone can use to check it. It carries no academic credit.
+
+**What is stored.** For now, your progress lives in this browser on this device, and nowhere else. Signing in, later, will copy it to HintWise so it follows you to another computer. Your "In your course" notes stay on your device either way. The [About page](../../about/) has the details and a delete button.
+
+## Why Claude
+
+Every worked example in this course uses Claude. Module 4 compares it with ChatGPT, Gemini, Copilot and the open models, and I try to be fair about it. The short version: one tool keeps the examples consistent, it has education features worth knowing about, and it's the one I use every day. Almost everything here transfers to the others.
+
+If you don't have an account yet, go to [claude.ai](https://claude.ai) and click **Continue with Google**. The Free plan is enough for this module. Module 5 covers plans and settings properly.
+
+## What an assistant is good and bad at
+
+An assistant like Claude is very good at producing fluent text about almost anything, quickly. That is the whole trick, and it is a good trick. Some teaching jobs where it shines, with light checking:
+
+- rewriting something for a different audience (a first-year, a colleague, a parent);
+- drafting discussion questions, examples, analogies and practice problems;
+- turning messy notes into a structured handout;
+- explaining a concept three different ways until one lands;
+- summarizing a document you give it.
+
+And some jobs where it fails in ways that look exactly like success:
+
+- exact facts it has no way to check, especially numbers, dates and quotes;
+- citations, which it can invent, complete with plausible authors and journals;
+- anything after its training cutoff, unless it searches the web;
+- anything about your course it hasn't been told: your calendar, your students, your rules;
+- knowing when it is wrong.
+
+The second list is why this course has "Check it" boxes. Fluency is not accuracy. A confident, well-organized paragraph tells you the model is good at paragraphs. It tells you very little about whether the paragraph is true.
+
+## The one habit
+
+If you take one thing from this module, take this sentence. End every substantial request with:
+
+> Ask me any questions before you start.
+
+Without it, Claude guesses. The guesses are plausible and wrong in exactly the ways that eat your afternoon: invented office hours, a fifteen-week semester when you teach an eleven-week quarter, a framework you never asked for. Told to check first, it comes back with three or four questions, and then it builds the thing you meant.
+
+It works the other way too. When something confuses you, ask Claude. "What does that term mean?" "Why did you do it that way?" It doesn't get tired of questions, and nobody else is watching.
+
+## Your first conversation
+
+Let's have a go. Pick your own research area or a topic you teach, and paste this into a new chat in Claude:
+
+<TryIt look="How the two explanations differ in vocabulary, length and what they leave out. Then look for anything in either one that is simply wrong.">
+I teach YOUR SUBJECT at a university. Explain YOUR RESEARCH AREA OR A TOPIC YOU TEACH twice:
+
+1. To a first-year student who has never taken a course in my field. About 150 words.
+2. To a colleague in my field who works on something adjacent. About 150 words.
+
+Then tell me in two sentences what you left out of the first explanation, and why.
+
+Ask me any questions before you start.
+</TryIt>
+
+<Example title="Explaining one topic to two audiences" pending>
+<p>The example uses a topic from my own field. The transcript will show the questions Claude asked first, the two explanations, and what it said it left out.</p>
+</Example>
+
+<CheckIt>
+Read the colleague version as a referee would. Is anything wrong, or out of date? Then read the first-year version and ask a harder question: did it simplify, or did it say something false to keep things simple? Those are different, and the second one ends up in student essays.
+</CheckIt>
+
+You will probably find the explanations decent, a bit generic, and wrong in one or two small places you would never have let past in a student paper. That is roughly the right first impression to keep.
+
+## What this course won't do
+
+It won't tell you whether to allow AI in your course. That is your call, and your institution's, and module 11 helps you make it and write it down. It won't make you a programmer either, though module 17 shows you how close you already are to making a small course page without one.
+
+What it will do is make you an informed skeptic: someone who knows what the tools do, what students do with them, and where the judgment still has to be yours.

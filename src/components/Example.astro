@@ -1,0 +1,21 @@
+---
+// A worked example. Transcripts are pasted verbatim from a real Claude chat,
+// with the date and plan. Until then, `pending` says so on the page.
+interface Props {
+  title: string;
+  ranOn?: string; // e.g. "16 Dec 2026, Free plan"
+  pending?: boolean;
+}
+const { title, ranOn, pending = false } = Astro.props;
+---
+
+<section class="box example" aria-label={`Worked example: ${title}`}>
+  <p class="box-title">Worked example: {title}</p>
+  <slot />
+  {pending && (
+    <p class="to-run">
+      Transcript to come: this example will be run in Claude and pasted here verbatim, with the date and plan.
+    </p>
+  )}
+  {ranOn && <p class="to-run">Ran in Claude on {ranOn}.</p>}
+</section>

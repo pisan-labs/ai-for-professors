@@ -1,0 +1,171 @@
+---
+// The module's mini quiz. Version 1 grades in the browser (PLAN.md question 5),
+// so the pool travels with the page.
+import type { PoolQuestion } from '../scripts/quiz-core';
+
+interface Props {
+  slug: string;
+  draw: number;
+  pass: number;
+  questions: PoolQuestion[];
+}
+const { slug, draw, pass, questions } = Astro.props;
+const data = JSON.stringify({ slug, draw, pass, questions });
+---
+
+<section class="quiz" data-quiz aria-labelledby="quiz-title">
+  <h2 id="quiz-title" tabindex="-1">Mini quiz</h2>
+  <p class="intro">
+    {draw} questions, drawn from a pool of {questions.length}. Get {pass} right to pass. Retake as often as you like: each
+    try draws new questions.
+  </p>
+  <p class="best" aria-live="polite"></p>
+  <div class="quiz-body"></div>
+  <div class="quiz-actions">
+    <button type="button" class="button start">Start the quiz</button>
+  </div>
+  <script type="application/json" class="quiz-data" set:html={data} />
+  <noscript><p>The quiz needs JavaScript. Everything else in this module works without it.</p></noscript>
+</section>
+
+<script>
+  import { draw, isCorrect, type DrawnQuestion, type PoolQuestion } from '../scripts/quiz-core';
+  import { load, recordAttempt, stateOf } from '../scripts/progress';
+
+  interface QuizData {
+    slug: string;
+    draw: number;
+    pass: number;
+    questions: PoolQuestion[];
+  }
+
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, string> = {}, text?: string) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-quiz]')) {
+    const data: QuizData = JSON.parse(root.querySelector('.quiz-data')!.textContent!);
+    const body = root.querySelector<HTMLElement>('.quiz-body')!;
+    const actions = root.querySelector<HTMLElement>('.quiz-actions')!;
+    const best = root.querySelector<HTMLElement>('.best')!;
+    const startBtn = root.querySelector<HTMLButtonElement>('.start')!;
+
+    const showBest = () => {
+      const p = load();
+      const m = p.modules[data.slug];
+      if (stateOf(p, data.slug) === 'passed') {
+        best.textContent = `You passed this quiz. Best score: ${Math.round((m!.best ?? 0) * data.draw)} of ${data.draw}.`;
+      } else if (m?.attempts) {
+        best.textContent = `Best so far: ${Math.round((m.best ?? 0) * data.draw)} of ${data.draw}. ${data.pass} needed to pass.`;
+      } else {
+        best.textContent = '';
+      }
+    };
+    showBest();
+
+    let questions: DrawnQuestion[] = [];
+    let index = 0;
+    let correct = 0;
+
+    const start = () => {
+      questions = draw(data.questions, data.draw);
+      index = 0;
+      correct = 0;
+      actions.hidden = true;
+      renderQuestion();
+    };
+
+    const renderQuestion = () => {
+      const q = questions[index];
+      body.replaceChildren();
+      const form = el('form', { novalidate: '' });
+      const fs = el('fieldset');
+      const legend = el('legend', { tabindex: '-1' });
+      legend.append(el('span', { class: 'q-count' }, `Question ${index + 1} of ${questions.length}`), q.prompt);
+      fs.append(legend);
+      if (q.type === 'multiple') fs.append(el('p', { class: 'hint' }, 'Select all that apply.'));
+      const name = `q-${data.slug}-${q.id}`;
+      q.options.forEach((text, i) => {
+        const label = el('label', { class: 'option' });
+        const input = el('input', { type: q.type === 'single' ? 'radio' : 'checkbox', name, value: String(i) });
+        label.append(input, el('span', {}, text));
+        fs.append(label);
+      });
+      form.append(fs);
+      const feedback = el('div', { class: 'feedback-slot', 'aria-live': 'polite' });
+      const row = el('div', { class: 'quiz-actions' });
+      const check = el('button', { type: 'submit', class: 'button' }, 'Check answer');
+      row.append(check);
+      form.append(feedback, row);
+      body.append(form);
+      legend.focus();
+
+      form.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const inputs = [...form.querySelectorAll<HTMLInputElement>('input')];
+        const selected = inputs.filter((i) => i.checked).map((i) => Number(i.value));
+        if (selected.length === 0) {
+          feedback.replaceChildren(el('p', { class: 'feedback wrong' }, 'Pick an answer first.'));
+          return;
+        }
+        const right = isCorrect(q, selected);
+        if (right) correct++;
+        inputs.forEach((input, i) => {
+          input.disabled = true;
+          const label = input.closest('label')!;
+          if (q.answer.includes(i)) {
+            label.classList.add('correct');
+            label.append(el('span', { class: 'mark' }, 'Correct answer'));
+          } else if (input.checked) {
+            label.classList.add('incorrect');
+            label.append(el('span', { class: 'mark' }, 'Your answer'));
+          }
+        });
+        const fb = el('div', { class: `feedback ${right ? 'right' : 'wrong'}`, tabindex: '-1' });
+        fb.append(el('strong', {}, right ? 'Right. ' : 'Not quite. '), q.explanation);
+        if (q.section) {
+          fb.append(' ');
+          const a = el('a', { href: `#${q.section}` }, 'Read that section again');
+          fb.append(a);
+        }
+        feedback.replaceChildren(fb);
+        row.replaceChildren();
+        const last = index === questions.length - 1;
+        const next = el('button', { type: 'button', class: 'button' }, last ? 'See your result' : 'Next question');
+        next.addEventListener('click', () => {
+          if (last) finish();
+          else {
+            index++;
+            renderQuestion();
+          }
+        });
+        row.append(next);
+        fb.focus();
+      });
+    };
+
+    const finish = () => {
+      const passed = correct >= data.pass;
+      const p = recordAttempt(data.slug, correct, questions.length, data.pass);
+      body.replaceChildren();
+      const result = el('div', { class: `feedback ${passed ? 'right' : 'wrong'}`, tabindex: '-1', role: 'status' });
+      result.append(
+        el('strong', {}, `${correct} of ${questions.length}. `),
+        passed
+          ? 'Passed. Your progress is saved on this device.'
+          : `Not yet: ${data.pass} are needed. Have another go; you get new questions each time.`,
+      );
+      body.append(result);
+      actions.hidden = false;
+      startBtn.textContent = 'Try again with new questions';
+      showBest();
+      document.dispatchEvent(new CustomEvent('afp:progress', { detail: p }));
+      result.focus();
+    };
+
+    startBtn.addEventListener('click', start);
+  }
+</script>

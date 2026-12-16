@@ -1,0 +1,11 @@
+---
+interface Props {
+  title?: string;
+}
+const { title = 'Check it' } = Astro.props;
+---
+
+<aside class="box check" aria-label={title}>
+  <p class="box-title">{title}</p>
+  <slot />
+</aside>

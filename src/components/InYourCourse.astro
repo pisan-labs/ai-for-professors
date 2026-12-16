@@ -1,0 +1,45 @@
+---
+// The module's action for the reader's own course. Text stays in this browser.
+interface Props {
+  slug: string;
+  prompt: string;
+}
+const { slug, prompt } = Astro.props;
+const id = `iyc-${slug}`;
+---
+
+<section class="box in-your-course" data-slug={slug} aria-labelledby={`${id}-title`}>
+  <h2 class="box-title" id={`${id}-title`}>In your course</h2>
+  <p>{prompt}</p>
+  <label class="visually-hidden" for={`${id}-text`}>Your notes for this action</label>
+  <textarea id={`${id}-text`}></textarea>
+  <p class="saved" aria-live="polite"></p>
+  <label><input type="checkbox" class="done" /> Done</label>
+  <p class="hint">Saved on this device only. The capstone page collects these notes.</p>
+</section>
+
+<script>
+  import { load, setNote, setActionDone } from '../scripts/progress';
+
+  for (const box of document.querySelectorAll<HTMLElement>('.in-your-course')) {
+    const slug = box.dataset.slug!;
+    const ta = box.querySelector('textarea')!;
+    const done = box.querySelector<HTMLInputElement>('input.done')!;
+    const saved = box.querySelector('.saved')!;
+    const p = load();
+    ta.value = p.notes[slug] ?? '';
+    done.checked = p.modules[slug]?.actionDone === true;
+    let timer: number | undefined;
+    ta.addEventListener('input', () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        setNote(slug, ta.value);
+        saved.textContent = 'Saved.';
+      }, 400);
+    });
+    done.addEventListener('change', () => {
+      setActionDone(slug, done.checked);
+      saved.textContent = done.checked ? 'Marked done.' : 'Marked not done.';
+    });
+  }
+</script>

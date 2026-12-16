@@ -1,0 +1,98 @@
+draw: 5
+pass: 4
+questions:
+  - id: m2-eliza-effect
+    type: single
+    prompt: What is the ELIZA effect?
+    options:
+      - Our habit of reading understanding into fluent text
+      - A machine passing Turing's imitation game
+      - The collapse in AI funding in the 1970s
+      - A model memorizing its training data
+    answer: [0]
+    explanation: People confided in ELIZA, a simple pattern matcher, as if it understood them. Fluent text still triggers the same response.
+    section: 1966-eliza-and-the-effect-named-after-it
+
+  - id: m2-ingredients
+    type: multiple
+    prompt: Which ingredients had to come together for chat assistants to arrive when they did?
+    options:
+      - The transformer, a design that learns from text at scale
+      - Decades of text on the web to learn from
+      - Enough computing power, much of it on graphics chips
+      - Thousands of if-then rules written by experts
+    answer: [0, 1, 2]
+    explanation: The transformer, the data and the compute arrived together, plus training on human feedback. Hand-written rules were the expert-system approach of the 1980s.
+    section: why-now
+
+  - id: m2-expert-systems
+    type: single
+    prompt: What was the main weakness of the expert systems of the 1970s and 1980s?
+    options:
+      - They broke outside their narrow domain, and every rule had to be written and maintained by hand
+      - They needed far more data than existed at the time
+      - They could only run on graphics cards
+      - They were too creative to be trusted
+    answer: [0]
+    explanation: Expert systems such as MYCIN and XCON worked inside their domain and failed at its edges, and the rules were costly to keep up.
+    section: the-1970s-and-1980s-rules-and-two-winters
+
+  - id: m2-turing
+    type: single
+    prompt: What did Turing propose in place of the question "Can machines think?"
+    options:
+      - The imitation game, asking whether a machine's typed conversation can be told apart from a person's
+      - A chess match against a world champion
+      - A test of solving mathematical proofs
+      - An exam set by university professors
+    answer: [0]
+    explanation: Turing found "Can machines think?" too vague and proposed a test based on conversation instead.
+    section: 1950-a-question-about-thinking
+
+  - id: m2-winter
+    type: single
+    prompt: What is an "AI winter"?
+    options:
+      - A period when funding and interest collapsed after promises outran results
+      - The months of the year when AI systems are retrained
+      - A time when computers were too cold to run reliably
+      - The period just before ChatGPT's release
+    answer: [0]
+    explanation: There were two, in the mid-1970s and the late 1980s. Hype cycles in AI are not new.
+    section: the-1970s-and-1980s-rules-and-two-winters
+
+  - id: m2-transformer
+    type: single
+    prompt: Why does the 2017 paper "Attention Is All You Need" matter?
+    options:
+      - It introduced the transformer, the design behind today's large language models
+      - It described the first chatbot
+      - It reported the first computer to beat a chess champion
+      - It started the first AI winter
+    answer: [0]
+    explanation: The transformer is the T in ChatGPT. Labs then trained larger and larger transformers to predict the next word.
+    section: 2017-the-transformer
+
+  - id: m2-chatgpt
+    type: single
+    prompt: When was ChatGPT released?
+    options:
+      - November 2022
+      - March 2017
+      - December 2012
+      - May 1997
+    answer: [0]
+    explanation: OpenAI released it on 30 November 2022. Claude followed in March 2023.
+    section: november-2022-chatgpt
+
+  - id: m2-student-claim
+    type: single
+    prompt: 'A student tells you: "It explained my essay back to me so well that it must really understand it." Which reply draws on this module?'
+    options:
+      - Fluent text has convinced people since ELIZA in 1966. Fluency doesn't show understanding, so check what it says.
+      - Yes, modern assistants understand everything they read.
+      - No, everything it says is random.
+      - Only the paid versions understand what they read.
+    answer: [0]
+    explanation: That's the ELIZA effect. Today's assistants are far more capable than ELIZA, but how fluent an answer sounds still isn't evidence that it's right.
+    section: 1966-eliza-and-the-effect-named-after-it

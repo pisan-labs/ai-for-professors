@@ -1,0 +1,122 @@
+---
+number: 2
+title: A short history of AI
+description: From Turing's question and ELIZA to expert systems, deep learning, the transformer and today's assistants, and why chat assistants arrived when they did.
+minutes: 25
+version: "0.1"
+lastChecked: "not yet (draft)"
+objectives:
+  - Tell the story from Turing to today's assistants in a few minutes.
+  - Explain why chat assistants arrived when they did.
+  - Recognize the ELIZA effect, in yourself and in your students.
+inYourCourse: Write one or two sentences of this history you could tell students on the first day, tied to your own subject. For example, a statistics course might start from "learning from data".
+sources:
+  - title: A. M. Turing, "Computing Machinery and Intelligence", Mind 59 (1950)
+  - title: J. McCarthy, M. Minsky, N. Rochester and C. Shannon, "A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence" (1955)
+  - title: J. Weizenbaum, "ELIZA", Communications of the ACM 9 (1966), and Computer Power and Human Reason (1976)
+  - title: J. Lighthill, "Artificial Intelligence, A General Survey" (1973), for the UK Science Research Council
+  - title: A. Krizhevsky, I. Sutskever and G. Hinton, "ImageNet Classification with Deep Convolutional Neural Networks" (2012)
+  - title: A. Vaswani and others, "Attention Is All You Need" (2017)
+  - title: OpenAI, "Introducing ChatGPT" (30 November 2022), and Reuters on ChatGPT's user numbers (February 2023)
+  - title: Anthropic, "Introducing Claude" (March 2023) and "Introducing the Model Context Protocol" (November 2024)
+---
+
+import TryIt from '../../../src/components/TryIt.astro';
+import CheckIt from '../../../src/components/CheckIt.astro';
+import Example from '../../../src/components/Example.astro';
+
+My PhD, at Northwestern in 1998, was in AI. The old-school kind: qualitative reasoning and diagrammatic problem-solving. I built a system that solved 150 problems from a university-level thermodynamics textbook, which at the time I thought was quite something. Ask it about anything other than thermodynamics and you got nothing.
+
+Today I type a sentence into Claude and it explains entropy, writes a practice problem about it, and drafts the rubric. This module is about how we got from one to the other. It's short, it skips a lot, and every date in it is worth a "Check it" of your own.
+
+## 1950: a question about thinking
+
+Alan Turing's 1950 paper, "Computing Machinery and Intelligence", opened with "Can machines think?" and then set the question aside as too vague to answer. He proposed a test instead, the imitation game: if you can't tell a machine's typed conversation from a person's, what grounds do you have for saying one thinks and the other doesn't?
+
+Notice what the test measures. Conversation. Seventy-odd years later, conversation turned out to be the thing machines got good at first, and we are still arguing about whether that counts as thinking.
+
+## 1956: a summer project
+
+The name "artificial intelligence" comes from a 1955 proposal by John McCarthy, Marvin Minsky, Nathaniel Rochester and Claude Shannon for a workshop at Dartmouth the following summer. They wrote that "a significant advance can be made in one or more of these problems if a carefully selected group of scientists work on it together for a summer."
+
+It took a bit longer than a summer.
+
+## 1966: ELIZA, and the effect named after it
+
+At MIT, Joseph Weizenbaum wrote ELIZA, a program that matched patterns in what you typed and reflected them back. Its best-known script, DOCTOR, played a therapist who mostly turned your statements into questions. "I am worried about my exams." "Why are you worried about your exams?"
+
+There was no understanding in it at all. People confided in it anyway. Weizenbaum later wrote that his own secretary, who knew perfectly well how it worked, asked him to leave the room so she could talk to it in private. It bothered him enough that he spent much of the rest of his career warning about it.
+
+**The ELIZA effect** is our habit of reading understanding into fluent text. It is the most useful idea in this module, because it didn't go away. Today's assistants are vastly more capable than ELIZA, and the effect is correspondingly stronger. When a student says "it understood my essay", or when you find yourself thanking Claude, that's the effect at work. It isn't stupid. It's how people read language. It just isn't evidence.
+
+## The 1970s and 1980s: rules, and two winters
+
+If intelligence is reasoning, the thinking went, write down the rules. **Expert systems** captured an expert's knowledge as hundreds or thousands of if-then rules. MYCIN, at Stanford in the 1970s, recommended antibiotics for blood infections. XCON, at Digital Equipment Corporation in the 1980s, configured computer orders and saved the company real money.
+
+They worked inside their narrow domain and broke at its edges. Every rule had to be written and maintained by hand, and the world kept producing cases nobody had written a rule for. (My thermodynamics system lived in this tradition. It was very good at its 150 problems.)
+
+Twice, promises outran results and the funding dried up: in the mid-1970s, helped along by a critical 1973 report for the UK government by James Lighthill, and again in the late 1980s, when the market for specialized AI hardware collapsed. These were the **AI winters**. It's worth knowing they happened. Hype cycles in this field are not new.
+
+## 1997: chess
+
+IBM's Deep Blue beat the world champion, Garry Kasparov, in a six-game match in 1997. It was a triumph of search and specialized hardware, evaluating huge numbers of positions a second. It could play chess. That was all it could do.
+
+## Learning from data
+
+Meanwhile, a different idea was gaining ground: instead of writing rules, show the computer examples and let it find the patterns. Spam filters learned what spam looked like. Recommendation systems learned what you might buy next.
+
+In 2012 a deep neural network from Geoffrey Hinton's group at the University of Toronto won a major image-recognition competition, ImageNet, by a wide margin. Two things made it practical: millions of labeled images, and graphics cards. The chips built to render video games turned out to be very good at the arithmetic neural networks need. (As a gamer, I find this deeply satisfying.)
+
+## 2017: the transformer
+
+In 2017 a group of researchers at Google published "Attention Is All You Need", which introduced the **transformer**, a design for neural networks that handles long sequences of text well and trains efficiently on lots of hardware at once. It's the T in ChatGPT.
+
+Through the following years, labs trained larger and larger transformers on more and more text, with one deceptively simple job: predict the next word. Abilities showed up along the way that nobody had programmed directly: translation, summarizing, writing code. Researchers still argue about how sudden and how surprising those abilities really were. Module 3 looks at how prediction becomes something that answers questions.
+
+## November 2022: ChatGPT
+
+OpenAI released ChatGPT on 30 November 2022. A text predictor, further trained with human feedback to behave like a helpful assistant, behind a chat box anyone could use for free. It reportedly reached 100 million users within about two months, which made it the fastest-growing consumer application anyone had seen at the time.
+
+If you taught in January 2023, you remember the rest: a term's worth of essay prompts that suddenly had a five-second answer.
+
+## 2023 to now: Claude and the rest
+
+Anthropic, a company founded in 2021 by former OpenAI researchers, released Claude in March 2023. Google, Microsoft and others followed with their own assistants, and companies such as Meta released "open-weight" models that anyone can download and run on their own hardware. Module 4 sorts these out.
+
+Since 2024 the assistants have changed faster than any syllabus can keep up with. They can take extra time to reason before answering. They read images and long documents, search the web, and run code to check their own arithmetic. And they increasingly act as **agents**: given a goal, they plan steps, use tools and work through a task on their own. Claude Code, for example, writes, runs and fixes software in a folder on your computer. A standard called the Model Context Protocol, released by Anthropic in late 2024, connects assistants to other services, which is how Claude can talk to Canvas or Google Drive.
+
+## Why now?
+
+So why did chat assistants arrive in 2022 and not in 1966 or 1997? Three ingredients, which had to arrive together:
+
+1. **The transformer**, a design that could learn from text at scale.
+2. **Data**: decades of text on the web to learn from.
+3. **Compute**: enough of those graphics chips, in enough data centers, to train on all of it.
+
+And a fourth step that turned a text predictor into something you can talk to: training it on human feedback to follow instructions and be helpful. That step is also part of why assistants can be so eager to agree with you, which module 3 comes back to.
+
+## What a professor can take from this
+
+Three things, I think. First, the ELIZA effect is real and it applies to us, so build checking into how you and your students use these tools. Second, AI has had booms and winters before; healthy skepticism about any single headline is reasonable. Third, the products change every few months, so this course teaches habits that should outlast the products. The examples will date. The habits shouldn't.
+
+## Try it
+
+<TryIt look="How quickly the ELIZA version runs out of road, and how different the second answer feels. Then notice your own reaction: did the modern answer feel like understanding?">
+For the next five turns, behave exactly like the 1966 ELIZA program running its DOCTOR script: only reflect my statements back as questions, using simple pattern matching, with no real knowledge. I'll start.
+
+I am worried that my students are using AI to write their essays.
+
+(After five turns, step out of character and answer my original worry as yourself, in about 150 words.)
+</TryIt>
+
+<Example title="ELIZA, then Claude" pending>
+<p>The transcript will show the five ELIZA-style turns, and then Claude's own answer to the same worry.</p>
+</Example>
+
+<TryIt title="Try it: what Claude can't know" look="Whether it states a training cutoff, how it hedges about recent events, and whether it offers to search the web.">
+What is the most recent event you know about? What can't you know, and how should I check anything recent you tell me?
+</TryIt>
+
+<CheckIt>
+Ask Claude for the dates in this module (Turing's paper, the Dartmouth workshop, ELIZA, Deep Blue, the transformer paper, ChatGPT's release) and compare them with this page. Then check any that disagree against a primary source. If it gets one wrong, you have a ready-made first-week activity for your students.
+</CheckIt>

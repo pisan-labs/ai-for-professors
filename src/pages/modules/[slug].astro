@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+import Quiz from '../../components/Quiz.astro';
+import InYourCourse from '../../components/InYourCourse.astro';
+import TryIt from '../../components/TryIt.astro';
+import CheckIt from '../../components/CheckIt.astro';
+import Example from '../../components/Example.astro';
+import { getCollection, render } from 'astro:content';
+import { MODULES, PARTS, neighbours, type ModuleInfo } from '../../data/curriculum';
+
+export async function getStaticPaths() {
+  return MODULES.map((m) => ({ params: { slug: m.slug }, props: { info: m } }));
+}
+
+const { info } = Astro.props as { info: ModuleInfo };
+const entry = (await getCollection('modules')).find((m) => m.id === info.slug);
+const quiz = (await getCollection('quizzes')).find((q) => q.id === info.slug);
+const { prev, next } = neighbours(info.slug);
+const part = PARTS.find((p) => p.number === info.part)!;
+const base = import.meta.env.BASE_URL;
+
+if (entry && entry.data.number !== info.number) {
+  throw new Error(`Module ${info.slug}: front matter says number ${entry.data.number}, the curriculum says ${info.number}`);
+}
+const Content = entry ? (await render(entry)).Content : null;
+const components = { TryIt, CheckIt, Example };
+---
+
+<Base title={`${info.number}. ${info.title}`} description={entry?.data.description ?? info.summary} current="modules">
+  <article data-module={info.slug} data-written={entry ? 'yes' : 'no'}>
+    <header class="module-header">
+      <p class="kicker">Part {part.number}, {part.title} · Module {info.number} of {MODULES.length}</p>
+      <h1>{info.title}</h1>
+      {
+        entry && (
+          <ul class="meta">
+            <li>About {entry.data.minutes} minutes</li>
+            <li>{entry.data.lastChecked.startsWith('not yet') ? 'Draft, not yet fact-checked' : `Last checked ${entry.data.lastChecked}`}</li>
+            <li>
+              Your progress: <span id="module-state">not started</span>
+            </li>
+          </ul>
+        )
+      }
+    </header>
+
+    {
+      entry && Content ? (
+        <>
+          <section class="objectives" aria-label="What you will be able to do">
+            <p>
+              <strong>By the end you can:</strong>
+            </p>
+            <ol>
+              {entry.data.objectives.map((o) => (
+                <li>{o}</li>
+              ))}
+            </ol>
+          </section>
+          <div class="prose">
+            <Content components={components} />
+          </div>
+          <InYourCourse slug={info.slug} prompt={entry.data.inYourCourse} />
+          {quiz && <Quiz slug={info.slug} draw={quiz.data.draw} pass={quiz.data.pass} questions={quiz.data.questions} />}
+          <section class="prose" aria-labelledby="sources-title">
+            <h2 id="sources-title">Sources and further reading</h2>
+            <ul>
+              {entry.data.sources.map((src) => (
+                <li>
+                  {src.url ? <a href={src.url}>{src.title}</a> : src.title}
+                  {src.note && <>. {src.note}</>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </>
+      ) : (
+        <div class="prose">
+          <p class="lede">{info.summary}</p>
+          <p class="notice">
+            This module is being written. Its quiz counts toward the certificate once it is published. Meanwhile, jump to
+            any module that is ready from the <a href={`${base}#map`}>module map</a>.
+          </p>
+        </div>
+      )
+    }
+
+    <nav class="pager" aria-label="Module navigation">
+      {prev ? <a href={`${base}modules/${prev.slug}/`}>&larr; {prev.number}. {prev.title}</a> : <span />}
+      {next ? <a href={`${base}modules/${next.slug}/`}>{next.number}. {next.title} &rarr;</a> : <span />}
+    </nav>
+  </article>
+</Base>
+
+<script>
+  import { markVisited, load, stateOf } from '../../scripts/progress';
+
+  const article = document.querySelector<HTMLElement>('article[data-module]')!;
+  const slug = article.dataset.module!;
+  const labels = { 'not-started': 'not started', 'in-progress': 'in progress', passed: 'quiz passed' } as const;
+  const show = () => {
+    const out = document.getElementById('module-state');
+    if (out) out.textContent = labels[stateOf(load(), slug)];
+  };
+  if (article.dataset.written === 'yes') markVisited(slug);
+  show();
+  document.addEventListener('afp:progress', show);
+</script>

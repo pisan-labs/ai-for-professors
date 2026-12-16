@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import { COURSE } from '../../data/curriculum';
+---
+
+<Base title="About" description="Who made AI for Professors, what it stores about you, and how you may reuse it." current="about">
+  <div class="prose">
+    <h1>About this course</h1>
+    <p>
+      {COURSE.title} grew out of <a href="https://github.com/pisanuw/claude-for-stem-professors">Claude for STEM Professors</a>,
+      a guide for colleagues who wanted to build course tools with Claude. This course widens it to every discipline, and adds
+      what students are doing with AI and how to design assignments for it.
+    </p>
+
+    <h2>Who made it</h2>
+    <p>
+      Yusuf Pisan, Chief Education Officer at HintWise and Teaching Professor in Computing &amp; Software Systems at the
+      University of Washington Bothell. The course is published by HintWise. It is not affiliated with or endorsed by the
+      University of Washington, and it carries no academic credit.
+    </p>
+
+    <h2>What is stored about you</h2>
+    <p>
+      Right now, nothing leaves your browser. Your progress, quiz scores and notes are kept on this device (in its local
+      storage) so you can come back to them. Clearing your browser's site data removes them.
+    </p>
+    <p>
+      Later, signing in will copy your progress to HintWise's database so that it follows you to other devices, and so that a
+      certificate can be issued. Your "In your course" notes will stay on your device even then.
+    </p>
+    <p class="quiz-actions no-print">
+      <button type="button" class="button secondary" id="export">Download my progress (JSON)</button>
+      <button type="button" class="button secondary" id="reset">Delete my progress on this device</button>
+    </p>
+    <p class="hint" id="about-status" aria-live="polite"></p>
+
+    <h2>Reusing it</h2>
+    <p>
+      The course text is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: adapt it for your
+      own campus, with credit. The code is under the MIT license.
+    </p>
+  </div>
+</Base>
+
+<script>
+  import { load, clearAll } from '../../scripts/progress';
+
+  const status = document.getElementById('about-status')!;
+  document.getElementById('export')!.addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(load(), null, 2)], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'ai-for-professors-progress.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    status.textContent = 'Downloaded.';
+  });
+  document.getElementById('reset')!.addEventListener('click', () => {
+    if (!window.confirm('Delete all your progress, scores and notes on this device? This cannot be undone.')) return;
+    clearAll();
+    status.textContent = 'Deleted. Your progress on this device is gone.';
+  });
+</script>

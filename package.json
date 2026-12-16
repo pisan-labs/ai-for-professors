@@ -1,0 +1,25 @@
+{
+  "name": "ai-for-professors",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test \"tests/unit/*.test.ts\"",
+    "e2e": "node tests/e2e/flow.cjs",
+    "check": "astro build && node tests/check-build.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.2.0",
+    "astro": "^7.5.2",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "axe-core": "^4.14.1",
+    "typescript": "^6.0.3"
+  }
+}

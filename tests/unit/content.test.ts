@@ -1,0 +1,45 @@
+// Checks every written module against the curriculum, and every quiz pool.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { parse } from 'yaml';
+import { MODULES } from '../../src/data/curriculum.ts';
+import { validatePool } from '../../src/scripts/quiz-core.ts';
+
+const dir = 'content/modules';
+const folders = readdirSync(dir).filter((f) => /^\d\d-/.test(f));
+
+test('the curriculum has 20 modules with unique slugs, numbered 1 to 20', () => {
+  assert.equal(MODULES.length, 20);
+  assert.deepEqual(MODULES.map((m) => m.number), Array.from({ length: 20 }, (_, i) => i + 1));
+  assert.equal(new Set(MODULES.map((m) => m.slug)).size, 20);
+});
+
+for (const folder of folders) {
+  const number = Number(folder.slice(0, 2));
+  const slug = folder.slice(3);
+
+  test(`${folder} matches the curriculum`, () => {
+    const info = MODULES.find((m) => m.number === number);
+    assert.ok(info, `no module ${number} in the curriculum`);
+    assert.equal(info!.slug, slug);
+    const mdx = readFileSync(join(dir, folder, 'index.mdx'), 'utf8');
+    const fm = parse(mdx.split('---')[1]);
+    assert.equal(fm.number, number);
+    assert.equal(fm.title, info!.title);
+  });
+
+  test(`${folder} prose has no em dashes`, () => {
+    const files = ['index.mdx', 'quiz.yaml'].map((f) => join(dir, folder, f)).filter(existsSync);
+    for (const f of files) assert.doesNotMatch(readFileSync(f, 'utf8'), /—/, f);
+  });
+
+  test(`${folder} quiz pool is usable`, () => {
+    const file = join(dir, folder, 'quiz.yaml');
+    assert.ok(existsSync(file), 'a written module needs a quiz');
+    const quiz = parse(readFileSync(file, 'utf8'));
+    assert.deepEqual(validatePool(quiz.questions, quiz.draw, quiz.pass), []);
+    assert.ok(quiz.questions.length >= 8, 'pools hold at least 8 questions');
+  });
+}

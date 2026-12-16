@@ -1,0 +1,150 @@
+// End-to-end check of the vertical slice against a built site served locally.
+// Usage: node tests/e2e/flow.cjs [baseUrl] [screenshotDir]
+const { chromium } = require('playwright');
+const fs = require('fs');
+const path = require('path');
+
+const BASE = process.argv[2] || 'http://localhost:4321/';
+const SHOTS = process.argv[3] || '';
+const axeSource = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
+let failures = 0;
+const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); if (!cond) failures++; };
+
+async function axe(page, label) {
+  await page.addScriptTag({ content: axeSource });
+  const res = await page.evaluate(async () =>
+    (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] })).violations
+      .filter((v) => v.impact === 'serious' || v.impact === 'critical')
+      .map((v) => `${v.id} (${v.nodes.length}): ${v.nodes[0].target}`));
+  ok(res.length === 0, `axe, no serious issues: ${label}${res.length ? '\n     ' + res.join('\n     ') : ''}`);
+}
+
+async function shot(page, name) {
+  if (!SHOTS) return;
+  await page.screenshot({ path: path.join(SHOTS, name), fullPage: true });
+}
+
+/** Answer the current quiz attempt, getting `wrong` questions wrong on purpose. */
+async function takeQuiz(page, wrong) {
+  await page.getByRole('button', { name: /Start the quiz|Try again/ }).click();
+  const data = JSON.parse(await page.locator('.quiz-data').textContent());
+  for (let i = 0; i < data.draw; i++) {
+    const prompt = await page.locator('.quiz legend').evaluate((l) => l.lastChild.textContent);
+    const q = data.questions.find((x) => x.prompt === prompt);
+    const right = q.answer.map((a) => q.options[a]);
+    const labels = page.locator('.quiz label.option');
+    const n = await labels.count();
+    const makeWrong = i < wrong;
+    for (let k = 0; k < n; k++) {
+      const text = (await labels.nth(k).textContent()).trim();
+      const isRight = right.includes(text);
+      if (makeWrong ? !isRight && k === (await firstWrongIndex(labels, right, n)) : isRight) {
+        await labels.nth(k).locator('input').check();
+      }
+    }
+    await page.getByRole('button', { name: 'Check answer' }).click();
+    await page.getByRole('button', { name: /Next question|See your result/ }).click();
+  }
+  return (await page.locator('.quiz .quiz-body').textContent()).trim();
+}
+
+async function firstWrongIndex(labels, right, n) {
+  for (let k = 0; k < n; k++) if (!right.includes((await labels.nth(k).textContent()).trim())) return k;
+  return -1;
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'light' });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+
+  // Home: map of 20, nothing started.
+  await page.goto(BASE);
+  ok((await page.locator('.tile').count()) === 20, 'home shows 20 module tiles');
+  ok((await page.locator('#progress-text').textContent()).includes("haven't started"), 'home says nothing started yet');
+  await axe(page, 'home (light)');
+  await shot(page, '01-home.png');
+
+  // Jump straight to an unwritten module.
+  await page.goto(BASE + 'modules/stress-test/');
+  ok((await page.locator('h1').textContent()).includes('Stress-test'), 'can jump to module 13');
+  ok((await page.locator('.notice').textContent()).includes('being written'), 'unwritten module says so');
+
+  // Module 1: fail once, then pass.
+  await page.goto(BASE + 'modules/start-here/');
+  ok((await page.locator('#module-state').textContent()) === 'in progress', 'visiting a module marks it in progress');
+  await axe(page, 'module 1');
+  const failText = await takeQuiz(page, 2);
+  ok(/3 of 5/.test(failText) && /Not yet/.test(failText), `failing attempt reported: "${failText.slice(0, 60)}"`);
+  const passText = await takeQuiz(page, 0);
+  ok(/5 of 5/.test(passText) && /Passed/.test(passText), `passing attempt reported: "${passText.slice(0, 60)}"`);
+  ok((await page.locator('#module-state').textContent()) === 'quiz passed', 'module state updates to passed');
+  await axe(page, 'module 1 after the quiz');
+  await shot(page, '02-module-1-passed.png');
+
+  // In your course note persists.
+  await page.locator('.in-your-course textarea').fill('Discussion questions for week 4 of my seminar.');
+  await page.waitForTimeout(600);
+  await page.reload();
+  ok((await page.locator('.in-your-course textarea').inputValue()).includes('week 4'), 'In your course note survives a reload');
+
+  // Home reflects progress and offers to continue.
+  await page.goto(BASE);
+  ok((await page.locator('[data-badge="start-here"]').textContent()) === 'Quiz passed', 'map shows module 1 passed');
+  ok((await page.locator('#progress-text').textContent()).startsWith('1 of 20'), 'home counts 1 of 20');
+  ok((await page.locator('#continue').textContent()).includes('module 1'), 'continue points at the last module');
+
+  // Keyboard-only quiz attempt on module 2.
+  await page.goto(BASE + 'modules/short-history/');
+  await page.getByRole('button', { name: 'Start the quiz' }).focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab'); // first option
+  await page.keyboard.press('Space');
+  await page.keyboard.press('Shift+Tab');
+  const focusedTag = await page.evaluate(() => document.activeElement && document.activeElement.tagName);
+  ok(['LEGEND', 'BODY', 'MAIN'].includes(focusedTag) || focusedTag === 'INPUT', `keyboard moves through the quiz (focus on ${focusedTag})`);
+  await page.locator('.quiz label.option input').first().check();
+  await page.getByRole('button', { name: 'Check answer' }).press('Enter');
+  ok((await page.locator('.feedback').count()) >= 1, 'Enter on Check answer shows feedback');
+
+  // Certificate preview unlocked by module 1.
+  await page.goto(BASE + 'certificate/');
+  ok(await page.locator('#show-preview').isEnabled(), 'certificate preview unlocked after module 1');
+  await page.locator('#cert-name').fill('Ada Lovelace');
+  await page.locator('#show-preview').click();
+  ok((await page.locator('#c-name').textContent()) === 'Ada Lovelace', 'preview shows the name');
+  ok((await page.locator('.certificate').textContent()).includes('Chief Education Officer, HintWise'), 'signature line carries the title');
+  await axe(page, 'certificate');
+  await shot(page, '03-certificate-preview.png');
+
+  // Capstone collects notes.
+  await page.goto(BASE + 'capstone/');
+  ok((await page.locator('#notes').textContent()).includes('week 4'), 'capstone collects In your course notes');
+
+  // Theme: switch to dark, persists across pages.
+  await page.goto(BASE);
+  await page.locator('#theme-toggle').click();
+  await page.goto(BASE + 'modules/start-here/');
+  ok((await page.evaluate(() => document.documentElement.dataset.theme)) === 'dark', 'dark theme remembered across pages');
+  await axe(page, 'module 1 (dark)');
+  await shot(page, '04-module-1-dark.png');
+
+  // Phone width: no sideways scrolling.
+  const phone = await browser.newContext({ viewport: { width: 375, height: 800 } });
+  const pp = await phone.newPage();
+  for (const p of ['', 'modules/start-here/', 'certificate/', 'capstone/', 'about/']) {
+    await pp.goto(BASE + p);
+    const over = await pp.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    ok(over <= 0, `375 px, no sideways scroll: /${p} (${over}px over)`);
+  }
+  await pp.goto(BASE + 'modules/start-here/');
+  await shot(pp, '05-phone-module-1.png');
+
+  ok(errors.length === 0, `no console errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
+  await browser.close();
+  console.log(failures ? `${failures} failed` : 'all passed');
+  process.exit(failures ? 1 : 0);
+})();

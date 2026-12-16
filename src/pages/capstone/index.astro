@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CAPSTONE_MODULES, MODULES } from '../../data/curriculum';
+
+const parts = CAPSTONE_MODULES.map((n) => MODULES.find((m) => m.number === n)!);
+const base = import.meta.env.BASE_URL;
+---
+
+<Base title="Capstone: My AI action plan" description="Your AI action plan for next term: your course AI policy, one redesigned assignment, one practice material, and a plan." current="capstone">
+  <div class="prose">
+    <h1>Capstone: My AI action plan</h1>
+    <p>
+      Four of the "In your course" actions add up to a plan you can use next term. This page collects them. Your text never
+      leaves this browser; the site only records that you marked the capstone done.
+    </p>
+    <ol>
+      {
+        parts.map((m) => (
+          <li>
+            <a href={`${base}modules/${m.slug}/`}>
+              Module {m.number}: {m.title}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+
+    <h2>Your notes so far</h2>
+    <div id="notes" aria-live="polite"><p>No notes yet. Write them in each module's "In your course" box.</p></div>
+
+    <p class="quiz-actions no-print">
+      <button type="button" class="button secondary" id="download">Download all notes (Markdown)</button>
+    </p>
+    <p><label><input type="checkbox" id="capstone-done" /> My action plan is done</label></p>
+    <p class="hint" id="capstone-status" aria-live="polite"></p>
+  </div>
+</Base>
+
+<script>
+  import { load, setCapstoneDone } from '../../scripts/progress';
+  import { MODULES } from '../../data/curriculum';
+
+  const p = load();
+  const notes = MODULES.filter((m) => (p.notes[m.slug] ?? '').trim());
+  const box = document.getElementById('notes')!;
+  if (notes.length) {
+    box.replaceChildren();
+    for (const m of notes) {
+      const h = document.createElement('h3');
+      h.textContent = `Module ${m.number}: ${m.title}`;
+      const pre = document.createElement('p');
+      pre.style.whiteSpace = 'pre-wrap';
+      pre.textContent = p.notes[m.slug];
+      box.append(h, pre);
+    }
+  }
+
+  document.getElementById('download')!.addEventListener('click', () => {
+    const md = [
+      '# My AI action plan',
+      '',
+      ...notes.flatMap((m) => [`## Module ${m.number}: ${m.title}`, '', p.notes[m.slug].trim(), '']),
+    ].join('\n');
+    const url = URL.createObjectURL(new Blob([md], { type: 'text/markdown' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'my-ai-action-plan.md';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  const done = document.getElementById('capstone-done') as HTMLInputElement;
+  const status = document.getElementById('capstone-status')!;
+  done.checked = p.capstoneDone === true;
+  done.addEventListener('change', () => {
+    setCapstoneDone(done.checked);
+    status.textContent = done.checked ? 'Marked done.' : 'Marked not done.';
+  });
+</script>

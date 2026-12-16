@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { COURSE, MODULES, PARTS } from '../data/curriculum';
+
+const written = new Set((await getCollection('modules')).map((m) => m.id));
+const base = import.meta.env.BASE_URL;
+---
+
+<Base
+  title={COURSE.title}
+  description="A free course for college and university teachers in any discipline: how AI works, what students do with it, how to design assignments, and how to teach and research with Claude."
+  current="modules"
+>
+  <h1>{COURSE.title}</h1>
+  <p class="lede">{COURSE.subtitle}. Twenty short modules, {COURSE.hours} in all, for anyone who teaches at a college or university. Free, and no sign-in needed to start.</p>
+
+  <div class="notice no-print" id="storage-note" hidden>
+    This browser won't let the site save anything, so your progress lasts only until you close the page.
+  </div>
+
+  <div class="progress-summary">
+    <div>
+      <div class="meter" aria-hidden="true"><span id="meter-fill"></span></div>
+      <p id="progress-text" aria-live="polite">You haven't started yet. Start anywhere: every module stands on its own.</p>
+    </div>
+    <a class="button" id="continue" href={`${base}modules/${MODULES[0].slug}/`}>Start with module 1</a>
+  </div>
+
+  <section id="map" aria-labelledby="map-title">
+    <h2 id="map-title" class="visually-hidden">Module map</h2>
+    {
+      PARTS.map((part) => (
+        <section class="part" aria-labelledby={`part-${part.number}`}>
+          <h2 id={`part-${part.number}`}>
+            Part {part.number}. {part.title}
+          </h2>
+          <ol class="tiles" start={MODULES.filter((m) => m.part === part.number)[0].number}>
+            {MODULES.filter((m) => m.part === part.number).map((m) => (
+              <li class="tile">
+                <a href={`${base}modules/${m.slug}/`} data-slug={m.slug}>
+                  <span class="num">Module {m.number}</span>
+                  <span class="title">{m.title}</span>
+                  <span class="summary">{m.summary}</span>
+                  {written.has(m.slug) ? (
+                    <span class="badge" data-state="not-started" data-badge={m.slug}>
+                      Not started
+                    </span>
+                  ) : (
+                    <span class="badge" data-state="soon">
+                      Being written
+                    </span>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))
+    }
+  </section>
+</Base>
+
+<script>
+  import { load, stateOf, passedCount, storageAvailable } from '../scripts/progress';
+  import { MODULES } from '../data/curriculum';
+
+  const labels = { 'not-started': 'Not started', 'in-progress': 'In progress', passed: 'Quiz passed' } as const;
+
+  const render = () => {
+    const p = load();
+    for (const badge of document.querySelectorAll<HTMLElement>('[data-badge]')) {
+      const s = stateOf(p, badge.dataset.badge!);
+      badge.dataset.state = s;
+      badge.textContent = labels[s];
+    }
+    const slugs = MODULES.map((m) => m.slug);
+    const passed = passedCount(p, slugs);
+    const visited = slugs.filter((s) => p.modules[s]).length;
+    document.getElementById('meter-fill')!.style.width = `${(passed / slugs.length) * 100}%`;
+    const text = document.getElementById('progress-text')!;
+    if (visited > 0) {
+      text.textContent = `${passed} of ${slugs.length} quizzes passed. Your progress is saved on this device.`;
+      const last = MODULES.find((m) => m.slug === p.last);
+      if (last) {
+        const cont = document.getElementById('continue') as HTMLAnchorElement;
+        cont.href = `${import.meta.env.BASE_URL}modules/${last.slug}/`;
+        cont.textContent = `Continue: module ${last.number}`;
+      }
+    }
+    if (!storageAvailable()) document.getElementById('storage-note')!.hidden = false;
+  };
+  render();
+</script>
