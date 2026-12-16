@@ -67,3 +67,4 @@
 2026-12-16 [code] Review nits on #5: the Tabs click handler decodes safely too; Example.astro uses the tested linkRenderer from safe-href.ts; the quiz and certificate set a ready flag that the e2e waits for
 2026-12-16 [code] #3 on main: the CSP allows api.anthropic.com (Run it here with your own key); once live, auth.hintwise.org, Turnstile, the sign-in panel's style by hash and style attributes for Google's G
 2026-12-16 [code] netlify.toml: ai-for-professors.netlify.app redirects (301) to ai-for-professors.hintwise.org
+2026-12-16 [code] Review of #3: shares counted from an append-only log; reported or hidden links blocked from re-sharing; no self-votes; links without trailing slash; gateway row off; scanner-safe test keys; vitest 5

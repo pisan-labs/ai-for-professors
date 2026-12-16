@@ -121,16 +121,20 @@ const modelName = 'Claude Haiku 5.5';
         }
         store?.setItem(BYOK_KEY, keyInput.value.trim());
       }
+      const key = keyInput.value.trim();
       const prompt = fillPrompt(box.dataset.template!, topic);
       go.disabled = true;
       out.replaceChildren();
       status.textContent = times > 1 ? `Asking Claude ${times} times, separately…` : 'Asking Claude…';
       try {
         const llm = await import('../lib/platform/llm');
+        // With localStorage blocked, the key lives in memory for this call only.
+        const callStorage = store ?? llm.memoryStorage();
+        if (useByok && !store) llm.setByokKey(key, callStorage);
         const ask = () =>
           llm.ask(
             { system: RUNIT_SYSTEM, model: RUNIT_MODEL, max_tokens: RUNIT_MAX_TOKENS, messages: [{ role: 'user', content: prompt }] },
-            { mode: useByok ? 'byok' : 'gateway', storage: store ?? llm.memoryStorage() },
+            { mode: useByok ? 'byok' : 'gateway', storage: callStorage },
           );
         // One at a time, so a cap stops the rest instead of failing them all.
         for (let i = 0; i < times; i++) {

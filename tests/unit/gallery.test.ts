@@ -1,7 +1,7 @@
 // The gallery's rules and the demo store (the database side is tests/db).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateShare, normalizeLink, errorMessage, votesLabel, LINK_PATTERN, type ShareInput } from '../../src/scripts/gallery-core.ts';
+import { validateShare, normalizeLink, errorMessage, votesLabel, cleanReason, LINK_PATTERN, type ShareInput } from '../../src/scripts/gallery-core.ts';
 import { DemoStore, LiveStore, DEMO_KEY } from '../../src/scripts/gallery-store.ts';
 
 const good: ShareInput = {
@@ -29,6 +29,17 @@ test('links: only claude.ai artifact links', () => {
   }
 });
 
+test('normalizeLink drops a trailing slash, so one artifact is one link', () => {
+  assert.equal(normalizeLink('https://claude.ai/public/artifacts/abcdef12-3456/'), 'https://claude.ai/public/artifacts/abcdef12-3456');
+  assert.ok(!LINK_PATTERN.test('https://claude.ai/public/artifacts/abcdef12-3456/'), 'the stored form has no slash');
+  assert.deepEqual(validateShare({ ...good, url: good.url + '/' }), {});
+});
+
+test('cleanReason turns control characters into spaces and caps the length', () => {
+  assert.equal(cleanReason(' tab\there\nline '), 'tab here line');
+  assert.equal(cleanReason('x'.repeat(400)).length, 300);
+});
+
 test('normalizeLink drops a query string and fragment', () => {
   assert.equal(normalizeLink(' https://claude.ai/public/artifacts/abcdef12-3456?utm=x#top '), 'https://claude.ai/public/artifacts/abcdef12-3456');
   assert.deepEqual(validateShare({ ...good, url: good.url + '?ref=share' }), {});
@@ -43,6 +54,8 @@ test('database errors become plain words', () => {
   assert.match(errorMessage(new Error('share-limit')), /5 items a day/);
   assert.match(errorMessage({ message: 'already-shared' }), /already in the gallery/);
   assert.match(errorMessage(new TypeError('Failed to fetch')), /could not be reached/);
+  assert.match(errorMessage(new Error('link-blocked')), /cannot be shared again/);
+  assert.match(errorMessage(new Error('own-item')), /your own item/);
   assert.match(errorMessage('weird'), /Something went wrong/);
 });
 
@@ -78,7 +91,16 @@ test('demo store: share, list, vote, remove, limits', async () => {
   await assert.rejects(store.vote(id, true), /not-found/);
   assert.ok(await store.remove('id2'));
   assert.equal((await store.list()).length, 4);
+  await assert.rejects(store.share({ ...good, url: good.url }), /link-blocked/, 'a reported link cannot be shared again');
   assert.ok(storage.m.has(DEMO_KEY));
+});
+
+test('demo store: removing an item gives no share back', async () => {
+  let n = 0;
+  const store = new DemoStore(memStorage(), () => new Date('2026-12-16T10:00:00Z'), () => `id${++n}`);
+  for (let i = 1; i <= 5; i++) await store.share({ ...good, url: `https://claude.ai/public/artifacts/abcdef12-100${i}` });
+  assert.ok(await store.remove('id1'));
+  await assert.rejects(store.share({ ...good, url: 'https://claude.ai/public/artifacts/abcdef12-1006' }), /share-limit/);
 });
 
 test('demo store works with no storage', async () => {

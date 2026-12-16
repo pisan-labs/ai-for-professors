@@ -3,7 +3,7 @@
 //   supabase/migrations/0001_gallery.sql. Used once the backend is live.
 // - DemoStore: this browser only (localStorage), clearly labelled on the page,
 //   so the gallery can be tried on deploy previews before the database exists.
-import { LINK_PATTERN, SHARES_PER_DAY, normalizeLink, sortItems, type GalleryItem, type ShareInput } from './gallery-core.ts';
+import { LINK_PATTERN, SHARES_PER_DAY, cleanReason, normalizeLink, sortItems, type GalleryItem, type ShareInput } from './gallery-core.ts';
 
 export interface GalleryStore {
   readonly kind: 'live' | 'demo';
@@ -57,7 +57,7 @@ export class LiveStore implements GalleryStore {
   }
 
   async report(id: string, reason: string): Promise<void> {
-    await this.call<boolean>('report_item', { p_id: id, p_reason: reason });
+    await this.call<boolean>('report_item', { p_id: id, p_reason: cleanReason(reason) });
   }
 }
 
@@ -77,6 +77,8 @@ interface DemoRow {
 }
 
 export const DEMO_KEY = 'afp:gallery-demo:v1';
+export const DEMO_SHARES_KEY = 'afp:gallery-demo-shares:v1';
+export const DEMO_BLOCKED_KEY = 'afp:gallery-demo-blocked:v1';
 
 /** A stand-in for the database, in this browser only. It follows the same rules. */
 export class DemoStore implements GalleryStore {
@@ -95,6 +97,8 @@ export class DemoStore implements GalleryStore {
   }
 
   private memory: DemoRow[] = [];
+  private memoryShares: string[] = [];
+  private memoryBlocked: string[] = [];
 
   private read(): DemoRow[] {
     if (!this.storage) return this.memory;
@@ -115,6 +119,28 @@ export class DemoStore implements GalleryStore {
     }
   }
 
+  // As in the database: shares are counted from a log that removing an item does not shorten,
+  // and a reported link that is removed or hidden cannot be shared again.
+  private readList(key: string, fallback: string[]): string[] {
+    if (!this.storage) return fallback;
+    try {
+      const data = JSON.parse(this.storage.getItem(key) ?? '[]');
+      return Array.isArray(data) ? data : [];
+    } catch {
+      return [];
+    }
+  }
+
+  private writeList(key: string, list: string[]): void {
+    if (key === DEMO_SHARES_KEY) this.memoryShares = list;
+    else this.memoryBlocked = list;
+    try {
+      this.storage?.setItem(key, JSON.stringify(list));
+    } catch {
+      /* the demo lasts for this page only */
+    }
+  }
+
   async list(tag?: string): Promise<GalleryItem[]> {
     const rows = this.read().filter((r) => !r.hidden && (!tag || r.tag === tag));
     return sortItems(rows.map(({ reports: _r, hidden: _h, ...item }) => item));
@@ -125,9 +151,11 @@ export class DemoStore implements GalleryStore {
     const url = normalizeLink(input.url);
     if (!LINK_PATTERN.test(url)) throw new Error('url_check');
     const rows = this.read();
-    if (rows.some((r) => r.url === url)) throw new Error('already-shared');
     const dayAgo = this.now().getTime() - 24 * 3600 * 1000;
-    if (rows.filter((r) => r.mine && Date.parse(r.created_at) > dayAgo).length >= SHARES_PER_DAY) throw new Error('share-limit');
+    const shares = this.readList(DEMO_SHARES_KEY, this.memoryShares);
+    if (shares.filter((t) => Date.parse(t) > dayAgo).length >= SHARES_PER_DAY) throw new Error('share-limit');
+    if (this.readList(DEMO_BLOCKED_KEY, this.memoryBlocked).includes(url)) throw new Error('link-blocked');
+    if (rows.some((r) => r.url === url)) throw new Error('already-shared');
     const id = this.newId();
     rows.push({
       id,
@@ -144,11 +172,14 @@ export class DemoStore implements GalleryStore {
       hidden: false,
     });
     this.write(rows);
+    this.writeList(DEMO_SHARES_KEY, [...shares, this.now().toISOString()]);
     return id;
   }
 
   async remove(id: string): Promise<boolean> {
     const rows = this.read();
+    const gone = rows.find((r) => r.id === id && r.mine);
+    if (gone && gone.reports > 0) this.writeList(DEMO_BLOCKED_KEY, [...this.readList(DEMO_BLOCKED_KEY, this.memoryBlocked), gone.url]);
     const keep = rows.filter((r) => !(r.id === id && r.mine));
     this.write(keep);
     return keep.length !== rows.length;
@@ -158,6 +189,8 @@ export class DemoStore implements GalleryStore {
     const rows = this.read();
     const row = rows.find((r) => r.id === id && !r.hidden);
     if (!row) throw new Error('not-found');
+    // The demo has one person, so every item is theirs: it allows own votes so the button can be tried.
+    // The live gallery refuses them (set_vote, 'own-item').
     if (on !== row.voted) {
       row.voted = on;
       row.votes += on ? 1 : -1;
@@ -175,5 +208,6 @@ export class DemoStore implements GalleryStore {
     row.reports += 1;
     row.hidden = true;
     this.write(rows);
+    this.writeList(DEMO_BLOCKED_KEY, [...this.readList(DEMO_BLOCKED_KEY, this.memoryBlocked), row.url]);
   }
 }

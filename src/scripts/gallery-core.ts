@@ -25,20 +25,20 @@ export interface ShareInput {
 }
 
 /** The same pattern as the database's check on shared_items.url. */
-export const LINK_PATTERN = /^https:\/\/claude\.ai\/(public\/artifacts|artifact|code\/artifact)\/[A-Za-z0-9-]{8,64}\/?$/;
+export const LINK_PATTERN = /^https:\/\/claude\.ai\/(public\/artifacts|artifact|code\/artifact)\/[A-Za-z0-9-]{8,64}$/;
 export const SHARES_PER_DAY = 5;
 export const REPORTS_TO_HIDE = 3;
 
-/** Trim, and drop a query string or fragment that a copied link may carry. */
+/** Trim, and drop a query string, fragment or trailing slash that a copied link may carry. */
 export function normalizeLink(raw: string): string {
   const s = raw.trim();
   try {
     const u = new URL(s);
     u.search = '';
     u.hash = '';
-    return u.toString();
+    return u.toString().replace(/\/+$/, '');
   } catch {
-    return s;
+    return s.replace(/\/+$/, '');
   }
 }
 
@@ -73,9 +73,16 @@ export function errorMessage(err: unknown): string {
   if (raw.includes('consent-required')) return 'Tick both boxes to share.';
   if (raw.includes('sign-in-required')) return 'Sign in first.';
   if (raw.includes('not-found')) return 'That item is no longer in the gallery.';
+  if (raw.includes('link-blocked')) return 'That link was hidden after reports and cannot be shared again. Write to builder@hintwise.org if you think that is a mistake.';
+  if (raw.includes('own-item')) return 'You cannot give a thumbs up to your own item.';
   if (raw.includes('url_check')) return 'Paste the link of a published Claude artifact. It starts with https://claude.ai/';
   if (/fetch|network/i.test(raw)) return 'The gallery could not be reached. Check your connection and try again.';
   return 'Something went wrong. Try again in a minute.';
+}
+
+/** A report reason as the database keeps it: control characters become spaces, at most 300 characters. */
+export function cleanReason(raw: string): string {
+  return raw.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 300);
 }
 
 /** "3 thumbs up", "1 thumb up". */

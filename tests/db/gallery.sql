@@ -46,6 +46,8 @@ select pg_temp.expect_error($$select app_ai_for_professors.share_item('Ann', 'It
 select pg_temp.expect((select count(*) from app_ai_for_professors.shared_items) = 5, 'A reads their own five rows');
 select pg_temp.expect((select bool_and(mine) from app_ai_for_professors.gallery()), 'gallery marks A''s items as theirs');
 
+select pg_temp.expect_error($$select app_ai_for_professors.set_vote((select id from app_ai_for_professors.gallery('flashcards')), true)$$, 'own-item', 'no thumbs up for your own item');
+
 -- B, a signed-in stranger.
 select set_config('request.jwt.claim.sub', :'B', false);
 select pg_temp.expect((select count(*) from app_ai_for_professors.shared_items) = 0, 'a stranger reads none of A''s rows from the table');
@@ -83,9 +85,48 @@ select pg_temp.expect(app_ai_for_professors.remove_item((select id from hidden_i
 select set_config('request.jwt.claim.sub', :'A', false);
 select pg_temp.expect(app_ai_for_professors.remove_item((select id from app_ai_for_professors.gallery('flashcards'))), 'A removes their own item');
 select pg_temp.expect((select count(*) from app_ai_for_professors.gallery()) = 3, 'three left');
+select pg_temp.expect_error($$select app_ai_for_professors.share_item('Ann', 'Again', '', 'https://claude.ai/public/artifacts/abcdef12-0099', 'other', true)$$, 'share-limit', 'removing items gives no shares back: still five today');
+
+-- C shares; a trailing slash is the same link; a reported link removed by its owner stays blocked.
+select set_config('request.jwt.claim.sub', :'C', false);
+select app_ai_for_professors.share_item('Cy', 'Kinematics quiz', '', 'https://claude.ai/public/artifacts/cccccccc-0001/', 'other', true);
+select pg_temp.expect((select url from app_ai_for_professors.shared_items limit 1) = 'https://claude.ai/public/artifacts/cccccccc-0001', 'the link is stored without its trailing slash');
+select pg_temp.expect_error($$select app_ai_for_professors.share_item('Cy', 'Twice', '', 'https://claude.ai/public/artifacts/cccccccc-0001', 'other', true)$$, 'already-shared', 'with or without the slash, one artifact is one item');
+select set_config('request.jwt.claim.sub', :'D', false);
+select app_ai_for_professors.report_item((select id from app_ai_for_professors.gallery() where title = 'Kinematics quiz'), E'tab\there\nnew line');
+select set_config('request.jwt.claim.sub', :'C', false);
+select pg_temp.expect((select reason from app_ai_for_professors.reports) is null, 'C cannot read D''s report');
 reset role;
+select pg_temp.expect((select reason from app_ai_for_professors.reports r join app_ai_for_professors.shared_items i on i.id = r.item_id where i.title = 'Kinematics quiz') = 'tab here new line', 'control characters in a reason become spaces');
+set role authenticated;
+select pg_temp.expect(app_ai_for_professors.remove_item((select id from app_ai_for_professors.gallery() where title = 'Kinematics quiz')), 'C removes the reported item');
+select pg_temp.expect_error($$select app_ai_for_professors.share_item('Cy', 'Back again', '', 'https://claude.ai/public/artifacts/cccccccc-0001', 'other', true)$$, 'link-blocked', 'a reported link removed by its owner cannot be shared again');
+
+-- A link hidden by three reports stays blocked even after its owner deletes it; an admin restore unblocks it.
+select set_config('request.jwt.claim.sub', :'D', false);
+select app_ai_for_professors.share_item('Di', 'Spammy', '', 'https://claude.ai/public/artifacts/dddddddd-0001', 'other', true);
+create temp table spam as select id from app_ai_for_professors.gallery() where title = 'Spammy';
+select set_config('request.jwt.claim.sub', :'A', false);
+select app_ai_for_professors.report_item((select id from spam), 'spam');
+select set_config('request.jwt.claim.sub', :'B', false);
+select app_ai_for_professors.report_item((select id from spam), 'spam');
+select set_config('request.jwt.claim.sub', :'C', false);
+select app_ai_for_professors.report_item((select id from spam), 'spam');
+select pg_temp.expect(not exists (select 1 from app_ai_for_professors.gallery() where title = 'Spammy'), 'three reports hide it');
+select set_config('request.jwt.claim.sub', :'ADMIN', false);
+select pg_temp.expect(app_ai_for_professors.admin_set_hidden((select id from spam), false), 'admin restores it');
+select set_config('request.jwt.claim.sub', :'D', false);
+select pg_temp.expect(app_ai_for_professors.remove_item((select id from spam)), 'D removes it');
+select pg_temp.expect(app_ai_for_professors.share_item('Di', 'Spammy again', '', 'https://claude.ai/public/artifacts/dddddddd-0001', 'other', true) is not null, 'after an admin restore and no new reports, the link can be shared again');
+select set_config('request.jwt.claim.sub', :'ADMIN', false);
+select pg_temp.expect(app_ai_for_professors.admin_set_hidden((select id from app_ai_for_professors.gallery() where title = 'Spammy again'), true), 'admin hides it');
+select set_config('request.jwt.claim.sub', :'D', false);
+select pg_temp.expect(app_ai_for_professors.remove_item((select id from app_ai_for_professors.shared_items where title = 'Spammy again')), 'D deletes the hidden item');
+select pg_temp.expect_error($$select app_ai_for_professors.share_item('Di', 'Third time', '', 'https://claude.ai/public/artifacts/dddddddd-0001', 'other', true)$$, 'link-blocked', 'a link an admin hid cannot come back by deleting and re-sharing');
+reset role;
+select pg_temp.expect((select count(*) from app_ai_for_professors.share_log) = 8, 'the share log kept every share (A 5, C 1, D 2)');
 select pg_temp.expect((select count(*) from app_ai_for_professors.votes) = 0, 'votes went with the item');
-select pg_temp.expect((select count(*) from platform.llm_apps where slug = 'ai-for-professors') = 1, 'the gateway row exists');
+select pg_temp.expect((select count(*) from platform.llm_apps where slug = 'ai-for-professors' and not enabled) = 1, 'the gateway row exists, switched off');
 
 -- What check-schema checks: RLS on, no anon table access, every definer has a fixed search_path.
 select pg_temp.expect(bool_and(c.relrowsecurity), 'RLS on every table') from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'app_ai_for_professors' and c.relkind = 'r';

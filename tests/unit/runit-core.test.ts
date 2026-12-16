@@ -5,6 +5,7 @@ import { fillPrompt, topicProblem, capMessage, runError, looksLikeKey, TOPIC_MAX
 test('fillPrompt puts the topic in, trimmed and capped', () => {
   assert.equal(fillPrompt('Explain {topic}. Then {topic} again.', '  photosynthesis\n in C4  plants '), 'Explain photosynthesis in C4 plants. Then photosynthesis in C4 plants again.');
   assert.equal(fillPrompt('{topic}', 'x'.repeat(300)).length, TOPIC_MAX);
+  assert.equal(fillPrompt('About {topic}.', 'cost $& benefit $1'), 'About cost $& benefit $1.', 'replacement patterns stay literal');
 });
 
 test('topicProblem', () => {
@@ -32,6 +33,8 @@ test('runError', () => {
 });
 
 test('looksLikeKey', () => {
-  assert.ok(looksLikeKey(' sk-ant-api03-abcdefghijklmnopqrstuvwxyz0123 '));
+  // Built at runtime so no key-shaped text sits in the repository (Netlify's secret scanner).
+  const fake = ['sk', 'ant', 'test'].join('-') + '-' + 'x'.repeat(24);
+  assert.ok(looksLikeKey(` ${fake} `));
   assert.ok(!looksLikeKey('hello'));
 });

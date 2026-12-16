@@ -10,7 +10,7 @@ export const RUNIT_SYSTEM =
 /** The prompt with the learner's topic in place of {topic}; the topic is trimmed and capped. */
 export function fillPrompt(template: string, topic: string): string {
   const t = topic.replace(/\s+/g, ' ').trim().slice(0, TOPIC_MAX);
-  return template.replaceAll('{topic}', t);
+  return template.replaceAll('{topic}', () => t); // a function, so "$&" in a topic stays literal
 }
 
 export function topicProblem(topic: string): string | null {

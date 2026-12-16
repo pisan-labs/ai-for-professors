@@ -25,7 +25,7 @@ const tags = [
 
   <div class="notice" id="demo-note" hidden>
     <strong>This is a demo.</strong> The gallery opens to everyone when sign-in launches. Until then, what you add here
-    stays in this browser and nobody else sees it.
+    stays in this browser and nobody else sees it. You can give your own items a thumbs up here to try the button; the live gallery won't let you.
   </div>
 
   <section aria-labelledby="list-title">
@@ -109,7 +109,7 @@ const tags = [
 </Base>
 
 <script>
-  import { errorMessage, validateShare, votesLabel, type GalleryItem, type ShareInput } from '../../scripts/gallery-core';
+  import { LINK_PATTERN, cleanReason, errorMessage, validateShare, votesLabel, type GalleryItem, type ShareInput } from '../../scripts/gallery-core';
   import { DemoStore, LiveStore, type GalleryStore } from '../../scripts/gallery-store';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -174,11 +174,16 @@ const tags = [
       li.className = 'gallery-item';
       li.dataset.id = item.id;
       const h = document.createElement('h3');
-      const a = document.createElement('a');
-      a.href = item.url;
-      a.rel = 'nofollow ugc noopener';
-      a.textContent = item.title;
-      h.append(a);
+      // Only a claude.ai artifact link becomes a link; anything else shows as plain text.
+      if (LINK_PATTERN.test(item.url)) {
+        const a = document.createElement('a');
+        a.href = item.url;
+        a.rel = 'nofollow ugc noopener';
+        a.textContent = item.title;
+        h.append(a);
+      } else {
+        h.textContent = item.title;
+      }
       const by = document.createElement('p');
       by.className = 'by';
       by.textContent = `Shared by ${item.display_name} · ${tagLabels.get(item.tag) ?? item.tag}`;
@@ -193,7 +198,9 @@ const tags = [
       const vote = button(`👍 ${votesLabel(item.votes)}`, 'vote', () => void act(() => store.vote(item.id, !item.voted), item.voted ? 'Thumbs up taken back.' : 'Thumbs up given.'));
       vote.setAttribute('aria-pressed', String(item.voted));
       vote.setAttribute('aria-label', `Thumbs up for ${item.title}: ${votesLabel(item.votes)}${item.voted ? ', including yours' : ''}`);
-      vote.disabled = !signedIn;
+      const ownLive = item.mine && store.kind === 'live';
+      vote.disabled = !signedIn || ownLive;
+      if (ownLive) vote.title = 'Your own item';
       row.append(vote);
       if (signedIn && item.mine) {
         row.append(button('Remove', 'remove', () => {
@@ -204,7 +211,7 @@ const tags = [
           const reason = prompt('What is wrong with it? (optional, up to 300 characters)');
           if (reason === null) return;
           const note = store.kind === 'demo' ? 'Reported. In the demo it is hidden at once; in the live gallery, after three people report it.' : 'Reported. Thank you.';
-          void act(() => store.report(item.id, reason.slice(0, 300)), note);
+          void act(() => store.report(item.id, cleanReason(reason)), note);
         }));
       }
       li.append(row);

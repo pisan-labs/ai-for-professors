@@ -15,7 +15,7 @@ grant usage on schema auth to anon, authenticated;
 grant execute on function auth.uid() to anon, authenticated;
 create schema if not exists platform;
 create table if not exists platform.admins (user_id uuid primary key references auth.users(id));
-create table if not exists platform.llm_apps (slug text primary key);
+create table if not exists platform.llm_apps (slug text primary key, enabled boolean not null default true);
 insert into auth.users values
   ('00000000-0000-0000-0000-00000000000a'), ('00000000-0000-0000-0000-00000000000b'),
   ('00000000-0000-0000-0000-00000000000c'), ('00000000-0000-0000-0000-00000000000d'),
