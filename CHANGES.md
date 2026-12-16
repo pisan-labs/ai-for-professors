@@ -91,3 +91,4 @@
 2026-12-16 [code] backend.json live: true (PManager: migrations, schema, check and gateway caps applied); html carries data-backend, and the e2e flow tests either a live or a demo build
 2026-12-16 [code] Hotfix: sign-in is the last header item, so its email-code panel stays on screen on phones (it opened off the left edge on an iPhone); e2e checks each step at 375 and 390 px
 2026-12-16 [code] Progress across devices: migration 0003 (module_progress, learners; own rows only; sync_progress merges, delete_progress; cascade on account deletion), the browser merges and sends changes when signed in; notes and capstone text stay in the browser
+2026-12-16 [code] Progress sync rework (review): newer change wins for ticks, capstone and certificate name; 100 rows a person; a second account on a shared browser gets its own copy; unchanged records not sent

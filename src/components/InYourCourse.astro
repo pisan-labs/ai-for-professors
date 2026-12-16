@@ -1,5 +1,6 @@
 ---
-// The module's action for the reader's own course. Text stays in this browser.
+// The module's action for the reader's own course. The notes stay in this
+// browser; the Done tick goes to a signed-in learner's account (progress-sync.ts).
 interface Props {
   slug: string;
   prompt: string;
@@ -15,7 +16,7 @@ const id = `iyc-${slug}`;
   <textarea id={`${id}-text`}></textarea>
   <p class="saved" aria-live="polite"></p>
   <label><input type="checkbox" class="done" /> Done</label>
-  <p class="hint">Saved on this device only. The capstone page collects these notes.</p>
+  <p class="hint">Your notes stay on this device. If you're signed in, the Done tick also goes to your HintWise account. The capstone page collects these notes.</p>
 </section>
 
 <script>
@@ -41,5 +42,7 @@ const id = `iyc-${slug}`;
       setActionDone(slug, done.checked);
       saved.textContent = done.checked ? 'Marked done.' : 'Marked not done.';
     });
+    // A signed-in sync can bring a tick changed on another device.
+    document.addEventListener('afp:progress', () => (done.checked = load().modules[slug]?.actionDone === true));
   }
 </script>

@@ -24,11 +24,8 @@ import { COURSE } from '../../data/curriculum';
     <p>
       Your progress, quiz scores and notes are kept on this device (in its local storage) so you can come back to them.
       Clearing your browser's site data removes them. Your "In your course" notes and your capstone text never leave your
-      browser.
-    </p>
-    <p>
-      Later, signing in will copy your progress to HintWise's database so that it follows you to other devices, and so that a
-      certificate can be issued.
+      browser. If you sign in, your progress (not the notes) also goes to HintWise; <a href="#progress-across-devices">Progress
+      across devices</a>, below, says what and for how long.
     </p>
     <h3>The gallery</h3>
     <p>
@@ -43,18 +40,26 @@ import { COURSE } from '../../data/curriculum';
       up and your reports. The record of what a run cost stays, without your name. To ask for anything else to be taken down, write to
       <a href="mailto:builder@hintwise.org?subject=AI%20for%20Professors%20gallery">builder@hintwise.org</a>.
     </p>
-    <h3>Progress across devices</h3>
+    <h3 id="progress-across-devices">Progress across devices</h3>
     <p>
       If you sign in, your progress also goes to HintWise's database (Supabase, US East), so it follows you to another
       device. For each module: when you first and last opened it, how many times you took its quiz, your best score, when you
-      passed, and whether you ticked the box to do it in your course. And the last module you opened, the name for your
-      certificate, and whether the capstone is done. Your "In your course" notes and your capstone text are not sent; they
-      stay in this browser.
+      passed, and whether you ticked the box to do it in your course and when you last changed that tick. And the name for
+      your certificate, whether the capstone is done, when you last changed each, and when each record was last updated.
+      Your "In your course" notes and your capstone text are not sent; they stay in this browser. It is kept until you
+      delete it (below) or delete your HintWise account.
     </p>
     <p>
-      When you sign in on a device, its progress and your account's merge: your best score, your earliest pass and every
-      ticked box stay. Unticking a box on one device doesn't untick it on another. "Delete my progress everywhere" (below,
-      once you're signed in) deletes your account's copy and this device's; another browser where you're still signed in keeps its own copy and sends it back, so delete it there too. Deleting your HintWise account deletes the account's copy.
+      When you sign in on a device, its progress and your account's merge: your best score and your earliest pass stay. For a
+      ticked box, the capstone and the certificate name, the latest change wins, so unticking a box on one device unticks it
+      on the others when they next sync. "Delete my progress everywhere" (below, once you're signed in) deletes your
+      account's copy and this device's; another browser where you're still signed in keeps its own copy and sends it back, so
+      delete it there too.
+    </p>
+    <p>
+      If someone else signs in on this browser, the progress it shows is replaced by theirs, and your account keeps yours. The
+      notes typed in this browser stay in it whoever signs in, so on a shared computer use "Delete my progress on this device"
+      before you leave.
     </p>
     <h3>"Run it here" boxes</h3>
     <p>

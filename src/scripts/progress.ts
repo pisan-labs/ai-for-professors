@@ -14,6 +14,7 @@ export interface ModuleProgress {
   best?: number; // best score as a fraction of questions, 0..1
   passedAt?: string;
   actionDone?: boolean;
+  actionDoneAt?: string; // when the tick last changed, so the newer change wins across devices
 }
 
 export interface Progress {
@@ -22,7 +23,9 @@ export interface Progress {
   notes: Record<string, string>;
   last?: string;
   certName?: string;
+  certNameAt?: string;
   capstoneDone?: boolean;
+  capstoneDoneAt?: string;
 }
 
 export function emptyProgress(): Progress {
@@ -43,7 +46,9 @@ export function parseProgress(raw: string | null): Progress {
       notes: typeof data.notes === 'object' && data.notes !== null ? data.notes : {},
       last: typeof data.last === 'string' ? data.last : undefined,
       certName: typeof data.certName === 'string' ? data.certName : undefined,
+      certNameAt: typeof data.certNameAt === 'string' ? data.certNameAt : undefined,
       capstoneDone: data.capstoneDone === true,
+      capstoneDoneAt: typeof data.capstoneDoneAt === 'string' ? data.capstoneDoneAt : undefined,
     };
   } catch {
     return emptyProgress();
@@ -91,12 +96,19 @@ export function save(p: Progress): boolean {
 /** What goes to the shared database: everything but the notes, which never leave the browser. */
 export interface SyncRecord {
   modules: Record<string, ModuleProgress>;
-  last?: string;
   certName?: string;
+  certNameAt?: string;
   capstoneDone?: boolean;
+  capstoneDoneAt?: string;
 }
 
-const MODULE_FIELDS = ['firstVisit', 'lastVisit', 'attempts', 'best', 'passedAt', 'actionDone'] as const;
+const MODULE_FIELDS = ['firstVisit', 'lastVisit', 'attempts', 'best', 'passedAt', 'actionDone', 'actionDoneAt'] as const;
+
+/** A certificate name as the database accepts it: no control characters, at most 80 characters. */
+export function cleanCertName(name: string): string {
+  // eslint-disable-next-line no-control-regex
+  return name.replace(/[\u0000-\u001f\u007f-\u009f]/g, '').trim().slice(0, 80).trim();
+}
 
 export function toSyncRecord(p: Progress): SyncRecord {
   const modules: Record<string, ModuleProgress> = {};
@@ -105,19 +117,54 @@ export function toSyncRecord(p: Progress): SyncRecord {
     for (const k of MODULE_FIELDS) if (m[k] !== undefined) out[k] = m[k];
     modules[slug] = out as ModuleProgress;
   }
-  return { modules, last: p.last, certName: p.certName || undefined, capstoneDone: p.capstoneDone === true };
+  const r: SyncRecord = { modules };
+  // The learner fields go only when they say something, so an empty record writes no learner row.
+  if (p.certName || p.certNameAt) {
+    r.certName = cleanCertName(p.certName ?? '');
+    if (p.certNameAt) r.certNameAt = p.certNameAt;
+  }
+  if (p.capstoneDone || p.capstoneDoneAt) {
+    r.capstoneDone = p.capstoneDone === true;
+    if (p.capstoneDoneAt) r.capstoneDoneAt = p.capstoneDoneAt;
+  }
+  return r;
 }
 
-const earlier = (a?: string, b?: string) => (!a ? b : !b ? a : Date.parse(a) <= Date.parse(b) ? a : b);
-const later = (a?: string, b?: string) => (!a ? b : !b ? a : Date.parse(a) >= Date.parse(b) ? a : b);
+const time = (v?: string): number => (v ? Date.parse(v) : Number.NEGATIVE_INFINITY);
+const earlier = (a?: string, b?: string) => (!a ? b : !b ? a : time(a) <= time(b) ? a : b);
+const later = (a?: string, b?: string) => (!a ? b : !b ? a : time(a) >= time(b) ? a : b);
 const iso = (v: unknown): string | undefined => (typeof v === 'string' && !Number.isNaN(Date.parse(v)) ? new Date(v).toISOString() : undefined);
+
+/**
+ * Which side of a change wins: the one changed later. A side with no time is the
+ * oldest; a tie goes to the database, which every device agrees on. Returns
+ * undefined when neither side has a time, and the caller decides.
+ */
+function newerSide(localAt?: string, remoteAt?: string): 'local' | 'remote' | undefined {
+  if (!localAt && !remoteAt) return undefined;
+  return time(localAt) > time(remoteAt) ? 'local' : 'remote';
+}
+
+/** The module opened most recently, by its last visit. */
+export function lastOpened(p: Progress): string | undefined {
+  let best: string | undefined;
+  let at = Number.NEGATIVE_INFINITY;
+  for (const [slug, m] of Object.entries(p.modules)) {
+    const t = time(m.lastVisit);
+    if (t > at) {
+      at = t;
+      best = slug;
+    }
+  }
+  return best ?? p.last;
+}
 
 /**
  * Pure: the browser's progress merged with a record from the database, by the
  * rules sync_progress() uses: the best score wins, the earliest pass and first
- * visit stay, the latest last visit stays, attempts take the larger count, and
- * a tick on either side stays. The browser's notes, last module and
- * certificate name (when set) win, since they are the newest.
+ * visit stay, the latest last visit stays, attempts take the larger count; a
+ * tick, the capstone and the certificate name take the newer change. The last
+ * module is the one opened most recently. The notes are the browser's alone.
  */
 export function mergeProgress(local: Progress, remote: Partial<SyncRecord> | null | undefined): Progress {
   const out: Progress = { ...local, modules: { ...local.modules }, notes: { ...local.notes } };
@@ -136,13 +183,34 @@ export function mergeProgress(local: Progress, remote: Partial<SyncRecord> | nul
     if (attempts) m.attempts = attempts;
     if (best) m.best = best;
     if (passedAt) m.passedAt = passedAt;
-    if (l.actionDone || r.actionDone === true) m.actionDone = true;
+    const rAt = iso(r.actionDoneAt);
+    const side = newerSide(l.actionDoneAt, rAt);
+    const done = side === 'remote' ? r.actionDone === true : side === 'local' ? l.actionDone === true : l.actionDone === true || r.actionDone === true;
+    if (done) m.actionDone = true;
+    const doneAt = later(l.actionDoneAt, rAt);
+    if (doneAt) m.actionDoneAt = doneAt;
     out.modules[slug] = m;
   }
-  if (!out.last && typeof remote?.last === 'string') out.last = remote.last;
-  if (!out.certName && typeof remote?.certName === 'string' && remote.certName) out.certName = remote.certName;
-  if (remote?.capstoneDone === true) out.capstoneDone = true;
+  if (remote) {
+    const nameAt = iso(remote.certNameAt);
+    const remoteName = typeof remote.certName === 'string' ? remote.certName : undefined;
+    const nameSide = newerSide(local.certNameAt, nameAt);
+    if (nameSide === 'remote' || (nameSide === undefined && !local.certName && remoteName)) out.certName = remoteName;
+    if (later(local.certNameAt, nameAt)) out.certNameAt = later(local.certNameAt, nameAt);
+    const capAt = iso(remote.capstoneDoneAt);
+    const capSide = newerSide(local.capstoneDoneAt, capAt);
+    out.capstoneDone =
+      capSide === 'remote' ? remote.capstoneDone === true : capSide === 'local' ? local.capstoneDone === true : local.capstoneDone === true || remote.capstoneDone === true;
+    if (later(local.capstoneDoneAt, capAt)) out.capstoneDoneAt = later(local.capstoneDoneAt, capAt);
+  }
+  out.last = lastOpened(out);
+  if (!out.certName) delete out.certName;
   return out;
+}
+
+/** Pure: this browser's copy replaced by an account's, keeping the browser's notes (another account signed in here). */
+export function replaceWithAccount(local: Progress, remote: Partial<SyncRecord> | null | undefined): Progress {
+  return mergeProgress({ version: 1, modules: {}, notes: { ...local.notes } }, remote);
 }
 
 function update(fn: (p: Progress) => void): Progress {
@@ -195,21 +263,27 @@ export function setNote(slug: string, text: string): Progress {
   });
 }
 
-export function setActionDone(slug: string, done: boolean): Progress {
+export function setActionDone(slug: string, done: boolean, now = new Date().toISOString()): Progress {
   return update((p) => {
-    (p.modules[slug] ??= {}).actionDone = done;
+    const m = (p.modules[slug] ??= {});
+    m.actionDone = done;
+    m.actionDoneAt = now;
   });
 }
 
-export function setCertName(name: string): Progress {
+export function setCertName(name: string, now = new Date().toISOString()): Progress {
   return update((p) => {
-    p.certName = name;
+    const clean = cleanCertName(name);
+    if (clean === (p.certName ?? '')) return; // unchanged: keep its time, so a newer change elsewhere still wins
+    p.certName = clean || undefined;
+    p.certNameAt = now;
   });
 }
 
-export function setCapstoneDone(done: boolean): Progress {
+export function setCapstoneDone(done: boolean, now = new Date().toISOString()): Progress {
   return update((p) => {
     p.capstoneDone = done;
+    p.capstoneDoneAt = now;
   });
 }
 

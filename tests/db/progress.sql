@@ -35,12 +35,15 @@ select pg_temp.expect_error($$select app_ai_for_professors.sync_progress('{}')$$
 -- E's first device.
 select set_config('request.jwt.claim.sub', :'E', false);
 select pg_temp.expect(app_ai_for_professors.my_progress() = '{"modules": {}, "capstoneDone": false}'::jsonb, 'nothing stored yet');
+select app_ai_for_professors.sync_progress('{"modules": {}}');
+select pg_temp.expect((select count(*) from app_ai_for_professors.learners) = 0, 'an empty payload writes no learner row');
 select app_ai_for_professors.sync_progress($${
   "modules": {
     "what-ai-is": {"firstVisit": "2026-12-10T10:00:00Z", "lastVisit": "2026-12-10T11:00:00Z", "attempts": 2, "best": 0.6},
-    "short-history": {"firstVisit": "2026-12-11T09:00:00Z", "lastVisit": "2026-12-11T09:30:00Z", "attempts": 1, "best": 1, "passedAt": "2026-12-11T09:30:00Z", "actionDone": true}
+    "short-history": {"firstVisit": "2026-12-11T09:00:00Z", "lastVisit": "2026-12-11T09:30:00Z", "attempts": 1, "best": 1, "passedAt": "2026-12-11T09:30:00Z", "actionDone": true, "actionDoneAt": "2026-12-11T09:40:00Z"}
   },
-  "last": "short-history", "certName": "Ellen Example", "capstoneDone": false,
+  "certName": "Ellen Example", "certNameAt": "2026-12-11T10:00:00Z",
+  "capstoneDone": true, "capstoneDoneAt": "2026-12-11T10:00:00Z",
   "notes": {"what-ai-is": "my private note"}
 }$$::jsonb);
 select pg_temp.expect((select count(*) from app_ai_for_professors.module_progress) = 2, 'two modules stored');
@@ -53,28 +56,54 @@ select pg_temp.expect(
       "what-ai-is": {"firstVisit": "2026-12-09T08:00:00Z", "lastVisit": "2026-12-09T08:30:00Z", "attempts": 1, "best": 0.8, "passedAt": "2026-12-09T08:30:00Z"},
       "short-history": {"firstVisit": "2026-12-12T09:00:00Z", "lastVisit": "2026-12-12T10:00:00Z", "attempts": 3, "best": 0.4, "passedAt": "2026-12-12T10:00:00Z"},
       "prompting": {"firstVisit": "2026-12-12T12:00:00Z", "lastVisit": "2026-12-12T12:00:00Z"}
-    },
-    "last": "prompting", "capstoneDone": true
+    }
   }$$::jsonb) is not null, 'the second device syncs');
 select pg_temp.expect((select first_visit = '2026-12-09T08:00:00Z' and last_visit = '2026-12-10T11:00:00Z' from app_ai_for_professors.module_progress where module = 'what-ai-is'), 'earliest first visit and latest last visit stay');
 select pg_temp.expect((select best::numeric(3,2) = 0.80 and attempts = 2 and passed_at = '2026-12-09T08:30:00Z' from app_ai_for_professors.module_progress where module = 'what-ai-is'), 'the better score wins; attempts take the larger count; the pass is kept');
-select pg_temp.expect((select best = 1 and passed_at = '2026-12-11T09:30:00Z' and action_done from app_ai_for_professors.module_progress where module = 'short-history'), 'a worse score never lowers the best; the earliest pass stays; a tick stays ticked');
+select pg_temp.expect((select best = 1 and passed_at = '2026-12-11T09:30:00Z' and action_done from app_ai_for_professors.module_progress where module = 'short-history'), 'a worse score never lowers the best; the earliest pass stays; a tick without a newer change stays');
 select pg_temp.expect((select count(*) from app_ai_for_professors.module_progress) = 3, 'a module seen only on the second device is added');
-select pg_temp.expect((select last_module = 'prompting' and cert_name = 'Ellen Example' and capstone_done from app_ai_for_professors.learners), 'last module from the newest sync; the certificate name kept when not sent; capstone done stays');
-select pg_temp.expect((app_ai_for_professors.my_progress()->'modules'->'short-history'->>'passedAt')::timestamptz = '2026-12-11T09:30:00Z', 'my_progress returns the merged record');
+select pg_temp.expect((select cert_name = 'Ellen Example' and capstone_done from app_ai_for_professors.learners), 'the certificate name and capstone stay when the payload says nothing about them');
+
+-- Unticking sticks: the newer change wins, an older one does not.
+select app_ai_for_professors.sync_progress($${"modules": {"short-history": {"actionDone": false, "actionDoneAt": "2026-12-13T09:00:00Z"}}, "capstoneDone": false, "capstoneDoneAt": "2026-12-13T09:00:00Z"}$$::jsonb);
+select pg_temp.expect((select not action_done and action_done_at = '2026-12-13T09:00:00Z' from app_ai_for_professors.module_progress where module = 'short-history'), 'a newer untick wins');
+select pg_temp.expect((select not capstone_done from app_ai_for_professors.learners), 'the capstone can be marked not done');
+select app_ai_for_professors.sync_progress($${"modules": {"short-history": {"actionDone": true, "actionDoneAt": "2026-12-12T09:00:00Z"}}, "capstoneDone": true, "capstoneDoneAt": "2026-12-12T09:00:00Z"}$$::jsonb);
+select pg_temp.expect((select not action_done from app_ai_for_professors.module_progress where module = 'short-history') and (select not capstone_done from app_ai_for_professors.learners), 'an older tick from a stale device does not undo the untick');
+select app_ai_for_professors.sync_progress($${"modules": {}, "certName": "Ellen Q. Example", "certNameAt": "2026-12-14T09:00:00Z"}$$::jsonb);
+select app_ai_for_professors.sync_progress($${"modules": {}, "certName": "Old Name", "certNameAt": "2026-12-01T09:00:00Z"}$$::jsonb);
+select pg_temp.expect((select cert_name = 'Ellen Q. Example' from app_ai_for_professors.learners), 'the newer certificate name wins');
+
+-- An unchanged row is not rewritten.
+reset role;
+update app_ai_for_professors.module_progress set updated_at = '2026-01-01T00:00:00Z' where user_id = :'E';
+set role authenticated;
+select app_ai_for_professors.sync_progress($${"modules": {"what-ai-is": {"best": 0.5, "attempts": 1}}}$$::jsonb);
+select pg_temp.expect((select updated_at = '2026-01-01T00:00:00Z' from app_ai_for_professors.module_progress where module = 'what-ai-is'), 'a sync that changes nothing leaves the row alone');
 
 -- Bad input is refused, and nothing half-written stays.
 select pg_temp.expect_error($$select app_ai_for_professors.sync_progress('[]')$$, 'bad_progress', 'progress must be an object');
 select pg_temp.expect_error($$select app_ai_for_professors.sync_progress('{"modules": {"Bad Slug": {}}}')$$, 'bad_progress', 'module names are slugs');
 select pg_temp.expect_error($$select app_ai_for_professors.sync_progress('{"modules": {"what-ai-is": {"best": 2}}}')$$, 'new row for relation "module_progress" violates check constraint "module_progress_best_check"', 'a score above 1 is refused');
-select pg_temp.expect_error($$select app_ai_for_professors.sync_progress('{"modules": {}, "certName": "Bad\u0007Name"}')$$, 'new row for relation "learners" violates check constraint "learners_cert_name_check"', 'control characters in the certificate name are refused');
-select pg_temp.expect_error($$select app_ai_for_professors.sync_progress(jsonb_build_object('modules', (select jsonb_object_agg('m' || g, '{}'::jsonb) from generate_series(1, 101) g)))$$, 'bad_progress', 'at most 100 modules');
+select pg_temp.expect_error($$select app_ai_for_professors.sync_progress('{"modules": {"what-ai-is": {"lastVisit": "infinity"}}}')$$, 'bad_progress', 'an infinite time is refused');
+select pg_temp.expect_error($$select app_ai_for_professors.sync_progress('{"modules": {}, "certName": "Bad\u0007Name", "certNameAt": "2026-12-15T00:00:00Z"}')$$, 'new row for relation "learners" violates check constraint "learners_cert_name_check"', 'control characters in the certificate name are refused');
+select pg_temp.expect_error($$select app_ai_for_professors.sync_progress(jsonb_build_object('modules', (select jsonb_object_agg('m' || g, '{}'::jsonb) from generate_series(1, 101) g)))$$, 'bad_progress', 'at most 100 modules in one call');
 select pg_temp.expect((select count(*) from app_ai_for_professors.module_progress) = 3, 'a refused sync changes nothing');
+
+-- At most 100 module rows per person, however many calls.
+select app_ai_for_professors.sync_progress(jsonb_build_object('modules', (select jsonb_object_agg('x' || g, '{}'::jsonb) from generate_series(1, 90) g)));
+select pg_temp.expect((select count(*) from app_ai_for_professors.module_progress) = 93, '93 rows stored');
+select pg_temp.expect_error($$select app_ai_for_professors.sync_progress(jsonb_build_object('modules', (select jsonb_object_agg('y' || g, '{}'::jsonb) from generate_series(1, 10) g)))$$, 'bad_progress', 'a sync that would pass 100 rows is refused');
+select pg_temp.expect((select count(*) from app_ai_for_professors.module_progress) = 93, 'and leaves the rows as they were');
+reset role;
+delete from app_ai_for_professors.module_progress where user_id = :'E' and module like 'x%';
+set role authenticated;
 
 -- F sees none of E's rows and cannot touch them.
 select set_config('request.jwt.claim.sub', :'F', false);
 select pg_temp.expect((select count(*) from app_ai_for_professors.module_progress) = 0, 'a signed-in stranger sees no progress rows');
 select pg_temp.expect((select count(*) from app_ai_for_professors.learners) = 0, 'a signed-in stranger sees no learner rows');
+select pg_temp.expect(app_ai_for_professors.my_progress() = '{"modules": {}, "capstoneDone": false}'::jsonb, 'my_progress shows a stranger nothing of E''s');
 select pg_temp.expect_error($$update app_ai_for_professors.module_progress set best = 0$$, 'permission denied for table module_progress', 'no direct writes');
 select app_ai_for_professors.sync_progress('{"modules": {"what-ai-is": {"best": 0.2}}}');
 select app_ai_for_professors.delete_progress();
