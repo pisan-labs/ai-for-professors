@@ -28,7 +28,8 @@ const base = import.meta.env.BASE_URL;
 
     <div class="no-print">
       <label class="field" for="cert-name">Your name, as it should appear</label>
-      <input class="text" id="cert-name" autocomplete="name" maxlength="80" />
+      <input class="text" id="cert-name" autocomplete="name" maxlength="80" aria-describedby="cert-name-kept" />
+      <p class="hint" id="cert-name-kept">Kept on this device. If you're signed in, it's also kept with your progress in your HintWise account.</p>
       <p class="quiz-actions">
         <button type="button" class="button" id="show-preview" disabled>Show the preview</button>
         <button type="button" class="button secondary" id="print" hidden>Print or save as PDF</button>
