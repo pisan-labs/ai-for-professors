@@ -26,3 +26,4 @@
 2026-12-16 [doc] Module 11 drafted: stance, AIAS revisited labels, disclosure, APA (Sep 2025) and MLA (Aug 2025) citation, why; example drafts a policy then finds 15 loopholes; 10-question quiz.
 2026-12-16 [doc] Module 11 fact check applied: AIAS opinions marked, colors partly for hierarchy, Level 5 wording, Bastani 17% against controls. Policy builder: disclosure follows any AI-allowing label, no grading or accommodation promises, citation points to the 2025 guidance.
 2026-12-16 [doc] Module 12 drafted: desirable difficulties (Bjork), checking, disclosure, tutor prompt example (held the line), grade-the-AI activity example, student privacy, access gap (HEPI 2026), AI Fluency 4D; 10-question quiz.
+2026-12-16 [doc] Module 12 fact check applied: HEPI prior experience is "at school", equality challenge quoted, opinions marked, 4D glosses as paraphrase, income/test-scores example tightened, quiz explanations fixed.
