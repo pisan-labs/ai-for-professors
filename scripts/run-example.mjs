@@ -47,9 +47,19 @@ const { env, auth } = child;
 function ask(args) {
   // stdin closed: otherwise the tool waits a few seconds for piped input.
   // Its own messages (stderr) go to this terminal only; nothing of them is saved.
-  const out = execFileSync('claude', args, { cwd, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 32 * 1024 * 1024, timeout: 10 * 60 * 1000 });
-  const leak = findLeak(out);
-  if (leak) throw new Error(`not clean: the output contains session context (${leak})`);
+  // A failed run (non-zero exit, timeout) throws with its stdout attached, and
+  // Node would print that unscanned; it is scanned here and never passed on.
+  let out;
+  try {
+    out = execFileSync('claude', args, { cwd, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 32 * 1024 * 1024, timeout: 10 * 60 * 1000 });
+  } catch (err) {
+    const partial = String(err?.stdout ?? '');
+    const why = err?.signal ? `stopped by ${err.signal}` : `exit ${err?.status ?? err?.code ?? 'unknown'}`;
+    const shown = !partial ? '' : findLeak(partial) ? '; its output held session context and is not shown' : `: ${partial.slice(0, 500)}`;
+    throw new Error(`the claude tool failed (${why})${shown}`);
+  }
+  // The leaked text itself is not repeated in the message.
+  if (findLeak(out)) throw new Error('not clean: the output contains session context; nothing was saved');
   const raw = JSON.parse(out);
   if (raw.is_error || typeof raw.result !== 'string') throw new Error(`run failed: ${out.slice(0, 500)}`);
   return raw;
