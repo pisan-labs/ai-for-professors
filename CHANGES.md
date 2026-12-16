@@ -56,3 +56,4 @@
 2026-12-16 [code] Review nits on #5: the Tabs click handler decodes safely too; Example.astro uses the tested linkRenderer from safe-href.ts; the quiz and certificate set a ready flag that the e2e waits for
 2026-12-16 [code] netlify.toml: ai-for-professors.netlify.app redirects (301) to ai-for-professors.hintwise.org
 2026-12-16 [decision] Question 29 defaulted to the recommendation: examples run through the claude command-line tool record date, tool version, model and system prompt in place of a plan; CLAUDE.md says so. Undo: revert this line and re-run the examples in claude.ai
+2026-12-16 [doc] Source pass, modules 1 to 7: modules 1, 3 to 7 checked; module 2 stays draft (5 sources unreadable); fixed Deep Blue, LLaMA, constitution, custom GPTs, Free plan, GDPR wording
