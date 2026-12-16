@@ -1,0 +1,60 @@
+---
+title: A course FAQ from last term's questions
+description: Turn your syllabus and the questions students asked you last term into a searchable FAQ page, built as an artifact, that also tells you what your syllabus doesn't answer.
+minutes: 20
+order: 8
+lastChecked: "16 December 2026"
+youGet: A one-page FAQ for your course, grouped and searchable, with every answer taken from your syllabus and a list of the questions your syllabus can't answer yet.
+relatedModules: [17, 22, 7]
+sources:
+  - title: Anthropic Help Center, "Share artifacts"
+    url: https://support.claude.com/en/articles/9547008-share-artifacts
+    note: Read 16 December 2026. Share an artifact from its Share menu; on Free, link sharing is for docs, slides and sheets, from an account at least 30 days old; "Most artifacts shared with "Anyone with the link" open without a Claude account or sign-in", though all sheets and older docs need the viewer signed in; to stop sharing, set access to "Only you" (Pro, Max, Ultra), and delete the artifact to be sure.
+  - title: Yusuf Pisan, Claude for STEM Professors, version of 21 August 2026
+    url: https://github.com/pisanuw/claude-for-stem-professors
+    note: Read 16 December 2026. The guide says "Every starter prompt ends with "Ask me any questions before you start."" Not quite true, because the Project 3, Step 1 prompt (a read-only Canvas listing) lacks the line.
+---
+
+import faq from './examples/office-hours-faq.json';
+
+Every term, the same questions arrive in the same order. Week 1, the textbook. Week 3, late days. Week 5, is the final cumulative. I answer each one politely, and then I answer it again.
+
+An FAQ page fixes some of that, but writing one from scratch means guessing what students will ask. You don't have to guess. You have last term's email and Discord. Paraphrase the questions, drop the names, and give Claude the list with your syllabus.
+
+The useful part isn't the page. It's the list that comes back of questions your syllabus can't answer. Those are the emails you'll get again unless you decide something.
+
+## The starter prompt
+
+<TryIt title="Try it: an FAQ from last term's questions" look="Its questions first. Then every answer against your syllabus, and the list of questions it left out. Each one is a decision you haven't written down.">
+I teach [COURSE] and want a course FAQ page as an interactive artifact I can share with students by link. Below is my syllabus and a list of questions students asked me last term, paraphrased, with no names. Group the questions under a few headings, answer each one using only my syllabus, and say which syllabus section each answer comes from. If the syllabus doesn't answer a question, don't guess: leave it out of the page and list it for me separately so I can write the answer. Add a search box that filters the questions. Keep it in one HTML file, working on phones and with the keyboard, and store nothing about the student.
+
+Ask me any questions before you start.
+
+[Paste your syllabus, then last term's questions, paraphrased, one per line.]
+</TryIt>
+
+## What came back
+
+I wrote a syllabus for FICT 230, Introduction to Programming in Python, a course I made up, and 16 questions of the kind I really get. I answered Claude's questions in a second turn, by topic.
+
+<Example title="An FAQ page for FICT 230 (a fictional course)" transcript={faq}>
+<p>The starter prompt with the fictional syllabus and 16 paraphrased questions, then my answers: short friendly answers, my wording for anything with a number or a rule, half-answered questions answered by half.</p>
+<div slot="after">
+<p>Its first turn sorted the 16 questions into three piles before writing anything: answered, not answered, and four "borderline" ones it wanted my call on. The right instinct.</p>
+<p>The page has 11 questions under five headings. I checked each answer against my syllabus. All correct, except one added detail (the accommodations answer sends the letter through the Canvas inbox, which my syllabus implies but never says, and Claude listed it as an assumption). Every number is mine: four late days, the lowest two labs dropped, Python 3.12 or later. The missed-lab answer is better than mine would have been: no late labs, but "one missed lab can be one of those two" dropped grades.</p>
+<p>Five questions went on the "decide this" list: lecture recordings, calculators in exams, the waitlist, midterm turnaround and the curve. Every one is a real gap. Then a second list, of half-answered questions, which I'm glad I asked for. The roommate question is answered from "discuss with classmates", and Claude noticed that a roommate might not be in the course.</p>
+<p>Three slips. The office-hours question, "Can I come if I'm not stuck?", never gets a yes, because the syllabus doesn't say yes. It's correct and a bit cold. That one is my job. The late-days answer does the arithmetic, then ends on the quote "no credit", which reads as a zero, but my syllabus doesn't say what happens when a student is one day short. It said so in its notes; a student reading the page won't see the notes. And it suggested hosting the page on "your UW web space", in its questions and again in its notes. I never mentioned UW. It guessed.</p>
+<p>It also couldn't make an artifact through the command-line tool, so it gave me the HTML to save. In the app you'd get the page in the artifact panel and share it from there. It said the keyboard works because the questions are plain HTML. Probably true, but it didn't test that, and it couldn't have.</p>
+</div>
+</Example>
+
+<CheckIt>
+Read every answer against your syllabus, and decide every question on the "left out" list before you publish, or students will find the gaps for you. Search for a few words a student would type (late, curve, recording) and open a few answers with the keyboard only. Paraphrase the questions and drop names and anything else that identifies a student before they go into Claude (module 7). Check it stores nothing, then share it by link; module 22 has how, and which plans can.
+</CheckIt>
+
+## Then try
+
+- "Here are my answers to the five questions you left out. Add them to the page, and mark them so I can find them next term."
+- "Which answers change if students get five late days instead of four?" A quick test of whether it's working from your syllabus.
+- "Rewrite my syllabus's late-work section so the three-days-late question answers itself."
+- Keep a file of new questions this term. Paste them in at the end, and the FAQ grows with the course.

@@ -1,0 +1,59 @@
+---
+title: Discussion prompts at three levels
+description: Discussion prompts for one reading at three levels, recall, analysis and transfer, plus the moves to use when the discussion stalls, gets taken over or drifts from the text.
+minutes: 20
+order: 6
+lastChecked: "16 December 2026"
+youGet: Three or four prompts at each level for one reading or topic, a rough timeline for the class, and follow-up moves for silence, a dominant speaker, a misreading and the last five minutes.
+relatedModules: [6, 17, 12]
+sources:
+  - title: Carnegie Mellon University, Eberly Center, "Discussions"
+    url: https://www.cmu.edu/teaching/designteach/design/instructionalstrategies/discussions.html
+    note: 'Read 16 December 2026. Question types from Davis (1993), including "Exploratory questions: probe facts and basic knowledge" and "Challenge questions: interrogate assumptions, conclusions or interpretations". On follow-up, "It is important not only to get students talking, but to probe them about their reasoning, ask for evidence". Also "not all students who are quiet are shy" and students "who monopolize discussion."'
+  - title: John Stuart Mill, On Liberty (1859), chapter II, "Of the Liberty of Thought and Discussion", Project Gutenberg eBook 34901
+    url: https://www.gutenberg.org/ebooks/34901
+    note: Read 16 December 2026. Gutenberg lists it as "Public domain in the USA." The two paragraphs in the example are copied from this text. The silencing robs "those who dissent from the opinion, still more than those who hold it."
+---
+
+import prompts from './examples/discussion-prompts.json';
+
+I've run discussions that went wonderfully, and I've run discussions where I asked a question, waited, and answered it myself. The difference usually wasn't the students. It was the question. "What did you think?" gets silence. "Which sentence is the weakest?" gets an argument.
+
+Carnegie Mellon's Eberly Center lists question types from Davis, from "exploratory questions" that "probe facts and basic knowledge" to "challenge questions" that "interrogate assumptions, conclusions or interpretations". I keep it to three levels. Recall: what does it say? Analysis: how does the argument work, and what does it assume? Transfer: where does it show up in something you know? Recall first, so everyone has the text in front of them. Transfer last, when they're warmed up enough to disagree.
+
+The questions are half the job. The same page lists failing to follow up as a common mistake: "It is important not only to get students talking, but to probe them about their reasoning, ask for evidence". So I ask Claude for the follow-up moves too.
+
+## The starter prompt
+
+<TryIt title="Try it: discussion prompts at three levels" look="Its questions first. Then whether every recall prompt has an answer on the page, whether the prompts assume only what students read, and any local detail you didn't give it.">
+Here is a reading my students will discuss in class. Write discussion prompts at three levels: recall (what does it say), analysis (how does the argument work, and what does it assume), and transfer (where does it apply to something they know). Three or four at each level. Then give me follow-up moves for running the discussion: what to say when it stalls, when one student dominates, when someone misreads the passage, and how to close.
+
+Ask me any questions before you start.
+
+[Paste the passage or a summary of the reading, then who your students are and how long the discussion runs.]
+</TryIt>
+
+## What came back
+
+I used two paragraphs from chapter II of Mill's *On Liberty* (1859), in the public domain, copied from Project Gutenberg. The course is made up: FICT 101, First-Year Seminar: Arguing in Public, 18 students in a circle, week 2.
+
+<Example title="Discussion prompts and follow-up moves for a passage from Mill (a fictional first-year seminar)" transcript={prompts}>
+<p>The starter prompt with the passage, then my answers: the excerpt only, the terms they know, mostly low-stakes examples, a timeline, the week-6 op-ed, and a few quiet students and two who talk a lot.</p>
+<div slot="after">
+<p>Six questions, all reasonable. The one that mattered was whether students had read only the excerpt. They had, and it kept to that. The evidence prompt says Mill's "We can never be sure" claim "is asserted, not supported, in this excerpt", and tells me not to settle it for them. Mill argues it in the very next paragraph, so that's honest, and it's a good fight for week 2.</p>
+<p>The misreading table is the best part. "Mill says every opinion is equally true." "Mill says no one can criticize an opinion." I've heard both. Its general first step, ask for the sentence, is the one I use. It also tied the close to my week-6 op-ed, which I'd mentioned once.</p>
+<p>Two slips. The optional campus-speech prompt asks about "a current dispute at UW or elsewhere". I never said UW, and FICT 101 has no campus. Claude filled in a university I didn't give it. Read the transfer prompts before you read them aloud.</p>
+<p>The second is subtler. Transfer prompt 3 says Mill thinks silencing harms "the person who disagrees <em>more</em> than the one who holds the view". Mill's sentence is about who loses when an opinion is silenced: "those who dissent from the opinion, still more than those who hold it". The people who dissent from the silenced opinion are the ones doing the silencing. Claude's version is right if you read it slowly, but I think a first-year will hear "the person who disagrees" as the one being silenced, which is backwards. Then the prompt asks for a case where silencing is justified anyway, and a student who has the roles backwards will be answering a different question from Mill's. I'd rewrite it as "Mill says the people doing the silencing lose the most. Do you buy that?"</p>
+</div>
+</Example>
+
+<CheckIt>
+Answer every recall prompt from the passage yourself; each needs an answer on the page. Check that the analysis prompts don't assume students read more than you assigned. Read the transfer prompts for any real place, person or controversy you didn't give Claude, and decide before class whether you'll use the hot-topic prompt at all. The prompts need nothing about your students. If you want help with one student's participation, leave the name out and read module 7.
+</CheckIt>
+
+## Then try
+
+- "Rewrite transfer prompt 3 so it starts from what Mill says about who loses, and give me the follow-up question."
+- "Make a half-page handout with only the recall and analysis prompts, for students to prepare before class."
+- "Write the same three levels for next week's reading, and keep the misreading table."
+- After class, note which prompt started the best argument. Next time, lead with that one.

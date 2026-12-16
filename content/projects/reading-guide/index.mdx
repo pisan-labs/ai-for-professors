@@ -1,0 +1,63 @@
+---
+title: A reading guide for one passage
+description: A reading guide for one article or chapter, with questions for before, during and after reading and the key terms, built from a short passage you paste.
+minutes: 20
+order: 5
+lastChecked: "16 December 2026"
+youGet: A student handout with before, during and after questions that point to where each answer is, a short list of key terms as the reading uses them, and an instructor key that flags anything the passage doesn't answer.
+relatedModules: [17, 12]
+sources:
+  - title: UNC Charlotte, Center for Teaching and Learning, "Reading/Video Guides"
+    url: https://teaching.charlotte.edu/?p=3425
+    note: Read 16 December 2026. Suggests "a guide that directs students to the most important aspects of the content"; knowing what is most important is "something that many students struggle with when first starting out in college"; guides "may be graded or ungraded, required or optional." The page cites no research.
+  - title: Charles Darwin, On the Origin of Species, first edition (1859), chapter III, "Struggle for Existence", Project Gutenberg eBook 1228
+    url: https://www.gutenberg.org/ebooks/1228
+    note: Read 16 December 2026. Gutenberg lists it as "Public domain in the USA." The two paragraphs in the example are copied from this text, including Darwin's spelling "missletoe". The mistletoe paragraph names its dependence on the apple and other trees, on birds, and its struggle with other seedlings and other fruit-bearing plants.
+  - title: T. R. Malthus, An Essay on the Principle of Population (1798), Project Gutenberg eBook 4239
+    url: https://www.gutenberg.org/ebooks/4239
+    note: Read 16 December 2026. "Population, when unchecked, increases in a geometrical ratio. Subsistence increases only in an arithmetical ratio." The "preventive check" is "a foresight of the difficulties attending the rearing of a family", shown by men "prevented from marrying".
+---
+
+import guide from './examples/reading-guide.json';
+
+"Did everyone do the reading?" Nods. "What was it about?" Silence.
+
+I think most of my students do open the reading. They just don't know what to look for, so every sentence gets the same weight and none of it sticks. A reading guide tells them where to look. Charlotte's teaching center describes it as "a guide that directs students to the most important aspects of the content", and says knowing what's important is "something that many students struggle with when first starting out in college". That's my first-years.
+
+A guide has three parts. A few questions before they read, to wake up what they already think. Questions while they read, each pointing to a paragraph. A couple after, connecting the reading to the course. Claude is fast at this, and you can check every answer, because the answers are in the passage. The one instruction that matters: answer only from the passage, and say when a question needs more.
+
+## The starter prompt
+
+<TryIt title="Try it: a reading guide for one passage" look="Its questions first. Then every pointer and every answer in the key against the passage, and anything marked as outside the passage against a real source.">
+Here is a passage my students will read before class. Write a reading guide for it: two or three questions to answer before they read, five or six to answer while they read, each saying where in the passage to look, two or three after they read that connect it to the course, and a short list of key terms, defined the way the passage uses them. Base the answers only on the passage; if a question needs outside knowledge, say so.
+
+Ask me any questions before you start.
+
+[Paste the passage and where it's from, then a line about your course and your students.]
+</TryIt>
+
+## What came back
+
+I used two paragraphs from chapter III of Darwin's *On the Origin of Species*, first edition, 1859, which is in the public domain; I copied them from Project Gutenberg. The course is made up: FICT 120, Evolution for Non-Majors, 40 students who mostly haven't seen biology since high school.
+
+<Example title="A reading guide for a passage from Darwin (a fictional evolution course)" transcript={guide}>
+<p>The starter prompt with the passage, then my answers: a student version and an instructor key, what the course has covered, a note on Malthus, and about 20 minutes.</p>
+<div slot="after">
+<p>Five questions. The best one asked what the course had covered and what comes next. It used my answer well. After-reading question 2 asks students to predict whether every individual has the same chance of surviving, using what we'd done on variation. That's natural selection, the next class, set up as a prediction without giving it away.</p>
+<p>I checked every pointer against the passage, and every paragraph and sentence number is right. The before-reading arithmetic (1,000 seeds, then a million, then a billion) primes "geometrical increase" without using the word.</p>
+<p>What I liked most is what it wouldn't claim. The key marks two after-reading questions "Goes beyond the passage", and for the first it says not to let students claim Darwin says it here. On the mistletoe it notes that the passage never says why the host relationship is "far-fetched", and labels its own reading as an inference. That's the habit I want the guide to teach.</p>
+<p>Now the slips. During-reading question 3 asks for the mistletoe's relationships with "three kinds of organisms". Read the paragraph again: host trees, other mistletoe seedlings, birds, and other fruit-bearing plants. That's four, and the key mentions the birds in passing without counting them. A careful student will write four and lose a point for reading more closely than the key. Change it to "each kind of organism".</p>
+<p>The note on Malthus is outside knowledge, flagged as I asked, and right in outline. Malthus's 1798 Essay says population "increases in a geometrical ratio" and food "only in an arithmetical ratio". But I think "deliberate limits on family size" will sound like contraception to a 19-year-old. Malthus's preventive check was not marrying, which is what Darwin's "prudential restraint from marriage" means too. One phrase in the note fixes it. And 20 minutes for eleven questions on Victorian prose is optimistic. That one's on me; I asked for 20.</p>
+</div>
+</Example>
+
+<CheckIt>
+Do the guide yourself from the passage alone, with a timer. Every pointer and every answer in the key should match the text, and every question should have the answer the key gives, not one more. Check anything marked "outside the passage" against a real source before students see it. Use a passage you're allowed to share with your students. The guide itself holds nothing about students; if they hand in answers, those are their work, and module 7 applies.
+</CheckIt>
+
+## Then try
+
+- "Change question 3 to 'each kind of organism' and update the key."
+- "Write three multiple-choice questions from the during-reading answers for a two-minute quiz at the start of class." Module 18 has what to check.
+- "Turn after-reading question 2 into the opening prompt for the class discussion." The next project does the rest.
+- Ask students which question took longest. That's where the reading is hard, and where to start class.

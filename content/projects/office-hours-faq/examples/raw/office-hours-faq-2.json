@@ -1,0 +1,221 @@
+{
+  "duration_api_ms": 73880,
+  "stop_reason": "end_turn",
+  "session_id": "42a7c69f-655a-4208-8aae-5097de6e2822",
+  "total_cost_usd": 0.1264343,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 2048,
+    "cache_read_input_tokens": 2583,
+    "output_tokens": 8997,
+    "output_tokens_details": {
+      "thinking_tokens": 4274
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2048,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 8997,
+        "cache_read_input_tokens": 2583,
+        "cache_creation_input_tokens": 2048,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2048
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 10764,
+      "thinkingTokens": 5303,
+      "cacheReadInputTokens": 2583,
+      "cacheCreationInputTokens": 4631,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 4631,
+      "webSearchRequests": 0,
+      "costUSD": 0.1264343,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't save files in this conversation, so the full page is below. Copy it into a file named `faq.html`. It's a single file with no external requests, cookies, `localStorage` or analytics, so it stores nothing about the student. The questions are plain HTML, so they stay readable if JavaScript is off, and the search box only appears when JavaScript is on.\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>FICT 230 FAQ</title>\n<style>\n  :root {\n    color-scheme: light dark;\n    --bg: #ffffff; --fg: #1d1d1f; --muted: #555a61;\n    --line: #c9ccd1; --card: #f5f6f8; --accent: #1a56b0;\n  }\n  @media (prefers-color-scheme: dark) {\n    :root { --bg: #16181c; --fg: #ececee; --muted: #a9adb4;\n            --line: #3a3e46; --card: #20232a; --accent: #8db8ff; }\n  }\n  * { box-sizing: border-box; }\n  [hidden] { display: none !important; }\n  body {\n    margin: 0; background: var(--bg); color: var(--fg);\n    font: 1.0625rem/1.55 system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n  }\n  main { max-width: 42rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }\n  h1 { font-size: 1.7rem; line-height: 1.2; margin: 0 0 .5rem; }\n  h2 { font-size: 1.2rem; margin: 2rem 0 .6rem; }\n  .note { color: var(--muted); margin: 0 0 1.25rem; }\n  label { display: block; font-weight: 600; margin-bottom: .35rem; }\n  input[type=\"search\"] {\n    width: 100%; min-height: 2.9rem; padding: .5rem .75rem;\n    font: inherit; color: inherit; background: var(--bg);\n    border: 2px solid var(--line); border-radius: .5rem;\n  }\n  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }\n  #status { color: var(--muted); min-height: 1.5rem; margin: .4rem 0 0; }\n  details {\n    background: var(--card); border: 1px solid var(--line);\n    border-radius: .5rem; margin: 0 0 .6rem;\n  }\n  summary {\n    cursor: pointer; font-weight: 600; padding: .8rem 1rem; min-height: 2.75rem;\n  }\n  .answer { padding: 0 1rem .9rem; }\n  .answer p { margin: 0 0 .6rem; }\n  .source { font-size: .9rem; color: var(--muted); margin: 0; }\n  .help {\n    margin-top: 2.5rem; padding: 1rem; border: 2px solid var(--line);\n    border-radius: .5rem;\n  }\n  .help h2 { margin-top: 0; }\n  .help ul { margin: 0 0 .6rem; padding-left: 1.2rem; }\n  #empty { padding: 1rem; border: 1px dashed var(--line); border-radius: .5rem; }\n</style>\n</head>\n<body>\n<main>\n  <header>\n    <h1>FICT 230 FAQ</h1>\n    <p class=\"note\">The syllabus is the official version. This page is a short, friendly summary of it, and each answer says which part of the syllabus it comes from.</p>\n  </header>\n\n  <div id=\"search-box\" role=\"search\" hidden>\n    <label for=\"q\">Search the questions</label>\n    <input id=\"q\" type=\"search\" placeholder=\"Try: late, lab, Python, AI\" autocomplete=\"off\" spellcheck=\"false\">\n    <p id=\"status\" role=\"status\" aria-live=\"polite\"></p>\n  </div>\n\n  <p id=\"empty\" hidden>No questions match that search. Try a different word, or ask at office hours (times at the bottom of the page).</p>\n\n  <section class=\"group\" aria-labelledby=\"g-help\">\n    <h2 id=\"g-help\">Getting help</h2>\n\n    <details class=\"faq\">\n      <summary>Can I come to office hours if I'm not stuck on anything in particular?</summary>\n      <div class=\"answer\">\n        <p>Office hours are drop-in: \"No appointment needed.\" They are Tuesdays 2:00 to 3:30 pm in room 214, and Thursdays 10:00 to 11:00 am on Zoom (link on Canvas). If neither time works, email me with three times that work for you.</p>\n        <p class=\"source\">From the syllabus: Office hours</p>\n      </div>\n    </details>\n\n    <details class=\"faq\">\n      <summary>Can I post my code on Discord when I'm stuck?</summary>\n      <div class=\"answer\">\n        <p>Yes, but only a small piece. \"Don't post your code for a whole problem; post the error message and the few lines around it.\" Teaching assistants answer weekdays 9 am to 5 pm, and the Discord is for questions about assignments.</p>\n        <p class=\"source\">From the syllabus: Discord</p>\n      </div>\n    </details>\n\n    <details class=\"faq\">\n      <summary>How do I get my accommodations set up?</summary>\n      <div class=\"answer\">\n        <p>If you have accommodations through Disability Resources, send me your letter in the first two weeks. Please send it through the Canvas inbox, which is how I take messages. I reply within two working days.</p>\n        <p class=\"source\">From the syllabus: Accommodations; Instructor</p>\n      </div>\n    </details>\n  </section>\n\n  <section class=\"group\" aria-labelledby=\"g-grading\">\n    <h2 id=\"g-grading\">Grading, labs and late work</h2>\n\n    <details class=\"faq\">\n      <summary>I missed Friday's lab because I was sick. Can I make it up?</summary>\n      <div class=\"answer\">\n        <p>Labs cannot be submitted late. The good news is that your lowest two lab grades are dropped, so one missed lab can be one of those two. Labs are graded complete or incomplete.</p>\n        <p class=\"source\">From the syllabus: Late work; Labs; Grading</p>\n      </div>\n    </details>\n\n    <details class=\"faq\">\n      <summary>Can I use my late days on a lab?</summary>\n      <div class=\"answer\">\n        <p>No. Late days are for assignments only, and labs cannot be submitted late.</p>\n        <p class=\"source\">From the syllabus: Late work</p>\n      </div>\n    </details>\n\n    <details class=\"faq\">\n      <summary>What happens if I submit an assignment three days late and I've already used two late days?</summary>\n      <div class=\"answer\">\n        <p>You have four late days for the quarter, each one 24 hours, used automatically. Three days late would need three late days, and you'd have only two left. The syllabus says: \"After your late days run out, late assignments get no credit.\"</p>\n        <p class=\"source\">From the syllabus: Late work</p>\n      </div>\n    </details>\n  </section>\n\n  <section class=\"group\" aria-labelledby=\"g-collab\">\n    <h2 id=\"g-collab\">Collaboration and AI</h2>\n\n    <details class=\"faq\">\n      <summary>Can I use ChatGPT to figure out why my code crashes?</summary>\n      <div class=\"answer\">\n        <p>Yes. You may use AI to explain error messages and concepts. You may not paste an assignment's description into an AI tool or submit code an AI tool wrote. If you use AI on an assignment, add a short note at the top of your file saying how.</p>\n        <p class=\"source\">From the syllabus: AI policy</p>\n      </div>\n    </details>\n\n    <details class=\"faq\">\n      <summary>Can I work on an assignment with my roommate?</summary>\n      <div class=\"answer\">\n        <p>You may discuss assignments with classmates, but the code you submit must be your own. List anyone you discussed an assignment with at the top of your file.</p>\n        <p class=\"source\">From the syllabus: Collaboration</p>\n      </div>\n    </details>\n  </section>\n\n  <section class=\"group\" aria-labelledby=\"g-exams\">\n    <h2 id=\"g-exams\">Exams</h2>\n\n    <details class=\"faq\">\n      <summary>Is the final cumulative?</summary>\n      <div class=\"answer\">\n        <p>Yes. The final exam is during finals week, on paper, and covers the whole quarter. You may bring one handwritten page of notes (both sides).</p>\n        <p class=\"source\">From the syllabus: Exams</p>\n      </div>\n    </details>\n  </section>\n\n  <section class=\"group\" aria-labelledby=\"g-materials\">\n    <h2 id=\"g-materials\">Course materials</h2>\n\n    <details class=\"faq\">\n      <summary>Do I have to buy the textbook?</summary>\n      <div class=\"answer\">\n        <p>No. The textbook is free online, and the link is on Canvas. Slides are posted on Canvas after each lecture.</p>\n        <p class=\"source\">From the syllabus: Materials</p>\n      </div>\n    </details>\n\n    <details class=\"faq\">\n      <summary>Which version of Python do I need?</summary>\n      <div class=\"answer\">\n        <p>If you use your own laptop for lab, you need Python 3.12 or later. You can also use the lab computers in room 118.</p>\n        <p class=\"source\">From the syllabus: Labs</p>\n      </div>\n    </details>\n  </section>\n\n  <aside class=\"help\" aria-labelledby=\"g-office\">\n    <h2 id=\"g-office\">Still stuck? Come to office hours</h2>\n    <ul>\n      <li>Tuesdays 2:00 to 3:30 pm, room 214</li>\n      <li>Thursdays 10:00 to 11:00 am, on Zoom (link on Canvas)</li>\n    </ul>\n    <p>No appointment needed. You can also message me through the Canvas inbox; I reply within two working days.</p>\n  </aside>\n</main>\n\n<script>\n(function () {\n  var box = document.getElementById('search-box');\n  var input = document.getElementById('q');\n  var status = document.getElementById('status');\n  var empty = document.getElementById('empty');\n  var items = Array.prototype.slice.call(document.querySelectorAll('.faq'));\n  var groups = Array.prototype.slice.call(document.querySelectorAll('.group'));\n\n  box.hidden = false;\n\n  function run() {\n    var terms = input.value.toLowerCase().split(/\\s+/).filter(Boolean);\n    var shown = 0;\n    items.forEach(function (d) {\n      var text = d.textContent.toLowerCase();\n      var match = terms.every(function (t) { return text.indexOf(t) !== -1; });\n      d.hidden = !match;\n      if (match) shown++;\n    });\n    groups.forEach(function (g) {\n      g.hidden = !g.querySelector('.faq:not([hidden])');\n    });\n    empty.hidden = shown !== 0;\n    status.textContent = terms.length\n      ? shown + ' of ' + items.length + ' questions match'\n      : '';\n  }\n\n  input.addEventListener('input', run);\n})();\n</script>\n</body>\n</html>\n```\n\nThe questions are native `<details>` elements, so the keyboard works without extra code: Tab to a question, then Enter or Space to open it. The search matches any word in a question or answer and hides group headings that end up empty.\n\n## Questions left off the page\n\nFor each of these, the syllabus has nothing to answer from. Once you decide, I can add them.\n\n1. **Are lecture recordings posted?** Decide whether lectures are recorded, where they go, and how soon. The syllabus only says slides go on Canvas after each lecture.\n2. **Can I bring a calculator to the exam?** Decide whether any calculator is allowed. The syllabus mentions only the handwritten note page.\n3. **I'm on the waitlist. Will I get in?** Decide whether you control enrollment. If not, you could point students to the registrar or department.\n4. **When will the midterm be graded?** Decide on a turnaround time. The syllabus only says the midterm is in week 5.\n5. **Is there a curve?** Decide whether you adjust grades. The syllabus only says letter grades follow the university scale, which doesn't answer it.\n\n## Half-answered questions\n\nI answered the part the syllabus covers. Here is what's missing in each.\n\n- **Office hours when not stuck.** I said they're drop-in with no appointment needed. The syllabus never says you can come without a specific question, so you may want to add that.\n- **Missed lab.** I covered \"no late submission\" and \"lowest two dropped.\" Missing: whether you offer make-ups or excused absences for illness, and whether you want documentation.\n- **Three days late.** I gave the arithmetic and quoted the no-credit rule. Missing: whether an assignment that needs more late days than a student has left gets zero, or gets credit for the days the student can cover. Please check how my wording reads.\n- **Roommate.** The syllabus says \"classmates.\" A roommate who isn't in the course isn't covered, and neither is whether \"work on\" means more than \"discuss.\" I quoted the rule as written.\n- **Accommodations.** The syllabus covers only sending you the letter. Missing: how a student registers with Disability Resources in the first place.\n- **Python version.** The syllabus gives 3.12 or later for personal laptops. It doesn't say which version the lab computers have, so I didn't claim anything about that.\n\n## Assumptions I made\n\n- The syllabus has no section numbers, so the citations use its own labels, such as \"Late work\" and \"AI policy.\"\n- I treated ChatGPT as an \"AI tool\" under your AI policy.\n- I reworded a few questions slightly. For example, \"my roommate\" stays, but \"Friday's lab\" keeps your students' phrasing.\n- I said to send the accommodations letter through the Canvas inbox, because the syllabus says that's the only way to reach you. Please confirm.\n- For hosting, any static host will do (your UW web space, GitHub Pages, or a Canvas file link). I can't host it from here.",
+  "ttft_ms": 33254,
+  "type": "result",
+  "duration_ms": 59276,
+  "uuid": "464c08a5-9457-40d4-affb-a409b8a4f393",
+  "ttft_stream_ms": 466,
+  "time_to_request_ms": 46,
+  "time_to_request_phases_ms": {
+    "other": 1,
+    "system_prompt": 1,
+    "resume_other": 0,
+    "process_user_input": 0,
+    "input_attachments": 3,
+    "input_hooks": 0,
+    "conversation_append": 0,
+    "transcript_persist": 0,
+    "tool_pool_refresh": 1,
+    "init_message": 2,
+    "init_frame_send": 0,
+    "engine_pickup": 1,
+    "loop_entry": 2,
+    "message_prep": 0,
+    "model_config_wait": 30,
+    "autocompact": 0,
+    "request_announcements": 1,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 1,
+    "message_normalization": 1,
+    "client_creation": 1,
+    "request_build": 1
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 0,
+  "time_to_request_cpu_ms": 36,
+  "time_to_request_major_faults": 0,
+  "process_rss_mib_turn_start": 122,
+  "process_anon_mib_turn_start": 33,
+  "process_rss_mib_result": 128,
+  "process_anon_mib_result": 31,
+  "process_peak_rss_mib": 131,
+  "process_cpu_ms_turn": 305,
+  "process_wall_ms_turn": 59276,
+  "tool_pool_build_count": 4,
+  "tool_pool_build_lapsed_count": 1,
+  "tool_pool_moved_at_lapse_count": 0,
+  "tool_pool_limit_ms": 30000,
+  "process_cpu_ms_streaming": 251,
+  "process_wall_ms_streaming": 58805,
+  "main_stream_count": 1,
+  "main_stream_event_count": 817,
+  "main_stream_chunk_count": 811,
+  "process_turn_states": {
+    "main_stream": {
+      "cpu_ms": 251,
+      "wall_ms": 58805,
+      "entries": 1
+    },
+    "first_event_wait": {
+      "cpu_ms": 13,
+      "wall_ms": 419,
+      "entries": 1
+    },
+    "before_first_request": {
+      "cpu_ms": 35,
+      "wall_ms": 47,
+      "entries": 1
+    },
+    "after_last_request": {
+      "cpu_ms": 6,
+      "wall_ms": 5,
+      "entries": 1
+    }
+  },
+  "input_attachments_detail": {
+    "slowest_producer": "deferred_tools_delta",
+    "slowest_producer_ms": 1,
+    "cpu_ms": 1,
+    "major_faults": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 0,
+    "ambient_wait_ms": 1,
+    "render_ms": 0,
+    "producers": 46,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 0,
+    "placement_ms": 0,
+    "render_ms": 0,
+    "after_ms": 0,
+    "other_ms": 1,
+    "tools": 0,
+    "new_schemas": 0
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 1,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 12,
+    "wire_messages": 4
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 1,
+    "cache_break_record_ms": 0,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 0,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 467,
+  "time_to_request_from_spawn_ms": 992222,
+  "warm_spare_claimed": false,
+  "flag_fetch_kick": "not_asked_warm",
+  "time_origin_ms": 1797422866489.7705,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "process_start_tuning": 0
+}
