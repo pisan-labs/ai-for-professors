@@ -59,3 +59,6 @@
 2026-12-16 [doc] Module 19 drafted by a subagent: ADA Title II dates as extended by the April 2026 interim final rule (26 April 2027 and 2028), HHS 504 extension, alt text, readable rewrite, accessible table; quiz
 2026-12-16 [doc] Module 19 fact-check fixes: handout and population readings tightened, detector study sourced, untested claims hedged, quiz option lengths evened
 2026-12-16 [note] All 20 modules drafted and fact-checked; modules 18 to 20 written in parallel by subagents in git worktrees, each fact-checked by a separate agent on another tier
+
+2026-12-16 [decision] Owner: the course has no relationship with Anthropic; stated in module 4 (why this course uses Claude) and on the About page
+2026-12-16 [decision] Owner confirmed the title Chief Education Officer, HintWise; module 19's Tagging Doctor disclosure now names it. Module 19's two marked readings and the lengths of modules 19 and 20 stay
