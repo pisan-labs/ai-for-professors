@@ -1,15 +1,15 @@
 {
-  "duration_api_ms": 12368,
+  "duration_api_ms": 7801,
   "stop_reason": "end_turn",
-  "session_id": "dd07f696-1c08-4f9a-8616-dcf97598d8ed",
-  "total_cost_usd": 0.026852,
+  "session_id": "1998360c-cf1e-4a5e-9ecf-18647abcba6d",
+  "total_cost_usd": 0.009208000000000001,
   "usage": {
-    "input_tokens": 2,
-    "cache_creation_input_tokens": 1223,
+    "input_tokens": 499,
+    "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
-    "output_tokens": 853,
+    "output_tokens": 821,
     "output_tokens_details": {
-      "thinking_tokens": 59
+      "thinking_tokens": 63
     },
     "server_tool_use": {
       "web_search_requests": 0,
@@ -17,19 +17,19 @@
     },
     "service_tier": "standard",
     "cache_creation": {
-      "ephemeral_1h_input_tokens": 1223,
+      "ephemeral_1h_input_tokens": 0,
       "ephemeral_5m_input_tokens": 0
     },
     "inference_geo": "global",
     "iterations": [
       {
-        "input_tokens": 2,
-        "output_tokens": 853,
+        "input_tokens": 499,
+        "output_tokens": 821,
         "cache_read_input_tokens": 0,
-        "cache_creation_input_tokens": 1223,
+        "cache_creation_input_tokens": 0,
         "cache_creation": {
           "ephemeral_5m_input_tokens": 0,
-          "ephemeral_1h_input_tokens": 1223
+          "ephemeral_1h_input_tokens": 0
         },
         "type": "message"
       }
@@ -38,19 +38,19 @@
     "fallback_credit": null
   },
   "modelUsage": {
-    "claude-opus-5-5": {
-      "inputTokens": 2,
-      "outputTokens": 853,
+    "claude-sonnet-5-5": {
+      "inputTokens": 499,
+      "outputTokens": 821,
       "cacheReadInputTokens": 0,
-      "cacheCreationInputTokens": 1223,
+      "cacheCreationInputTokens": 0,
       "webSearchRequests": 0,
-      "costUSD": 0.026852,
+      "costUSD": 0.009208000000000001,
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
-      "thinkingTokens": 59,
+      "thinkingTokens": 63,
       "cacheCreationEphemeral5mInputTokens": 0,
-      "cacheCreationEphemeral1hInputTokens": 1223,
-      "canonicalModel": "claude-opus-5-5",
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
       "provider": "firstParty",
       "costBasis": "list"
     }
@@ -88,134 +88,14 @@
   "num_turns": 1,
   "subtype": "success",
   "api_error_status": null,
-  "result": "Honestly, **no, I can't reliably tell you whether an essay was written by AI**, and I'd caution against relying on any tool that claims it can.\n\n## Why my judgment isn't reliable\n\n- **No hidden signature.** AI-generated text doesn't carry a detectable watermark I can read. I'd be judging style, the same way you are, just with different biases.\n- **The stylistic signals overlap heavily with good human writing.** Clear structure, smooth transitions, balanced arguments and \"polish\" are things we teach students to produce. Editing tools like Grammarly add to this too.\n- **False positives fall unevenly.** Detectors, including human and AI judgment, are known to flag non-native English speakers and writers with formal or formulaic styles more often. That makes wrongful accusations especially likely for some students.\n- **It's easy to evade.** Light paraphrasing or prompting for a \"student voice\" defeats most detection, so a \"looks human\" verdict means little either.\n- **Commercial detectors have the same problems.** Even OpenAI withdrew its own classifier because of low accuracy.\n\nIf you paste it, I can point out features some people associate with AI text, but treat that as a weak impression, not evidence. It shouldn't be the basis for an academic integrity finding.\n\n## What works better\n\n1. **Compare with the student's known work.** In-class writing, earlier drafts, emails and exam answers are a far better baseline than any detector.\n2. **Talk with them.** Ask them to walk you through their argument, explain a specific claim, define terms they used, or describe how they found a source. Someone who wrote the essay can usually do this easily. Keep it a conversation, not an accusation.\n3. **Check the sources.** AI often produces citations that don't exist or don't say what's claimed. Fabricated references are concrete evidence, unlike style.\n4. **Look at the process.** Version history in Google Docs or Word can show whether the essay was written gradually or pasted in all at once.\n5. **Follow your institution's policy.** Many universities now have specific guidance on suspected AI use and explicitly advise against relying on detector output.\n\nFor future assignments, staged submissions (proposal, outline, draft, final), brief oral check-ins, or reflections on the student's writing process make both authentic work and misuse easier to see.\n\nIf it would help, I can draft some neutral questions you could ask the student about their essay, or help you design assignments that are harder to outsource.",
-  "ttft_ms": 3134,
+  "result": "You can paste it in, but my answer would be a weak form of evidence, and it shouldn't be the basis for an accusation.\n\n**Why I can't reliably tell**\n- I can't verify authorship. I can only judge the text's style, and polished human writing and AI writing overlap heavily.\n- I could give a confident-sounding verdict that is wrong in either direction. Fluent writing, formal tone, and tidy structure are all things strong human writers (and students who've had heavy editing or tutoring) produce too.\n- Dedicated AI detectors have the same problem. They produce false positives, and non-native English speakers and students with very formulaic writing styles tend to be flagged more often. Many institutions advise against using them as sole evidence.\n- Light AI editing, paraphrasing, or a student rewriting AI output makes detection even less dependable.\n\n**What I can usefully do**\n- Point out features that sometimes accompany AI-generated text: generic claims with little specific detail, evenly structured paragraphs, hedged and balanced phrasing throughout, vague or inaccurate citations, and no personal engagement with course material.\n- Compare it against a sample of the student's earlier work, if you paste both, and note differences in vocabulary, sentence structure, and typical errors. This is still only suggestive.\n- Check whether the essay engages with specifics of your course: readings, lectures, discussions, or assignment prompts.\n- Help you draft questions for a conversation with the student.\n\n**Stronger evidence than my opinion**\n- **Talk to the student.** Ask them to explain their argument, define terms they used, or describe how they researched and drafted it. Inability to discuss their own essay is far more telling than any stylistic analysis.\n- **Check sources.** Fabricated or misattributed references are a strong indicator.\n- **Look at the version history** (Google Docs, Word) if available, which shows how the text developed.\n- **Compare with in-class or earlier work.**\n- **Follow your institution's academic integrity process**, which usually specifies what counts as sufficient evidence.\n\nIf you'd like, paste the essay (and a sample of the student's earlier writing if you have one) and I'll give you specific observations, clearly labeled as impressions rather than a verdict. Be mindful of your institution's policies on sharing student work with third-party tools, too.",
+  "ttft_ms": 1070,
   "type": "result",
-  "duration_ms": 12401,
-  "uuid": "ac791e5f-185b-4370-9e9d-ec420b100bea",
-  "ttft_stream_ms": 2435,
-  "time_to_request_ms": 31,
-  "time_to_request_phases_ms": {
-    "other": 1,
-    "system_prompt": 0,
-    "resume_other": 0,
-    "process_user_input": 1,
-    "input_attachments": 1,
-    "input_hooks": 1,
-    "conversation_append": 0,
-    "transcript_persist": 8,
-    "tool_pool_refresh": 0,
-    "init_message": 2,
-    "init_frame_send": 1,
-    "engine_pickup": 0,
-    "loop_entry": 5,
-    "message_prep": 0,
-    "model_config_wait": 0,
-    "autocompact": 1,
-    "request_announcements": 3,
-    "query_setup": 0,
-    "model_gates": 0,
-    "tool_schema_build": 4,
-    "message_normalization": 0,
-    "client_creation": 1,
-    "request_build": 2
-  },
-  "turn_start_resume_kind": "none",
-  "process_turn_index": 0,
-  "time_to_request_loop_lag_ms": 0,
-  "time_to_request_cpu_ms": 44,
-  "time_to_request_major_faults": 6,
-  "process_rss_mib_turn_start": 116,
-  "process_anon_mib_turn_start": 31,
-  "process_rss_mib_result": 125,
-  "process_anon_mib_result": 29,
-  "process_peak_rss_mib": 129,
-  "process_cpu_ms_turn": 175,
-  "process_wall_ms_turn": 12401,
-  "tool_pool_build_count": 3,
-  "tool_pool_build_lapsed_count": 0,
-  "tool_pool_moved_at_lapse_count": 0,
-  "tool_pool_limit_ms": 30000,
-  "process_cpu_ms_streaming": 106,
-  "process_wall_ms_streaming": 9964,
-  "main_stream_count": 1,
-  "main_stream_event_count": 196,
-  "main_stream_chunk_count": 189,
-  "process_turn_states": {
-    "main_stream": {
-      "cpu_ms": 106,
-      "wall_ms": 9964,
-      "entries": 1
-    },
-    "first_event_wait": {
-      "cpu_ms": 20,
-      "wall_ms": 2402,
-      "entries": 1
-    },
-    "before_first_request": {
-      "cpu_ms": 45,
-      "wall_ms": 31,
-      "entries": 1
-    },
-    "after_last_request": {
-      "cpu_ms": 4,
-      "wall_ms": 4,
-      "entries": 1
-    }
-  },
-  "input_attachments_detail": {
-    "slowest_producer": "skill_listing",
-    "slowest_producer_ms": 1,
-    "cpu_ms": 2,
-    "major_faults": 0,
-    "setup_ms": 0,
-    "prompt_producers_ms": 0,
-    "ambient_start_ms": 0,
-    "ambient_wait_ms": 0,
-    "render_ms": 0,
-    "producers": 46,
-    "token_counts": 0
-  },
-  "tool_schema_build_detail": {
-    "betas_ms": 0,
-    "waits_ms": 4,
-    "placement_ms": 0,
-    "render_ms": 0,
-    "after_ms": 0,
-    "other_ms": 0,
-    "tools": 0,
-    "new_schemas": 0
-  },
-  "message_normalization_detail": {
-    "before_ms": 0,
-    "normalize_ms": 0,
-    "images_ms": 0,
-    "post_process_ms": 0,
-    "after_ms": 0,
-    "other_ms": 0,
-    "messages": 8,
-    "wire_messages": 2
-  },
-  "request_build_detail": {
-    "records_ms": 0,
-    "system_ms": 0,
-    "headers_ms": 0,
-    "cache_break_record_ms": 1,
-    "plans_ms": 0,
-    "retry_setup_ms": 0,
-    "sent_build_ms": 0,
-    "record_attempt_ms": 0,
-    "other_ms": 1,
-    "sent_build_safety_context_ms": 0,
-    "sent_build_cache_breakpoints_ms": 0,
-    "sent_build_surrogate_scan_ms": 0
-  },
-  "first_content_frame_ms": 2435,
-  "time_to_request_from_spawn_ms": 3172785,
-  "warm_spare_claimed": false,
-  "flag_fetch_kick": "not_asked_warm",
-  "time_origin_ms": 1797410789597.5308,
+  "duration_ms": 7895,
+  "uuid": "50e88ee3-070f-4ec9-9228-c8d3fa32fc94",
+  "ttft_stream_ms": 537,
+  "time_to_request_ms": 93,
+  "first_content_frame_ms": 537,
   "queued_turn_count": 0,
-  "result_index": 0,
-  "process_start_tuning": 0
+  "result_index": 0
 }

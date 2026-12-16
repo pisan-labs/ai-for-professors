@@ -1,15 +1,15 @@
 {
-  "duration_api_ms": 71292,
+  "duration_api_ms": 37024,
   "stop_reason": "end_turn",
-  "session_id": "64067c81-fc35-4a65-ba95-9f4df550a20b",
-  "total_cost_usd": 0.140212,
+  "session_id": "59c63423-8d8c-4e29-8452-10047cfe8033",
+  "total_cost_usd": 0.0438,
   "usage": {
     "input_tokens": 2,
-    "cache_creation_input_tokens": 1428,
+    "cache_creation_input_tokens": 704,
     "cache_read_input_tokens": 0,
-    "output_tokens": 6439,
+    "output_tokens": 4098,
     "output_tokens_details": {
-      "thinking_tokens": 2665
+      "thinking_tokens": 1176
     },
     "server_tool_use": {
       "web_search_requests": 0,
@@ -17,19 +17,19 @@
     },
     "service_tier": "standard",
     "cache_creation": {
-      "ephemeral_1h_input_tokens": 1428,
+      "ephemeral_1h_input_tokens": 704,
       "ephemeral_5m_input_tokens": 0
     },
     "inference_geo": "global",
     "iterations": [
       {
         "input_tokens": 2,
-        "output_tokens": 6439,
+        "output_tokens": 4098,
         "cache_read_input_tokens": 0,
-        "cache_creation_input_tokens": 1428,
+        "cache_creation_input_tokens": 704,
         "cache_creation": {
           "ephemeral_5m_input_tokens": 0,
-          "ephemeral_1h_input_tokens": 1428
+          "ephemeral_1h_input_tokens": 704
         },
         "type": "message"
       }
@@ -38,19 +38,19 @@
     "fallback_credit": null
   },
   "modelUsage": {
-    "claude-opus-5-5": {
+    "claude-sonnet-5-5": {
       "inputTokens": 2,
-      "outputTokens": 6439,
+      "outputTokens": 4098,
       "cacheReadInputTokens": 0,
-      "cacheCreationInputTokens": 1428,
+      "cacheCreationInputTokens": 704,
       "webSearchRequests": 0,
-      "costUSD": 0.140212,
+      "costUSD": 0.0438,
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
-      "thinkingTokens": 2665,
+      "thinkingTokens": 1176,
       "cacheCreationEphemeral5mInputTokens": 0,
-      "cacheCreationEphemeral1hInputTokens": 1428,
-      "canonicalModel": "claude-opus-5-5",
+      "cacheCreationEphemeral1hInputTokens": 704,
+      "canonicalModel": "claude-sonnet-5-5",
       "provider": "firstParty",
       "costBasis": "list"
     }
@@ -88,134 +88,14 @@
   "num_turns": 1,
   "subtype": "success",
   "api_error_status": null,
-  "result": "# Oral Midterm: Correlation, Confidence Intervals, Multiple Testing\n\n## Format (10 minutes)\n\n| Time | Segment |\n|---|---|\n| 0:00–0:30 | Welcome. The student draws one card for each question (Q1, Q2, Q3). |\n| 0:30–3:30 | Q1: initial answer (about 1 min), then probes (about 2 min) |\n| 3:30–6:30 | Q2: same structure |\n| 6:30–9:30 | Q3: same structure |\n| 9:30–10:00 | Wrap-up. The examiner records scores right away. |\n\n**Tell students the three topics in advance.** Leaks will spread the topics anyway, so announcing them is fairer and lowers anxiety. Students can't usefully share the versions and probes, because each version tests a different angle and the probes adapt to what the student says.\n\nStudents get scratch paper and 20–30 seconds to think before answering each question.\n\n---\n\n## Q1: Correlation vs. Causation\n\n### Versions\nEach version emphasizes a different reason the causal claim fails, so a memorized \"there might be a confounder\" won't cover all of them.\n\n- **1A (confounding):** Students who eat breakfast every day have higher GPAs than students who don't. Can we conclude that eating breakfast causes higher grades?\n- **1B (reverse causation):** Cities with more police officers per capita have higher crime rates. Does hiring police cause crime?\n- **1C (selection / counterintuitive):** Students who use the campus tutoring center have *lower* average grades than students who don't. Should the university close the tutoring center?\n- **1D (healthy-user effect):** People who take daily vitamin supplements live longer on average. Should everyone take vitamins?\n- **1E (ecological / lurking variable):** Countries that eat more chocolate per person win more Nobel Prizes per capita. What's going on?\n\n### Probes (choose 2–3 based on the answer)\n1. \"Name one specific alternative explanation. Walk me through how it would produce this pattern even if [X] has no effect at all.\"\n2. \"Could the arrow point the other way? How?\" (Especially useful for 1A and 1D. In 1B and 1C, ask for a confounder instead.)\n3. \"Design a study that *could* tell us whether [X] causes [Y]. What exactly would you randomize?\" Follow up with: \"Is that ethical or feasible? If not, what's your next-best option?\"\n4. \"Suppose the study had 50,000 people and p < 0.001. Does that make the causal claim stronger?\" (Expected answer: no. Sample size and significance don't address confounding.)\n5. \"Suppose researchers *did* randomize and found the same effect. What can you conclude now, and about whom?\" (This tests whether the student understands what randomization buys, and also generalizability.)\n6. For 1C: \"The tutoring result looks like tutoring hurts. Can you tell a story where tutoring helps every student who uses it, yet this pattern still appears?\"\n\n**Strong answers** name a specific mechanism rather than just saying \"confounding.\" They explain that randomization breaks the link between the treatment and other variables, and they recognize that statistical significance says nothing about causation.\n\n---\n\n## Q2: Interpreting Confidence Intervals\n\n### Versions\nEach version presents a *different* misinterpretation, so students have to diagnose the error rather than recite one definition.\n\n- **2A (probability about the parameter):** A 95% CI for mean commute time is 22 to 30 minutes. A student says, \"There's a 95% chance the true mean is between 22 and 30.\" Right or wrong?\n- **2B (individuals vs. mean):** A 90% CI for mean daily screen time among students is 3.1 to 4.5 hours. Someone concludes, \"90% of students spend between 3.1 and 4.5 hours on screens.\" Evaluate this.\n- **2C (sample statistics vs. parameter):** A poll gives a 95% CI for the proportion supporting a policy of 0.48 to 0.56. A reporter writes, \"If we repeated the poll, 95% of the results would land between 0.48 and 0.56.\" Evaluate this.\n- **2D (confidence vs. precision):** Team A reports a 99% CI for mean battery life of 9.2 to 10.8 hours. Team B, using a different sample of the same size, reports a 95% CI of 9.5 to 10.5. Someone says Team B's study is better because its interval is narrower. Evaluate this.\n\n### Probes\n1. \"In this situation, what is random: the interval or the true mean?\"\n2. \"Explain what the '95%' means by describing 100 researchers who each take their own sample.\" (The best test of understanding is whether the student can describe the repeated-sampling idea in their own words.)\n3. \"We've computed this one interval. Is the true mean inside it?\" (Expected answer: either it is or it isn't. We don't know which, but the method captures the true mean 95% of the time.)\n4. \"What happens to the interval if we quadruple the sample size? If we switch to 99% confidence?\" (Expected answers: the width roughly halves; the interval gets wider.)\n5. For 2B: \"What kind of interval *would* describe where most individual students fall?\" (Expected answer: a prediction interval, or the spread of the data. Accept a description; the term isn't required.)\n6. For 2D: \"Why is Team A's interval wider? Does that mean Team A did something wrong?\"\n7. *(Stretch probe for strong students)* \"Is there any framework in which the original student's statement would be acceptable?\" (Expected answer: a Bayesian credible interval. Treat this as a bonus, not a requirement.)\n\n**Examiner note:** If a student says, \"Technically wrong, but it's close in practice,\" don't penalize that. Ask them to explain the technical distinction. If they can, that's a top-level answer.\n\n---\n\n## Q3: Multiple Testing\n\n### Versions\n- **3A (baseline):** You run 20 hypothesis tests at α = 0.05 and exactly one is significant. What should you conclude?\n- **3B (real-world framing):** A company tests whether its supplement improves 15 different health outcomes. Only \"sleep quality\" is significant (p = 0.04). The press release says, \"Clinically shown to improve sleep.\" Evaluate this.\n- **3C (different numbers):** A survey compares two groups on 40 questions and finds 3 significant differences at α = 0.05. A report highlights those 3 findings. Evaluate this.\n- **3D (contrast case):** You run 20 tests at α = 0.05 and **8** are significant. What should you conclude? (This version checks whether the student is reasoning or reflexively answering \"it's just chance.\" Eight is far more than the roughly one expected, so some effects are probably real.)\n- **3E (p-hacking):** An analyst's first test isn't significant. She removes some outliers, then tries a few subgroups, then switches the outcome variable. Eventually she gets p = 0.03 and reports it. What's the problem?\n\n### Probes\n1. \"If every null hypothesis were true, how many significant results would you expect?\" (20 × 0.05 = 1; for 3C, 40 × 0.05 = 2; for 3B, about 0.75.)\n2. \"Roughly what's the chance of getting at least one false positive across 20 independent tests?\" (Exact answer: 1 − 0.95²⁰ ≈ 0.64. Accept \"much bigger than 5%, probably over half\" with reasoning; the exact value is a bonus.)\n3. \"Does this mean the significant result is definitely a false positive?\" (Expected answer: no. It might be real; we just can't tell from this evidence.)\n4. \"How would you fix the analysis?\" (Possible answers: Bonferroni correction, which gives 0.05/20 = 0.0025; pre-registration; replication on new data.)\n5. \"What's the downside of Bonferroni?\" (Expected answer: lower power and more false negatives.)\n6. \"You're the researcher. What do you do *next*?\" (Best answer: test that one hypothesis on a fresh sample.)\n7. For 3E: \"She only reported one test. Why is this still a multiple-testing problem?\"\n\n---\n\n## Rubric (0–4 per question, total 12)\n\n| Score | Description |\n|---|---|\n| **4** | Correct conclusion. Explains the reasoning in their own words. Handles a changed scenario or twist probe without help. Connects to a concrete mechanism, number, or study design. |\n| **3** | Correct conclusion with sound reasoning. Needs one nudge, or is shaky on one probe but recovers. |\n| **2** | Correct conclusion, but the explanation is thin or sounds memorized. Struggles when the scenario changes, or relies on terms without explaining them. |\n| **1** | Major misconception, or a correct answer with no reasoning. Partially corrects with significant prompting. |\n| **0** | Incorrect, or unable to engage even with scaffolding. |\n\n### Scoring principles\n- **Correct jargon without an explanation is capped at 2.** For example, a student who says \"correlation isn't causation\" but can't name a mechanism gets at most 2.\n- **Plain-language reasoning with no jargon can earn a 4.** For example, \"If I sent 100 people out to sample, about 95 of their intervals would catch the real mean\" deserves full credit.\n- **Self-correction counts in the student's favor.** Score the student's best demonstrated understanding, not their first sentence.\n- **Stretch probes can raise a score but never lower it.** This applies to the Bayesian question and the exact 0.64 calculation.\n\n---\n\n## Examiner Guidelines\n\n- Use neutral prompts such as \"Why?\", \"Tell me more,\" and \"How would you convince a skeptic?\" Don't signal whether an answer is right, by nodding or by saying \"great!\"\n- **If the student is stuck,** give one scaffold. For example, \"What if students who eat breakfast also differ in other ways?\" Note that you gave the scaffold; it usually means a maximum score of 3.\n- **If the student is strong,** move quickly to the twist and stretch probes. Don't spend time confirming what they've already shown.\n- Keep strictly to the time limits. Move on at 3 minutes even mid-thread, and score what you've seen.\n- Write the score and a one-line note **immediately**, before the next student comes in.\n\n---\n\n## Logistics for 90 Students\n\n- **Time needed:** 90 × about 12 minutes (including turnover) ≈ 18 hours. Spread across you and three TAs, that's about 4.5 hours per examiner, which you could schedule as two sessions each.\n- **Calibration:** Before exams start, all four examiners should score 3–4 mock sessions together, either role-played or recorded, and discuss any disagreements. This step matters most for consistency.\n- **Version assignment:** Use physical cards that students draw from, or a pre-generated random schedule. Log which version each student received so you can check afterward whether any version was systematically harder.\n- **Spot checks:** If possible, sit in on a few sessions run by each TA during the first day. Alternatively, record a sample of sessions (with student consent) for review.\n- **Accommodations:** Plan ahead for students with extra-time accommodations or a documented anxiety condition. Options include a 15-minute slot or permission to write an answer before speaking.",
-  "ttft_ms": 34948,
+  "result": "# 10-Minute Oral Midterm: Question Bank, Probes, Rubric\n\n## Format (10 minutes)\n\n- **Minutes 0-1:** Greeting, and the student draws or is assigned one version per question.\n- **Minutes 1-8:** About 2.5 minutes per question: the prompt, the student's answer, then 1-2 probes.\n- **Minutes 8-10:** Buffer, one \"pick your weakest answer and fix it\" invitation, and scoring.\n\n**Leak resistance:** Each version below has a different surface story and a different thing to reason about, so a tip from an earlier student (\"it's confounding!\") doesn't carry the answer. The probes also branch on what the student says, so memorized scripts break quickly. Draw versions at random and don't assign them alphabetically by exam slot.\n\n---\n\n## Question 1: Correlation and causation\n\n**Versions**\n\n- **1A (original, flipped):** \"Students who sleep more get higher grades. Your roommate says to sleep 10 hours the night before finals. What do you say?\"\n- **1B (reverse causation):** \"Students who visit the tutoring center earn *lower* grades than those who don't. Should the university close it?\"\n- **1C (confounding):** \"Across cities, ice cream sales and drowning deaths are strongly correlated. A councilman proposes banning ice cream sales at pools. Respond.\"\n- **1D (selection):** \"People who take daily vitamins live longer on average. A company cites this in an ad. What would you want to know?\"\n- **1E (design):** \"You're given funding to find out whether sleep affects grades. Describe a study that could support a causal claim, and say what it still couldn't tell you.\"\n\n**Probes (choose based on the answer)**\n\n1. *If they say \"confounding\":* \"Name a specific confounder. Which direction would it bias the estimate, and why?\"\n2. *If they say \"correlation isn't causation\" and stop:* \"Fine, so what *would* convince you? What's different about that evidence?\"\n3. *If they propose randomization:* \"What exactly does random assignment accomplish? What does it balance, including things you didn't measure?\"\n4. \"Suppose the study controlled for GPA, major, and age. Is causation now established? Why or why not?\"\n5. \"Could the arrow run the other way? Give a plausible story.\"\n6. *Transfer:* \"Suppose the study was randomized but only volunteers enrolled. What can you conclude, and what can't you?\" (causation vs. generalization)\n\n---\n\n## Question 2: Interpreting a confidence interval\n\n**Versions**\n\n- **2A (original, new numbers):** \"A 95% CI for mean commute time is 22 to 30 minutes. A student says there's a 95% chance the true mean is between 22 and 30. Evaluate that.\"\n- **2B (spot the error):** \"A poll reports a 95% CI for support of a policy: 48% to 56%. Which of these is the best interpretation, and what's wrong with the others? (i) 95% of voters are between 48% and 56% in support. (ii) If we repeated the poll many times, about 95% of such intervals would capture the true proportion. (iii) There's a 95% probability the true proportion is in this interval.\"\n- **2C (population vs. mean):** \"A 95% CI for mean study hours is 11 to 14. Does that mean 95% of students study between 11 and 14 hours?\"\n- **2D (replication):** \"Your CI for mean commute is 22 to 30. A colleague repeats the study with a new sample. Is there a 95% chance their sample mean falls in 22 to 30?\"\n- **2E (mechanics):** \"Two researchers study the same population. One gets a 95% CI of 22 to 30, the other a 99% CI of 20 to 32. Explain how both can be right and what changed.\"\n\n**Probes**\n\n1. \"In the phrase 'the true mean is between 22 and 30', what is random and what is fixed?\"\n2. \"Walk me through what '95%' refers to. Imagine 100 studies. What happens?\"\n3. \"If I told you the true mean is 25, is the interval right or wrong? What does that do to the '95% chance'?\"\n4. \"What would you change to get a narrower interval? What does each choice cost you?\" (sample size, confidence level, variability)\n5. \"Does a wider interval mean the researchers did something wrong?\"\n6. *Stretch:* \"Is the probability interpretation ever defensible? What framework would you need?\" (Bayesian credible intervals. This is a bonus, not required.)\n\n---\n\n## Question 3: Multiple testing\n\n**Versions**\n\n- **3A (original):** \"You run 20 hypothesis tests at the 0.05 level and one is significant. What do you conclude?\"\n- **3B (subgroups):** \"A drug trial shows no overall effect. The team then checks 10 subgroups (age, sex, region, and so on) and finds a significant benefit in left-handed men over 60 (p = 0.03). What do you tell them?\"\n- **3C (outcomes):** \"A researcher measures 40 health outcomes and finds 2 significant at 0.05. Is that surprising? What would you want to do next?\"\n- **3D (many labs):** \"Twenty independent labs each test whether a supplement works, all at 0.05. The supplement truly does nothing. Nineteen report nothing and one publishes. What happened, and what's the lesson for reading published results?\"\n- **3E (strong result):** \"Same setup as 20 tests, but the one significant result has p = 0.0004. Does your conclusion change?\"\n\n**Probes**\n\n1. \"If all 20 null hypotheses were true, how many significant results would you expect? What's the probability of at least one?\" (Expected: 1. P = 1 − 0.95²⁰ ≈ 0.64.)\n2. \"How could you adjust for this? What does it do to the threshold?\" (Bonferroni: 0.05/20 = 0.0025.)\n3. \"Does this mean the significant result is false?\" (No. It's weaker evidence, not proof of nothing.)\n4. \"What if the researcher only *reports* the significant test? What's the problem even if they tested honestly?\"\n5. \"Does it matter if the 20 tests were planned in advance versus chosen after looking at the data?\"\n6. \"What's the most convincing next step?\" (Replication or a pre-registered follow-up.)\n\n---\n\n## Rubric (0-3 per question, 9 total)\n\nScore what the student *does* with reasoning, not whether they recite the right phrase.\n\n| Score | Description |\n|---|---|\n| **3: Reasons from principles** | Correct conclusion with a mechanism. Handles probes by adapting, gives their own examples, and can transfer to a variant. Language is precise. |\n| **2: Correct but partly scripted** | Correct headline, but the explanation is thin or slips under a probe. Needs a prompt to reach the mechanism. Some imprecise language that they can fix when asked. |\n| **1: Fragments** | Recognizes the topic (\"confounding,\" \"multiple comparisons\") but can't explain why, or gets stuck on the probes. Misconception persists after a nudge. |\n| **0: Incorrect or no answer** | Wrong conclusion, or can't engage. |\n\n**Signs of real understanding:** They generate their own example. They say what would change their mind. They self-correct mid-sentence. They distinguish \"can't conclude X\" from \"X is false.\"\n\n**Red flags:** The same phrasing no matter the scenario. They can't answer \"why?\" one level down. They cling to \"95% probability\" language after the fixed-vs-random probe. They treat \"controlling for variables\" as automatically establishing causation.\n\n**Optional modifier:** Allow +1 total (cap 9) for an especially insightful extension, such as noting that the p-value for the winning test is also biased by selection.\n\n---\n\n## Logistics\n\n- **Calibration:** Have all three TAs score the same two or three recorded or mock answers first and compare. Oral exams drift without this.\n- **Load:** 30 students per TA at 10 minutes each is about 5 hours, plus transitions. Split across two days if you can.\n- **Fairness:** Use the same probe bank for everyone, with a rule of at most two probes per question, so students aren't helped or penalized by an interviewer's style. Have the TA jot a one-line justification for each score.\n- **Documentation:** Record the version drawn and a short note per question. This helps with disputes and accommodations.\n- **Accommodations:** Offer a written or extended-time alternative for students who need it.\n- **Integrity:** Don't tell students which versions exist. Tell them the format (three conceptual questions with follow-ups) and that you'll ask \"why\" repeatedly.\n\nIf you'd like, I can write a one-page TA script with exact wording for the opener, the probe order, and the scoring sheet, or add more versions with numeric computation so you can check quantitative fluency too.",
+  "ttft_ms": 11787,
   "type": "result",
-  "duration_ms": 71322,
-  "uuid": "3a3c7a16-e195-4059-be25-4d0ad0a94f61",
-  "ttft_stream_ms": 4142,
-  "time_to_request_ms": 26,
-  "time_to_request_phases_ms": {
-    "other": 1,
-    "system_prompt": 0,
-    "resume_other": 0,
-    "process_user_input": 1,
-    "input_attachments": 1,
-    "input_hooks": 1,
-    "conversation_append": 0,
-    "transcript_persist": 7,
-    "tool_pool_refresh": 0,
-    "init_message": 1,
-    "init_frame_send": 1,
-    "engine_pickup": 0,
-    "loop_entry": 2,
-    "message_prep": 0,
-    "model_config_wait": 1,
-    "autocompact": 0,
-    "request_announcements": 4,
-    "query_setup": 0,
-    "model_gates": 0,
-    "tool_schema_build": 3,
-    "message_normalization": 1,
-    "client_creation": 0,
-    "request_build": 2
-  },
-  "turn_start_resume_kind": "none",
-  "process_turn_index": 0,
-  "time_to_request_loop_lag_ms": 0,
-  "time_to_request_cpu_ms": 30,
-  "time_to_request_major_faults": 6,
-  "process_rss_mib_turn_start": 118,
-  "process_anon_mib_turn_start": 32,
-  "process_rss_mib_result": 128,
-  "process_anon_mib_result": 30,
-  "process_peak_rss_mib": 128,
-  "process_cpu_ms_turn": 373,
-  "process_wall_ms_turn": 71322,
-  "tool_pool_build_count": 5,
-  "tool_pool_build_lapsed_count": 2,
-  "tool_pool_moved_at_lapse_count": 0,
-  "tool_pool_limit_ms": 30000,
-  "process_cpu_ms_streaming": 303,
-  "process_wall_ms_streaming": 67174,
-  "main_stream_count": 1,
-  "main_stream_event_count": 758,
-  "main_stream_chunk_count": 751,
-  "process_turn_states": {
-    "main_stream": {
-      "cpu_ms": 303,
-      "wall_ms": 67174,
-      "entries": 1
-    },
-    "first_event_wait": {
-      "cpu_ms": 33,
-      "wall_ms": 4115,
-      "entries": 1
-    },
-    "before_first_request": {
-      "cpu_ms": 30,
-      "wall_ms": 26,
-      "entries": 1
-    },
-    "after_last_request": {
-      "cpu_ms": 7,
-      "wall_ms": 7,
-      "entries": 1
-    }
-  },
-  "input_attachments_detail": {
-    "slowest_producer": "skill_listing",
-    "slowest_producer_ms": 1,
-    "cpu_ms": 2,
-    "major_faults": 0,
-    "setup_ms": 0,
-    "prompt_producers_ms": 0,
-    "ambient_start_ms": 0,
-    "ambient_wait_ms": 0,
-    "render_ms": 0,
-    "producers": 46,
-    "token_counts": 0
-  },
-  "tool_schema_build_detail": {
-    "betas_ms": 0,
-    "waits_ms": 3,
-    "placement_ms": 0,
-    "render_ms": 0,
-    "after_ms": 0,
-    "other_ms": 0,
-    "tools": 0,
-    "new_schemas": 0
-  },
-  "message_normalization_detail": {
-    "before_ms": 0,
-    "normalize_ms": 0,
-    "images_ms": 0,
-    "post_process_ms": 0,
-    "after_ms": 0,
-    "other_ms": 1,
-    "messages": 8,
-    "wire_messages": 2
-  },
-  "request_build_detail": {
-    "records_ms": 0,
-    "system_ms": 0,
-    "headers_ms": 0,
-    "cache_break_record_ms": 0,
-    "plans_ms": 1,
-    "retry_setup_ms": 0,
-    "sent_build_ms": 0,
-    "record_attempt_ms": 0,
-    "other_ms": 1,
-    "sent_build_safety_context_ms": 0,
-    "sent_build_cache_breakpoints_ms": 0,
-    "sent_build_surrogate_scan_ms": 0
-  },
-  "first_content_frame_ms": 4142,
-  "time_to_request_from_spawn_ms": 5529103,
-  "warm_spare_claimed": false,
-  "flag_fetch_kick": "not_asked_warm",
-  "time_origin_ms": 1797413145935.7146,
+  "duration_ms": 37156,
+  "uuid": "876d8e3e-cfac-4e05-a1d3-70a4f3c17550",
+  "ttft_stream_ms": 1023,
+  "time_to_request_ms": 132,
+  "first_content_frame_ms": 1023,
   "queued_turn_count": 0,
-  "result_index": 0,
-  "process_start_tuning": 0
+  "result_index": 0
 }

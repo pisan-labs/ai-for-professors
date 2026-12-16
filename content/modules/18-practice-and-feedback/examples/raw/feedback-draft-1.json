@@ -1,15 +1,15 @@
 {
-  "duration_api_ms": 11210,
+  "duration_api_ms": 4442,
   "stop_reason": "end_turn",
-  "session_id": "4f72d591-7f83-4335-8a4f-e11d410dfa8a",
-  "total_cost_usd": 0.034868,
+  "session_id": "f5637a12-4adf-4b58-879d-81aae8bcecf6",
+  "total_cost_usd": 0.007946,
   "usage": {
     "input_tokens": 2,
-    "cache_creation_input_tokens": 1515,
+    "cache_creation_input_tokens": 793,
     "cache_read_input_tokens": 0,
-    "output_tokens": 1137,
+    "output_tokens": 477,
     "output_tokens_details": {
-      "thinking_tokens": 762
+      "thinking_tokens": 0
     },
     "server_tool_use": {
       "web_search_requests": 0,
@@ -17,19 +17,19 @@
     },
     "service_tier": "standard",
     "cache_creation": {
-      "ephemeral_1h_input_tokens": 1515,
+      "ephemeral_1h_input_tokens": 793,
       "ephemeral_5m_input_tokens": 0
     },
     "inference_geo": "global",
     "iterations": [
       {
         "input_tokens": 2,
-        "output_tokens": 1137,
+        "output_tokens": 477,
         "cache_read_input_tokens": 0,
-        "cache_creation_input_tokens": 1515,
+        "cache_creation_input_tokens": 793,
         "cache_creation": {
           "ephemeral_5m_input_tokens": 0,
-          "ephemeral_1h_input_tokens": 1515
+          "ephemeral_1h_input_tokens": 793
         },
         "type": "message"
       }
@@ -38,19 +38,19 @@
     "fallback_credit": null
   },
   "modelUsage": {
-    "claude-opus-5-5": {
+    "claude-sonnet-5-5": {
       "inputTokens": 2,
-      "outputTokens": 1137,
+      "outputTokens": 477,
       "cacheReadInputTokens": 0,
-      "cacheCreationInputTokens": 1515,
+      "cacheCreationInputTokens": 793,
       "webSearchRequests": 0,
-      "costUSD": 0.034868,
+      "costUSD": 0.007946,
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
-      "thinkingTokens": 762,
+      "thinkingTokens": 0,
       "cacheCreationEphemeral5mInputTokens": 0,
-      "cacheCreationEphemeral1hInputTokens": 1515,
-      "canonicalModel": "claude-opus-5-5",
+      "cacheCreationEphemeral1hInputTokens": 793,
+      "canonicalModel": "claude-sonnet-5-5",
       "provider": "firstParty",
       "costBasis": "list"
     }
@@ -88,134 +88,14 @@
   "num_turns": 1,
   "subtype": "success",
   "api_error_status": null,
-  "result": "**What works:** You correctly identified the direction of the relationship (students who slept more tended to score higher) and connected your results to your hypothesis and prior research. Naming sample size as a limitation was a good start.\n\n**Interpretation:** Ground your interpretation in your own numbers. Report r = .41 with N = 24 and explain what it means. An r of .41 is a moderate positive correlation, not a \"big effect.\" Sleep accounts for about 17% of the variation in quiz scores (r² ≈ .17), so other factors explain most of it.\n\n**Limitations:** Include at least two limitations, and explain how each affects your conclusions. For sample size, say why it matters: with 24 participants, the estimate of r is imprecise and may not generalize. Other limitations specific to this study include self-reported sleep, a single night of data, and possible third variables such as stress or study time.\n\n**Claims:** This is the most important revision. A correlational design cannot show that sleep \"causes\" better grades, and no single study \"proves\" anything. Use language like \"associated with\" instead. Your data also don't support the eight-hour recommendation, since you didn't test any specific amount of sleep.",
-  "ttft_ms": 8587,
+  "result": "**Feedback on your Discussion section**\n\n**What works:** You correctly state the direction of the relationship (more sleep goes with higher quiz scores), and you recognize that sample size is a limitation. You also end with a practical takeaway, which shows you're thinking about why the findings matter.\n\n**Interpretation:** You describe the pattern but never use the study's own numbers. Report r = .41 and n = 24, and explain what they mean. An r of .41 is a moderate positive correlation, and sleep would account for only about 17% of the variance in scores (r² ≈ .17). \"A big effect\" overstates this, so let the numbers guide your wording.\n\n**Limitations:** You name one limitation, and it is generic. Explain *how* a small sample affects your conclusions (for example, less stable estimates, a wider confidence interval, weaker generalizability). Then add a second limitation specific to this study, such as self-reported sleep (recall bias, inaccuracy) or uncontrolled third variables (prior knowledge, study time, stress).\n\n**Claims:** This is the most important fix. \"Proves\" and \"causes\" are not supported by correlational data. Sleep could affect scores, but other explanations remain: a third variable could drive both, or students who are better prepared may feel less anxious and sleep more. Use language like \"is associated with,\" and recommend an experimental design for future research. The advice to sleep eight hours also goes beyond your data, since you never measured an eight-hour threshold.",
+  "ttft_ms": 4524,
   "type": "result",
-  "duration_ms": 11253,
-  "uuid": "ab4281a3-61c5-4a16-a8be-8919bc3ff657",
-  "ttft_stream_ms": 914,
-  "time_to_request_ms": 40,
-  "time_to_request_phases_ms": {
-    "other": 2,
-    "system_prompt": 0,
-    "resume_other": 0,
-    "process_user_input": 1,
-    "input_attachments": 2,
-    "input_hooks": 1,
-    "conversation_append": 0,
-    "transcript_persist": 10,
-    "tool_pool_refresh": 1,
-    "init_message": 1,
-    "init_frame_send": 1,
-    "engine_pickup": 0,
-    "loop_entry": 3,
-    "message_prep": 0,
-    "model_config_wait": 0,
-    "autocompact": 0,
-    "request_announcements": 11,
-    "query_setup": 1,
-    "model_gates": 0,
-    "tool_schema_build": 4,
-    "message_normalization": 0,
-    "client_creation": 1,
-    "request_build": 1
-  },
-  "turn_start_resume_kind": "none",
-  "process_turn_index": 0,
-  "time_to_request_loop_lag_ms": 0,
-  "time_to_request_cpu_ms": 34,
-  "time_to_request_major_faults": 0,
-  "process_rss_mib_turn_start": 116,
-  "process_anon_mib_turn_start": 30,
-  "process_rss_mib_result": 125,
-  "process_anon_mib_result": 28,
-  "process_peak_rss_mib": 128,
-  "process_cpu_ms_turn": 121,
-  "process_wall_ms_turn": 11252,
-  "tool_pool_build_count": 3,
-  "tool_pool_build_lapsed_count": 0,
-  "tool_pool_moved_at_lapse_count": 0,
-  "tool_pool_limit_ms": 30000,
-  "process_cpu_ms_streaming": 67,
-  "process_wall_ms_streaming": 10334,
-  "main_stream_count": 1,
-  "main_stream_event_count": 69,
-  "main_stream_chunk_count": 62,
-  "process_turn_states": {
-    "main_stream": {
-      "cpu_ms": 67,
-      "wall_ms": 10334,
-      "entries": 1
-    },
-    "first_event_wait": {
-      "cpu_ms": 15,
-      "wall_ms": 874,
-      "entries": 1
-    },
-    "before_first_request": {
-      "cpu_ms": 34,
-      "wall_ms": 40,
-      "entries": 1
-    },
-    "after_last_request": {
-      "cpu_ms": 5,
-      "wall_ms": 4,
-      "entries": 1
-    }
-  },
-  "input_attachments_detail": {
-    "slowest_producer": "skill_listing",
-    "slowest_producer_ms": 2,
-    "cpu_ms": 2,
-    "major_faults": 0,
-    "setup_ms": 0,
-    "prompt_producers_ms": 0,
-    "ambient_start_ms": 0,
-    "ambient_wait_ms": 1,
-    "render_ms": 0,
-    "producers": 46,
-    "token_counts": 0
-  },
-  "tool_schema_build_detail": {
-    "betas_ms": 0,
-    "waits_ms": 4,
-    "placement_ms": 0,
-    "render_ms": 0,
-    "after_ms": 0,
-    "other_ms": 0,
-    "tools": 0,
-    "new_schemas": 0
-  },
-  "message_normalization_detail": {
-    "before_ms": 0,
-    "normalize_ms": 0,
-    "images_ms": 0,
-    "post_process_ms": 0,
-    "after_ms": 0,
-    "other_ms": 0,
-    "messages": 8,
-    "wire_messages": 2
-  },
-  "request_build_detail": {
-    "records_ms": 0,
-    "system_ms": 0,
-    "headers_ms": 0,
-    "cache_break_record_ms": 0,
-    "plans_ms": 1,
-    "retry_setup_ms": 0,
-    "sent_build_ms": 0,
-    "record_attempt_ms": 0,
-    "other_ms": 0,
-    "sent_build_safety_context_ms": 0,
-    "sent_build_cache_breakpoints_ms": 0,
-    "sent_build_surrogate_scan_ms": 0
-  },
-  "first_content_frame_ms": 914,
-  "time_to_request_from_spawn_ms": 7485134,
-  "warm_spare_claimed": false,
-  "flag_fetch_kick": "not_asked_warm",
-  "time_origin_ms": 1797415101928.7424,
+  "duration_ms": 4534,
+  "uuid": "bce35abe-9266-4c28-a148-ad94e4e9ab23",
+  "ttft_stream_ms": 822,
+  "time_to_request_ms": 92,
+  "first_content_frame_ms": 822,
   "queued_turn_count": 0,
-  "result_index": 0,
-  "process_start_tuning": 0
+  "result_index": 0
 }

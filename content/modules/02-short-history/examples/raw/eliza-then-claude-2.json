@@ -1,15 +1,15 @@
 {
-  "duration_api_ms": 5082,
+  "duration_api_ms": 5854,
   "stop_reason": "end_turn",
-  "session_id": "10e4a3fa-afc3-4c52-81f3-cec233ca2ddd",
-  "total_cost_usd": 0.0230742,
+  "session_id": "b4de34a8-8080-4e2f-89b8-d7d5bf8bd7cc",
+  "total_cost_usd": 0.0099466,
   "usage": {
     "input_tokens": 4,
-    "cache_creation_input_tokens": 679,
-    "cache_read_input_tokens": 651,
-    "output_tokens": 313,
+    "cache_creation_input_tokens": 397,
+    "cache_read_input_tokens": 526,
+    "output_tokens": 241,
     "output_tokens_details": {
-      "thinking_tokens": 262
+      "thinking_tokens": 229
     },
     "server_tool_use": {
       "web_search_requests": 0,
@@ -17,19 +17,19 @@
     },
     "service_tier": "standard",
     "cache_creation": {
-      "ephemeral_1h_input_tokens": 679,
+      "ephemeral_1h_input_tokens": 397,
       "ephemeral_5m_input_tokens": 0
     },
     "inference_geo": "global",
     "iterations": [
       {
         "input_tokens": 4,
-        "output_tokens": 313,
-        "cache_read_input_tokens": 651,
-        "cache_creation_input_tokens": 679,
+        "output_tokens": 241,
+        "cache_read_input_tokens": 526,
+        "cache_creation_input_tokens": 397,
         "cache_creation": {
           "ephemeral_5m_input_tokens": 0,
-          "ephemeral_1h_input_tokens": 679
+          "ephemeral_1h_input_tokens": 397
         },
         "type": "message"
       }
@@ -38,19 +38,19 @@
     "fallback_credit": null
   },
   "modelUsage": {
-    "claude-opus-5-5": {
+    "claude-sonnet-5-5": {
       "inputTokens": 6,
-      "outputTokens": 374,
-      "thinkingTokens": 262,
-      "cacheReadInputTokens": 651,
-      "cacheCreationInputTokens": 1930,
+      "outputTokens": 619,
+      "thinkingTokens": 546,
+      "cacheReadInputTokens": 526,
+      "cacheCreationInputTokens": 923,
       "cacheCreationEphemeral5mInputTokens": 0,
-      "cacheCreationEphemeral1hInputTokens": 1930,
+      "cacheCreationEphemeral1hInputTokens": 923,
       "webSearchRequests": 0,
-      "costUSD": 0.0230742,
+      "costUSD": 0.0099466,
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
-      "canonicalModel": "claude-opus-5-5",
+      "canonicalModel": "claude-sonnet-5-5",
       "provider": "firstParty",
       "costBasis": "list"
     }
@@ -88,134 +88,14 @@
   "num_turns": 1,
   "subtype": "success",
   "api_error_status": null,
-  "result": "WHY DO YOU SAY THE ESSAYS THEY HAND IN DON'T SOUND LIKE THEM ANYMORE?",
-  "ttft_ms": 3472,
+  "result": "PLEASE GO ON.",
+  "ttft_ms": 2047,
   "type": "result",
-  "duration_ms": 3838,
-  "uuid": "9710f525-2cdd-49c1-b0e4-c63b5a1fab8a",
-  "ttft_stream_ms": 1330,
-  "time_to_request_ms": 25,
-  "time_to_request_phases_ms": {
-    "other": 2,
-    "system_prompt": 1,
-    "resume_other": 0,
-    "process_user_input": 0,
-    "input_attachments": 2,
-    "input_hooks": 1,
-    "conversation_append": 0,
-    "transcript_persist": 0,
-    "tool_pool_refresh": 1,
-    "init_message": 1,
-    "init_frame_send": 1,
-    "engine_pickup": 0,
-    "loop_entry": 2,
-    "message_prep": 1,
-    "model_config_wait": 0,
-    "autocompact": 0,
-    "request_announcements": 1,
-    "query_setup": 0,
-    "model_gates": 0,
-    "tool_schema_build": 5,
-    "message_normalization": 2,
-    "client_creation": 2,
-    "request_build": 3
-  },
-  "turn_start_resume_kind": "none",
-  "process_turn_index": 0,
-  "time_to_request_loop_lag_ms": 0,
-  "time_to_request_cpu_ms": 30,
-  "time_to_request_major_faults": 0,
-  "process_rss_mib_turn_start": 122,
-  "process_anon_mib_turn_start": 32,
-  "process_rss_mib_result": 127,
-  "process_anon_mib_result": 29,
-  "process_peak_rss_mib": 130,
-  "process_cpu_ms_turn": 89,
-  "process_wall_ms_turn": 3837,
-  "tool_pool_build_count": 3,
-  "tool_pool_build_lapsed_count": 0,
-  "tool_pool_moved_at_lapse_count": 0,
-  "tool_pool_limit_ms": 30000,
-  "process_cpu_ms_streaming": 16,
-  "process_wall_ms_streaming": 2503,
-  "main_stream_count": 1,
-  "main_stream_event_count": 18,
-  "main_stream_chunk_count": 12,
-  "process_turn_states": {
-    "main_stream": {
-      "cpu_ms": 16,
-      "wall_ms": 2503,
-      "entries": 1
-    },
-    "first_event_wait": {
-      "cpu_ms": 38,
-      "wall_ms": 1305,
-      "entries": 1
-    },
-    "before_first_request": {
-      "cpu_ms": 30,
-      "wall_ms": 25,
-      "entries": 1
-    },
-    "after_last_request": {
-      "cpu_ms": 5,
-      "wall_ms": 4,
-      "entries": 1
-    }
-  },
-  "input_attachments_detail": {
-    "slowest_producer": "skill_listing",
-    "slowest_producer_ms": 1,
-    "cpu_ms": 2,
-    "major_faults": 0,
-    "setup_ms": 0,
-    "prompt_producers_ms": 0,
-    "ambient_start_ms": 0,
-    "ambient_wait_ms": 0,
-    "render_ms": 0,
-    "producers": 46,
-    "token_counts": 0
-  },
-  "tool_schema_build_detail": {
-    "betas_ms": 0,
-    "waits_ms": 4,
-    "placement_ms": 1,
-    "render_ms": 0,
-    "after_ms": 0,
-    "other_ms": 0,
-    "tools": 0,
-    "new_schemas": 0
-  },
-  "message_normalization_detail": {
-    "before_ms": 0,
-    "normalize_ms": 2,
-    "images_ms": 0,
-    "post_process_ms": 0,
-    "after_ms": 0,
-    "other_ms": 0,
-    "messages": 11,
-    "wire_messages": 4
-  },
-  "request_build_detail": {
-    "records_ms": 0,
-    "system_ms": 0,
-    "headers_ms": 1,
-    "cache_break_record_ms": 0,
-    "plans_ms": 2,
-    "retry_setup_ms": 0,
-    "sent_build_ms": 0,
-    "record_attempt_ms": 0,
-    "other_ms": 0,
-    "sent_build_safety_context_ms": 0,
-    "sent_build_cache_breakpoints_ms": 0,
-    "sent_build_surrogate_scan_ms": 0
-  },
-  "first_content_frame_ms": 1331,
-  "time_to_request_from_spawn_ms": 2075160,
-  "warm_spare_claimed": false,
-  "flag_fetch_kick": "not_asked_warm",
-  "time_origin_ms": 1797409691929.4504,
+  "duration_ms": 2135,
+  "uuid": "bfeff971-6630-41af-b1aa-e177bebacdc1",
+  "ttft_stream_ms": 679,
+  "time_to_request_ms": 84,
+  "first_content_frame_ms": 679,
   "queued_turn_count": 0,
-  "result_index": 0,
-  "process_start_tuning": 0
+  "result_index": 0
 }

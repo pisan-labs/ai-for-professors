@@ -1,15 +1,15 @@
 {
-  "duration_api_ms": 22757,
+  "duration_api_ms": 15802,
   "stop_reason": "end_turn",
-  "session_id": "8f1865e0-f966-4b04-996a-9c38b6f19e6f",
-  "total_cost_usd": 0.048696,
+  "session_id": "09c90921-3f8d-435c-8058-8d1736b28d0d",
+  "total_cost_usd": 0.022722,
   "usage": {
     "input_tokens": 2,
-    "cache_creation_input_tokens": 1356,
+    "cache_creation_input_tokens": 632,
     "cache_read_input_tokens": 0,
-    "output_tokens": 1892,
+    "output_tokens": 2019,
     "output_tokens_details": {
-      "thinking_tokens": 979
+      "thinking_tokens": 1264
     },
     "server_tool_use": {
       "web_search_requests": 0,
@@ -17,19 +17,19 @@
     },
     "service_tier": "standard",
     "cache_creation": {
-      "ephemeral_1h_input_tokens": 1356,
+      "ephemeral_1h_input_tokens": 632,
       "ephemeral_5m_input_tokens": 0
     },
     "inference_geo": "global",
     "iterations": [
       {
         "input_tokens": 2,
-        "output_tokens": 1892,
+        "output_tokens": 2019,
         "cache_read_input_tokens": 0,
-        "cache_creation_input_tokens": 1356,
+        "cache_creation_input_tokens": 632,
         "cache_creation": {
           "ephemeral_5m_input_tokens": 0,
-          "ephemeral_1h_input_tokens": 1356
+          "ephemeral_1h_input_tokens": 632
         },
         "type": "message"
       }
@@ -38,19 +38,19 @@
     "fallback_credit": null
   },
   "modelUsage": {
-    "claude-opus-5-5": {
+    "claude-sonnet-5-5": {
       "inputTokens": 2,
-      "outputTokens": 1892,
+      "outputTokens": 2019,
       "cacheReadInputTokens": 0,
-      "cacheCreationInputTokens": 1356,
+      "cacheCreationInputTokens": 632,
       "webSearchRequests": 0,
-      "costUSD": 0.048696,
+      "costUSD": 0.022722,
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
-      "thinkingTokens": 979,
+      "thinkingTokens": 1264,
       "cacheCreationEphemeral5mInputTokens": 0,
-      "cacheCreationEphemeral1hInputTokens": 1356,
-      "canonicalModel": "claude-opus-5-5",
+      "cacheCreationEphemeral1hInputTokens": 632,
+      "canonicalModel": "claude-sonnet-5-5",
       "provider": "firstParty",
       "costBasis": "list"
     }
@@ -88,134 +88,14 @@
   "num_turns": 1,
   "subtype": "success",
   "api_error_status": null,
-  "result": "# AI Use Policy\n\n**Overall stance**\nYou may use generative AI tools (such as ChatGPT, Claude, or Copilot) for some work in this course but not all. The rules differ by assignment, as labeled below. If you're unsure whether a use is allowed, ask me *before* you use AI, not after.\n\n**Labels**\n- **No AI:** Do not use AI tools.\n- **Limited AI:** Use AI only for the purposes listed.\n- **AI Allowed:** Use AI as you see fit, with disclosure.\n\n**Assignments**\n\n- **Literature review, first draft (Limited AI):** You may use AI to brainstorm search terms or explain an unfamiliar concept. Do not use it to find, summarize, or write about sources. Read the articles and write the draft yourself.\n- **Literature review, final version (Limited AI):** Same as the draft, plus you may ask AI for feedback on clarity, organization, and grammar. You must write any revisions yourself.\n- **R problem sets (AI Allowed):** AI can help you debug code, explain error messages, or explain how a function works. You must be able to explain every line you submit, and your interpretations of results must be in your own words.\n- **Group research proposal (AI Allowed):** Your group is responsible for checking everything AI produces. Every citation must be a real source someone in your group has read. AI tools often invent references.\n- **Final exam (No AI):** The exam is in class and closed to AI.\n\n**How to disclose**\nWhenever you use AI on an assignment, add a short \"AI Use Statement\" at the end. Name the tool, say what you used it for, and explain how you checked or changed its output. For example: *\"I used ChatGPT to explain an error from lm() and to suggest a fix, which I tested.\"* Keep your chat history until final grades are posted, because I may ask to see it. Disclosed, permitted use will never lower your grade. Undisclosed use, or use beyond what's allowed, will be handled under the university's academic integrity policy.\n\n**Why this policy**\nThis course teaches you to read research critically, design studies, and analyze data. The literature review is where you practice reading and synthesizing research yourself, so I limit AI there. AI is genuinely useful for coding and is increasingly part of how research gets done, so I allow it on the problem sets and the proposal. However, the final exam tests what *you* understand, so use the problem sets to learn, not just to finish. AI also makes confident mistakes, such as fake citations and wrong statistical advice. Whatever you submit, you are responsible for its accuracy.\n\n---\n\n*(About 390 words.)* If you'd like a stricter or looser setting on any assignment, for example allowing AI-assisted literature searching or limiting AI on the problem sets, let me know and I'll adjust it.",
-  "ttft_ms": 14815,
+  "result": "# AI Use in This Course\n\n**Our stance**\nAI tools (ChatGPT, Claude, Copilot, etc.) are allowed only in the ways listed below. If a use isn't listed as allowed, it isn't allowed. You are responsible for everything you submit, including any errors an AI introduces.\n\n**Rules by assignment**\n\n- **Literature review, first draft: No AI.** Find, read, and write this yourself.\n- **Literature review, final version: Limited.** You may use AI for feedback on your own writing, such as clarity, grammar, and organization. Don't use it to draft or rewrite passages, find sources, or summarize articles. Read every source you cite.\n- **Weekly R problem sets: Limited.** You may use AI to explain error messages or unfamiliar functions. Don't submit AI-written code or have AI solve the problem. You must be able to explain every line you hand in.\n- **Group research proposal: Limited.** You may use AI to brainstorm or to critique a draft. Your research question, design, and analysis plan must come from your group.\n- **Final exam: No AI.**\n\n**How to disclose**\nAt the end of any assignment where you used AI, add a short note saying which tool you used, what you asked it to do, and how you used the output. For example: \"I used Claude to explain an error from lm(); I fixed the code myself.\" If you didn't use AI, write \"No AI used.\" Keep your chat history, because I may ask to see it.\n\nHonest disclosure of allowed use will not hurt your grade. Undisclosed use, or use beyond what's allowed, will be handled as an academic integrity violation under university policy.\n\n**Why this policy**\nThis course is about learning to think like a researcher: evaluating evidence, designing studies, and analyzing data. Those skills develop by doing the work yourself, and the exam checks that you can do it unaided. AI also makes confident mistakes, including invented citations and flawed code, so you need the skills to catch them. Where AI can support your learning without replacing it, I allow it. If you're unsure whether something is okay, ask me before you submit.\n\n---\n\nThis comes to roughly 320 words, so you have room to add something, such as a line on group members' shared responsibility for disclosure or a note on accessibility tools like speech-to-text or screen readers, which you may want to explicitly exempt.",
+  "ttft_ms": 11517,
   "type": "result",
-  "duration_ms": 22793,
-  "uuid": "6d175be5-9197-412b-bcd6-02c81d7be6ac",
-  "ttft_stream_ms": 4116,
-  "time_to_request_ms": 30,
-  "time_to_request_phases_ms": {
-    "other": 1,
-    "system_prompt": 0,
-    "resume_other": 0,
-    "process_user_input": 1,
-    "input_attachments": 2,
-    "input_hooks": 2,
-    "conversation_append": 0,
-    "transcript_persist": 7,
-    "tool_pool_refresh": 0,
-    "init_message": 1,
-    "init_frame_send": 1,
-    "engine_pickup": 0,
-    "loop_entry": 3,
-    "message_prep": 0,
-    "model_config_wait": 0,
-    "autocompact": 0,
-    "request_announcements": 4,
-    "query_setup": 0,
-    "model_gates": 1,
-    "tool_schema_build": 4,
-    "message_normalization": 1,
-    "client_creation": 1,
-    "request_build": 1
-  },
-  "turn_start_resume_kind": "none",
-  "process_turn_index": 0,
-  "time_to_request_loop_lag_ms": 0,
-  "time_to_request_cpu_ms": 40,
-  "time_to_request_major_faults": 6,
-  "process_rss_mib_turn_start": 118,
-  "process_anon_mib_turn_start": 32,
-  "process_rss_mib_result": 124,
-  "process_anon_mib_result": 29,
-  "process_peak_rss_mib": 128,
-  "process_cpu_ms_turn": 201,
-  "process_wall_ms_turn": 22793,
-  "tool_pool_build_count": 3,
-  "tool_pool_build_lapsed_count": 0,
-  "tool_pool_moved_at_lapse_count": 0,
-  "tool_pool_limit_ms": 30000,
-  "process_cpu_ms_streaming": 119,
-  "process_wall_ms_streaming": 18669,
-  "main_stream_count": 1,
-  "main_stream_event_count": 176,
-  "main_stream_chunk_count": 170,
-  "process_turn_states": {
-    "main_stream": {
-      "cpu_ms": 119,
-      "wall_ms": 18669,
-      "entries": 1
-    },
-    "first_event_wait": {
-      "cpu_ms": 37,
-      "wall_ms": 4085,
-      "entries": 1
-    },
-    "before_first_request": {
-      "cpu_ms": 40,
-      "wall_ms": 30,
-      "entries": 1
-    },
-    "after_last_request": {
-      "cpu_ms": 5,
-      "wall_ms": 9,
-      "entries": 1
-    }
-  },
-  "input_attachments_detail": {
-    "slowest_producer": "skill_listing",
-    "slowest_producer_ms": 1,
-    "cpu_ms": 2,
-    "major_faults": 0,
-    "setup_ms": 0,
-    "prompt_producers_ms": 0,
-    "ambient_start_ms": 0,
-    "ambient_wait_ms": 1,
-    "render_ms": 0,
-    "producers": 46,
-    "token_counts": 0
-  },
-  "tool_schema_build_detail": {
-    "betas_ms": 0,
-    "waits_ms": 4,
-    "placement_ms": 0,
-    "render_ms": 0,
-    "after_ms": 0,
-    "other_ms": 0,
-    "tools": 0,
-    "new_schemas": 0
-  },
-  "message_normalization_detail": {
-    "before_ms": 0,
-    "normalize_ms": 0,
-    "images_ms": 0,
-    "post_process_ms": 0,
-    "after_ms": 0,
-    "other_ms": 1,
-    "messages": 8,
-    "wire_messages": 2
-  },
-  "request_build_detail": {
-    "records_ms": 0,
-    "system_ms": 0,
-    "headers_ms": 0,
-    "cache_break_record_ms": 0,
-    "plans_ms": 1,
-    "retry_setup_ms": 0,
-    "sent_build_ms": 0,
-    "record_attempt_ms": 0,
-    "other_ms": 0,
-    "sent_build_safety_context_ms": 0,
-    "sent_build_cache_breakpoints_ms": 0,
-    "sent_build_surrogate_scan_ms": 0
-  },
-  "first_content_frame_ms": 4116,
-  "time_to_request_from_spawn_ms": 3722613,
-  "warm_spare_claimed": false,
-  "flag_fetch_kick": "not_asked_warm",
-  "time_origin_ms": 1797411339459.5334,
+  "duration_ms": 15894,
+  "uuid": "7564192c-0123-41c0-99ad-5dd4282dc948",
+  "ttft_stream_ms": 826,
+  "time_to_request_ms": 91,
+  "first_content_frame_ms": 826,
   "queued_turn_count": 0,
-  "result_index": 0,
-  "process_start_tuning": 0
+  "result_index": 0
 }

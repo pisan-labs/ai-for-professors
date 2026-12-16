@@ -1,15 +1,15 @@
 {
-  "duration_api_ms": 116801,
+  "duration_api_ms": 59865,
   "stop_reason": "end_turn",
-  "session_id": "64067c81-fc35-4a65-ba95-9f4df550a20b",
-  "total_cost_usd": 0.2754296,
+  "session_id": "59c63423-8d8c-4e29-8452-10047cfe8033",
+  "total_cost_usd": 0.0846024,
   "usage": {
     "input_tokens": 4,
-    "cache_creation_input_tokens": 6502,
-    "cache_read_input_tokens": 1428,
-    "output_tokens": 4145,
+    "cache_creation_input_tokens": 4161,
+    "cache_read_input_tokens": 704,
+    "output_tokens": 2408,
     "output_tokens_details": {
-      "thinking_tokens": 1458
+      "thinking_tokens": 62
     },
     "server_tool_use": {
       "web_search_requests": 0,
@@ -17,19 +17,19 @@
     },
     "service_tier": "standard",
     "cache_creation": {
-      "ephemeral_1h_input_tokens": 6502,
+      "ephemeral_1h_input_tokens": 4161,
       "ephemeral_5m_input_tokens": 0
     },
     "inference_geo": "global",
     "iterations": [
       {
         "input_tokens": 4,
-        "output_tokens": 4145,
-        "cache_read_input_tokens": 1428,
-        "cache_creation_input_tokens": 6502,
+        "output_tokens": 2408,
+        "cache_read_input_tokens": 704,
+        "cache_creation_input_tokens": 4161,
         "cache_creation": {
           "ephemeral_5m_input_tokens": 0,
-          "ephemeral_1h_input_tokens": 6502
+          "ephemeral_1h_input_tokens": 4161
         },
         "type": "message"
       }
@@ -38,19 +38,19 @@
     "fallback_credit": null
   },
   "modelUsage": {
-    "claude-opus-5-5": {
+    "claude-sonnet-5-5": {
       "inputTokens": 6,
-      "outputTokens": 10584,
-      "thinkingTokens": 4123,
-      "cacheReadInputTokens": 1428,
-      "cacheCreationInputTokens": 7930,
+      "outputTokens": 6506,
+      "thinkingTokens": 1238,
+      "cacheReadInputTokens": 704,
+      "cacheCreationInputTokens": 4865,
       "cacheCreationEphemeral5mInputTokens": 0,
-      "cacheCreationEphemeral1hInputTokens": 7930,
+      "cacheCreationEphemeral1hInputTokens": 4865,
       "webSearchRequests": 0,
-      "costUSD": 0.2754296,
+      "costUSD": 0.0846024,
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
-      "canonicalModel": "claude-opus-5-5",
+      "canonicalModel": "claude-sonnet-5-5",
       "provider": "firstParty",
       "costBasis": "list"
     }
@@ -88,134 +88,14 @@
   "num_turns": 1,
   "subtype": "success",
   "api_error_status": null,
-  "result": "# Keeping Grading Consistent Across Four Examiners\n\nThe main risks are **examiner differences** (one TA is more lenient), **drift** (standards shift over two days as examiners tire), and **version differences** (some cards are harder). Handle each before, during and after the exams.\n\n## Before the exams: calibrate\n\n**1. Hold a 90-minute norming session.**\n- Record 4–6 mock exams beforehand. Have someone play a weak, middling and strong student, and include one who uses jargon without understanding it and one who reasons well in plain language.\n- All four examiners score each recording **independently**, then compare scores.\n- Discuss every disagreement of 2 or more points until you agree on why.\n- Aim for scores within 1 point of each other before exams start.\n\n**2. Write anchor examples.** From the norming session, write a short example answer at the 2, 3 and 4 levels for each question. Keep them on one page that every examiner has on the desk.\n\n> *Q2, score 2:* \"It's wrong because the parameter is fixed.\" Can't explain what the 95% refers to.\n> *Q2, score 4:* \"If lots of people each took a sample and built an interval, about 95% of those intervals would contain the real mean. This one either does or doesn't.\"\n\n**3. Standardize the probes.** Adaptive probing is valuable, but if one TA always asks a twist question and another never does, their students have unequal chances at a 4. Set minimums:\n- Every question gets at least **one explanation probe** (for example, \"describe the 100 researchers\") and **one transfer probe** (a changed scenario, study design, or \"what would you do next\").\n- Stretch probes are optional and can only raise a score.\n\n**4. Use a standard score sheet.**\n\n| Q | Version | Probes used | Scaffold given? | Score | Evidence (one line) |\n|---|---|---|---|---|---|\n| 1 | 1C | 1, 3, 6 | No | 4 | Explained selection; designed randomized trial unprompted |\n| 2 | 2B | 2, 4, 5 | Yes (probe 2) | 3 | Needed nudge on repeated sampling, then explained clearly |\n\nThe evidence column matters most. It forces examiners to justify each score and gives you something to review later.\n\n**5. Assign students to examiners randomly**, not by TA section. TAs can be biased, in either direction, toward students they know.\n\n## During the exams: catch drift\n\n- **Hold short check-ins** at lunch and at the end of day 1. Each examiner describes one borderline case and how they scored it.\n- **Spot-check with double scoring.** With student consent, record a few sessions per examiner each day, about 2–3. Another examiner scores them blind. You can also rotate through rooms and silently co-score a few live sessions.\n- **Schedule breaks every 75–90 minutes.** Fatigue makes examiners both harsher and less attentive. Ten minutes is enough.\n- **Review score distributions after day 1.** Tabulate mean scores by examiner and by version. A spreadsheet takes five minutes. If one examiner is 0.7 points above the others, discuss it before day 2 rather than adjusting grades afterward.\n\n## After the exams: review before releasing grades\n\n- **Check version difficulty.** If one version scores much lower than its alternatives (3D is a likely candidate), look at the evidence notes. Decide whether to accept the difference or adjust that version's scores.\n- **Check examiner differences again.** If a gap remains, review the recordings and evidence notes for that examiner's borderline cases rather than rescaling everyone mechanically. Rescaling assumes the examiners saw students of equal ability, which random assignment makes likely but doesn't guarantee.\n- **Review grade-boundary cases.** You or a second examiner should read the evidence notes for any student just below a letter-grade cutoff.\n- **Keep the records.** Score sheets and recordings let you handle appeals quickly and fairly.\n\n---\n\n# Accommodations\n\n## General principles\n\n- **Work through your disability services office.** Follow the approved accommodations in each student's letter. Don't ask about diagnoses; the letter tells you what's needed. Contact the office now to get the list of affected students and confirm the arrangements, since oral exams may need different accommodations than written ones.\n- **Change the format, not the content.** Accommodated students get the same questions, the same minimum probes, and the same rubric. You're removing barriers that are unrelated to statistics, not lowering the standard.\n- **Keep the exam live and supervised.** Whatever alternative format you use, the student should still answer in real time with an examiner present. Otherwise you reintroduce the AI problem the oral exam was meant to solve.\n- **Use one consistent examiner.** Have accommodated sessions run by one person (probably you), or by a TA who has been briefed. This keeps grading consistent and avoids each examiner improvising arrangements.\n\n## Make some accommodations universal\n\nSeveral changes help every student and reduce how many individual arrangements you need:\n\n- **Post a practice set** in advance: one full sample version of each question, with probes and anchor answers. Use versions you won't use in the exam.\n- **Show each question in writing** as well as reading it aloud.\n- **Give 20–30 seconds of thinking time** and provide scratch paper (already in the plan).\n- **Use a scripted opening** for everyone: *\"I'll ask follow-up questions to every student. A follow-up doesn't mean your answer was wrong. Take your time.\"* Unexpected follow-ups are the biggest source of anxiety in oral exams, and this sentence addresses it directly.\n\n## Anxiety disorders\n\nCommon accommodations, depending on the student's letter:\n\n- **Extra time** (for example, a 15-minute slot). Use the extra time to slow the pace, not to add probes.\n- **A practice run.** Offer a short mock session with a TA during the week before, using practice versions. Familiarity with the format reduces anxiety considerably.\n- **A familiar examiner and a quiet setting.** Let the student choose their examiner if possible, and use a private room rather than a shared space.\n- **First slot of the day**, if they prefer. Waiting increases anxiety.\n- **Permission to write before speaking.** The student jots notes for a minute, then explains. You still probe the spoken explanation.\n- **Pausing and returning.** Allow \"Can I come back to this?\" and short breaks without penalty.\n- **No recording**, or recording only with clear and comfortable consent. For some students, recording raises anxiety significantly.\n\n## Speech disabilities (stuttering, dysarthria, and others)\n\n- **Extra time**, so that slower speech doesn't reduce how much reasoning the student can show.\n- **Grade reasoning, not delivery.** Brief all examiners explicitly: fluency, pace and pronunciation are not graded. The rubric already scores only reasoning, but say this out loud anyway.\n- **Examiner conduct:** Don't finish the student's sentences, interrupt, or rush them. Wait for the student to finish. Ask for clarification (\"Could you say that last part again?\") only when you genuinely didn't understand.\n- **Alternative response modes**, as approved:\n  - **Live typing.** The student types answers on a supervised device (offline or locked down) while you read along and ask probes aloud or in writing. This keeps the back-and-forth while removing the speech barrier.\n  - **Writing on a whiteboard or paper**, with brief spoken or gestured confirmation.\n  - **An AAC device**, if the student uses one, with time extended accordingly.\n- **Questions and probes in writing as well as aloud**, if helpful to the student.\n\n## Hearing impairments\n\nIf any students are deaf or hard of hearing, provide written questions and probes, use live captioning or a sign language interpreter as approved, and seat the student so they can see your face clearly.\n\n## Scoring accommodated sessions\n\nUse the same score sheet, with one added line recording the accommodations provided. Score using the same evidence standard: did the student show the reasoning? A typed answer that explains the repeated-sampling idea earns the same 4 as a spoken one.",
-  "ttft_ms": 17862,
+  "result": "# Consistency Across Four Graders and Two Days\n\n## Before exam day (about 60-90 minutes)\n\n1. **Write anchor answers.** For each version (1A-1E, 2A-2E, 3A-3E), write a short \"3-level\" sample: what a 3, a 2, and a 1 sounds like. This matters more than the rubric itself, because the rubric's adjectives (\"thin,\" \"scripted\") mean different things to different people.\n2. **Calibrate on mock interviews.** Have one TA or a volunteer play a student, scripting a strong, a middling, and a weak performance. All four of you score independently, then compare. Discuss every gap of 1 or more points and update the anchors. Repeat once with a different version set.\n3. **Agree on the probe protocol.**\n   - Maximum two probes per question, drawn from the bank.\n   - Fixed wording for the opening prompt, read aloud or shown on a card.\n   - Neutral reactions: no nodding at correct answers, no \"good\" or \"hmm.\"\n   - Hints are allowed only from a short written list, and any hint caps that question at a 2 (or whatever you decide, but decide it).\n4. **Settle edge cases in advance.** Examples: a student gives the right answer but with the wrong word (\"95% probability\" and then self-corrects), a student freezes for 30 seconds, a student asks to restart. Write down the rule for each.\n\n## During the exam\n\n- **Score immediately** after each student, on a one-page sheet: version drawn, score per question, one-line justification, and which probes were used. Don't batch scores to the end of the day.\n- **Randomize assignment.** Each TA should get a mix of students, not an alphabetical block, and version draws should be random.\n- **Keep timing uniform.** Use a visible timer. Students who get 6 minutes of probing versus 10 are not being assessed equally.\n- **Mid-day check-in.** After about 8 students each, spend 10 minutes comparing score distributions and any ambiguous cases. Drift usually shows up here.\n- **Day 1 to Day 2:** Have the same debrief before starting Day 2, and don't change the rubric between days unless all four of you agree and you re-score affected cases.\n\n## After the exam\n\n- **Compare means and spreads per grader.** If one TA's mean is half a point off, look at whether that's a student-mix issue or a leniency issue before adjusting anything.\n- **Second-score a sample.** Pick about 10% of recorded or noted cases, especially borderline ones near grade cutoffs, and have a different grader review them.\n- **Recording:** If your institution allows it and students consent, audio-record. It makes disputes and second-scoring far more reliable. Check your policy on recording and storage first.\n- **Appeal path:** Tell students in advance how to request a review.\n\n---\n\n# Accommodations\n\n**The first step is procedural:** Accommodations should follow each student's official letter from your disability services office, not your or the TAs' judgment about what seems reasonable. Check the letters now, because some may already specify something (extended time, alternative format) that changes your plan. Ask disability services if a letter is ambiguous. They can also help design the alternative so that it assesses the same learning outcomes. I can't speak to your institution's specific policies, so treat what follows as design options to bring to that conversation.\n\nThe principle: **change the access, not the standard.** The oral format is a means of assessing reasoning. The accommodation should remove barriers unrelated to the statistics content while keeping the same questions, probes, and rubric.\n\n## Anxiety disorder\n\nOptions, depending on the letter:\n\n- **Extended time** (for example 15 minutes instead of 10), with the same questions. Don't add questions to fill the time.\n- **Advance access to the format**, such as a practice run with a different TA or a sample question on a topic outside the exam. Everyone could get the format description, but this student might get a rehearsal.\n- **Written prompt cards** so the student can reread the question instead of holding it in memory.\n- **Brief pauses allowed**, with the timer stopped, and an explicit statement at the start: \"You can ask me to repeat or take a moment at any time.\"\n- **A quieter setting**, a familiar interviewer, or a different room or time slot.\n- **Alternative formats**: camera-off video, a written-response version of the same questions with live written follow-ups (chat or typed), or a one-on-one with the instructor instead of a TA.\n- **Don't interpret hesitation as lack of understanding.** Remind graders to score the content of the answer, not fluency or confidence.\n\n## Speech disability (for example a stutter, apraxia, or use of AAC)\n\nOptions, again depending on the letter and the student's preference:\n\n- **Extended time**, since speech may take longer. Time limits should not penalize speaking rate.\n- **Don't interrupt or finish sentences.** Train graders on this explicitly, since interruption is a natural reflex in an oral exam.\n- **Let the student choose the modality**: typed responses, an AAC device, a written reply, or a mix. Typed or written responses with live follow-ups preserve the \"can you reason under probing\" aspect.\n- **Use an interpreter or other support** if the student uses one, and make sure the interviewer addresses the student, not the interpreter.\n- **Fluency is not a rubric criterion.** If your rubric language mentions \"precise language,\" make clear it means statistical precision, not smoothness of delivery.\n- **Ask the student what works.** Many students know what's best for them and appreciate being consulted privately before the exam.\n\n## Handling it without breaking consistency\n\n- **Same content, same rubric.** Students with accommodations get a version drawn from the same bank, the same probe list, and the same scoring anchors.\n- **Assign experienced graders** for any alternative format, ideally ones who've done the calibration. Consider having two graders score the same student, since a changed format means there's less comparison data.\n- **Confidentiality:** Don't tell other students or unrelated TAs who has an accommodation. Graders should know only what they need to run the session.\n- **Don't ask students to justify or re-document** their need beyond what disability services has already provided.\n- **If a student without a letter discloses a need** during the exam, don't improvise a formal accommodation. Be kind, finish the exam if possible, and direct them to disability services and to you afterward, since you may be able to offer a make-up or retake under your policy.\n\n## Short pre-exam checklist\n\n1. Collect accommodation letters and list what each student needs.\n2. Confirm with disability services any format changes you're unsure about.\n3. Email those students privately, a week or more ahead, to confirm arrangements and ask preferences.\n4. Brief graders only on logistics, not diagnoses.\n5. Build in buffer slots so extended-time sessions don't cascade into later students' times.\n6. Reserve a fallback plan, such as a written version, for students who feel unable to proceed on the day.\n\nIf it would help, I can draft the email to accommodated students, a one-page grader briefing sheet (probe rules, hint list, \"don't interrupt\" guidance), or a written-response version of the three questions with parallel follow-ups.",
+  "ttft_ms": 1133,
   "type": "result",
-  "duration_ms": 45533,
-  "uuid": "2f3fd817-128f-44b3-9c14-95ce3e67607b",
-  "ttft_stream_ms": 857,
-  "time_to_request_ms": 23,
-  "time_to_request_phases_ms": {
-    "other": 2,
-    "system_prompt": 1,
-    "resume_other": 0,
-    "process_user_input": 0,
-    "input_attachments": 2,
-    "input_hooks": 1,
-    "conversation_append": 0,
-    "transcript_persist": 0,
-    "tool_pool_refresh": 1,
-    "init_message": 1,
-    "init_frame_send": 1,
-    "engine_pickup": 0,
-    "loop_entry": 3,
-    "message_prep": 0,
-    "model_config_wait": 0,
-    "autocompact": 1,
-    "request_announcements": 1,
-    "query_setup": 0,
-    "model_gates": 0,
-    "tool_schema_build": 2,
-    "message_normalization": 4,
-    "client_creation": 1,
-    "request_build": 2
-  },
-  "turn_start_resume_kind": "none",
-  "process_turn_index": 0,
-  "time_to_request_loop_lag_ms": 0,
-  "time_to_request_cpu_ms": 24,
-  "time_to_request_major_faults": 0,
-  "process_rss_mib_turn_start": 121,
-  "process_anon_mib_turn_start": 32,
-  "process_rss_mib_result": 129,
-  "process_anon_mib_result": 30,
-  "process_peak_rss_mib": 129,
-  "process_cpu_ms_turn": 310,
-  "process_wall_ms_turn": 45533,
-  "tool_pool_build_count": 4,
-  "tool_pool_build_lapsed_count": 1,
-  "tool_pool_moved_at_lapse_count": 0,
-  "tool_pool_limit_ms": 30000,
-  "process_cpu_ms_streaming": 247,
-  "process_wall_ms_streaming": 44672,
-  "main_stream_count": 1,
-  "main_stream_event_count": 573,
-  "main_stream_chunk_count": 566,
-  "process_turn_states": {
-    "main_stream": {
-      "cpu_ms": 247,
-      "wall_ms": 44672,
-      "entries": 1
-    },
-    "first_event_wait": {
-      "cpu_ms": 34,
-      "wall_ms": 834,
-      "entries": 1
-    },
-    "before_first_request": {
-      "cpu_ms": 24,
-      "wall_ms": 23,
-      "entries": 1
-    },
-    "after_last_request": {
-      "cpu_ms": 5,
-      "wall_ms": 4,
-      "entries": 1
-    }
-  },
-  "input_attachments_detail": {
-    "slowest_producer": "skill_listing",
-    "slowest_producer_ms": 1,
-    "cpu_ms": 2,
-    "major_faults": 0,
-    "setup_ms": 0,
-    "prompt_producers_ms": 0,
-    "ambient_start_ms": 0,
-    "ambient_wait_ms": 1,
-    "render_ms": 0,
-    "producers": 46,
-    "token_counts": 0
-  },
-  "tool_schema_build_detail": {
-    "betas_ms": 0,
-    "waits_ms": 2,
-    "placement_ms": 0,
-    "render_ms": 0,
-    "after_ms": 0,
-    "other_ms": 0,
-    "tools": 0,
-    "new_schemas": 0
-  },
-  "message_normalization_detail": {
-    "before_ms": 0,
-    "normalize_ms": 4,
-    "images_ms": 0,
-    "post_process_ms": 0,
-    "after_ms": 0,
-    "other_ms": 0,
-    "messages": 12,
-    "wire_messages": 4
-  },
-  "request_build_detail": {
-    "records_ms": 0,
-    "system_ms": 0,
-    "headers_ms": 1,
-    "cache_break_record_ms": 0,
-    "plans_ms": 0,
-    "retry_setup_ms": 0,
-    "sent_build_ms": 1,
-    "record_attempt_ms": 0,
-    "other_ms": 0,
-    "sent_build_safety_context_ms": 0,
-    "sent_build_cache_breakpoints_ms": 0,
-    "sent_build_surrogate_scan_ms": 0
-  },
-  "first_content_frame_ms": 857,
-  "time_to_request_from_spawn_ms": 5601316,
-  "warm_spare_claimed": false,
-  "flag_fetch_kick": "not_asked_warm",
-  "time_origin_ms": 1797413218110.6985,
+  "duration_ms": 22916,
+  "uuid": "318d212a-afe9-4a58-b728-772d71da9709",
+  "ttft_stream_ms": 606,
+  "time_to_request_ms": 75,
+  "first_content_frame_ms": 606,
   "queued_turn_count": 0,
-  "result_index": 0,
-  "process_start_tuning": 0
+  "result_index": 0
 }

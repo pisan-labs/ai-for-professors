@@ -1,15 +1,15 @@
 {
-  "duration_api_ms": 13082,
+  "duration_api_ms": 41728,
   "stop_reason": "end_turn",
-  "session_id": "96936187-970d-4bd9-8f1f-29632f247fd5",
-  "total_cost_usd": 0.026354000000000002,
+  "session_id": "66e7f048-fb1f-4fb9-9cc9-8bb82c62a14c",
+  "total_cost_usd": 0.0567168,
   "usage": {
     "input_tokens": 2,
-    "cache_creation_input_tokens": 2845,
-    "cache_read_input_tokens": 0,
-    "output_tokens": 1497,
+    "cache_creation_input_tokens": 340,
+    "cache_read_input_tokens": 1528,
+    "output_tokens": 5520,
     "output_tokens_details": {
-      "thinking_tokens": 917
+      "thinking_tokens": 3367
     },
     "server_tool_use": {
       "web_search_requests": 0,
@@ -17,19 +17,19 @@
     },
     "service_tier": "standard",
     "cache_creation": {
-      "ephemeral_1h_input_tokens": 2845,
+      "ephemeral_1h_input_tokens": 340,
       "ephemeral_5m_input_tokens": 0
     },
     "inference_geo": "global",
     "iterations": [
       {
         "input_tokens": 2,
-        "output_tokens": 1497,
-        "cache_read_input_tokens": 0,
-        "cache_creation_input_tokens": 2845,
+        "output_tokens": 5520,
+        "cache_read_input_tokens": 1528,
+        "cache_creation_input_tokens": 340,
         "cache_creation": {
           "ephemeral_5m_input_tokens": 0,
-          "ephemeral_1h_input_tokens": 2845
+          "ephemeral_1h_input_tokens": 340
         },
         "type": "message"
       }
@@ -40,16 +40,16 @@
   "modelUsage": {
     "claude-sonnet-5-5": {
       "inputTokens": 2,
-      "outputTokens": 1497,
-      "cacheReadInputTokens": 0,
-      "cacheCreationInputTokens": 2845,
+      "outputTokens": 5520,
+      "cacheReadInputTokens": 1528,
+      "cacheCreationInputTokens": 340,
       "webSearchRequests": 0,
-      "costUSD": 0.026354000000000002,
+      "costUSD": 0.0567168,
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
-      "thinkingTokens": 917,
+      "thinkingTokens": 3367,
       "cacheCreationEphemeral5mInputTokens": 0,
-      "cacheCreationEphemeral1hInputTokens": 2845,
+      "cacheCreationEphemeral1hInputTokens": 340,
       "canonicalModel": "claude-sonnet-5-5",
       "provider": "firstParty",
       "costBasis": "list"
@@ -88,134 +88,14 @@
   "num_turns": 1,
   "subtype": "success",
   "api_error_status": null,
-  "result": "I have a few questions before I write the table.\n\n1. **Figure 1.1 (title slide photo).** You wrote \"atmosphere\" as its purpose. Do you mean it sets the mood for the course, or that it relates to the atmosphere topic in lecture 1? If it's only mood-setting, I'll mark it decorative. If it illustrates something, such as students doing fieldwork, tell me what, and I'll write alt text for that.\n\n2. **Figure 5.2 (warning-triangle icon).** You described what it looks like but not what it does. It sits next to the \"Field safety\" heading, so I plan to mark it decorative because the heading already carries the meaning. Is that right, or does the icon signal something the heading doesn't, for example a warning marker used elsewhere in the handout?\n\n3. **Figure 3.4 (granite photo).** You haven't said where the coin is, which coin it is, or how the crystals are arranged in the photo. I can write alt text that mentions the coin for scale, but I'll have to leave the arrangement for the \"check in the image\" column. Is that okay, or can you add detail?\n\n4. **Output format.** Pasting a markdown table into a spreadsheet often puts everything in one cell. I'd suggest tab-separated text in a code block, with each long description on a single line so it stays in one cell. Would you prefer that, or a markdown table?\n\n5. **Figure 4.2 (equation screenshot).** I'll treat it as informative and write the equation out in words and symbols as the alt text. Do you want a long description for it too? You asked for one only for charts, diagrams and maps, so by default I'll leave it blank.\n\nIf you'd rather skip these, say \"go ahead\" and I'll proceed with the defaults above. For Figure 1.1, that means decorative.",
-  "ttft_ms": 8517,
+  "result": "I had no blocking questions, so I went ahead. The open points are flagged in the last column and listed under the table.\n\n| Figure | Decorative or not | Short alt text | Long description | What to check in the image |\n|---|---|---|---|---|\n| 1.1 | Decorative. You describe it as there for atmosphere on a title slide. It teaches nothing the lecture relies on, so screen reader users lose nothing if it is skipped. | (leave empty, alt=\"\") | Not needed | That the photo has no text or labels, and that the outcrop isn't something you go on to teach. If it is, it needs alt text. |\n| 2.3 | Informative | Winter months are much wetter than summer months, peaking in December and bottoming out in July. | Bar chart with one bar per month, January to December. Rainfall in mm: Jan 140, Feb 110, Mar 95, Apr 70, May 50, Jun 35, Jul 20, Aug 25, Sep 45, Oct 90, Nov 150, Dec 160. Rainfall falls steadily from January to a low in July, rises slightly in August, then climbs through to a high in December. | Whether the y axis starts at zero. Whether the bars carry value labels, and whether winter and summer are marked in any way. If the bars are labelled, the long description can be shortened. |\n| 3.1 | Informative | Flow diagram linking magma and the three rock types, with the process named on each arrow. | Three boxes (igneous, sedimentary, metamorphic) and a blob labelled magma are joined by six arrows. Magma to igneous: cooling. Igneous to sedimentary: weathering, erosion, compaction and cementation. Sedimentary to metamorphic: heat and pressure. Metamorphic to magma: melting. Igneous to metamorphic: heat and pressure. Metamorphic to sedimentary: weathering and erosion. The first four arrows form a main loop from magma back to magma. The last two are shortcuts that skip a step. | Whether there are any other arrows (for example sedimentary or igneous to magma), since I only described what you listed. Check that every arrow direction matches, and whether any colours or layout carry meaning. |\n| 3.4 | Informative. Students need to recognise the minerals by sight, so the photo carries information. The caption names the minerals and colours, so the alt text doesn't repeat them. | Close-up of a hand sample beside a coin for scale. | Not needed (it's a photo, and the caption does the identifying). | Whether crystal size relative to the coin is a point you teach. If so, add a phrase such as \"crystals several millimetres across\", once you've measured. Check that the three minerals are visibly distinguishable and that nothing in the photo is labelled with arrows or text. I don't know which coin it is, so I haven't named it. |\n| 4.2 | Informative | Q = A × v, where Q is discharge in cubic metres per second, A is cross-sectional area in square metres, and v is mean velocity in metres per second. | Not needed (it's an equation, not a chart). | That each label sits under the letter I matched it to (Q, A, v), in that order. I assumed the letter for velocity is v. Check for any extra text in the screenshot, such as an equation number or textbook credit. Better still, retype the equation as real text or LaTeX and drop the screenshot. |\n| 5.1 | Informative. Students must locate the gauge station and the town, so the spatial relationships matter. | River flowing south through forest, with the gauge station at its outlet and the town about halfway down on the west bank. | The main river runs north to south. Three tributaries join it from the east. The gauge station, marked with a red star, is at the southern outlet where the river leaves the watershed. The town, shaded grey, is on the west bank about midway along the river. Forest is shaded green. A scale bar shows 5 km and a north arrow is included. | Where along the river the three tributaries join (I can't say). Whether the tributaries, river or town are labelled. Whether there is a legend and a watershed boundary line, and how far the forest extends. Check whether the red star is easy to see against the green, since red on green is hard for some colour-blind readers. Also check that \"middle\" of the river is accurate for the town. |\n| 5.2 | Decorative. It sits next to the heading \"Field safety\", which already gives the meaning, so the icon only reinforces it. | (leave empty, alt=\"\") | Not needed | That the icon has no text in it and isn't used alone anywhere else. If it is, it needs alt text such as \"Warning\". |\n| 6.2 | Informative | Paving half the watershed would make the flood peak much higher and arrive much sooner. | Line graph of discharge over 24 hours. A bar at the top shows rain from hour 0 to hour 3, heaviest at hour 2. The solid \"today\" line starts at 5 m³/s, rises to a peak of 45 at hour 8, and falls to about 10 by hour 24. The dashed \"if the watershed were half paved\" line also starts at 5, but peaks at 70 at hour 4, and falls to about 8 by hour 16. The paved peak is 25 m³/s higher and 4 hours earlier. Measured from the heaviest rain at hour 2, the lag to peak is about 6 hours today and about 2 hours if half paved. | Whether the y axis starts at zero and what scale the rain bar uses. What the dashed line does after hour 16 (I only know it is about 8 there). Whether the lines are distinguishable by more than dash style, and whether there is a legend. Check that your course measures lag time from the heaviest rain to the peak. If you use another definition, edit the last sentence. |\n\n**Points I couldn't settle from your descriptions**\n- **Figure 3.1:** I don't know whether any other arrows exist, or how the diagram is laid out. The description lists only the arrows you gave me.\n- **Figure 5.1:** I don't know where the tributaries join, whether anything is labelled, or how far the forest extends.\n- **Figure 6.2:** I don't know how either line behaves beyond the points you gave, and the lag time sentence uses a definition I assumed.\n- **Figure 3.4:** I don't know the coin or the crystal sizes, so the alt text says nothing about scale beyond the coin being there.\n\n**Pasting into a spreadsheet:** this is a standard Markdown table. If your spreadsheet doesn't split it into columns cleanly, tell me and I'll give you tab-separated or CSV text instead.",
+  "ttft_ms": 27449,
   "type": "result",
-  "duration_ms": 13144,
-  "uuid": "c1e8258a-1934-4f08-8926-02594587665b",
-  "ttft_stream_ms": 714,
-  "time_to_request_ms": 63,
-  "time_to_request_phases_ms": {
-    "other": 2,
-    "system_prompt": 0,
-    "resume_other": 0,
-    "process_user_input": 1,
-    "input_attachments": 2,
-    "input_hooks": 2,
-    "conversation_append": 0,
-    "transcript_persist": 2,
-    "tool_pool_refresh": 1,
-    "init_message": 3,
-    "init_frame_send": 1,
-    "engine_pickup": 0,
-    "loop_entry": 4,
-    "message_prep": 0,
-    "model_config_wait": 35,
-    "autocompact": 1,
-    "request_announcements": 3,
-    "query_setup": 0,
-    "model_gates": 0,
-    "tool_schema_build": 1,
-    "message_normalization": 0,
-    "client_creation": 4,
-    "request_build": 1
-  },
-  "turn_start_resume_kind": "none",
-  "process_turn_index": 0,
-  "time_to_request_loop_lag_ms": 13,
-  "time_to_request_cpu_ms": 61,
-  "time_to_request_major_faults": 1,
-  "process_rss_mib_turn_start": 116,
-  "process_anon_mib_turn_start": 31,
-  "process_rss_mib_result": 124,
-  "process_anon_mib_result": 29,
-  "process_peak_rss_mib": 128,
-  "process_cpu_ms_turn": 149,
-  "process_wall_ms_turn": 13143,
-  "tool_pool_build_count": 3,
-  "tool_pool_build_lapsed_count": 0,
-  "tool_pool_moved_at_lapse_count": 0,
-  "tool_pool_limit_ms": 30000,
-  "process_cpu_ms_streaming": 68,
-  "process_wall_ms_streaming": 12425,
-  "main_stream_count": 1,
-  "main_stream_event_count": 147,
-  "main_stream_chunk_count": 140,
-  "process_turn_states": {
-    "main_stream": {
-      "cpu_ms": 68,
-      "wall_ms": 12425,
-      "entries": 1
-    },
-    "first_event_wait": {
-      "cpu_ms": 16,
-      "wall_ms": 651,
-      "entries": 1
-    },
-    "before_first_request": {
-      "cpu_ms": 61,
-      "wall_ms": 63,
-      "entries": 1
-    },
-    "after_last_request": {
-      "cpu_ms": 4,
-      "wall_ms": 4,
-      "entries": 1
-    }
-  },
-  "input_attachments_detail": {
-    "slowest_producer": "deferred_tools_delta",
-    "slowest_producer_ms": 0,
-    "cpu_ms": 2,
-    "major_faults": 0,
-    "setup_ms": 0,
-    "prompt_producers_ms": 0,
-    "ambient_start_ms": 0,
-    "ambient_wait_ms": 0,
-    "render_ms": 0,
-    "producers": 46,
-    "token_counts": 0
-  },
-  "tool_schema_build_detail": {
-    "betas_ms": 0,
-    "waits_ms": 0,
-    "placement_ms": 0,
-    "render_ms": 0,
-    "after_ms": 0,
-    "other_ms": 1,
-    "tools": 0,
-    "new_schemas": 0
-  },
-  "message_normalization_detail": {
-    "before_ms": 0,
-    "normalize_ms": 0,
-    "images_ms": 0,
-    "post_process_ms": 0,
-    "after_ms": 0,
-    "other_ms": 0,
-    "messages": 8,
-    "wire_messages": 2
-  },
-  "request_build_detail": {
-    "records_ms": 0,
-    "system_ms": 0,
-    "headers_ms": 0,
-    "cache_break_record_ms": 1,
-    "plans_ms": 0,
-    "retry_setup_ms": 0,
-    "sent_build_ms": 0,
-    "record_attempt_ms": 0,
-    "other_ms": 0,
-    "sent_build_safety_context_ms": 0,
-    "sent_build_cache_breakpoints_ms": 0,
-    "sent_build_surrogate_scan_ms": 0
-  },
-  "first_content_frame_ms": 715,
-  "time_to_request_from_spawn_ms": 976885,
-  "warm_spare_claimed": false,
-  "flag_fetch_kick": "not_asked_warm",
-  "time_origin_ms": 1797422851162.6768,
+  "duration_ms": 41864,
+  "uuid": "c4537486-cd05-4b44-8450-6e28d14c01b2",
+  "ttft_stream_ms": 921,
+  "time_to_request_ms": 136,
+  "first_content_frame_ms": 921,
   "queued_turn_count": 0,
-  "result_index": 0,
-  "process_start_tuning": 0
+  "result_index": 0
 }
