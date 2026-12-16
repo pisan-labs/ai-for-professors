@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
-import { readFileSync } from 'node:fs';
+import { readFileSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { SIGN_IN_CSS } from './src/lib/platform/signin-styles.ts';
 
@@ -16,6 +16,9 @@ const FOOTER_STYLE = footer.match(/<style>([\s\S]*?)<\/style>/)[1];
 const backend = JSON.parse(readFileSync(new URL('./src/lib/backend.json', import.meta.url), 'utf8'));
 // AFP_BACKEND=on builds the live wiring for tests/e2e/live.cjs, which stubs the database; =off forces it off.
 const live = (backend.live === true || process.env.AFP_BACKEND === 'on') && process.env.AFP_BACKEND !== 'off';
+// backend.json and AFP_BACKEND alone decide: a VITE_SUPABASE_* variable left in the environment would otherwise
+// reach the pages (Astro reads them from the environment) and make a demo build look live (review of #20).
+for (const k of Object.keys(process.env)) if (k.startsWith('VITE_SUPABASE_')) delete process.env[k];
 
 // Hosts the Content-Security-Policy allows beyond the site's own. Run it here with
 // the learner's own key calls api.anthropic.com from the browser. Once the backend
@@ -32,7 +35,11 @@ export default defineConfig({
   site: 'https://ai-for-professors.hintwise.org',
   trailingSlash: 'always',
   outDir: process.env.AFP_OUT_DIR || 'dist',
-  integrations: [mdx()],
+  integrations: [
+    mdx(),
+    // A demo build never loads the analytics script (layouts/Base.astro), so it doesn't ship it either.
+    { name: 'afp-demo-without-analytics', hooks: { 'astro:build:done': ({ dir }) => { if (!live) rmSync(new URL('hw-events.js', dir), { force: true }); } } },
+  ],
   // Shiki writes inline style attributes, which the CSP below would block; code blocks stay plain.
   markdown: { syntaxHighlight: false },
   // A Content-Security-Policy in a <meta> tag on every page, with a hash for each

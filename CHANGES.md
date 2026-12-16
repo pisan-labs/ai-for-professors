@@ -92,3 +92,4 @@
 2026-12-16 [code] Hotfix: sign-in is the last header item, so its email-code panel stays on screen on phones (it opened off the left edge on an iPhone); e2e checks each step at 375 and 390 px
 2026-12-16 [code] HintWise footer (embedded byte for byte, its style hash in the CSP), favicon, and the platform's cookieless analytics (hw-events.js, live builds); copies pinned by sha256
 2026-12-16 [code] Header: the theme button and sign-in form one group on the right (no mid-row button on phones, two rows not three at 768 to 900 px); phone checks at 320, 375, 390 and 500 px, with page errors
+2026-12-16 [code] #20 review: About says the analytics script sets no cookie but Cloudflare may set its own; device type from the server; VITE_SUPABASE_* in the environment can't make a demo build live; demo builds ship no analytics script

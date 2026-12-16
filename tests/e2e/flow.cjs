@@ -292,6 +292,14 @@ async function firstWrongIndex(labels, right, n) {
   const tag = page.locator('script[src$="hw-events.js"]');
   if (live) ok((await tag.count()) === 1 && (await tag.getAttribute('data-app')) === 'ai-for-professors', 'live: the analytics script is tagged for this course');
   else ok((await tag.count()) === 0, 'demo: no analytics');
+  const script = await page.request.get(BASE + 'hw-events.js');
+  if (live) ok(script.ok(), 'live: the analytics script is served');
+  else ok(script.status() === 404, 'demo: the analytics script is not shipped');
+  await page.goto(BASE + 'about/');
+  const visits = await page.locator('h3:has-text("Visit counts") + p').textContent();
+  if (live) ok(visits.includes('sets no cookie') && visits.includes('Cloudflare'), "live: About says the script sets no cookie and Cloudflare may set its own");
+  else ok(visits.includes('built without visit counts'), 'demo: About says nothing is sent');
+  await page.goto(BASE);
   ok((await page.locator('link[rel="icon"]').count()) === 1, 'the HintWise favicon is set');
 
   // Projects index.
