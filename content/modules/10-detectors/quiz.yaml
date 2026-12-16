@@ -99,14 +99,14 @@ questions:
 
   - id: m10-teachers
     type: single
-    prompt: In Fleckenstein and colleagues' experiments, how well did teachers spot essays written by ChatGPT among student essays?
+    prompt: In Russell and colleagues' 2025 study, which readers did very well at telling AI-written articles from human-written ones?
     options:
-      - They couldn't reliably tell them apart, and both novice and experienced teachers were overconfident
-      - Experienced teachers spotted nearly all of them
-      - Novice teachers did better than experienced ones
-      - They did better than any software detector
+      - Readers who frequently use AI for writing, with no special training
+      - Only readers with years of teaching experience
+      - Readers who had never used AI
+      - Every reader did about equally well
     answer: [0]
-    explanation: Experienced teachers did a little better, but "this doesn't sound like them" is a reason to talk with a student, not a finding.
+    explanation: The majority vote of five frequent AI users misclassified only 1 of 300 articles. That was five readers voting on short articles, so "this doesn't sound like them" is still a reason to talk with a student, not a finding.
     section: can-you-tell-by-reading
 
   - id: m10-instead
