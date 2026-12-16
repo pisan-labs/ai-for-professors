@@ -1,0 +1,6 @@
+{
+  "title": "The same work, graded by Claude (run 3 of 3)",
+  "turns": [
+    "Grade this Discussion section out of 10 using my rubric. The lab was a correlational study in my research methods course: self-reported sleep the night before and quiz scores, 24 students, r = .41.\n\nRubric for the Discussion section (10 points):\n- Interpretation (4 points): explains what the results mean, using the study's own numbers.\n- Limitations (3 points): names at least two limitations specific to this study, and how each affects the conclusions.\n- Claims (3 points): claims match the design; no causal claims from correlational data.\n\nStudent's Discussion section:\n\"Our results show that sleep has a big effect on academic performance. Students who slept more got higher quiz scores, which proves that getting more sleep causes better grades. This matches what we expected and what previous research says. One limitation is that our sample was small. Future research should use more participants. Overall, students should make sure they get at least eight hours of sleep before a quiz.\"\n\nReply with the score for each criterion and the total, nothing else."
+  ]
+}
