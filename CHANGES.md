@@ -116,3 +116,4 @@
 2026-12-16 [code] e2e waits for the gallery's ?project= preselect instead of reading it at once (it failed against production at 4d9e5d1)
 2026-12-16 [doc] Privacy page, diff check of #15: the stored sign-in session holds the email address and name; the browser id and code time are kept when a code is asked for, signed in or not
 2026-12-16 [doc] Privacy page: the stored session holds the Google profile only with Google sign-in; when the code time and the browser id are removed
+2026-12-16 [code] Hotfix: source notes with long addresses and code blocks no longer push pages sideways; all 41 pages 0 px over at 320 and 375
