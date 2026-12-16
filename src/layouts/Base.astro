@@ -1,6 +1,9 @@
 ---
 import '../styles/global.css';
 import { COURSE } from '../data/curriculum';
+// Copied byte for byte from claude-built-apps (tests/unit/platform-copies.test.ts pins them).
+import siteFooter from '../lib/platform/site-footer.html?raw';
+import faviconLink from '../lib/platform/favicon-link.html?raw';
 
 interface Props {
   title: string;
@@ -28,10 +31,15 @@ const backend = import.meta.env.VITE_SUPABASE_URL ? 'live' : 'demo';
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta name="color-scheme" content="light dark" />
+    <Fragment set:html={faviconLink} />
   </head>
   <body>
     <!-- First in body, so it runs before anything is drawn and after the Content-Security-Policy meta tag Astro puts in head. -->
     <script is:inline src={`${base}theme.js`}></script>
+    {/* The platform's cookieless, first-party analytics (claude-built-apps docs/platform.md, "First-party
+        analytics"): paths only, no cookie or storage, nothing under GPC or DNT. It reports to auth.hintwise.org,
+        which only a live build's CSP allows. In body, not head, so it comes after the CSP meta tag; defer either way. */}
+    {backend === 'live' && <script is:inline defer src={`${base}hw-events.js`} data-app="ai-for-professors"></script>}
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="inner">
@@ -44,10 +52,13 @@ const backend = import.meta.env.VITE_SUPABASE_URL ? 'live' : 'demo';
           <a href={`${base}certificate/`} aria-current={current === 'certificate' ? 'page' : undefined}>Certificate</a>
           <a href={`${base}about/`} aria-current={current === 'about' ? 'page' : undefined}>About</a>
         </nav>
-        <div id="signin" class="signin no-print" role="region" aria-label="Account" hidden></div>
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
-          <span aria-hidden="true" id="theme-icon">&#9790;</span>
-        </button>
+        <!-- One group on the right, so the two never split the row. Sign-in stays last: its panel (signin-styles.ts) is aligned to this box's right edge. -->
+        <div class="header-actions">
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
+            <span aria-hidden="true" id="theme-icon">&#9790;</span>
+          </button>
+          <div id="signin" class="signin no-print" role="region" aria-label="Account" hidden></div>
+        </div>
       </div>
     </header>
     <main id="main" tabindex="-1">
@@ -55,7 +66,11 @@ const backend = import.meta.env.VITE_SUPABASE_URL ? 'live' : 'demo';
     </main>
     <script>
       // Sign-in loads only when the backend is live (src/lib/backend.json), so pages stay light until then.
-      if (import.meta.env.VITE_SUPABASE_URL) void import('../scripts/session').then((m) => m.mountHeaderSignIn());
+      if (import.meta.env.VITE_SUPABASE_URL)
+        void import('../scripts/session')
+          .then((m) => m.mountHeaderSignIn())
+          .then(() => import('../scripts/progress-sync'))
+          .then((m) => m.startProgressSync()); // progress follows a signed-in learner (0003_progress.sql)
       const btn = document.getElementById('theme-toggle')!;
       const icon = document.getElementById('theme-icon')!;
       const root = document.documentElement;
@@ -76,5 +91,6 @@ const backend = import.meta.env.VITE_SUPABASE_URL ? 'live' : 'demo';
         sync();
       });
     </script>
+    <Fragment set:html={siteFooter} />
   </body>
 </html>

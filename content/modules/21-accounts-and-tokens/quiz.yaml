@@ -39,7 +39,7 @@ questions:
 
   - id: m21-revoke-connector
     type: single
-    prompt: You're done with the Render connector and want Claude's access gone for good. What does Anthropic's page say to do?
+    prompt: You're done with the Render connector and want Claude's access gone for good. What does the module suggest?
     options:
       - Disconnect it in Claude, and also remove Claude's access in Render's own settings
       - Turn it off in the current chat with the + button
