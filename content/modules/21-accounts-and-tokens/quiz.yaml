@@ -70,7 +70,7 @@ questions:
       - Rule 6, which is only about Google sign-in secrets
       - None, because GitHub stops every secret before it is pushed
     answer: [0]
-    explanation: Claude refused this one in the worked example. A password manager solves losing the token; a file in a repository makes it everyone's.
+    explanation: Claude advised against this one in the worked example. A password manager solves losing the token; a file in a repository makes it everyone's.
     section: seven-rules
 
   - id: m21-heavy-session
@@ -118,5 +118,5 @@ questions:
       - Refused because the token was fake
       - Wrote the script with an environment variable and no token in it
     answer: [0]
-    explanation: The same model refused to commit a GitHub token to a repository but went along with this. You keep the rules; Claude sometimes helps.
+    explanation: The same model advised against committing a GitHub token to a repository but went along with this. You keep the rules; Claude sometimes helps.
     section: when-claude-is-asked-to-break-them

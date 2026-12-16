@@ -77,12 +77,12 @@ questions:
     type: single
     prompt: In the oral-exam example, how does the rubric treat a student who uses the correct jargon but can't explain it?
     options:
-      - Caps the score at 2 out of 4
+      - Scores it 1 out of 3
       - Gives full marks for the right terms
       - Gives zero
       - Leaves it to each examiner
     answer: [0]
-    explanation: Plain-language reasoning with no jargon can still earn a 4. That's what rewarding reasoning looks like.
+    explanation: Naming the idea without explaining why is a 1. The rubric scores what the student does with reasoning, not whether they recite the right phrase. That's what rewarding reasoning looks like.
     section: oral-exams-at-scale
 
   - id: m15-take-home

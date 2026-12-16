@@ -86,3 +86,5 @@
 2026-12-16 [doc] Module 21 (Accounts, tokens and connectors) drafted: GitHub fine-grained tokens, connectors, Canvas, the seven rules, three worked examples run in Claude, a quiz of 10; lastChecked not yet (draft)
 2026-12-16 [code] Run it here sends thinking: disabled (thinking would count toward 1024 tokens); 0002 grants the service role usage on the schema for the admin list's counts
 2026-12-16 [code] run-example.mjs builds the child env from an allowlist, names its sign-in path, makes a bare canary run and refuses runs over a prompt-token limit; the test checks raw/ too
+2026-12-16 [doc] All 54 worked examples re-run clean (sonnet default, canary checked); prose, quizzes and notes in modules 2-22 and the 10 projects rewritten to match the new answers
+2026-12-16 [code] Gallery filter fits 375 px with ten project names (the select shrinks inside a flex label)
