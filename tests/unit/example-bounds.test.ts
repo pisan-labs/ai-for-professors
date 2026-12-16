@@ -70,6 +70,18 @@ test('findLeak catches session context and email addresses, in any case', () => 
     'name@school.edu(Name)',
     'onboarding@resend.dev@evil.com',
     'x@onboarding@resend.dev',
+    // Gaps from the #25 review: no slash after the name, JSON-escaped slashes, a digit after an address.
+    'cd /home/someone',
+    'ls /Users/someone',
+    'the folder /home/someone.',
+    '{"result":"saved in \\/Users\\/someone\\/code"}',
+    '{"result":"saved in \\/home\\/someone"}',
+    'file:///home/someone',
+    'write to someone@school.edu2 now',
+    // A Linux home folder glued to a web address is still a leak (review of #31).
+    'https://a.b/x?cwd=/home/bob/',
+    'PATH=https://x:/home/bob/bin',
+    '[link](https://a.b)/home/bob/x',
   ]) assert.notEqual(findLeak(text), null, text);
 });
 
@@ -81,10 +93,23 @@ test('findLeak passes ordinary text, example domains, SSH remotes and package ve
     'npm install react@18.3.1',
     'Email the TA at ta@example.edu.',
     'curl https://api.github.com/users/octocat/repos',
+    'curl https://api.github.com/users/octocat',
+    '{"url":"https:\\/\\/api.github.com\\/users\\/octocat"}',
+    'the /home page and the users list',
     'Send from onboarding@resend.dev for now.',
     // A Python decorator after a JSON-escaped newline, as in module 24's dashboard files.
     '"return redirect(url_for(\\"login\\"))\\n\\n@app.route(\\"/logout\\", methods=[\\"POST\\"])"',
   ]) assert.equal(findLeak(text), null, text);
+});
+
+test('findLeak stays fast on long runs of home-folder look-alikes', () => {
+  for (const unit of ['/home/', '\\/home\\/', '/Users/', '\\/Users\\/', 'https://x/Users/']) {
+    const text = unit.repeat(Math.ceil(200_000 / unit.length));
+    const start = performance.now();
+    findLeak(text);
+    const ms = performance.now() - start;
+    assert.ok(ms < 500, `${unit} x ${text.length / unit.length}: ${Math.round(ms)} ms`);
+  }
 });
 
 test('childEnv passes only the allowlist, never a key or session variables', () => {

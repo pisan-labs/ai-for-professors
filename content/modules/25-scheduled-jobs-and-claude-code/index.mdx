@@ -124,30 +124,30 @@ Everything so far in Part 6 is written for the claude.ai chat. Claude Code is Cl
 
 **Install.** In Terminal on a Mac or Linux:
 
-<pre tabindex="0" aria-label="Install command for a Mac or Linux"><code>{`curl -fsSL https://claude.ai/install.sh | bash`}</code></pre>
+<pre tabindex="0" role="region" aria-label="Install command for a Mac or Linux"><code>{`curl -fsSL https://claude.ai/install.sh | bash`}</code></pre>
 
 In PowerShell on Windows:
 
-<pre tabindex="0" aria-label="Install command for Windows PowerShell"><code>{`irm https://claude.ai/install.ps1 | iex`}</code></pre>
+<pre tabindex="0" role="region" aria-label="Install command for Windows PowerShell"><code>{`irm https://claude.ai/install.ps1 | iex`}</code></pre>
 
 Homebrew users can run `brew install --cask claude-code`, but that copy doesn't update itself. If you'd rather not use a terminal at all, the Claude desktop app runs Claude Code too.
 
 **First session.** Make a folder, go into it, and start it:
 
-<pre tabindex="0" aria-label="Commands to start a first session"><code>{`mkdir my-first-project && cd my-first-project
+<pre tabindex="0" role="region" aria-label="Commands to start a first session"><code>{`mkdir my-first-project && cd my-first-project
 claude`}</code></pre>
 
 The first time, it opens a browser window for you to sign in with your Claude account. Then you talk to it in English, as in the chat: "Build the practice quiz from module 23 in this folder."
 
 **How often it asks.** My guide said it asks before changing files or running commands. That has changed. A new terminal or VS Code session now starts in **auto** mode, where a classifier reviews each action instead of asking you. If you want it to ask, as I'd suggest until it has earned your trust, choose **Manual** mode; to make that the default, put this in `~/.claude/settings.json`:
 
-<pre tabindex="0" aria-label="Setting that starts every session in Manual mode"><code>{`{ "permissions": { "defaultMode": "default" } }`}</code></pre>
+<pre tabindex="0" role="region" aria-label="Setting that starts every session in Manual mode"><code>{`{ "permissions": { "defaultMode": "default" } }`}</code></pre>
 
 Either way, read what it proposes when it does ask.
 
 **Connectors.** Claude Code adds them from the command line. For Netlify:
 
-<pre tabindex="0" aria-label="Command to add the Netlify connector"><code>{`claude mcp add --transport http netlify https://mcp.netlify.com/mcp`}</code></pre>
+<pre tabindex="0" role="region" aria-label="Command to add the Netlify connector"><code>{`claude mcp add --transport http netlify https://mcp.netlify.com/mcp`}</code></pre>
 
 Then type `/mcp` inside a session and sign in to Netlify in the browser. Render now suggests its plugin instead: `/plugin install render@claude-plugins-official`. Tokens, such as GitHub's, follow module 21's rules here too: never in a file.
 
