@@ -25,7 +25,8 @@ const live = Boolean(import.meta.env.VITE_SUPABASE_URL);
     <h2 id="privacy">What is stored about you</h2>
     <p>
       Your progress, quiz scores and notes are kept on this device (in its local storage) so you can come back to them.
-      Clearing your browser's site data removes them. Your "In your course" notes and your capstone text never leave your
+      Clearing your browser's site data removes them from this device; if you're signed in, your account's copy of your
+      progress stays (<a href="#progress-across-devices">below</a>). Your "In your course" notes and your capstone text never leave your
       browser. If you ask for an email code, this device also keeps a random id for this browser (a code works only in the browser
       that asked for it, and the id limits how often codes are sent) and the time you asked; never the code. The time goes once a
       code signs you in; the id stays, even after you sign out or delete your progress, until you clear the site's data. Once
@@ -34,10 +35,10 @@ const live = Boolean(import.meta.env.VITE_SUPABASE_URL);
     </p>
     <h3>Signing in</h3>
     <p>
-      You don't need to sign in to take the course. You need it only to share in the gallery, give thumbs up or report, and to
-      use the HintWise key in "Run it here". Your HintWise account holds your email address and a display name: your Google
-      name, or the part of your email address before the @. Signed in, your progress and quiz scores also go to
-      HintWise so they follow you to another device (<a href="#progress-across-devices">Progress across devices</a>, below);
+      You don't need to sign in to take the course. You need it only to share in the gallery, give thumbs up or report, to use
+      the HintWise key in "Run it here", and to keep your progress in step across devices. Your HintWise account holds your
+      email address and a display name: your Google name, or the part of your email address before the @. Signed in, your
+      progress, quiz scores and the name for your certificate also go to HintWise so they follow you to another device (<a href="#progress-across-devices">Progress across devices</a>, below);
       your notes and capstone text never leave this browser.
     </p>
     <p>
@@ -161,7 +162,7 @@ const live = Boolean(import.meta.env.VITE_SUPABASE_URL);
       }),
     );
     all.addEventListener('click', async () => {
-      if (!window.confirm('Delete your progress, scores and notes on this device and in your HintWise account? This cannot be undone.')) return;
+      if (!window.confirm('Delete your progress and scores on this device and in your HintWise account, and your notes on this device? This cannot be undone.')) return;
       try {
         const sync = await import('../../scripts/progress-sync');
         await sync.deleteStoredProgress();
