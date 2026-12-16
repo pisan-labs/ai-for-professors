@@ -43,3 +43,6 @@
 2026-12-16 [doc] Module 16 drafted: four discipline lanes in tabs, one real Claude example each (hints, planted misreadings, silicon samples, cold calls), quiz of 10.
 
 2026-12-16 [doc] Module 16 fact-check fixes: Bastani comparison stated exactly, opinions marked, Argyle and Bisbee findings separated, Choi and Goh wording matched to the papers
+
+2026-12-16 [doc] Module 17 drafted: last year's syllabus updated (planted problems all caught, textbook year off by one), the calendar trap reported as it happened, analogies, artifact sharing; quiz of 12
+2026-12-16 [note] Course repo created as private pisanuw/ai-for-professors (pisan-labs refused repo creation); main is the first commit, all work on claude/intelligent-fermat-ww34ec, draft PR #1

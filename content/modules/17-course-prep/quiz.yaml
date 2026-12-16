@@ -1,0 +1,146 @@
+draw: 5
+pass: 4
+questions:
+  - id: m17-report
+    type: single
+    prompt: In Anthropic's analysis of about 74,000 educator conversations on Claude.ai (May and June 2025), what was the most common task?
+    options:
+      - Developing curricula, at 57%
+      - Grading student work, at 57%
+      - Academic research, at 57%
+      - Writing recommendation letters, at 57%
+    answer: [0]
+    explanation: Developing curricula was 57%; research was 13% and assessing students 7%.
+    section: what-professors-use-it-for
+
+  - id: m17-flag
+    type: single
+    prompt: When you give Claude last year's syllabus, which instruction matters most?
+    options:
+      - Flag anything that looks out of date instead of copying it forward
+      - Rewrite it in a more engaging tone
+      - Change the year and keep everything else
+      - Make it shorter
+    answer: [0]
+    explanation: Without it, old textbooks, old style guides and old dates get copied into next term.
+    section: start-from-last-year
+
+  - id: m17-zoom
+    type: single
+    prompt: Claude called Zoom-only office hours "fine if intentional". Why is that a good answer?
+    options:
+      - Not everything old is wrong; some items are choices for the instructor
+      - Zoom office hours are banned at most universities
+      - Claude couldn't read that line of the syllabus
+      - Office hours don't belong in a syllabus
+    answer: [0]
+    explanation: A good update separates what is out of date from what is simply a choice.
+    section: start-from-last-year
+
+  - id: m17-textbook
+    type: single
+    prompt: Claude wrote "I believe a 5th (2024) exists" about the course textbook. What did checking show?
+    options:
+      - The fifth edition exists, but Norton lists it from July 2025; a hedged guess, one year off
+      - There is no fifth edition
+      - The fifth edition came out in 2015
+      - Claude was exactly right
+    answer: [0]
+    explanation: The guess was marked as a guess, which is what made it easy to check.
+    section: start-from-last-year
+
+  - id: m17-detector
+    type: single
+    prompt: The old syllabus reported a high Turnitin AI score as misconduct. What did Claude suggest?
+    options:
+      - Base misconduct on evidence, not a detector score, which Turnitin itself says shouldn't be the sole basis
+      - Keep the policy, since AI detectors are reliable
+      - Switch to a different AI detector
+      - Remove the academic integrity section
+    answer: [0]
+    explanation: Turnitin's guidance says its AI detection should not be the sole basis for adverse actions; module 10 covers why.
+    section: start-from-last-year
+
+  - id: m17-term-length
+    type: single
+    prompt: The syllabus didn't say how long the term was. What did Claude do?
+    options:
+      - Inferred a ten-week quarter from the mid-March final exam, and marked its dates as estimates
+      - Assumed a fifteen-week semester
+      - Refused to plan without more information
+      - Planned twelve weeks with no finals
+    answer: [0]
+    explanation: A good inference from a good clue. Without the clue, the STEM guide's warning about fifteen-week semesters applies.
+    section: the-calendar
+
+  - id: m17-calendar
+    type: single
+    prompt: What's the most reliable way to get a week plan that matches your term?
+    options:
+      - Paste the real calendar, including closures and finals week, say how many weeks, and check the plan week by week
+      - Trust Claude to infer the term from the syllabus
+      - Ask for a typical semester and adjust later
+      - Leave the dates out and add them after the term starts
+    answer: [0]
+    explanation: Inference worked this time. A pasted calendar and a five-minute check work every time.
+    section: the-calendar
+
+  - id: m17-analogy
+    type: single
+    prompt: What's the most useful way to ask Claude for analogies?
+    options:
+      - Ask for several, and where each one breaks down
+      - Ask for the single best analogy
+      - Ask for the most memorable analogy
+      - Ask for an analogy from popular culture
+    answer: [0]
+    explanation: The breakdowns are the mistakes students make when an analogy is taken too far.
+    section: lesson-plans-examples-and-analogies
+
+  - id: m17-drift
+    type: single
+    prompt: Claude said electrons drift at "about a millimeter per second". What did checking against HyperPhysics show?
+    options:
+      - For 10 amps in a copper wire about 2 mm across, about a fifth of a millimetre per second; same point, generous number
+      - Electrons drift at close to the speed of light
+      - Electrons drift at several metres per second
+      - Exactly one millimetre per second in every wire
+    answer: [0]
+    explanation: The point (drift is slow) holds. The number was generous, which is why you check numbers.
+    section: lesson-plans-examples-and-analogies
+
+  - id: m17-reading-guide
+    type: single
+    prompt: Which reading-guide question sends a student back to the text?
+    options:
+      - Find the sentence where the author concedes the main objection, and say whether it weakens the argument
+      - Summarize chapter 3
+      - List the key terms in the reading
+      - What is the main idea of the reading?
+    answer: [0]
+    explanation: A summary question can be answered without opening the book. A question about a specific passage can't.
+    section: slides-and-reading-guides
+
+  - id: m17-share-free
+    type: single
+    prompt: On the Free plan, what can you share with "Anyone with the link"?
+    options:
+      - Docs, slides and sheets, once your account is at least 30 days old
+      - Any artifact, from the first day
+      - Nothing; Free accounts can't share
+      - Only artifacts shared within an organization
+    answer: [0]
+    explanation: That's from Anthropic's help article on sharing artifacts, as of December 2026.
+    section: a-course-page-shared-by-a-link
+
+  - id: m17-share-public
+    type: single
+    prompt: What belongs on a course page shared with "Anyone with the link"?
+    options:
+      - Only what you'd put on a public web page, so no student names or grades
+      - Grades, because the link is hard to guess
+      - Student email addresses, so classmates can reach each other
+      - Exam answers, released after the exam
+    answer: [0]
+    explanation: Anyone with the link means anyone. Module 7 covers student data.
+    section: a-course-page-shared-by-a-link

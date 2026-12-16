@@ -1,0 +1,122 @@
+---
+number: 17
+title: Course preparation
+description: Update last year's syllabus, plan the weeks against the real calendar, draft examples and analogies, and share a course page by link.
+minutes: 25
+version: "0.1"
+lastChecked: "not yet (draft)"
+objectives:
+  - Update last year's syllabus with Claude, and check each item it flags or changes.
+  - Give Claude your real term calendar, and check the week plan against it.
+  - Draft lesson materials with Claude, from analogies to reading guides, and share a course page by link.
+inYourCourse: Revise one week of your course with Claude, the lesson plan, one example or analogy, and a reading guide. Note what you kept, what you changed, and what Claude got wrong.
+sources:
+  - title: Anthropic, "Anthropic Education Report, How educators use Claude" (27 August 2025)
+    url: https://www.anthropic.com/research/anthropic-education-report-how-educators-use-claude
+    note: About 74,000 anonymized conversations from higher education professionals on Claude.ai, from May and June 2025; developing curricula was 57% of them, conducting academic research 13%, assessing student performance 7%; faculty use artifacts to build interactive materials such as chemistry simulations and data visualization dashboards.
+  - title: Yusuf Pisan, Claude for STEM Professors, version of 21 August 2026
+    url: https://github.com/pisanuw/claude-for-stem-professors
+    note: Project 1 builds a course website from last year's syllabus and asks Claude to flag anything that looks out of date; "left to itself Claude assumes a fifteen-week semester and hands you four weeks that don't exist."
+  - title: W. W. Norton (UK), Beth Morling, Research Methods in Psychology, Fifth International Student Edition
+    url: https://wwnorton.co.uk/books/9781324085843-research-methods-in-psychology-44c1a87d-4a68-40f4-825a-328c00ac13e1
+    note: Listed with a publication date of 1 July 2025, 672 pages, with revised ethics and statistics coverage and a new section on qualitative methods. Read 16 December 2026.
+  - title: Purdue OWL, "APA Changes 7th Edition"
+    url: https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/apa_changes_7th_edition.html
+    note: Running heads are no longer required for student papers; sources with three or more authors are cited with the first author and "et al."; the seventh edition endorses singular "they".
+  - title: University of San Diego, Learning Design Center, "Use of AI Detection"
+    url: https://www.sandiego.edu/learning-design-center/ai-and-learning-design/use-of-ai-detection.php
+    note: Quotes Turnitin's guidance (2024) that its AI writing detection "may not always be accurate… and should not be used as the sole basis for adverse actions against a student".
+  - title: 5 U.S. Code 6103, Holidays (Legal Information Institute, Cornell Law School)
+    url: https://www.law.cornell.edu/uscode/text/5/6103
+    note: Birthday of Martin Luther King, Jr., the third Monday in January; Washington's Birthday, the third Monday in February. In 2027 those fall on 18 January and 15 February.
+  - title: C. R. Nave, HyperPhysics, "Microscopic View of Electric Current" (Georgia State University)
+    url: http://hyperphysics.phy-astr.gsu.edu/hbase/electric/miccur.html
+    note: Drift velocity is I/(nAe), with n = 8.5 × 10^28 electrons per cubic metre for copper. The page's default case, 10 amps through a cross-section of 3.308 × 10^-6 square metres (a wire about 2 mm across), works out to about 0.22 mm per second (my arithmetic from the page's formula and defaults).
+  - title: Anthropic Help Center, "Share artifacts"
+    url: https://support.claude.com/en/articles/9547008-share-artifacts
+    note: Read 16 December 2026. Artifacts start private; to share, click Share and choose Anyone with the link under Who has access; on Free, link sharing is for docs, slides and sheets, and the account must be at least 30 days old; on Team and Enterprise an Owner decides on sharing outside the organization; sharing can't be changed in the iOS or Android apps; most artifacts shared with Anyone with the link open without a Claude account; people with only the link can't use parts that need connected apps or Claude, and can't see comments; to stop, choose Only you (Only people invited on Team and Enterprise); deleting the chat may not stop sharing, deleting the artifact does.
+---
+
+import TryIt from '../../../src/components/TryIt.astro';
+import CheckIt from '../../../src/components/CheckIt.astro';
+import Example from '../../../src/components/Example.astro';
+import syllabus from './examples/syllabus-update.json';
+import analogies from './examples/analogies.json';
+
+## What professors use it for
+
+Course prep. In Anthropic's analysis of about 74,000 conversations with educators on Claude.ai, from May and June 2025, developing curricula was 57% of them. Research came second at 13%, and assessing students third at 7%.
+
+It's also, I think, where AI saves the most time and makes the quietest mistakes: a wrong date in week 9 doesn't announce itself. This module is about getting the time back without shipping the mistakes.
+
+## Start from last year
+
+Don't start from a blank page. Correcting a draft is faster than writing one, and starting from your own syllabus keeps it sounding like your course. The important instruction is to flag what's out of date instead of copying it forward.
+
+To test that, I wrote a syllabus for a made-up research methods course and planted problems in it: a textbook several editions old, APA 6th edition, an AI ban enforced by a detector score, and last year's dates. I also put in Zoom-only office hours, which may or may not be a problem. I didn't say how long the term is.
+
+<Example title="Last year's syllabus, updated for next term" transcript={syllabus}>
+<p>A Winter 2026 syllabus, to be updated for Winter 2027.</p>
+<div slot="after">
+<p>It caught everything I planted. The textbook, APA and the dates are routine. On the AI policy it did what I'd want a colleague to do: it said a detector score on its own is weak evidence (Turnitin says the same about its own tool; module 10 has the details) and drafted a replacement that bases misconduct on evidence. On Zoom it said "fine if intentional", which is right. Old isn't the same as wrong.</p>
+<p>Now the checking. It hedged on the textbook: "I believe a 5th (2024) exists." The fifth edition exists, but Norton lists it from July 2025. One year off, and flagged as a guess, which is how you want guesses delivered. Its draft AI policy still defaults to "may not be used", because the old one did; whether that's the right default for your course is your call (module 11). And it noticed something I hadn't planted: both lab reports are due before the week on writing an APA report.</p>
+</div>
+</Example>
+
+## The calendar
+
+In my STEM guide I warned that, left to itself, Claude assumes a fifteen-week semester and hands you four weeks that don't exist. This time it didn't. It read "Winter" and a final exam in mid-March, inferred a ten-week quarter, and said so. It got the 2027 holidays right too: Martin Luther King Jr. Day is 18 January and Presidents' Day is 15 February, both the third Monday by law. The first day of term, 4 January, is a guess, and it marked it as one.
+
+That's a good inference from a good clue. Don't count on the clue. Take out the exam date, or bring a semester-shaped syllabus to a quarter school, and it's back to guessing. Paste your actual calendar: first and last day of instruction, closures, finals week, and the number of weeks. Then check the plan against the calendar, one week at a time. It takes five minutes and finds the week that doesn't exist.
+
+## Lesson plans, examples and analogies
+
+Claude is good at the parts of lesson planning that take time: a sequence for a 50-minute class, three worked examples of increasing difficulty, a case study set somewhere your students know. Give it your learning goal and your students, not just the topic.
+
+Analogies are where I think it's most useful, if you ask the right question. Don't ask for an analogy. Ask for several, and where each one breaks.
+
+<Example title="Three analogies, and where each one breaks" transcript={analogies}>
+<p>An introductory physics course for non-majors.</p>
+<div slot="after">
+<p>This is a good answer, and the "where it breaks down" lists are the best part. They're the mistakes students make when an analogy is taken too far, such as current getting "used up" by the bulb. The closing suggestion, asking students to find where each analogy fails, is an activity I'd use.</p>
+<p>I'd still check the physics. It says electrons drift at "about a millimeter per second". HyperPhysics works the case of 10 amps in a copper wire about 2 mm across, and that comes to about a fifth of a millimetre per second. Same point (slow), generous number. And I'm not a physicist, so before using the rope loop I'd ask one whether rope tension really has no stand-in for voltage. Your subject, your check.</p>
+</div>
+</Example>
+
+## Slides and reading guides
+
+**Slide outlines.** Ask for an outline, not finished slides: one sentence per slide saying its point, what you'll say, and where students do something. You'll rewrite it, and you should. Then build the slides however you normally do.
+
+**Reading guides.** Give Claude the reading (module 8 covers working from your own materials) and ask for questions that need the text to answer. "Summarize chapter 3" is a question AI can answer without the book. "Find the sentence where the author concedes the main objection, and say whether it weakens the argument" sends a student back to the page. I think it's better practice too. Check every page reference it gives.
+
+## A course page, shared by a link
+
+The STEM guide's first project builds a course website on GitHub and Netlify. If you just want a page students can open, an artifact is simpler: ask Claude to build the course page in the chat, then share it by link. No deploy.
+
+How sharing works, from Anthropic's help article as of December 2026:
+
+- Artifacts start private to you. To share one, click Share, choose "Anyone with the link" under Who has access, and copy the link. Use the web or desktop app; the phone apps can't change sharing.
+- On the Free plan, link sharing covers docs, slides and sheets only, and your account must be at least 30 days old.
+- On Team and Enterprise plans, an owner decides whether anything can be shared outside your organization. If "Anyone with the link" is greyed out, that's why. Ask the owner.
+- Most artifacts shared this way open without a Claude account. People with only the link can't use parts that rely on Claude or connected apps, and can't see comments.
+- To stop sharing, set it back to "Only you" ("Only people invited" on Team and Enterprise). Deleting the chat may not stop sharing; deleting the artifact does.
+
+Three cautions. Anyone with the link means anyone, so put nothing on it you wouldn't put on a public web page: no student names, no grades (module 7). Link to it from your learning management system, so the official copy of your policies stays where your institution expects it. And check it the way you'd check a handout, including whether it works with a screen reader (module 19).
+
+## Try it
+
+<TryIt title="Try it: last year's syllabus" look="Each flag checked against a source you trust, every guess it marked (and any it didn't), and the week plan checked against your calendar, one week at a time.">
+Here is my syllabus from last year: [paste it, or attach the file]. Update it for [term and year]. Flag anything that looks out of date instead of copying it forward, and mark anything you're guessing. Here is the calendar: [first and last day of instruction, closures, finals week]. The term is [number] weeks. Then give me a week-by-week plan that puts nothing on a closure day or in finals week.
+</TryIt>
+
+<TryIt title="Try it: analogies that admit their limits" look="Whether the breakdowns are the mistakes your students actually make. Check any number it gives you.">
+I teach [course] to [who your students are]. Give me three analogies for [concept] that would make sense to them, and for each one, say exactly where it breaks down.
+</TryIt>
+
+<TryIt title="Try it: a course page" look="Every date and policy against your syllabus, links that work, and whether it reads well on a phone.">
+(Attach your syllabus.) Build a one-page course site for [course], [term], from the attached syllabus: description, weekly schedule, office hours and policies. Keep it plain and readable on a phone. Don't include any student information.
+</TryIt>
+
+<CheckIt>
+Before you share anything Claude helped prepare, check three things: the dates against your calendar, every fact or number it added, and anything it said it was guessing. Then look for what it didn't flag.
+</CheckIt>
