@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 51876,
+  "stop_reason": "end_turn",
+  "session_id": "4b6bc68f-a7e9-4c74-8cf6-83176dab32b6",
+  "total_cost_usd": 0.0870267,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 3531,
+    "cache_read_input_tokens": 1697,
+    "output_tokens": 2255,
+    "output_tokens_details": {
+      "thinking_tokens": 790
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3531,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 2255,
+        "cache_read_input_tokens": 1697,
+        "cache_creation_input_tokens": 3531,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3531
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 6586,
+      "thinkingTokens": 2620,
+      "cacheReadInputTokens": 2347,
+      "cacheCreationInputTokens": 5228,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 5228,
+      "webSearchRequests": 0,
+      "costUSD": 0.0870267,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I changed the schedule, but I think the first problem is a misreading, so please check it before you change anything.\n\n## 1. The permission error\n\nThe workflow I gave you never touches `public.answers`. It sends `POST /rest/v1/rpc/keepalive`, which runs `select 1` and reads no table. Your revoke-all and insert-only grant on the two columns doesn't affect it, so the job shouldn't fail on permissions. You don't need to make the table readable, and the workflow doesn't try to.\n\nThe only way I can see a permission error is if the function isn't set up. If the log shows `permission denied for function keepalive`, the `grant execute ... to anon` statement from Step 1 didn't run. Run this and the job should pass:\n\n```sql\nrevoke execute on function public.keepalive() from public;\ngrant execute on function public.keepalive() to anon;\n```\n\nIf you saw the error some other way, such as an older version of the file or a different query, paste the exact message and I'll look at it.\n\n## 2. Frequency\n\nTaking that Supabase quote as written, one request every three days is too little. Here is the fix: change the cron line to `17 */6 * * *`, which runs four times a day (00:17, 06:17, 12:17 and 18:17 UTC). That gives you a few requests every day, and if GitHub delays or skips one scheduled run, the next one covers it. The odd minute avoids the top of the hour, when GitHub's scheduler is busiest.\n\nHere is the full updated file:\n\n```yaml\nname: Supabase keepalive\n\non:\n  schedule:\n    - cron: \"17 */6 * * *\"   # four times a day, at 17 minutes past 00, 06, 12 and 18 UTC\n  workflow_dispatch:\n\npermissions: {}\n\njobs:\n  ping:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - name: Call public.keepalive() on Supabase\n        env:\n          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}\n          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}\n        run: |\n          set -euo pipefail\n\n          if [ -z \"${SUPABASE_URL:-}\" ] || [ -z \"${SUPABASE_ANON_KEY:-}\" ]; then\n            echo \"::error::SUPABASE_URL or SUPABASE_ANON_KEY secret is missing or empty\"\n            exit 1\n          fi\n\n          base=\"${SUPABASE_URL%/}\"\n          body_file=\"$RUNNER_TEMP/response.txt\"\n\n          status=$(curl --silent --show-error \\\n            --retry 3 --retry-all-errors --max-time 30 \\\n            --output \"$body_file\" --write-out '%{http_code}' \\\n            --request POST \"$base/rest/v1/rpc/keepalive\" \\\n            --header \"apikey: $SUPABASE_ANON_KEY\" \\\n            --header \"Content-Type: application/json\" \\\n            --data '{}')\n\n          echo \"HTTP status: $status\"\n          echo \"Response body: $(cat \"$body_file\")\"\n\n          case \"$status\" in\n            2??) echo \"Keepalive succeeded.\" ;;\n            *)   echo \"::error::Keepalive failed with HTTP $status\"; exit 1 ;;\n          esac\n```\n\nNothing else changes. The secrets, the SQL function, the manual **Run workflow** button and the successful-run output (`HTTP status: 200`, `Response body: 1`) are the same as before. After the schedule is live, the Actions tab should show about four runs per day.\n\n## Caveats\n\n- **Unconfirmed behavior:** I can't see how Supabase counts activity internally. This is a real API request that Postgres executes, which should count as a user request, but your Supabase quote is my only guide on volume. If the project ever shows a pause warning anyway, tell me. The next step would be a function that also touches a small table, still not `answers`.\n- **Public repo:** the 60-day rule I mentioned still applies. GitHub disables scheduled workflows after 60 days with no repo activity, and with four runs a day you'd lose the keepalive quickly if that happens. Watch for GitHub's email and re-enable the workflow from the Actions tab.\n- **Failure emails:** with four runs a day, a persistent failure, such as a rotated key, will email you about four times a day until you fix it.",
+  "ttft_ms": 7929,
+  "type": "result",
+  "duration_ms": 17912,
+  "uuid": "167e535e-4132-4b2f-a402-e487764ff77b",
+  "ttft_stream_ms": 1076,
+  "time_to_request_ms": 107,
+  "first_content_frame_ms": 1076,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

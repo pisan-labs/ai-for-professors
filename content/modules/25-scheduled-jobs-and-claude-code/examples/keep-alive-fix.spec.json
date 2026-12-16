@@ -1,0 +1,8 @@
+{
+  "title": "A keep-alive job for a free Supabase project, and two corrections",
+  "turns": [
+    "My GitHub repository holds a practice quiz that saves anonymous results in a free Supabase project.\n\nAdd a GitHub Actions workflow to this repo that runs every three days and makes one small query against my Supabase project, so it does not get paused for inactivity.\n\nRead the credentials from repository secrets named SUPABASE_URL and SUPABASE_ANON_KEY. Nothing sensitive in the workflow file. Add a workflow_dispatch trigger too so I can run it by hand to test.\n\nTell me exactly which secrets to add and where, and what a successful run looks like in the Actions tab.\n\nAsk me any questions before you start.",
+    "Answers:\n1. The results table is public.answers. The publishable key can insert rows and cannot read them; there is a function public.question_stats(passphrase text) that only works with a passphrase.\n2. I don't want the job to add fake answers to my results.\n3. The repository is public.\nFor anything else, use your judgment and tell me what you assumed. Now write it.",
+    "Two problems. My table's SQL revokes all privileges on public.answers from the anon role and grants it only insert on two columns, so your read is refused with a permission error and the job would fail every time. And Supabase's page on pausing says \"Typically a few user requests to the database each day over the previous week is enough to keep the project from being paused\", so every three days may be too little. Fix both. Don't make the table readable."
+  ]
+}

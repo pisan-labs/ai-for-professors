@@ -1,0 +1,6 @@
+{
+  "title": "A practice quiz for a statistics course: Claude's questions first",
+  "turns": [
+    "Build a single-page practice quiz app for FICT 120: Introduction to Statistics, on describing data (mean, median, mode, range, quartiles and the interquartile range, standard deviation, outliers), as a single HTML file I can publish as a Claude artifact and share by link with my students. Requirements:\n\n- 10 multiple-choice questions with 4 options each, at the level of first-year undergraduates who are not math majors. I will review and correct them, so make them your best attempt.\n- After each answer: immediately show right or wrong plus a 2-3 sentence explanation.\n- A running score and a final summary screen with a \"try again\" that reshuffles the question order.\n- Works well on phones. Store nothing about the user.\n\nAsk me any questions before you start."
+  ]
+}

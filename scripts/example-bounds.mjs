@@ -62,14 +62,23 @@ const LEAK = /Co-Authored-By|Claude-Session|claude\.ai\/code\/session|system-rem
 const EMAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b/g;
 // Addresses that appear in clean answers: GitHub's no-reply and SSH remotes
 // (git@github.com:owner/repo.git), and example.com, .org and .net (reserved for
-// examples, RFC 2606) plus example.edu (not reserved, but a common stand-in).
-const ALLOWED_EMAIL = /@users\.noreply\.github\.com$|^git@(github|gitlab)\.com$|@example\.(com|org|net|edu)$/i;
+// examples, RFC 2606) plus example.edu (not reserved, but a common stand-in), and
+// onboarding@resend.dev, the test sender Resend gives every account (module 25).
+const ALLOWED_EMAIL = /@users\.noreply\.github\.com$|^git@(github|gitlab)\.com$|@example\.(com|org|net|edu)$|^onboarding@resend\.dev$/i;
 
 /** The first piece of leaked session context in text, or null. */
 export function findLeak(text) {
   const m = LEAK.exec(text);
   if (m) return m[0];
-  for (const e of text.match(EMAIL) ?? []) if (!ALLOWED_EMAIL.test(e)) return e;
+  // A JSON-escaped newline or tab before a Python decorator ("...\\n@app.route(") would otherwise
+  // read as part of an address, so escapes count as spaces here.
+  const plain = text.replace(/\\[nrt]/g, ' ');
+  for (const m of plain.matchAll(EMAIL)) {
+    const e = m[0];
+    const end = m.index + e.length;
+    // An allowed address glued to another @ (onboarding@resend.dev@evil.com) is not allowed.
+    if (!ALLOWED_EMAIL.test(e) || plain[m.index - 1] === '@' || plain[end] === '@') return e;
+  }
   return null;
 }
 

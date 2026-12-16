@@ -1,0 +1,7 @@
+{
+  "title": "A weekly Canvas digest on a schedule",
+  "turns": [
+    "Write a GitHub Actions workflow that runs every Monday at 7 am Seattle time. It reads the assignments due in the next 7 days for my Canvas course 12345 through the Canvas API, and emails me a short summary through Resend. Secrets: CANVAS_TOKEN, CANVAS_BASE_URL, RESEND_API_KEY and MAIL_TO. Nothing sensitive in the workflow file. Add a workflow_dispatch trigger so I can test it by hand.\n\nAsk me any questions before you start.",
+    "Answers:\n1. Send from onboarding@resend.dev for now.\n2. If there's nothing due, still send a short \"nothing due this week\" email.\n3. Python is fine for the script.\n4. The repository is private.\nFor anything else, use your judgment and tell me what you assumed. Now write it."
+  ]
+}

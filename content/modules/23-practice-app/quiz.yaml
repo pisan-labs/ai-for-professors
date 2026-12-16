@@ -1,0 +1,122 @@
+draw: 5
+pass: 4
+questions:
+  - id: m23-conventions
+    type: single
+    prompt: Why does the module tell you to give Claude your course's conventions, such as which quartile method and which standard deviation you use?
+    options:
+      - A question can be right by one textbook's method and wrong by yours, so a student can be marked wrong for doing it your way
+      - Claude refuses to write statistics questions without them
+      - Conventions make the quiz load faster on phones
+      - Without them Claude stores the student's answers
+    answer: [0]
+    explanation: Quartiles, standard deviation and rounding have more than one accepted method. Say which you use, or have it written into the question text, so the key matches what you teach.
+    section: what-to-give-claude
+
+  - id: m23-own-questions
+    type: single
+    prompt: You have an old exam with questions you trust. What does the module suggest?
+    options:
+      - Give Claude your questions and answers, ask it to keep them as written and to tell you if it thinks one is wrong instead of changing it
+      - Let Claude invent new questions, because it writes better ones
+      - Paste the exam with student answers so Claude can see common mistakes
+      - Avoid using old exam questions in a practice quiz
+    answer: [0]
+    explanation: Questions you already trust don't need checking a second time. Claude turns them into a quiz and writes explanations, which you still check.
+    section: try-it
+
+  - id: m23-did-not-ask
+    type: single
+    prompt: In this module's runs, the prompt ended with "Ask me any questions before you start." What did Claude do?
+    options:
+      - It built the quiz anyway, then listed its assumptions and asked its questions afterwards
+      - It refused to build anything until its questions were answered
+      - It ignored the sentence and listed no assumptions
+      - It asked ten questions first, as in module 22
+    answer: [0]
+    explanation: Same sentence, different behaviour from module 22. If Claude builds first, answer the questions it lists afterwards, or ask it to stop and ask first.
+    section: route-1-an-artifact
+
+  - id: m23-twenty-right
+    type: single
+    prompt: All twenty questions in the module's two runs had correct answers. What does the module conclude?
+    options:
+      - It's a good result, not a promise; descriptive statistics with small whole numbers is easy to get right, and harder subjects won't go as cleanly
+      - Claude's practice questions no longer need checking
+      - Only the conceptual questions need checking
+      - The answers were right because the quiz stores nothing
+    answer: [0]
+    explanation: The check found no errors this time. You still work every question yourself, because a wrong key teaches the wrong thing with confidence.
+    section: route-1-an-artifact
+
+  - id: m23-work-first
+    type: single
+    prompt: Why work each question yourself before reading Claude's working?
+    options:
+      - Reading its working first makes a wrong answer look right
+      - Claude's working is usually missing
+      - The quiz hides the working from you
+      - It is faster to read the working afterwards
+    answer: [0]
+    explanation: A confident explanation is persuasive. Solve it cold, then compare.
+    section: check-every-question
+
+  - id: m23-explanations
+    type: single
+    prompt: What did module 18's check of a question bank find, which this module uses as a reason to read every explanation?
+    options:
+      - All the keys were right, but two explanations of wrong options were not
+      - Half the keys were wrong
+      - The explanations were fine but the questions repeated
+      - The options were not shuffled
+    answer: [0]
+    explanation: The explanation is what a student reads right after getting a question wrong. A wrong step in it teaches the wrong step.
+    section: check-every-question
+
+  - id: m23-two-keys
+    type: single
+    prompt: A Supabase project has two kinds of key. Which statement is right?
+    options:
+      - The publishable key (anon in older projects) is made to sit in a web page, and the secret one bypasses every access rule and must stay on a server
+      - Both keys are safe to put in a web page
+      - The secret key is the one for the web page, because it is encrypted
+      - Either key works the same once Row Level Security is on
+    answer: [0]
+    explanation: The publishable key can do only what the table's rules allow. The secret key ignores them; if it lands in a page, a repository or a chat, replace it at once.
+    section: optional-anonymous-results-in-supabase
+
+  - id: m23-timestamps
+    type: single
+    prompt: Claude suggested rounding each answer's time to the hour, even though no names or session ids were stored. Why?
+    options:
+      - Exact times let someone who can read the table group rows that arrived seconds apart and rebuild one student's run through the quiz
+      - Rounded times take less space in the database
+      - Supabase rejects exact timestamps
+      - It makes the results page sort correctly
+    answer: [0]
+    explanation: Anonymity is about whether rows can be linked, not only whether names are missing. Rounding in the database means the page can't send a precise time.
+    section: optional-anonymous-results-in-supabase
+
+  - id: m23-test-it
+    type: single
+    prompt: The module tested Claude's database rules on plain Postgres and they held. What should you still do?
+    options:
+      - Run the same checks in your own Supabase project with the publishable key, because Supabase sets some permissions of its own
+      - Nothing; the test proves the rules are safe everywhere
+      - Turn Row Level Security off to make testing easier
+      - Put the secret key in the page so the results page works
+    answer: [0]
+    explanation: The test used Supabase's role names but wasn't a Supabase project. Read the table with the publishable key in your own project; you should get nothing back.
+    section: optional-anonymous-results-in-supabase
+
+  - id: m23-sleep
+    type: single
+    prompt: Why might a quiz with Supabase results fail the night before your final, after working in October?
+    options:
+      - A free Supabase project is paused after a week without enough activity
+      - Supabase deletes tables after a month
+      - The artifact link expires after eight weeks
+      - Practice quizzes stop working during exam weeks
+    answer: [0]
+    explanation: Wake the project a few days ahead, or use the scheduled keep-alive job in module 25.
+    section: optional-anonymous-results-in-supabase

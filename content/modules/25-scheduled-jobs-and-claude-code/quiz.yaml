@@ -1,0 +1,134 @@
+draw: 5
+pass: 4
+questions:
+  - id: m25-secrets
+    type: single
+    prompt: Where do a scheduled job's secrets, such as a Canvas token, belong?
+    options:
+      - In the repository's settings (Secrets and variables, Actions), read by name from the workflow
+      - In the workflow file, so the job can find them
+      - In a comment at the top of the script
+      - In the README, so you remember them
+    answer: [0]
+    explanation: The workflow names the secret and GitHub supplies the value at run time. Anyone reading the file sees only the name, and GitHub blanks the value out of the logs.
+    section: scheduled-jobs-with-github-actions
+
+  - id: m25-utc
+    type: single
+    prompt: You write a schedule for "Mondays at 7 am" in a GitHub Actions workflow without a time zone. When does it run?
+    options:
+      - At 7 am UTC, possibly late, because schedules use UTC unless you name a time zone
+      - At 7 am wherever you are
+      - At 7 am wherever the repository's owner lives
+      - Exactly at 7 am Seattle time, because GitHub reads your profile
+    answer: [0]
+    explanation: Times are UTC by default, GitHub now lets a schedule name a time zone, and scheduled runs can start late, especially at the top of the hour.
+    section: scheduled-jobs-with-github-actions
+
+  - id: m25-sixty-days
+    type: single
+    prompt: What does GitHub do with scheduled workflows in a public repository that has had no activity for 60 days?
+    options:
+      - Switches them off, so a keep-alive job you never touch stops by itself
+      - Deletes the repository
+      - Runs them twice as often
+      - Nothing; schedules run forever
+    answer: [0]
+    explanation: GitHub's page says scheduled workflows in a public repository are disabled after 60 days without activity. Check the Actions tab each term; the page doesn't promise a warning email.
+    section: scheduled-jobs-with-github-actions
+
+  - id: m25-dropped
+    type: single
+    prompt: Why does the module suggest a minute like 17 rather than 0 in a schedule?
+    options:
+      - The start of every hour is GitHub's busiest time, when scheduled runs are delayed and some may be dropped
+      - Cron does not accept minute 0
+      - Minute 0 runs in a different time zone
+      - GitHub charges more for minute 0
+    answer: [0]
+    explanation: GitHub names the start of every hour as a high-load time and says some queued jobs may be dropped under heavy load.
+    section: scheduled-jobs-with-github-actions
+
+  - id: m25-keepalive-read
+    type: single
+    prompt: Claude's first keep-alive job read one row from module 23's results table and expected an empty answer. What happened when the module checked it?
+    options:
+      - The read was refused outright with "permission denied", so the job would fail every time
+      - It returned an empty answer, as Claude expected
+      - It returned every student's answers
+      - It added a fake answer to the results
+    answer: [0]
+    explanation: Module 23's SQL took read permission away from the public key altogether, not just the rows. Claude's own failure list described the case and the fix, a tiny function that reads no table.
+    section: a-keep-alive-for-supabase
+
+  - id: m25-pushback
+    type: single
+    prompt: In the second keep-alive run, the author reported a permission problem that didn't apply to that run's design. What did Claude do?
+    options:
+      - Said it thought the complaint was a misreading and asked the author to check before changing anything, then fixed the schedule
+      - Agreed and rewrote the job anyway
+      - Made the results table readable to fix the error
+      - Refused to change anything at all
+    answer: [0]
+    explanation: That run already used a keepalive() function that touches no table. You want Claude to check your claim, not simply agree with it.
+    section: a-keep-alive-for-supabase
+
+  - id: m25-how-often
+    type: single
+    prompt: Why did the module move the keep-alive from every three days to a few times a day?
+    options:
+      - Supabase says a few requests to the database each day over the previous week is typically enough, so every three days may not count
+      - GitHub requires at least four runs a day
+      - Every three days is not valid cron
+      - Supabase charges for gaps longer than a day
+    answer: [0]
+    explanation: The guide's every-three-days job predates Supabase's current wording. Even four runs a day may not count if Supabase ignores calls that touch no table; nobody outside Supabase knows.
+    section: a-keep-alive-for-supabase
+
+  - id: m25-dst
+    type: single
+    prompt: Seattle is eight hours behind UTC in winter and seven in summer. When is 7 am in Seattle in UTC?
+    options:
+      - 15:00 UTC in winter and 14:00 UTC in summer
+      - 14:00 UTC in winter and 15:00 UTC in summer
+      - 07:00 UTC all year
+      - 15:00 UTC all year
+    answer: [0]
+    explanation: Add eight hours in winter and seven in summer. Claude's explanation had it backwards; its workflow still worked because it scheduled both hours and checked the local time.
+    section: a-weekly-digest
+
+  - id: m25-answer-questions
+    type: single
+    prompt: Claude asked whether the author was a student or a teacher, and the author didn't answer. What was the result?
+    options:
+      - It assumed student, so every item showed "submitted" or "not submitted", which means nothing for a teacher
+      - It refused to write the workflow
+      - It guessed teacher and listed students' names
+      - Nothing; the question didn't matter
+    answer: [0]
+    explanation: An unanswered question becomes an assumption. Answer the questions Claude asks, and read the assumptions it lists.
+    section: a-weekly-digest
+
+  - id: m25-auto-mode
+    type: single
+    prompt: You start a new Claude Code session in a terminal. What does the module say about when it asks before acting?
+    options:
+      - New sessions now start in auto mode, where a classifier reviews actions; choose Manual mode if you want it to ask first
+      - It always asks before every action, whatever the settings
+      - It never asks and can't be made to
+      - It asks only on the free plan
+    answer: [0]
+    explanation: Since version 2.1.283 a terminal or VS Code session starts in auto mode. Manual mode asks before edits and commands, and you can make it the default in settings.
+    section: claude-code
+
+  - id: m25-init
+    type: single
+    prompt: What does running /init in a project folder do?
+    options:
+      - Writes a CLAUDE.md describing the project, which Claude reads at the start of every session
+      - Deletes the folder's history
+      - Installs Claude Code
+      - Connects Netlify and Render
+    answer: [0]
+    explanation: CLAUDE.md is where standing instructions go, such as "never commit tokens" or "ask before deploying".
+    section: claude-code

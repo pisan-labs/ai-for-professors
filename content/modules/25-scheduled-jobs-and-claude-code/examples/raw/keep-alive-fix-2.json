@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 34070,
+  "stop_reason": "end_turn",
+  "session_id": "4b6bc68f-a7e9-4c74-8cf6-83176dab32b6",
+  "total_cost_usd": 0.050175,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 1047,
+    "cache_read_input_tokens": 650,
+    "output_tokens": 3400,
+    "output_tokens_details": {
+      "thinking_tokens": 1575
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1047,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 3400,
+        "cache_read_input_tokens": 650,
+        "cache_creation_input_tokens": 1047,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1047
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 4331,
+      "thinkingTokens": 1830,
+      "cacheReadInputTokens": 650,
+      "cacheCreationInputTokens": 1697,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 1697,
+      "webSearchRequests": 0,
+      "costUSD": 0.050175,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here are the pieces. I couldn't write files from here, so you'll need to add them yourself.\n\n## Step 1: Create a keepalive function in Supabase\n\nThe job should not insert answers or read them, and `question_stats` needs a passphrase. So the workflow calls a tiny function that touches no tables and returns `1`. Run this once in the Supabase SQL Editor:\n\n```sql\ncreate or replace function public.keepalive()\nreturns integer\nlanguage sql\nstable\nas $$ select 1 $$;\n\nrevoke execute on function public.keepalive() from public;\ngrant execute on function public.keepalive() to anon;\n```\n\nIt exposes nothing about your data. Anyone with your publishable key could call it and get `1`.\n\n## Step 2: Add the workflow\n\nSave this as `.github/workflows/supabase-keepalive.yml` on your default branch:\n\n```yaml\nname: Supabase keepalive\n\non:\n  schedule:\n    - cron: \"0 6 */3 * *\"   # 06:00 UTC, every 3rd day of the month\n  workflow_dispatch:\n\npermissions: {}\n\njobs:\n  ping:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - name: Call public.keepalive() on Supabase\n        env:\n          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}\n          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}\n        run: |\n          set -euo pipefail\n\n          if [ -z \"${SUPABASE_URL:-}\" ] || [ -z \"${SUPABASE_ANON_KEY:-}\" ]; then\n            echo \"::error::SUPABASE_URL or SUPABASE_ANON_KEY secret is missing or empty\"\n            exit 1\n          fi\n\n          base=\"${SUPABASE_URL%/}\"\n          body_file=\"$RUNNER_TEMP/response.txt\"\n\n          status=$(curl --silent --show-error \\\n            --retry 3 --retry-all-errors --max-time 30 \\\n            --output \"$body_file\" --write-out '%{http_code}' \\\n            --request POST \"$base/rest/v1/rpc/keepalive\" \\\n            --header \"apikey: $SUPABASE_ANON_KEY\" \\\n            --header \"Content-Type: application/json\" \\\n            --data '{}')\n\n          echo \"HTTP status: $status\"\n          echo \"Response body: $(cat \"$body_file\")\"\n\n          case \"$status\" in\n            2??) echo \"Keepalive succeeded.\" ;;\n            *)   echo \"::error::Keepalive failed with HTTP $status\"; exit 1 ;;\n          esac\n```\n\nNo credentials appear in the file. GitHub also masks secret values in logs.\n\n## Step 3: Add the secrets\n\nIn your repo go to **Settings → Secrets and variables → Actions → Secrets tab → New repository secret**, and add two:\n\n| Name | Value |\n|---|---|\n| `SUPABASE_URL` | Your project URL, like `https://abcdefgh.supabase.co`. Use the base URL only, without `/rest/v1`. Find it in the Supabase dashboard under **Project Settings → API**, or via the **Connect** button. |\n| `SUPABASE_ANON_KEY` | Your publishable key (`sb_publishable_...`), or the legacy anon key if you still use it. Same page as above. |\n\nDon't use the secret/service_role key here.\n\n## Step 4: Test it\n\n1. Commit the workflow to the default branch. Scheduled runs and the manual button only work from there.\n2. Go to the **Actions** tab, click **Supabase keepalive** in the left sidebar, then **Run workflow → Run workflow**.\n3. Refresh after a few seconds.\n\n**A successful run** shows a green check next to the run. Opening it, then the `ping` job, then the step, you should see:\n\n```\nHTTP status: 200\nResponse body: 1\nKeepalive succeeded.\n```\n\n**Failure signs:**\n- `HTTP 404` with `PGRST202`: the function from Step 1 doesn't exist yet. Run the SQL.\n- `HTTP 401` or `403`: wrong key, or the `grant execute` didn't run.\n- Curl \"could not resolve host\": `SUPABASE_URL` is wrong.\n- The \"missing or empty\" error: a secret name is misspelled.\n\nA failed run shows a red X, and GitHub emails you about it by default.\n\n## What I assumed\n\n- **Schedule:** `*/3` in the day-of-month field restarts each month, so there's occasionally a 1-day gap, for example from the 31st to the 1st. That's far inside Supabase's 7-day window.\n- **No Authorization header:** only `apikey` is sent, which works for both publishable and legacy keys.\n- **Function instead of a table query:** I used the function so no policies on `public.answers` need to change.\n- **Strict permissions:** `permissions: {}` gives the job no GitHub token access, since it doesn't need any.\n\n## One risk with a public repo\n\nGitHub automatically disables scheduled workflows in public repos after 60 days with no repository activity, such as commits. GitHub emails you when it does, and the workflow shows as disabled in the Actions tab, where you can re-enable it with one click. If the repo goes quiet for a long time, check the Actions tab occasionally. A project that stays untouched for months may also be worth moving to a paid tier or setting up a different keepalive.",
+  "ttft_ms": 14180,
+  "type": "result",
+  "duration_ms": 25613,
+  "uuid": "5baf3d2a-7b72-4a1a-95a8-2430c2325557",
+  "ttft_stream_ms": 1684,
+  "time_to_request_ms": 101,
+  "first_content_frame_ms": 1684,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,199 @@
+---
+number: 24
+title: Build a Canvas assistant
+description: A private dashboard over your own Canvas courses (submission counts, grade distributions and draft announcements), starting from a gradebook export and ending with an app on Render behind a Google sign-in.
+minutes: 50
+version: "0.1"
+lastChecked: "not yet (draft)"
+objectives:
+  - Get useful summaries from a Canvas gradebook export with Claude, and check its counts before you act on them.
+  - Build a dashboard over the Canvas API that keeps your token out of the code and drafts announcements without posting them.
+  - Lock the dashboard with a Google sign-in and an allowlist, and test that a stranger is turned away.
+inYourCourse: Write down the three questions about your course you'd most like answered on a Monday morning (who hasn't submitted, how an assignment went, what's due). For each, note whether a gradebook export answers it or you'd need the Canvas API, and whose data it touches. Check your institution's rule on student data in outside tools before you build anything.
+sources:
+  - title: Yusuf Pisan, Claude for STEM Professors, version of 21 August 2026
+    url: https://github.com/pisanuw/claude-for-stem-professors
+    note: "Project 3, a Canvas assistant (an afternoon): a dashboard on Render with \"your course list, assignment submission counts, a grade distribution, and draft announcement text\"; \"The Canvas token lives in a Render environment variable, never in the code.\" Step 1 explores in chat, Step 2 builds and deploys, Step 3 adds Google sign-in with ALLOWED_EMAILS, Step 4 optional magic links through Resend. \"Keep the whole thing in draft-and-review mode. The professor clicks send.\" Part 3.4 on the Google OAuth client."
+  - title: Instructure Community, "How do I export grades in the Gradebook?" (updated 11 December 2026)
+    url: https://community.instructure.com/en/kb/articles/660866-how-do-i-export-grades-in-the-gradebook
+    note: "Read 16 December 2026. Grades, then Export, then Export Current Gradebook View (or Export Entire Gradebook for all grading periods). \"Current score reflects the total while ignoring unsubmitted assignments, and the final score counts unsubmitted assignments as zero.\" \"If a student has submitted an assignment multiple times, the CSV file only accounts for the most recent submission.\" Concluded and inactive enrollments are left out unless shown in Gradebook Settings. \"Gradebook export files automatically save to your user files in an Unfiled folder.\""
+  - title: Instructure, Canvas LMS REST API, Courses, Assignments and Submissions
+    url: https://canvas.instructure.com/doc/api/courses.html
+    note: "Read 16 December 2026. GET /api/v1/courses \"Returns the paginated list of active courses for the current user\", and enrollment_type=teacher returns only courses you teach. GET /api/v1/courses/:course_id/assignments lists assignments. The submission summary for an assignment \"Returns the number of submissions for the given assignment based on gradeable students that fall into three categories: graded, ungraded, not submitted.\" The pages say the documentation has moved to developerdocs.instructure.com."
+  - title: Instructure, Canvas LMS REST API, "Pagination" and "Throttling"
+    url: https://canvas.instructure.com/doc/api/file.throttling.html
+    note: "Read 16 December 2026. Results come \"10 items by default\"; \"To retrieve additional pages, the returned Link headers should be used.\" Throttling: a throttled request gets \"a 429 Forbidden (Rate Limit Exceeded) response\"; \"any API client that makes no more than one simultaneous request is unlikely to be throttled.\""
+  - title: Render Docs, "Deploy for Free", "Private services" and "Environment variables"
+    url: https://render.com/docs/free
+    note: "Read 16 December 2026. \"Render spins down a Free web service that goes 15 minutes without receiving any inbound traffic\"; spinning up \"takes about one minute\". Free instances: Static Site, Web Service, Postgres and Key Value. \"Render grants 750 Free instance hours to each workspace per calendar month\". Filesystem changes \"are lost every time the service redeploys, restarts, or spins down.\" \"Free web services can't send outbound network traffic on ports 25, 465, or 587, commonly used for SMTP.\" Private services (render.com/docs/private-services) \"aren't reachable via the public internet\", a separate type. Environment variables: in the service, Environment, Add variable."
+  - title: Google Cloud Help, "Manage App Audience"
+    url: https://support.google.com/cloud/answer/15549945?hl=en
+    note: "Read 16 December 2026. Internal limits sign-in to members of the organization; External is \"available to any user with a Google Account\"; Personal \"limit[s] authorization requests exclusively to the single Google Account that created the application\" and cannot be changed later. Testing is limited to 100 test users, with the exception that an app requesting only name, email address and profile: \"your users do not need to be in the trusted user list, they will not see a warning message, and their authorizations will not expire after 7 days.\""
+  - title: Google for Developers, "Using OAuth 2.0 for Web Server Applications"
+    url: https://developers.google.com/identity/protocols/oauth2/web-server
+    note: "Read 16 December 2026. The redirect URI \"must exactly match one of the authorized redirect URIs\"; otherwise \"you will get a redirect_uri_mismatch error. Note that the http or https scheme, case, and trailing slash ('/') must all match.\" Another Google Cloud Help page, on creating the client, says the client secret \"will not be visible or accessible again\" after creation."
+  - title: My own check of Claude's dashboard, 16 December 2026
+    note: "Flask's test client against Claude's files, unchanged, with Google and Canvas replaced by stand-ins; 19 checks, all passed. The probe and its output are in this module's examples folder (dashboard-check.py)."
+  - title: Resend, Pricing and "Account quotas and limits"
+    url: https://resend.com/docs/knowledge-base/account-quotas-and-limits
+    note: "Read 16 December 2026. Free: 3,000 emails a month, 100 a day; over the limit \"Resend doesn't queue or retry that email.\""
+---
+
+import TryIt from '../../../src/components/TryIt.astro';
+import CheckIt from '../../../src/components/CheckIt.astro';
+import Example from '../../../src/components/Example.astro';
+import gradebook from './examples/gradebook-export.json';
+import dashboard from './examples/dashboard.json';
+
+Canvas knows who hasn't submitted, how the midterm went and what's due next week. Getting it out takes clicks. This module gets Claude to do the clicking: first from a gradebook export, with no token and no app, then as a small dashboard of your own over the Canvas API. It's Project 3 from my STEM guide, the longest one there: an afternoon.
+
+Everything here touches student data. So it starts with that.
+
+## Student data first
+
+Grades and submissions are covered by FERPA, which module 7 explains. Before any of it goes into Claude:
+
+- **Your institution's rule comes first.** Some say yes with an institutional Claude account under a data agreement, some say no, many haven't said. Ask. A personal account isn't covered by your institution's agreement.
+- **A personal Canvas token for a tool only you use is fine,** as module 21 explains, unless your institution says otherwise. It acts as you and reaches everything you can, so give it an expiration date and keep it out of every file.
+- **Practise on a sandbox course,** if your school gives you one, or on made-up data, as I do below.
+- **Draft, never send.** Everything here drafts: announcements, nudges, summaries. You read it, and you click send in Canvas.
+
+## Start with an export
+
+The quickest route needs no token at all. In your course, go to **Grades**, then **Export**, then **Export Current Gradebook View**. Canvas downloads a CSV file. What's in it, according to Instructure's guide:
+
+- One row per student, one column per assignment, in points.
+- A current score that ignores unsubmitted work and a final score that counts it as zero.
+- Only the most recent submission, and no concluded or inactive students unless you show them in the gradebook's settings.
+- A copy saved to your own Canvas files, in a folder called Unfiled. Delete it when you're done.
+
+With real students, follow your institution's rule. If you may use Claude at all, replacing names with the Canvas IDs before you upload costs a minute.
+
+For the example I made up a course, FICT 230: Field Methods, with 24 made-up students, four labs and a midterm, and some blanks where labs weren't submitted. I knew the answers before I asked: I'd counted them with a short script.
+
+<Example title="FICT 230 (fictional): a gradebook export, three questions" transcript={gradebook}>
+<p>A made-up gradebook as CSV, and three requests: the midterm distribution in 10-point bins, everyone who missed two or more labs, and a draft announcement about two deadlines. Show the counting.</p>
+<div slot="after">
+<p>Every number is right. I checked the six bins, all 24 scores and all 96 lab cells against my script. The second question was a small trap: nobody in my data missed two labs. It said "No one", then listed the 16 students who missed exactly one, by lab, and checked its own totals. That's what you want: the honest empty answer, and enough detail to see why.</p>
+<p>It did two things I didn't ask for. It made the top bin 90-100, and said so. And it added a line to the announcement inviting students with missing labs to get in touch, then told me it had and that I could delete it. Both fine. Both the kind of thing to notice before you post.</p>
+<p>It counted by reading: 24 rows is easy. In the Claude app, with a file of 300 students, ask it to do the counting with code and show you the code. Then check one or two numbers by hand anyway.</p>
+</div>
+</Example>
+
+For a lot of what people want from a Canvas assistant, this is enough. Export on Monday, upload, ask. No token, no app, nothing running when you're not looking.
+
+## Explore the API in chat
+
+When you want more than the gradebook shows (submission counts across all your courses, due dates, a summary every week) the Canvas API is the way in. My guide starts in a chat, with no app, to check the plumbing: paste your Canvas address and a token, and ask for something read-only.
+
+Module 21 has the token steps. Three things about the API worth knowing:
+
+- **Results come in pages,** ten at a time unless you ask for more. A script that ignores the next-page links silently misses most of your assignments. When Claude writes code against Canvas, check that it follows them.
+- **Canvas limits how fast you ask.** Too many requests at once and Canvas answers "429 Forbidden (Rate Limit Exceeded)". One request at a time, Instructure says, is unlikely to hit it.
+- **A token is you.** It can do anything you can do in Canvas, including post. Start read-only, and say so in every prompt.
+
+## Build the dashboard
+
+Step 2 of the guide turns that into a small web app on Render: your courses, assignments with due dates and submission counts, a grade distribution per assignment, and a button that drafts an announcement of upcoming deadlines. The Canvas token goes into Render's environment variables, never into the code. My prompt at the end of this module changes one thing from my guide: it deploys without the Canvas token and sets it only after the sign-in works, so the public address has nothing to show in between.
+
+Render's free plan, as of December 2026: a free web service is public, with its own address anyone can open (private services are a separate, paid type). It goes to sleep after 15 minutes without visitors and takes about a minute to wake. Anything it writes to its own disk is lost when it restarts or sleeps. And it can't send email over the usual mail ports, which matters for step 4.
+
+I ran the guide's step 2 and step 3 prompts as one conversation. The script that runs the examples gives Claude no tools, so I asked for the files instead of a deployment.
+
+<Example title="A Canvas dashboard in Flask, then a Google sign-in" transcript={dashboard}>
+<p>The guide's step 2 prompt, asking for the files rather than a deployment, then my answers to its questions, then the guide's step 3 prompt for a Google sign-in with an allowlist.</p>
+<div slot="after">
+<p>Its first question was the one that mattered most, and I didn't answer it. My guide deploys the dashboard with no sign-in and adds the lock in the next step. Claude pointed out that in between, "anyone who finds the Render URL can see your courses and student grades", and offered choices. I answered its other questions and skipped that one. So it took its own default: the app refuses to start unless you set a variable saying, in effect, yes, I mean to leave it open. A good default, and a better step 2 than my guide's. It's also the second time in Part 6 that a question I didn't answer turned into an assumption.</p>
+<p>Then the lock. It says it ran nothing, so I tested it. I put its files together unchanged, installed what its requirements list, replaced Google and Canvas with stand-ins so nothing left my machine, and tried 19 things with Flask's test client. Signed out, every page sent me to the login page, including addresses that don't exist, and Canvas was never asked for anything. A stranger whom Google had vouched for got "Not authorized" and no data. So did my own address when Google said it wasn't verified. My address, verified, got in, with different capitals too. Signing out by a plain link was refused; it has to be a button. A callback with no sign-in in progress was refused. An empty allowlist stops the app from starting at all, which I hadn't asked for. The probe and its output are in this module's examples folder.</p>
+<p>I also checked the grade distribution at its edges (49.9 percent lands in the 40s, a perfect score in the top bin) and that the Canvas part only ever reads. One out-of-date line: it says an External app in testing needs you added as a test user. Google says that isn't needed for these three scopes. Harmless.</p>
+<p>What I didn't test: a real Google sign-in, a real Canvas, or a deployment on Render. The stand-ins test the app's own rules, which is where the mistakes that open a dashboard to strangers would be. The rest is yours, with the private-window test below.</p>
+</div>
+</Example>
+
+## Put a lock on it
+
+A public address and your Canvas token behind it is not a combination to leave open for an evening. Step 3 adds Google sign-in, and an allowlist of email addresses that decides who gets in. Google proves who someone is; the allowlist decides whether they're welcome.
+
+You need a Google OAuth client, from the Google Cloud console. My guide's section 3.4 has the steps. What has changed or matters most:
+
+- **Who can sign in.** **Internal** limits sign-in to your university's Google organization, if your project sits in it. **External** allows any Google account. **Personal**, new since my guide, allows only the account that created it: the simplest choice for a dashboard only you use, but it can't be changed later, so a TA could never be added.
+- **Test users.** My guide said an External app in testing mode lets in only listed test users, and that a colleague needs to be on both lists. Google now says that for an app asking only for name, email and profile, users "do not need to be in the trusted user list". So the allowlist in your app is the gate that matters. Which is the point: test it.
+- **The client secret is shown once,** when you create it. Copy it into Render's environment variables then.
+- **The redirect address must match exactly:** scheme, capital letters and the trailing slash. If Google says `redirect_uri_mismatch`, paste both addresses into the chat and let Claude compare them character by character.
+
+Then test it in a private browser window. Your own account should reach the dashboard. A different Google account should get "not authorized" and no data. If the second one gets in, the allowlist isn't being checked and the dashboard is still wide open. Stop, and tell Claude exactly that.
+
+## Magic links, if you need them
+
+My guide's step 4 adds a second way in, for the co-instructor at another institution or the TA whom Google sign-in turns away: a one-time link emailed to an address on the allowlist. It's optional; skip it if Google sign-in works for everyone who needs in. Two things have changed. Render's free plan blocks the usual mail ports, so the app has to send through Resend's web interface, not by mail server. And Resend's free plan refuses mail past 100 a day without retrying it. The guide's prompt is below. Test the failures, not the happy path: a link used twice, a link for an address not on the list, a link left for twenty minutes.
+
+## Try it
+
+<TryIt title="Try it: questions for a gradebook export" look="The honest answer when the answer is none, the counting shown, and anything it added that you didn't ask for. Check two numbers by hand.">
+This is my gradebook for [COURSE], exported from Canvas as a CSV. [Names are replaced with IDs.] A blank cell means not submitted.
+
+1. [Your first question, e.g. the distribution of scores on an assignment, in bins you choose.]
+2. [Your second, e.g. everyone who has missed two or more of the labs, with which ones.]
+3. [A draft announcement about what's coming up. Draft only; I'll post it myself.]
+
+Count with code if you can, and show how you counted, so I can check.
+</TryIt>
+
+<TryIt title="Try it: a first, read-only look at the API" look="Course names, IDs, assignments and counts, and nothing changed. Then delete the chat or the token.">
+My Canvas base URL is https://YOURSCHOOL.instructure.com and here is my Canvas token: PASTE_CANVAS_TOKEN
+
+Read-only: list my active courses with IDs, and for course COURSE_ID list the assignments with due dates and how many submissions each has.
+</TryIt>
+
+<TryIt title="Try it: build and deploy the dashboard" look="Its questions first. Then a private repository with no token in any file, environment variables set in Render, and a dashboard that shows no student names. It's public until step 3, so the Canvas token stays out until the lock works.">
+Now build the dashboard. Here is my GitHub token: PASTE_GITHUB_TOKEN
+
+Create a private GitHub repo called canvas-dashboard under my account. Build a small Python (Flask) web app that reads two environment variables, CANVAS_TOKEN and CANVAS_BASE_URL, and shows: my course list; per course, assignments with due dates and submission counts; per assignment, a simple grade distribution chart; and a button that drafts an announcement summarizing upcoming deadlines (draft only, nothing is posted to Canvas).
+
+Leave authentication out for now, I will add Google login next. Do not add a password login I will have to rip out.
+
+Never write any token or password into the code or the repo.
+
+Then use the Render connector to create a free web service from the repo and deploy it. Set CANVAS_BASE_URL, but not CANVAS_TOKEN yet: the address is public until I add the sign-in, so until the token is set the app should start and show only "Canvas token not set yet". Give me the URL.
+
+Ask me any questions before you start.
+</TryIt>
+
+<TryIt title="Try it: put a real lock on it" look="Every route but the login page and the callback behind a session, the allowlist checked after Google's answer, the secret key in Render only. Then the private-window test with a second account.">
+Add Google sign-in to the dashboard.
+
+Use the OAuth authorization code flow with these environment variables: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, ALLOWED_EMAILS (a comma-separated list), and FLASK_SECRET_KEY for session signing. Request only the openid, email, and profile scopes.
+
+Rules:
+- Every route except the login page and the OAuth callback requires a signed-in session. Do not leave any route open.
+- After Google returns the profile, check the email against ALLOWED_EMAILS. Anyone not on the list gets a plain "not authorized" page and no data, even though Google authenticated them fine.
+- Verify the email_verified claim too.
+- The callback path must be /auth/callback so it matches what I registered with Google.
+- Add a sign-out route that clears the session.
+- Generate a random FLASK_SECRET_KEY for me to paste into Render. It must not be in the code.
+
+Then redeploy to Render, set the new environment variables, and remind me which redirect URI to add in the Google console. Once I've checked that a second Google account is refused, ask me for the CANVAS_TOKEN value and set it.
+
+Ask me any questions before you start.
+</TryIt>
+
+<TryIt title="Try it: magic links, only if you need them" look="The same reply whether or not the address is on the list, tokens stored only as hashes, 15-minute expiry, single use, sent through Resend's web interface. Then the three failure tests.">
+Add magic-link login as a second option next to the existing Google sign-in. Use Resend for delivery, through its HTTP API (not SMTP), with RESEND_API_KEY and MAIL_FROM as environment variables.
+
+Flow: the user enters an email, and if it is on ALLOWED_EMAILS they get a sign-in link. If it is not on the list, show the exact same "check your inbox" message and send nothing, so the page cannot be used to find out who has an account.
+
+Token rules, please follow these exactly:
+- Generate with secrets.token_urlsafe(32). Never a counter, a timestamp, or anything derived from the email.
+- Store only a SHA-256 hash of the token, never the token itself.
+- Expire after 15 minutes.
+- Single use: delete it the moment it is redeemed, and issue a fresh session cookie at that point.
+- Rate limit to 3 requests per email address per 15 minutes.
+
+Explain in your reply where the tokens are stored and what happens to them on restart, because I want to know if a free-tier restart logs everyone out.
+
+Ask me any questions before you start.
+</TryIt>
+
+<CheckIt>
+Before you rely on it: your institution's rule on student data checked; the token with an expiration date and in no file; every count you'll act on checked by hand once; announcements drafted, never posted by the app; the export deleted from your Canvas files; and the dashboard tested in a private window with an account that isn't on the allowlist. If that account gets in, take the service down until it doesn't.
+</CheckIt>
