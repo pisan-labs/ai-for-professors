@@ -56,26 +56,29 @@ const base = import.meta.env.BASE_URL;
   import { load, passedCount, setCertName, stateOf } from '../../scripts/progress';
   import { CORE_MODULES as MODULES } from '../../data/curriculum';
 
-  const p = load();
   const slugs = MODULES.map((m) => m.slug);
-  const passed = passedCount(p, slugs);
-  const quizzes = document.getElementById('req-quizzes')!;
-  quizzes.querySelector('span')!.textContent = String(passed);
-  if (passed === slugs.length) quizzes.classList.add('done');
-  if (p.capstoneDone) document.getElementById('req-capstone')!.classList.add('done');
-
   const nameInput = document.getElementById('cert-name') as HTMLInputElement;
   const showBtn = document.getElementById('show-preview') as HTMLButtonElement;
   const printBtn = document.getElementById('print') as HTMLButtonElement;
   const hint = document.getElementById('preview-hint')!;
   const cert = document.getElementById('certificate')!;
-  nameInput.value = p.certName ?? '';
 
-  const unlocked = stateOf(p, MODULES[0].slug) === 'passed';
-  if (unlocked) {
-    showBtn.disabled = false;
-    hint.textContent = 'Enter your name, then show the preview.';
-  }
+  // Again after a signed-in sync brings progress from another device.
+  const requirements = () => {
+    const p = load();
+    const passed = passedCount(p, slugs);
+    const quizzes = document.getElementById('req-quizzes')!;
+    quizzes.querySelector('span')!.textContent = String(passed);
+    quizzes.classList.toggle('done', passed === slugs.length);
+    document.getElementById('req-capstone')!.classList.toggle('done', p.capstoneDone === true);
+    if (!nameInput.value) nameInput.value = p.certName ?? '';
+    if (stateOf(p, MODULES[0].slug) === 'passed' && showBtn.disabled) {
+      showBtn.disabled = false;
+      hint.textContent = 'Enter your name, then show the preview.';
+    }
+  };
+  requirements();
+  document.addEventListener('afp:progress', requirements);
 
   const draw = () => {
     const name = nameInput.value.trim() || 'Your name';

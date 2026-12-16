@@ -43,6 +43,19 @@ import { COURSE } from '../../data/curriculum';
       up and your reports. The record of what a run cost stays, without your name. To ask for anything else to be taken down, write to
       <a href="mailto:builder@hintwise.org?subject=AI%20for%20Professors%20gallery">builder@hintwise.org</a>.
     </p>
+    <h3>Progress across devices</h3>
+    <p>
+      If you sign in, your progress also goes to HintWise's database (Supabase, US East), so it follows you to another
+      device. For each module: when you first and last opened it, how many times you took its quiz, your best score, when you
+      passed, and whether you ticked the box to do it in your course. And the last module you opened, the name for your
+      certificate, and whether the capstone is done. Your "In your course" notes and your capstone text are not sent; they
+      stay in this browser.
+    </p>
+    <p>
+      When you sign in on a device, its progress and your account's merge: your best score, your earliest pass and every
+      ticked box stay. Unticking a box on one device doesn't untick it on another. "Delete my progress everywhere" (below,
+      once you're signed in) deletes your account's copy and this device's; another browser where you're still signed in keeps its own copy and sends it back, so delete it there too. Deleting your HintWise account deletes the account's copy.
+    </p>
     <h3>"Run it here" boxes</h3>
     <p>
       Some modules let you run a prompt against Claude from the page. With the HintWise key (signed in), the prompt goes
@@ -53,6 +66,7 @@ import { COURSE } from '../../data/curriculum';
     <p class="quiz-actions no-print">
       <button type="button" class="button secondary" id="export">Download my progress (JSON)</button>
       <button type="button" class="button secondary" id="reset">Delete my progress on this device</button>
+      <button type="button" class="button secondary" id="reset-all" hidden>Delete my progress everywhere</button>
     </p>
     <p class="hint" id="about-status" aria-live="polite"></p>
 
@@ -77,9 +91,33 @@ import { COURSE } from '../../data/curriculum';
     URL.revokeObjectURL(url);
     status.textContent = 'Downloaded.';
   });
+  let signedIn = false;
   document.getElementById('reset')!.addEventListener('click', () => {
-    if (!window.confirm('Delete all your progress, scores and notes on this device? This cannot be undone.')) return;
+    const more = signedIn ? ' Your account keeps its copy and brings it back at the next sync; use "Delete my progress everywhere" to remove that too.' : '';
+    if (!window.confirm(`Delete all your progress, scores and notes on this device? This cannot be undone.${more}`)) return;
     clearAll();
     status.textContent = 'Deleted. Your progress on this device is gone.';
   });
+
+  // Signed in (live builds only): the account's copy can be deleted too.
+  if (import.meta.env.VITE_SUPABASE_URL) {
+    const all = document.getElementById('reset-all') as HTMLButtonElement;
+    void import('../../scripts/session').then((session) =>
+      session.watchUser((user) => {
+        signedIn = Boolean(user);
+        all.hidden = !signedIn;
+      }),
+    );
+    all.addEventListener('click', async () => {
+      if (!window.confirm('Delete your progress, scores and notes on this device and in your HintWise account? This cannot be undone.')) return;
+      try {
+        const sync = await import('../../scripts/progress-sync');
+        await sync.deleteStoredProgress();
+        clearAll();
+        status.textContent = 'Deleted, here and in your account.';
+      } catch {
+        status.textContent = 'Could not reach HintWise. Nothing was deleted; try again in a minute.';
+      }
+    });
+  }
 </script>

@@ -85,7 +85,8 @@ const base = import.meta.env.BASE_URL;
     document.getElementById('meter-fill')!.style.width = `${(passed / slugs.length) * 100}%`;
     const text = document.getElementById('progress-text')!;
     if (visited > 0) {
-      text.textContent = `${passed} of ${slugs.length} certificate quizzes passed. Your progress is saved on this device.`;
+      const where = document.documentElement.dataset.progressSync === 'on' ? 'on this device and in your HintWise account' : 'on this device';
+      text.textContent = `${passed} of ${slugs.length} certificate quizzes passed. Your progress is saved ${where}.`;
       const last = MODULES.find((m) => m.slug === p.last);
       if (last) {
         const cont = document.getElementById('continue') as HTMLAnchorElement;
@@ -96,4 +97,5 @@ const base = import.meta.env.BASE_URL;
     if (!storageAvailable()) document.getElementById('storage-note')!.hidden = false;
   };
   render();
+  document.addEventListener('afp:progress', render); // after a signed-in sync brings progress from another device
 </script>
