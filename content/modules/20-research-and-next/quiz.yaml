@@ -41,7 +41,7 @@ questions:
     type: single
     prompt: In the made-up dataset, Section A (weekly quizzes) scored higher on the final. What did Claude point out?
     options:
-      - Section A also started 5.7 points ahead on the pretest, and both sections gained the same, so the quizzes show no effect here
+      - Section A also started 5.7 points ahead on the pretest, and both sections gained the same, so this data gives no evidence that the quizzes helped
       - The quizzes clearly caused the higher scores
       - Section B cheated on the final
       - The pretest should be ignored because it came before the quizzes
@@ -106,7 +106,7 @@ questions:
       - Yes, if you use a paid plan
       - Yes, if you mention it in your critique
     answer: [0]
-    explanation: NOT-OD-23-149 (June 2023). NSF, ICMJE and Springer Nature have similar rules for reviewers. The only exception NIH mentions is technology for accessibility needs, raised with the review officer first.
+    explanation: NOT-OD-23-149 (June 2023). NSF, ICMJE and Springer Nature also restrict reviewers' AI use, in different ways. The only exception NIH mentions is technology for accessibility needs, raised with the review officer first.
     section: peer-review
 
   - id: m20-authorship

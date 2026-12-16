@@ -13,7 +13,7 @@ inYourCourse: Your plan for next term, in three parts. One thing you'll change i
 sources:
   - title: Anthropic, "Anthropic Education Report, How educators use Claude" (27 August 2025)
     url: https://www.anthropic.com/research/anthropic-education-report-how-educators-use-claude
-    note: About 74,000 conversations on Claude.ai; "Develop curricula (57% of the conversations in our analysis), Conduct academic research (13%), and Assess student performance (7%)". Read 16 December 2026.
+    note: Conversations "from Claude.ai Free and Pro accounts associated with higher education email addresses", filtered to about 74,000 from May and June 2025; "Develop curricula (57% of the conversations in our analysis), Conduct academic research (13%), and Assess student performance (7%)". Read 16 December 2026.
   - title: Anthropic Help Center, "Enable and use web search"
     url: https://support.claude.com/en/articles/10684626-enable-and-use-web-search
     note: Read 16 December 2026. "Every response includes citations, so you can easily verify sources yourself"; on Team and Enterprise plans an Owner or Primary Owner must first enable web search for the workspace; with the new Claude experience there is no toggle and "Claude searches the web when it helps".
@@ -22,7 +22,7 @@ sources:
     note: Read 16 December 2026. Research "runs multiple searches that build on each other"; available on paid plans (Pro, Max, Ultra, Team, or Enterprise); "You must have web search turned on for research to function."
   - title: P. Scarfe, K. Watcham, A. Clarke and E. Roesch, "A real-world test of artificial intelligence infiltration of a university examinations system, A 'Turing Test' case study", PLOS ONE 19(6), e0305354 (26 June 2024)
     url: https://doi.org/10.1371/journal.pone.0305354
-    note: Open access under CC BY 4.0 (the article's license element). Checked against PLOS's own XML of the article on 16 December 2026. Detected meant "flagged for some form of poor academic practice or academic misconduct", and "The marker did not need to mention AI"; "The four detected AI submissions have been removed from all reported plots"; a half classification boundary is 5 percentage points (Fig 5); the 83.4% comes from resampling random selections of real submissions; "None of the AI essay exam submissions were detected, where a similarity check was available"; the Ethics section covers approval and debriefing; the methods say the extra marking load was "offset by bringing in additional paid markers"; 33 alias accounts, "assigned to different year groups". Table 1 lists 295/16/5.1, 294/16/4.8, 253/14/5.1, 250/14/5.6 and 42/3/7.1 (real, AI, percentage AI); by my arithmetic only the first matches AI divided by all submissions, the fourth and fifth match AI divided by real submissions, and the second and third match neither.
+    note: Open access under CC BY 4.0 (the article's license element). Checked against PLOS's own XML of the article on 16 December 2026. Detected meant "flagged for some form of poor academic practice or academic misconduct", and "The marker did not need to mention AI"; "The four detected AI submissions have been removed from all reported plots"; a half classification boundary is 5 percentage points (Fig 5); the 83.4% comes from resampling random selections of real submissions; "None of the AI essay exam submissions were detected, where a similarity check was available"; the Ethics section covers approval and debriefing; the methods say the extra marking load was "offset by bringing in additional paid markers"; 33 alias accounts, "assigned to different year groups", and Table 1 lists only one year-3 module (P3-M1). Table 1 lists 295/16/5.1, 294/16/4.8, 253/14/5.1, 250/14/5.6 and 42/3/7.1 (real, AI, percentage AI); by my arithmetic only the first matches AI divided by all submissions, the fourth and fifth match AI divided by real submissions, and the second and third match neither.
   - title: Anthropic Help Center, "Create and edit files with Claude"
     url: https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude
     note: Read 16 December 2026. "Code execution and file creation is available to all Claude users (Free, Pro, Max, Ultra, Team, and Enterprise)"; Claude can "perform advanced analyses on uploaded data"; on Team and Enterprise an owner can turn it off.
@@ -53,12 +53,15 @@ sources:
   - title: Anthropic Help Center, "Use Claude Code with your Pro, Max, or Ultra plan"
     url: https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan
     note: Read 16 December 2026. "With Pro, Max, and Ultra plans, you now have access to both Claude on the web, desktop, and mobile apps and Claude Code in your terminal with one unified subscription"; Team and Enterprise have a separate article.
+  - title: Anthropic Help Center, "Use Claude Code with your Team or Enterprise plan"
+    url: https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan
+    note: Read 16 December 2026. "Claude Code is included with every Team plan seat"; on new and self-serve Enterprise plans it is included with the single Enterprise seat; "On older Enterprise plans, Claude Code is available on Chat + Claude Code seats (usage-based billing) and Premium seats (seat-based billing)."
   - title: Yusuf Pisan, Claude for STEM Professors, version of 21 August 2026
     url: https://github.com/pisanuw/claude-for-stem-professors
     note: Part 8 is an appendix on Claude Code, "the same Claude working in a terminal on your own computer"; "It needs a paid plan (included in Pro, no API key to look after)".
   - title: Anthropic, Claude Science product page
     url: https://claude.com/product/claude-science
-    note: Read 16 December 2026. "Claude Science isn’t going away. It’s moving into Claude. Access to the standalone Claude Science app ends December 16 (January 8 for Enterprise)."
+    note: Read 16 December 2026. The page says "Claude Science isn’t going away. It’s moving into Claude. Access to the standalone Claude Science app ends December 16 (January 8 for Enterprise)."
   - title: Anthropic, Claude changelog
     url: https://claude.com/changelog
     note: Read 16 December 2026. The page describes itself as "New features and improvements across Claude"; the help center's release notes link now goes here.
@@ -72,9 +75,9 @@ import dataset from './examples/small-dataset.json';
 
 ## Research, the other half of the job
 
-Most of this course has been about teaching. In Anthropic's analysis of about 74,000 educator conversations on Claude.ai, academic research came second, at 13%, after developing curricula (module 17).
+Most of this course has been about teaching. In Anthropic's analysis of about 74,000 educator conversations from higher-education Free and Pro accounts on Claude.ai, in May and June 2025, academic research came second, at 13%, after developing curricula (module 17).
 
-The habits are the same. The stakes are higher. A wrong date in a syllabus gets fixed with an email; a wrong citation in a paper stays in the record with your name on it. And research has written rules about AI: journals and funders have policies, and some of them are bans. This module covers the research half first, then what comes next, and ends with your plan for next term.
+The habits are the same. The stakes are higher. I'd say a wrong date in a syllabus gets fixed with an email, and a wrong citation in a paper stays in the record with your name on it. And research has written rules about AI: journals and funders have policies, and some of them are bans. This module covers the research half first, then what comes next, and ends with your plan for next term.
 
 ## Finding literature
 
@@ -94,27 +97,27 @@ NIH says it plainly in its 2025 notice on grant applications: "AI use may result
 
 I think this is where Claude helps a researcher most, as long as you treat the summary as a list of questions to take back to the paper.
 
-In claude.ai you'd attach the PDF. The tool I ran the examples with can't take files, so I pasted the abstract and part of the methods of an open-access paper (CC BY 4.0): the Reading study from module 13, where markers didn't spot GPT-4 exam answers. I asked for a critical summary and told it to work only from what I'd pasted.
+In claude.ai you'd attach the PDF. I ran the examples with Claude Code's tools switched off, so it couldn't take files, and I pasted the abstract and part of the methods of an open-access paper (CC BY 4.0): the Reading study from module 13, where markers didn't spot GPT-4 exam answers. I asked for a critical summary and told it to work only from what I'd pasted.
 
 <Example title="A critical summary of a paper" transcript={summary}>
 <p>For a faculty reading group: the abstract and two methods subsections, pasted in, with the table retyped as text.</p>
 <div slot="after">
 <p>The account of the methods is accurate; every number I checked against the paper matches. It worked out that 94% undetected is "consistent with roughly 4 of 63 being flagged", and the results section says four were detected. Most of its "not in the excerpt" points are answered later in the paper: "detected" meant flagged for any concern, AI or not; half a grade boundary is 5 percentage points; the 83.4% came from resampling, as it guessed; and none of the AI essays was flagged, similarity checker and all. That's what "work only from the text" buys you. The gaps are marked, so you know what to look up.</p>
-<p>Two slips. It says the design "adds to their workload", but the excerpt says extra paid markers were brought in to cover it. And "Each alias sat both modules in its year" is a deduction stated as fact (the numbers do fit: 16 + 14 + 3 = 33).</p>
+<p>Two slips. It says the design "adds to their workload", yet elsewhere in the same answer notes that paid markers absorbed it. And "Each alias sat both modules in its year" is a deduction stated as fact, and for year 3 the table lists only one module. The paper says only that there were 33 aliases, assigned to year groups.</p>
 <p>Then the surprise. It noticed that Table 1's percentages don't all match its counts. I'd retyped the table from PLOS's own copy of the article, so I did the arithmetic: it's right. One row divides by all submissions, two divide by real submissions only, and two match neither. It changes no finding. But this course cites the paper in two modules, and I hadn't noticed.</p>
 </div>
 </Example>
 
 ## Data analysis
 
-Claude can write and run code on a file you give it, on every plan including Free, as of December 2026 (module 5 shows the setting, module 8 the basics). For research that means a first pass at descriptive statistics, a test, a chart, or cleaning a messy spreadsheet.
+Claude can write and run code on a file you give it, on every plan including Free unless a Team or Enterprise owner has turned it off, as of December 2026 (module 5 shows the setting, module 8 the basics). For research that means a first pass at descriptive statistics, a test, a chart, or cleaning a messy spreadsheet.
 
 The run below had no code execution, which makes it a harder test: Claude did the arithmetic without running anything. The data are made up; I wrote them for this example. Two sections of a statistics course, one of them with weekly quizzes, and a pretest and a final for each. I planted two problems, a final of 8 that should be 80-something and a missing score, and gave Section A higher pretest scores.
 
 <Example title="A small dataset, analysed" transcript={dataset}>
 <p>A made-up dataset of 20 students, pasted as CSV, and the question: did the weekly quizzes help?</p>
 <div slot="after">
-<p>It caught both problems before analysing anything, called the 8 "almost certainly a typo", and added "Better still, check what the value should be." Then I checked its arithmetic in Python. Every number matches: the means and standard deviations, t(16) = 1.43 with p ≈ 0.17, the confidence interval, d = 0.67, and the version with the 8 left in. Its claim that adjusting for the pretest would give a similar answer holds too: I get an adjusted difference of 0.14 points (p = 0.85).</p>
+<p>It caught both problems before analysing anything, called the 8 "almost certainly a typo", and added "Better still, check what the value should be." Then I checked its arithmetic in Python. Every number matches: the means and standard deviations, t(16) = 1.43 with p ≈ 0.17, the confidence interval, d = 0.67, and the version with the 8 left in. Its claim that adjusting for the pretest would give a similar answer holds too: I get an adjusted difference of -0.14 points (A minus B, p = 0.85).</p>
 <p>The pretest is the important part. Section A started 5.7 points ahead, both sections gained 15.33 points on average, and so "the difference in finals is fully explained by where the sections started." A quick comparison of finals gets that wrong. It also caught me out. I made the data up and made it too tidy: "The near-constant gains (SD of about 1 point in Section A) would be very unusual in real data." Fair.</p>
 <p>I found no mistakes. I still wouldn't trust arithmetic done without code. In claude.ai, ask it to run the analysis and show you the code, then recompute one number yourself.</p>
 </div>
@@ -141,7 +144,7 @@ If you publish in the Science journals or follow COPE's guidance, read their pag
 
 ## Peer review
 
-The strictest rules are about reviewing, because a manuscript or proposal under review isn't yours to share.
+The strictest rules I found are about reviewing, because a manuscript or proposal under review isn't yours to share.
 
 - **NIH** (NOT-OD-23-149, June 2023) "prohibits NIH scientific peer reviewers from using natural language processors, large language models, or other generative Artificial Intelligence (AI) technologies for analyzing and formulating peer review critiques". Technology used for accessibility needs may get an exception; tell the review's Designated Federal Officer before you use it.
 - **NSF**: "NSF reviewers are prohibited from uploading any content from proposals, review information and related records to non-approved generative AI tools."
@@ -152,7 +155,7 @@ The simple rule: don't paste anything you're reviewing into an AI tool unless th
 
 ## Authorship
 
-On authorship, the two publisher policies I read agree. ICMJE says chatbots "should not be listed as authors because they cannot be responsible for the accuracy, integrity, and originality of the work, and these responsibilities are required for authorship." Springer Nature puts "Assigning authorship or accountability to AI systems or tools" on its red list.
+On authorship, the two policies I read agree. ICMJE says chatbots "should not be listed as authors because they cannot be responsible for the accuracy, integrity, and originality of the work, and these responsibilities are required for authorship." Springer Nature puts "Assigning authorship or accountability to AI systems or tools" on its red list.
 
 So the responsibility is yours, including for what the AI produced. ICMJE says authors "should be able to assert that there is no plagiarism in their paper, including in text and images produced by the AI."
 
@@ -168,7 +171,7 @@ Two cautions, both from Anthropic's own safety article. Anything an agent reads 
 
 ## Claude Code
 
-Claude Code is the developer's version: "an agentic coding tool that reads your codebase, edits files, runs commands, and integrates with your development tools." It runs in a terminal, a code editor, the desktop app or a browser. As of December 2026 it comes with the paid plans (Pro, Max, Ultra, Team and Enterprise), not Free.
+Claude Code is the developer's version: "an agentic coding tool that reads your codebase, edits files, runs commands, and integrates with your development tools." It runs in a terminal, a code editor, the desktop app or a browser. As of December 2026 it comes with the paid plans (Pro, Max, Ultra, Team and Enterprise; on some older Enterprise plans it depends on the seat type), not Free.
 
 Why a professor might care: analysis as code. Instead of a chat that computed a t-test once, you get a script in a folder that you can read, rerun when the data change, and share with a co-author or a reviewer. For anything you'll publish, I think that's the better habit. Every worked example in this course ran through Claude Code's command-line tool, with its tools switched off. If you want to start, Part 8 of my STEM guide walks through it.
 
@@ -176,7 +179,7 @@ Why a professor might care: analysis as code. Instead of a chat that computed a 
 
 This section is opinion.
 
-Things change weekly. On the day I wrote this, 16 December 2026, access to Anthropic's standalone Claude Science app ended, because it's "moving into Claude". That's why every plan and feature in this module carries a date.
+Things change weekly. On the day I wrote this, 16 December 2026, Anthropic's page for its Claude Science app said access to the standalone app ends on 16 December 2026 (8 January 2027 for Enterprise), because it's "moving into Claude". That's why every plan and feature in this module carries a date.
 
 You don't need to follow all of it. What I'd do:
 
