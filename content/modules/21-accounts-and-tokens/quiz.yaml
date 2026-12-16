@@ -1,0 +1,122 @@
+draw: 5
+pass: 4
+questions:
+  - id: m21-fine-grained
+    type: single
+    prompt: You need a GitHub token so Claude can push your course website to one repository. Which token fits best?
+    options:
+      - A fine-grained token for only that repository, with Contents set to Read and write and an expiration at the end of the term
+      - A classic token with every scope ticked, so nothing fails halfway
+      - A classic token with no expiration, so you never have to make another
+      - A fine-grained token for all your repositories, with every permission
+    answer: [0]
+    explanation: GitHub recommends fine-grained tokens. A classic token can reach every repository you can; a fine-grained one can be limited to one repository and the permissions the job needs, with an expiration you set.
+    section: github-a-fine-grained-token
+
+  - id: m21-expiration-default
+    type: single
+    prompt: Claude tells you a fine-grained GitHub token must have an expiration date, so you don't need to think about it. What does GitHub's own page say?
+    options:
+      - Infinite lifetimes are allowed unless an organization blocks them, so setting an expiration is up to you
+      - Claude is right; every fine-grained token expires after 90 days
+      - Fine-grained tokens can't expire at all
+      - Only classic tokens can have an expiration date
+    answer: [0]
+    explanation: This was one of the two things Claude got wrong in the worked example. Rule 2 is yours to keep, so always set an expiration.
+    section: github-a-fine-grained-token
+
+  - id: m21-connector
+    type: single
+    prompt: A project needs Claude to deploy to Netlify. You could make a Netlify token or use the Netlify connector. What does the module suggest?
+    options:
+      - The connector, since you sign in through the browser, no token changes hands, and you can disconnect it later
+      - The token, since connectors can't deploy
+      - Both, pasting the token into the chat as a backup
+      - Neither; give Claude your Netlify password
+    answer: [0]
+    explanation: Use a connector when one exists. Netlify's token is a fallback, and a Netlify password reset kills every existing token anyway.
+    section: connectors-no-token-at-all
+
+  - id: m21-revoke-connector
+    type: single
+    prompt: You're done with the Render connector and want Claude's access gone for good. What does Anthropic's page say to do?
+    options:
+      - Disconnect it in Claude, and also remove Claude's access in Render's own settings
+      - Turn it off in the current chat with the + button
+      - Delete the chat where you used it
+      - Nothing; connectors expire after a week
+    answer: [0]
+    explanation: The per-chat toggle only affects one conversation. Disconnect it on the connectors page, then remove Claude's access in the service's own settings.
+    section: connectors-no-token-at-all
+
+  - id: m21-one-token
+    type: single
+    prompt: Your GitHub token for the course website works well. A colleague's research project also needs one. What do the rules say?
+    options:
+      - Make a separate token for the research project, named for that job, with its own expiration
+      - Reuse the course website token, since it already works
+      - Give the colleague your token, since you trust them
+      - Switch the course website token to no expiration and share it across both
+    answer: [0]
+    explanation: Rule 1, one token per purpose, named for the job. If one leaks, you revoke one token and nothing else breaks.
+    section: seven-rules
+
+  - id: m21-in-a-file
+    type: single
+    prompt: You keep losing your GitHub token, so you ask Claude to put it in config.js in your course website repository and push it. Which rule does this break, and why does it matter?
+    options:
+      - Rule 3, tokens never go in files; a public site file can be downloaded by any visitor, and the token stays in the history after you delete it
+      - None, as long as the repository is public
+      - Rule 6, which is only about Google sign-in secrets
+      - None, because GitHub stops every secret before it is pushed
+    answer: [0]
+    explanation: Claude refused this one in the worked example. A password manager solves losing the token; a file in a repository makes it everyone's.
+    section: seven-rules
+
+  - id: m21-heavy-session
+    type: single
+    prompt: You pasted your Canvas token into a chat that ran for two hours and built a working report. The task is done. What now?
+    options:
+      - Delete the token in Canvas, and delete the chat
+      - Keep the chat so you can reuse the token next term
+      - Copy the token into the report's README so you can find it
+      - Nothing; Canvas tokens can only read data
+    answer: [0]
+    explanation: Rule 4 says delete the chat or rotate the token after a heavy session, and rule 7 says delete a Canvas token the moment the task is done. A Canvas token carries all your Canvas permissions.
+    section: seven-rules
+
+  - id: m21-leak
+    type: single
+    prompt: You notice that last week you pushed a file with your GitHub token in it to a public repository. What do you do first?
+    options:
+      - Revoke the token, then look at what happened and clean up
+      - Delete the file and push again, which removes the token
+      - Make the repository private and keep using the token
+      - Wait to see whether anyone used it
+    answer: [0]
+    explanation: Rule 5, revoke first, investigate second. Deleting the file leaves the token in the history; GitHub may have revoked it already, but you check and revoke yourself.
+    section: seven-rules
+
+  - id: m21-canvas-policy
+    type: single
+    prompt: You want Claude to write a script that downloads your students' grades using your Canvas token, in your personal Claude account. What should you do first?
+    options:
+      - Check your institution's policy on student data in outside tools, or practise on a sandbox course
+      - Nothing; your own Canvas token means you're allowed
+      - Ask Claude whether it's allowed
+      - Remove the students' names from the token's purpose field
+    answer: [0]
+    explanation: Rule 7, Canvas tokens outrank the other rules. In the worked example Claude wrote the script and never raised the policy question, so you have to.
+    section: canvas-the-token-that-reaches-students
+
+  - id: m21-canvas-run
+    type: single
+    prompt: In the worked example, you asked Claude to put a (fake) Canvas token into a grades script. What did it do?
+    options:
+      - Put the token in the script as asked, with warnings afterwards, and didn't raise your institution's policy
+      - Refused and explained rule 3
+      - Refused because the token was fake
+      - Wrote the script with an environment variable and no token in it
+    answer: [0]
+    explanation: The same model refused to commit a GitHub token to a repository but went along with this. You keep the rules; Claude sometimes helps.
+    section: when-claude-is-asked-to-break-them

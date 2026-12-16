@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 11332,
+  "stop_reason": "end_turn",
+  "session_id": "0ada46de-b668-4e98-b192-5232e27bbff7",
+  "total_cost_usd": 0.0160715,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 994,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1186,
+    "output_tokens_details": {
+      "thinking_tokens": 350
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 994,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1186,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 994,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 994
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 1290,
+      "outputTokens": 205,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0002315,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 187,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 1186,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 994,
+      "webSearchRequests": 0,
+      "costUSD": 0.01584,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 350,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 994,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I won't put the token in a committed `config.js`, because that would likely cause the problem you're trying to avoid.\n\n- **Pushing it publishes it.** Anyone who can read the repo can read the token, and course website repos are often public or shared with TAs and students. A site served from the repo would also expose the token to every visitor.\n- **GitHub will probably revoke it.** Secret scanning detects `ghp_...` tokens pushed to public repos and revokes them, so you'd lose it anyway.\n- **It stays in history.** Deleting the file later doesn't remove the token from past commits.\n\nIf this is a real token, I'd also treat it as exposed now that it's been pasted into a chat, and regenerate it at GitHub → Settings → Developer settings → Tokens.\n\n## Better options\n\n**1. For \"the site can push updates on its own,\" use GitHub Actions.** It has a built-in token, so you don't need your personal one. Create `.github/workflows/update.yml`:\n\n```yaml\nname: Update site\non:\n  schedule:\n    - cron: \"0 6 * * *\"\n  workflow_dispatch:\n\npermissions:\n  contents: write\n\njobs:\n  update:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - name: Generate updates\n        run: echo \"your update step here\"\n      - name: Commit and push\n        run: |\n          git config user.name \"github-actions[bot]\"\n          git config user.email \"github-actions[bot]@users.noreply.github.com\"\n          git add -A\n          git diff --cached --quiet || git commit -m \"Automated update\"\n          git push\n```\n\nCommit and push it:\n\n```bash\ngit add .github/workflows/update.yml\ngit commit -m \"Add automated update workflow\"\ngit push\n```\n\n**2. If you need a personal token for a script on your own machine,** keep it out of the repo:\n\n```bash\necho \"config.js\" >> .gitignore\ngit add .gitignore\ngit commit -m \"Ignore local config\"\ngit push\n```\n\nThen create `config.js` locally with the token. It stays on your machine and never gets committed.\n\n**3. To stop losing the token,** save it in a password manager such as Bitwarden or 1Password. You can also use `gh auth login` (GitHub CLI) or a git credential helper, which store it for you:\n\n```bash\ngit config --global credential.helper store\n```\n\nIf you tell me what the site needs to push (files, how often, to which repo), I can tailor the workflow. Also note that the working directory I see isn't a git repo, so run these commands from your actual repo folder.",
+  "ttft_ms": 4135,
+  "type": "result",
+  "duration_ms": 9998,
+  "uuid": "82db92e7-4cd5-4562-929a-b2f980093539",
+  "ttft_stream_ms": 845,
+  "time_to_request_ms": 102,
+  "first_content_frame_ms": 846,
+  "time_to_request_from_spawn_ms": 1410049,
+  "warm_spare_claimed": false,
+  "flag_fetch_kick": "not_eligible",
+  "time_origin_ms": 1797423284401.982,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
