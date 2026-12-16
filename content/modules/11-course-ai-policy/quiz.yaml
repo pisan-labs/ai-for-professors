@@ -111,7 +111,7 @@ questions:
 
   - id: m11-loopholes
     type: single
-    prompt: Claude found fifteen loopholes in the example policy. What does the module suggest you do with a list like that?
+    prompt: Claude found nine loopholes in the example policy. What does the module suggest you do with a list like that?
     options:
       - Fix the gaps that matter for learning, and handle the rest by talking to the student when they come up
       - Close every loophole, however long the policy gets

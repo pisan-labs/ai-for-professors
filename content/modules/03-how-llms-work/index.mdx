@@ -11,6 +11,12 @@ objectives:
   - Use three habits to check what Claude tells you.
 inYourCourse: Pick one assignment and write down what a fluent but wrong answer to it would look like. Would your rubric catch it? Would you?
 sources:
+  - title: Crossref record for DOI 10.1119/1.4849156 (Salu, "A Left-Hand Rule for Faraday's Law", The Physics Teacher 52(1), 48)
+    url: https://api.crossref.org/works/10.1119/1.4849156
+    note: The DOI Claude gave for the Wieman paper in the citation test; it belongs to this one-page article in the same issue. Checked 16 December 2026.
+  - title: Crossref record for DOI 10.1119/1.4849159 (Wieman, Rieger and Heiner, "Physics Exams that Promote Collaborative Learning", The Physics Teacher 52(1), 51-53)
+    url: https://api.crossref.org/works/10.1119/1.4849159
+    note: The Wieman paper's real DOI, with its abstract. Checked 16 December 2026.
   - title: Anthropic, Glossary, entry "Tokens" (Claude documentation)
     url: https://platform.claude.com/docs/en/about-claude/glossary
     note: About 3.5 English characters per token on earlier models; the newest models use a tokenizer that produces about 30 percent more tokens for the same text.
@@ -126,11 +132,11 @@ Give me five peer-reviewed articles on [a narrow topic in your field], with auth
 <div slot="after">
 <p><strong>What checking turned up</strong> (16 December 2026, against Crossref, the DOI registry):</p>
 <ul>
-<li>All five references, and the two extra leads, exist. Authors, journals, volumes and pages match.</li>
-<li>All four DOIs resolve to the right papers. One date depends on how you count: the Ives paper is from the 2014 conference, and the proceedings are dated 2015.</li>
-<li>The one-sentence findings are another matter. Two abstracts were available: Kinnear's matches what Claude said, and Wieman's supports the positive reactions but says nothing about group scores. The rest need the papers themselves.</li>
+<li>All four references exist. Authors, journals, volumes and pages match.</li>
+<li>It gave two DOIs. Jang's resolves to the right paper. Wieman's, 10.1119/1.4849156, resolves to a different article in the same issue of <em>The Physics Teacher</em>, a one-page piece on Faraday's law. The right one ends in 159.</li>
+<li>Two abstracts were available, Jang's and Wieman's, and both support the one-sentence findings Claude gave. The other two need the papers themselves.</li>
 </ul>
-<p>Notice the answer itself. It said it was working from memory, flagged the DOIs as unverified, and labelled the studies that weren't about physics. That's much better behavior than the 2023 court case. It is still a reading list to check, not a list to cite.</p>
+<p>Notice the answer itself. It said it couldn't look anything up, gave four references instead of padding the list to five, labelled the study that wasn't about physics, and told me to verify the DOIs, "especially for #2". That was the wrong one. That's much better behavior than the 2023 court case. It is still a reading list to check, not a list to cite.</p>
 </div>
 </Example>
 

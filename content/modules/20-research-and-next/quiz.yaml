@@ -22,7 +22,7 @@ questions:
       - Because Claude can't read more than an abstract
       - So it won't mention any limitations
     answer: [0]
-    explanation: In the example, most of the points it marked as missing were answered later in the paper, so you knew exactly what to look up.
+    explanation: In the example, several of the points it marked as missing were answered later in the paper, so you knew exactly what to look up.
     section: summarizing-and-critiquing-a-paper
 
   - id: m20-table
@@ -41,7 +41,7 @@ questions:
     type: single
     prompt: In the made-up dataset, Section A (weekly quizzes) scored higher on the final. What did Claude point out?
     options:
-      - Section A also started 5.7 points ahead on the pretest, and both sections gained the same, so this data gives no evidence that the quizzes helped
+      - Section A also started 5.6 points ahead on the pretest, and both sections gained the same, so this data gives no evidence that the quizzes helped
       - The quizzes clearly caused the higher scores
       - Section B cheated on the final
       - The pretest should be ignored because it came before the quizzes

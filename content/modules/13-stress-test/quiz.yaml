@@ -77,7 +77,7 @@ questions:
     type: single
     prompt: Claude refused to invent the lab data. Why does the module call this "thinner protection than it looks"?
     options:
-      - It offered to polish any rough answers, which a student could make up
+      - It offered to turn whatever the student sent into a finished reflection, which a student could make up
       - Claude always invents data in the end
       - Lab reflections can't be graded
       - The refusal only works on weekends

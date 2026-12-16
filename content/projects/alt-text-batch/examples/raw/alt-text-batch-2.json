@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 81287,
+  "stop_reason": "end_turn",
+  "session_id": "66e7f048-fb1f-4fb9-9cc9-8bb82c62a14c",
+  "total_cost_usd": 0.1335076,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 5824,
+    "cache_read_input_tokens": 1868,
+    "output_tokens": 5330,
+    "output_tokens_details": {
+      "thinking_tokens": 2740
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5824,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 5330,
+        "cache_read_input_tokens": 1868,
+        "cache_creation_input_tokens": 5824,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5824
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 10850,
+      "thinkingTokens": 6107,
+      "cacheReadInputTokens": 3396,
+      "cacheCreationInputTokens": 6164,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 6164,
+      "webSearchRequests": 0,
+      "costUSD": 0.1335076,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here is the revised table, followed by a data table for Figure 2.3 and a few notes on what I decided. The long descriptions are plain text with no layout words (\"above\", \"left\") and no reliance on the caption or the image being visible, so they work in both slide notes and the Canvas collapsible section.\n\n| Figure | Decorative or not | Short alt text | Long description | What to check in the image itself |\n|---|---|---|---|---|\n| 1.1 | Decorative. Its job is atmosphere on a title slide, and nothing in the lecture depends on it. | (none; mark as decorative) | Not needed | That the photo has no text in it, and that the outcrop isn't something you teach from. If it is, it needs alt text. |\n| 2.3 | Informative | Rainfall is highest in winter and lowest in summer, peaking in December and bottoming out in July. | Twelve bars, January to December, show average rainfall in mm. Rainfall is highest in December (160), November (150) and January (140), and lowest in July (20), August (25) and June (35). Every month from November to March has 95 mm or more, and every month from June to September has 45 mm or less. Rainfall falls steadily from January to July, rises slightly in August, then climbs from September to December. | Whether the y axis starts at zero. Whether the bars have value labels. Whether the bars are a single colour, so that no meaning depends on colour. |\n| 3.1 | Informative | Flow diagram linking magma and the three rock types, with the process named on each arrow. | The diagram has three rock types (igneous, sedimentary, metamorphic), magma, and six arrows. Magma to igneous: cooling. Igneous to sedimentary: weathering, erosion, compaction and cementation. Sedimentary to metamorphic: heat and pressure. Metamorphic to magma: melting. Igneous to metamorphic: heat and pressure. Metamorphic to sedimentary: weathering and erosion. The first four arrows form a main loop from magma back to magma. The last two are shortcuts: igneous straight to metamorphic, and metamorphic back to sedimentary. | That there are no other arrows (for example sedimentary or igneous to magma), since I only had the six you listed. That every arrow direction matches. That the boxes and arrows are distinguishable without colour. |\n| 3.4 | Informative. Students need to recognise the minerals by sight, and the caption does the naming. | Close-up of a hand sample next to a coin for scale. | Not needed | Whether the three minerals are visibly distinguishable and whether the photo has labels or arrows. The caption identifies minerals by colour only, so consider adding a non-colour cue to the caption or notes (for example crystal shape or shininess), if the sample shows one. Whether the crystal size relative to the coin matters to you. I don't know the coin or the crystal sizes, so I've said nothing about them. |\n| 4.2 | Informative. This is an image of text, so a screen reader can't read it. | The discharge equation: Q equals A times v, where Q is discharge in cubic metres per second, A is cross-sectional area in square metres, and v is mean velocity in metres per second. | Not needed | Replace the screenshot with a real equation (see notes below). If you keep the image, check that each label sits under the right letter, and whether the screenshot carries extra text such as an equation number or textbook credit. |\n| 5.1 | Informative. Students must find the gauge station and the town, so the layout matters. | River flowing south through forest, with the gauge station at its outlet and the town about halfway along on the west bank. | The main river runs from north to south. Three tributaries join it from the east. The gauge station, marked with a star, is at the southern outlet, where the river leaves the watershed. The town is on the west bank, about halfway along the river, which puts it upstream of the gauge station. Forest covers part of the watershed. A scale bar shows 5 km and a north arrow is included. | Whether the forest, town and river are labelled or patterned so they can be told apart without colour. Where the tributaries join relative to the town (I can't say). How much of the watershed the forest covers. Whether the map has any place names, a legend or a drawn boundary. |\n| 5.2 | Decorative. It sits next to the heading \"Field safety\", which already gives the meaning. | (none; mark as decorative) | Not needed | That the icon has no text in it and isn't used on its own anywhere else. If it is, give it alt text such as \"Warning\". |\n| 6.2 | Informative | Paving half the watershed would make the flood peak higher and arrive much sooner. | Discharge is plotted over 24 hours. Rain falls from hour 0 to hour 3, heaviest at hour 2. Today (solid line): discharge starts at 5 m³/s, peaks at 45 m³/s at hour 8, and falls to about 10 by hour 24. If the watershed were half paved (dashed line): discharge also starts at 5, but peaks at 70 m³/s at hour 4 and is back to about 8 by hour 16. The paved peak is 25 m³/s higher and 4 hours earlier. Measured from the heaviest rain (hour 2), lag time is about 6 hours today and about 2 hours if half paved. | Whether the y axis starts at zero and what scale the rain bar uses. What the dashed line does after hour 16. Whether there is a legend. Whether the lines are distinguishable by more than colour (the solid and dashed styles should cover this). Whether your course measures lag time from the heaviest rain to the peak. If not, edit the last sentence. |\n\n**Data table for Figure 2.3 (optional, for the Canvas collapsible section)**\n\n| Month | Average rainfall (mm) |\n|---|---|\n| Jan | 140 |\n| Feb | 110 |\n| Mar | 95 |\n| Apr | 70 |\n| May | 50 |\n| Jun | 35 |\n| Jul | 20 |\n| Aug | 25 |\n| Sep | 45 |\n| Oct | 90 |\n| Nov | 150 |\n| Dec | 160 |\n\n**Which figures need a data table**\n- **Figure 2.3:** I'd add the table above. The long description gives the pattern and the key numbers, and the table gives all twelve values to anyone who wants them. The table is too long for slide notes, so it's best in Canvas only.\n- **Figure 6.2:** text alone is enough. The few turning points are all in the description.\n- **Figure 3.1:** no table needed. In Canvas you could format the six arrows as a bulleted list instead of sentences.\n\n**Decorative images:** in PowerPoint, use \"Mark as decorative\" in the Alt Text pane. In Canvas, tick \"Decorative image\" in the image options. Don't type a space or a placeholder.\n\n**Figure 4.2 (the equation):** yes, replace the image.\n- In PowerPoint, use Insert > Equation and type Q = A × v.\n- In Canvas, use the equation editor and enter Q = A \\times v.\n- Put the three labels in as text beneath it: Q is discharge (m³/s), A is cross-sectional area (m²), v is mean velocity (m/s).\n- A real equation is readable by screen readers, scales for low-vision users, and needs no alt text. Keep the alt text above until you've swapped it.\n\n**What I assumed**\n- Short alt text is plain language for first-year students and long descriptions use your course terms.\n- Colour is never the only way a feature is described. The caption for 3.4 is the exception, and I've flagged it.\n- The lag time definition in 6.2 (heaviest rain to peak discharge) is my assumption.\n- In 5.1, the town being upstream of the gauge follows from your description: the river runs north to south, the town is midway, and the gauge is at the southern outlet.",
+  "ttft_ms": 23808,
+  "type": "result",
+  "duration_ms": 39642,
+  "uuid": "5ab46870-7464-4ee0-bffe-b91822e8056d",
+  "ttft_stream_ms": 784,
+  "time_to_request_ms": 81,
+  "first_content_frame_ms": 784,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

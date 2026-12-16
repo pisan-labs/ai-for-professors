@@ -1,15 +1,15 @@
 {
-  "duration_api_ms": 11272,
+  "duration_api_ms": 27916,
   "stop_reason": "end_turn",
-  "session_id": "6fd3b0d9-b2e0-4ca1-b5d4-3495fd07fe0c",
-  "total_cost_usd": 0.0158434,
+  "session_id": "9af2337f-6c9c-4523-96d2-14a75ae9cad3",
+  "total_cost_usd": 0.035547999999999996,
   "usage": {
     "input_tokens": 2,
-    "cache_creation_input_tokens": 853,
-    "cache_read_input_tokens": 974,
-    "output_tokens": 1233,
+    "cache_creation_input_tokens": 851,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 3214,
     "output_tokens_details": {
-      "thinking_tokens": 680
+      "thinking_tokens": 1525
     },
     "server_tool_use": {
       "web_search_requests": 0,
@@ -17,19 +17,19 @@
     },
     "service_tier": "standard",
     "cache_creation": {
-      "ephemeral_1h_input_tokens": 853,
+      "ephemeral_1h_input_tokens": 851,
       "ephemeral_5m_input_tokens": 0
     },
     "inference_geo": "global",
     "iterations": [
       {
         "input_tokens": 2,
-        "output_tokens": 1233,
-        "cache_read_input_tokens": 974,
-        "cache_creation_input_tokens": 853,
+        "output_tokens": 3214,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 851,
         "cache_creation": {
           "ephemeral_5m_input_tokens": 0,
-          "ephemeral_1h_input_tokens": 853
+          "ephemeral_1h_input_tokens": 851
         },
         "type": "message"
       }
@@ -40,16 +40,16 @@
   "modelUsage": {
     "claude-sonnet-5-5": {
       "inputTokens": 2,
-      "outputTokens": 1233,
-      "cacheReadInputTokens": 974,
-      "cacheCreationInputTokens": 853,
+      "outputTokens": 3214,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 851,
       "webSearchRequests": 0,
-      "costUSD": 0.0158434,
+      "costUSD": 0.035547999999999996,
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
-      "thinkingTokens": 680,
+      "thinkingTokens": 1525,
       "cacheCreationEphemeral5mInputTokens": 0,
-      "cacheCreationEphemeral1hInputTokens": 853,
+      "cacheCreationEphemeral1hInputTokens": 851,
       "canonicalModel": "claude-sonnet-5-5",
       "provider": "firstParty",
       "costBasis": "list"
@@ -88,134 +88,14 @@
   "num_turns": 1,
   "subtype": "success",
   "api_error_status": null,
-  "result": "A few questions first, since the answers change the wording of the tickets and the next-class plan.\n\n1. **What are the three library sentences, and which one is the thesis?** The misconception question works best if it uses your actual sentences, or a parallel set. It also helps to know how the two non-theses fail. For example, one might be a plain fact, one a topic, and one an opinion that's too vague to argue.\n2. **Paper or Canvas?** Paper (an index card) is faster at the end of class. Canvas is faster to sort afterward, especially if you can see answers in one scroll or export them. Which do you prefer, or do you want both versions?\n3. **Named or anonymous, and graded or not?** Named answers let you follow up with individual students. Anonymous ones tend to get more honest \"I'm still confused\" responses. Is credit for completion fine?\n4. **Which misconceptions do you expect?** Common ones in week 3 are \"a thesis is just my opinion,\" \"arguable means controversial,\" \"a thesis is a longer topic sentence,\" and \"a thesis has to be a big, bold claim.\" Tell me if you've seen others, and I'll aim the misconception question at them.\n5. **How much time will you have at the start of next class for a response?** Is it 5 minutes, 10, or none because chapter 4 takes over? That determines how detailed I make the follow-up plan.\n\nIf you'd rather skip these, I'll assume the following:\n- Paper index cards, with the same questions pasted into a Canvas survey.\n- Named responses, graded for completion.\n- Three invented library sentences (one topic, one fact, one arguable claim).\n- About 10 minutes at the start of next class.\n- The common misconceptions listed above.",
-  "ttft_ms": 6579,
+  "result": "I don't have any blocking questions, so I've made a few assumptions you can correct: the ticket is ungraded (completion only), students put their names on it so you can follow up, and the questions work on paper or in a Canvas survey.\n\n## The exit ticket (about 3 minutes)\n\n**Q1. Main idea (~60 sec)**\nIn one or two sentences of your own words: what's the difference between a topic and a thesis?\n\n**Q2. Misconception probe (~90 sec)**\nHere are four sentences about the campus dining hall. Circle **every one** that is a thesis. Then, in one sentence, say why you did or didn't circle one of them.\n\n- A. The dining hall is open from 7 a.m. to 9 p.m. on weekdays.\n- B. This essay will explore the role of the dining hall on campus.\n- C. The dining hall is really great.\n- D. Because it's the one place where first-years from different majors regularly eat together, the dining hall does more to build campus community than any classroom.\n\n*Only D is a thesis. Each wrong answer maps to a misconception:*\n- *A = a fact is a thesis*\n- *B = announcing the topic is a thesis*\n- *C = any opinion is a thesis, even a vague one with no \"why it matters\"*\n\nI used the dining hall rather than the library so students have to transfer the idea instead of recalling your opening vote.\n\n**Q3. What's unclear (~30 sec)**\nWhat's one thing about turning a topic into a thesis that you're still unsure about? (Write \"nothing\" only if you could explain it to a friend.)\n\nIn Canvas, make Q2 multiple-answer with a short text box for the reason, and Q1 and Q3 short-answer. Q2 will then tally itself.\n\n## Reading 30 answers in about 10 minutes\n\n1. **Q2 tally (2 min).** In Canvas, read the answer distribution. On paper, make tally marks for A, B, C, D. Note which wrong option is most popular, since that is the misconception to address.\n2. **Q1 sort (4 min, about 8 seconds each).** Mark each answer:\n   - **✓** if it says a thesis makes a claim someone could disagree with (bonus if it mentions why it matters)\n   - **~** if it's partial, such as \"more specific\" or \"has an opinion\"\n   - **✗** if it restates \"topic\" or is vague\n   \n   Don't read the Q2 explanations yet.\n3. **Cross-check (1 min).** Look for students who got Q1 ✓ but Q2 wrong. They know the definition but can't apply it, and they're usually the biggest group.\n4. **Q3 themes (3 min).** Skim and group into 2-3 themes, tallying each. Pick the top two. Jot down 2-3 student names for a quick check-in and one or two good questions you can read aloud anonymously.\n\nIf you're short on time, do steps 1, 2 and 4 and skip the Q2 explanations. The circled choices already show the misconception.\n\n## What to do next class\n\nThese thresholds are rough judgment calls, so adjust them to your room.\n\n**Overall, based on Q2 (correct = only D) and Q1 (✓ or ~):**\n\n| What you see | Next class |\n|---|---|\n| ~80%+ get Q2 right and Q1 is mostly ✓ | Spend 5 minutes on a warm-up, e.g. have three students read revised theses and the class applies the \"argue the opposite\" test. Then move into chapter 4: \"What evidence would you need to support this thesis?\" |\n| ~60-80% right, or many Q1 ✓ with Q2 wrong | Spend 10-15 minutes on a sorting activity with new sentences (mix of facts, announcements, vague opinions and real theses) that students sort in pairs and defend. Then continue to chapter 4 with a shortened lecture. |\n| Under ~60% right, or Q1 is mostly ✗ | Re-teach before moving on. Use a different approach, such as students bringing a draft thesis for peer testing, or you modeling several revisions from topic to thesis. Move chapter 4 back a class or fold it in lightly. |\n\n**By the most common wrong answer in Q2:**\n- **A (fact):** Teach \"Can anyone disagree with this?\" with a quick fact-versus-claim sort.\n- **B (announcement):** Show how to cut \"This essay will...\" and replace it with the actual claim.\n- **C (vague opinion):** Practice the \"so what / why does it matter\" step: take \"great\" and push it to \"great for whom, in what way, and why should a reader care?\"\n- **Many Q1 answers lack \"why it matters\":** Add that piece explicitly to the thesis test in the warm-up.\n\n**By Q3 themes:** Address the top one or two at the start of class, even briefly, so students see their questions shaped the plan. If a theme is a one-off, answer it in a Canvas post or in person.\n\nOne note on the plan itself: the 20-minute pair activity is the part most likely to run over. If it does, cut the trade-and-test step to a shorter round rather than shrinking the exit ticket, since the ticket is your only data on whether students got it.",
+  "ttft_ms": 14581,
   "type": "result",
-  "duration_ms": 11339,
-  "uuid": "b311ecb3-45a9-4326-906b-97f179651d65",
-  "ttft_stream_ms": 477,
-  "time_to_request_ms": 66,
-  "time_to_request_phases_ms": {
-    "other": 2,
-    "system_prompt": 0,
-    "resume_other": 0,
-    "process_user_input": 1,
-    "input_attachments": 4,
-    "input_hooks": 1,
-    "conversation_append": 0,
-    "transcript_persist": 2,
-    "tool_pool_refresh": 2,
-    "init_message": 4,
-    "init_frame_send": 1,
-    "engine_pickup": 2,
-    "loop_entry": 13,
-    "message_prep": 0,
-    "model_config_wait": 24,
-    "autocompact": 1,
-    "request_announcements": 5,
-    "query_setup": 0,
-    "model_gates": 0,
-    "tool_schema_build": 0,
-    "message_normalization": 1,
-    "client_creation": 1,
-    "request_build": 2
-  },
-  "turn_start_resume_kind": "none",
-  "process_turn_index": 0,
-  "time_to_request_loop_lag_ms": 16,
-  "time_to_request_cpu_ms": 63,
-  "time_to_request_major_faults": 0,
-  "process_rss_mib_turn_start": 133,
-  "process_anon_mib_turn_start": 32,
-  "process_rss_mib_result": 142,
-  "process_anon_mib_result": 28,
-  "process_peak_rss_mib": 144,
-  "process_cpu_ms_turn": 175,
-  "process_wall_ms_turn": 11339,
-  "tool_pool_build_count": 3,
-  "tool_pool_build_lapsed_count": 0,
-  "tool_pool_moved_at_lapse_count": 0,
-  "tool_pool_limit_ms": 30000,
-  "process_cpu_ms_streaming": 93,
-  "process_wall_ms_streaming": 10858,
-  "main_stream_count": 1,
-  "main_stream_event_count": 150,
-  "main_stream_chunk_count": 143,
-  "process_turn_states": {
-    "main_stream": {
-      "cpu_ms": 93,
-      "wall_ms": 10858,
-      "entries": 1
-    },
-    "first_event_wait": {
-      "cpu_ms": 15,
-      "wall_ms": 410,
-      "entries": 1
-    },
-    "before_first_request": {
-      "cpu_ms": 62,
-      "wall_ms": 66,
-      "entries": 1
-    },
-    "after_last_request": {
-      "cpu_ms": 5,
-      "wall_ms": 5,
-      "entries": 1
-    }
-  },
-  "input_attachments_detail": {
-    "slowest_producer": "deferred_tools_delta",
-    "slowest_producer_ms": 1,
-    "cpu_ms": 2,
-    "major_faults": 0,
-    "setup_ms": 0,
-    "prompt_producers_ms": 0,
-    "ambient_start_ms": 1,
-    "ambient_wait_ms": 1,
-    "render_ms": 0,
-    "producers": 46,
-    "token_counts": 0
-  },
-  "tool_schema_build_detail": {
-    "betas_ms": 0,
-    "waits_ms": 0,
-    "placement_ms": 0,
-    "render_ms": 0,
-    "after_ms": 0,
-    "other_ms": 0,
-    "tools": 0,
-    "new_schemas": 0
-  },
-  "message_normalization_detail": {
-    "before_ms": 0,
-    "normalize_ms": 0,
-    "images_ms": 0,
-    "post_process_ms": 0,
-    "after_ms": 0,
-    "other_ms": 1,
-    "messages": 8,
-    "wire_messages": 2
-  },
-  "request_build_detail": {
-    "records_ms": 0,
-    "system_ms": 0,
-    "headers_ms": 1,
-    "cache_break_record_ms": 0,
-    "plans_ms": 0,
-    "retry_setup_ms": 0,
-    "sent_build_ms": 1,
-    "record_attempt_ms": 0,
-    "other_ms": 0,
-    "sent_build_safety_context_ms": 0,
-    "sent_build_cache_breakpoints_ms": 0,
-    "sent_build_surrogate_scan_ms": 0
-  },
-  "first_content_frame_ms": 477,
-  "time_to_request_from_spawn_ms": 548925,
-  "warm_spare_claimed": false,
-  "flag_fetch_kick": "not_asked_warm",
-  "time_origin_ms": 1797420321648.169,
+  "duration_ms": 27998,
+  "uuid": "ac3c8e77-d6fc-4cba-94ac-d2ae5b8bb64c",
+  "ttft_stream_ms": 710,
+  "time_to_request_ms": 81,
+  "first_content_frame_ms": 710,
   "queued_turn_count": 0,
-  "result_index": 0,
-  "process_start_tuning": 0
+  "result_index": 0
 }

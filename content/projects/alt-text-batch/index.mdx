@@ -1,0 +1,74 @@
+---
+title: Alt text for a batch of figures
+description: Draft alt text for all the figures in a unit at once, as a spreadsheet that says which images are decorative, which need a long description and what you still have to check.
+minutes: 25
+order: 9
+lastChecked: "16 December 2026"
+youGet: A table of alt text for a unit's figures, one row per figure, with decorative images marked, long descriptions for charts, diagrams and maps, and a column of things to check in each image.
+relatedModules: [19, 17]
+sources:
+  - title: W3C Web Accessibility Initiative, Images Tutorial, "An alt Decision Tree"
+    url: https://www.w3.org/WAI/tutorials/images/decision-tree/
+    note: Read 16 December 2026. For an image that "shows content that is redundant to real text nearby", "Use an empty alt attribute"; for a purely decorative image, "Use an empty alt attribute"; for a graph or complex piece of information, "Include the information contained in the image elsewhere on the page"; for text not present otherwise, "Use the alt attribute to include the text of the image"; "This decision tree does not cover all cases."
+  - title: W3C Web Accessibility Initiative, Images Tutorial, "Decorative Images" (updated 27 July 2019)
+    url: https://www.w3.org/WAI/tutorials/images/decorative/
+    note: Read 16 December 2026. "Decorative images don't add information to the content of a page"; give them alt="" so assistive technologies can ignore them; leaving out the alt attribute is "not an option", because some screen readers then announce the file name; one example is an image used "only to add ambiance or visual interest to the page."
+  - title: W3C Web Accessibility Initiative, Images Tutorial, "Images of Text" (updated 12 April 2017)
+    url: https://www.w3.org/WAI/tutorials/images/textual/
+    note: Read 16 December 2026. "the text alternative must contain the same text presented in the image"; "Images of math expressions should only be used in exceptional circumstances"; MathML is the preferred method for math.
+  - title: Microsoft Support, "Everything you need to know to write effective alt text"
+    url: https://support.microsoft.com/en-us/office/everything-you-need-to-know-to-write-effective-alt-text-df98f884-ca3d-456c-807b-1a1fa82f5dc2
+    note: Read 16 December 2026. "To mark a visual as decorative, select Mark as decorative in the Alt Text pane"; visuals marked decorative are tagged as artifacts in an exported PDF; don't "repeat the surrounding textual content as alt text."
+  - title: Penn State Accessibility, "Canvas Math Editor" (last update 16 January 2026)
+    url: https://accessibility.psu.edu/software/canvas/canvasmath
+    note: Read 16 December 2026. Canvas displays an equation as an SVG image; "The LaTeX code equivalent of the equation is inserted to the image's ALT Text and is heard by screen-reader users"; MathML is generated in the background.
+  - title: Science Learning Hub, University of Waikato, "The rock cycle" (11 May 2011)
+    url: https://www.sciencelearn.org.nz/resources/1490-the-rock-cycle
+    note: Read 16 December 2026. "Deep down, any type of rock can melt into magma, which later cools to form igneous rock, continuing the rock cycle."
+  - title: Anthropic Help Center, "Upload files to Claude"
+    url: https://support.claude.com/en/articles/8241126-upload-files-to-claude
+    note: Read 16 December 2026. "Up to 20 files per chat"; image formats JPEG, PNG, GIF and WebP; Claude analyzes text and visual elements in PDFs of 100 pages or fewer; for other documents, "Claude extracts text only from these files. If they contain embedded images, Claude won't be able to read or interpret them."
+---
+
+import batch from './examples/alt-text-batch.json';
+
+Module 19 wrote alt text for one chart. Real courses have forty figures, and where I get stuck is deciding which need it, how much, and where the long description goes. So this project does a unit at a time, as a table: one row per figure, a decision for each, and a column for what I still have to check. When a figure changes, you change one row.
+
+W3C's alt decision tree does the sorting. Decorative images get an empty alt, and so do images whose information is already in the text next to them. Charts and diagrams need their information somewhere on the page. An image of text needs the same text in its alt. Claude knows the tree, but only you know what each figure is for.
+
+## The starter prompt
+
+<TryIt title="Try it: alt text for a batch of figures" look="Its questions first. Then every decorative call, every number against your data, and the 'check in the image' column, one row at a time.">
+I need alt text for a batch of figures from my course. For each one I've given where it appears and what it's for. For each figure, decide whether it's decorative or carries information. For decorative ones, say so and explain why. For the rest, write short alt text, and for charts, diagrams and maps, a longer description too. Don't repeat what the caption already says, and don't start with "image of". Put the results in a table I can paste into a spreadsheet, with columns for figure, decorative or not, short alt text, long description, and what I should check in the image itself. If something isn't clear, say so rather than guess.
+
+Ask me any questions before you start.
+
+[Upload the images. For each one, write where it appears, what it's for, and its caption.]
+</TryIt>
+
+In claude.ai, upload the images themselves: JPEG, PNG, GIF or WebP, up to 20 files in a chat. A PDF of your slides works too, up to 100 pages. A Word file doesn't: Claude reads only its text, so it never sees the figures.
+
+## What came back
+
+The runner I use for these examples sends text only, so Claude never saw a figure. For each one I wrote its caption, its data or a description. Everything it wrote comes from my words, which is why the "check" column matters. The course, FICT 160, Introduction to Earth Science, is made up, and so is the data.
+
+<Example title="Alt text for eight figures, from descriptions (a fictional earth science course)" transcript={batch}>
+<p>Eight figures described in text, from a title-slide photo to a storm hydrograph, then my answers: where the text goes, who the students are, one sentence for short alt text.</p>
+<div slot="after">
+<p>It asked no questions: "I had no blocking questions, so I went ahead." It built the table and listed the open points under it. I sent my answers anyway, and it revised the table. I'd written that the title photo was for "atmosphere", and it read that as mood, which is what I meant. Its check column says that if the outcrop is something I teach, the photo needs alt text. Fair.</p>
+<p>The decorative calls are right: the title photo, and the warning icon next to a heading that already says "Field safety". It also told me to check that the icon isn't used on its own anywhere else, because then it needs alt text.</p>
+<p>I checked every number against my data. All correct, including the sums it did itself: the paved peak is 25 m³/s higher and 4 hours earlier. The hydrograph's short alt text says what the figure is for, a higher, sooner flood, not what it looks like. For the equation, it put the full text in the alt, as W3C asks, and told me to retype it as a real equation. It told me to use Canvas's equation editor and said a real equation "needs no alt text". Penn State's accessibility page says that editor puts the LaTeX in the alt text.</p>
+<p>It flagged my rock cycle, politely. I described only one arrow into magma, from metamorphic rock, and its check column asks whether there are other arrows, "for example sedimentary or igneous to magma". The usual diagram has them, since any type of rock can melt into magma. It didn't say I was wrong, since I'd told it to use only what I wrote. It made sure I'd look.</p>
+<p>The miss: the granite photo. The caption names the minerals, so the alt text is just "Close-up of a hand sample next to a coin for scale." That follows the rules. But the figure is there so students learn to recognize the minerals by looking, and no alt text does that. Its check column asks whether the minerals are visibly distinguishable, and points out that the caption tells them apart by colour only. A good catch, but it's about the caption. A student who can't see the photo needs a different activity, maybe a real sample in their hand. That's a teaching decision, and Claude didn't raise it.</p>
+</div>
+</Example>
+
+<CheckIt>
+With real images, check every number and label Claude read against your source, and go through the "check" column with each image open. Mark decorative images as decorative (PowerPoint's Alt Text pane has a box for it). Ask, for each figure, whether a student who can't see it can still do what the figure is for. A photo of a student isn't fine to upload without their permission (module 7). Then listen to one slide with a screen reader (module 19).
+</CheckIt>
+
+## Then try
+
+- "Turn the rainfall data into an accessible table with a caption and header cells, for the Canvas page."
+- "Write one alternative activity for the granite figure, for a student who can't see the photo."
+- Do next week's figures in the same chat, so the style stays the same.

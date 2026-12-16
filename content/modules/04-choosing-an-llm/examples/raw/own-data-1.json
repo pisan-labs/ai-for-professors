@@ -1,15 +1,15 @@
 {
-  "duration_api_ms": 10400,
+  "duration_api_ms": 8709,
   "stop_reason": "end_turn",
-  "session_id": "80450d33-647b-4d0a-bebf-1c84dab72b83",
-  "total_cost_usd": 0.03082,
+  "session_id": "821f7df6-8c35-4783-a9b5-2060d53e9fe2",
+  "total_cost_usd": 0.010885999999999998,
   "usage": {
-    "input_tokens": 2,
-    "cache_creation_input_tokens": 1209,
+    "input_tokens": 488,
+    "cache_creation_input_tokens": 0,
     "cache_read_input_tokens": 0,
-    "output_tokens": 1057,
+    "output_tokens": 991,
     "output_tokens_details": {
-      "thinking_tokens": 444
+      "thinking_tokens": 411
     },
     "server_tool_use": {
       "web_search_requests": 0,
@@ -17,19 +17,19 @@
     },
     "service_tier": "standard",
     "cache_creation": {
-      "ephemeral_1h_input_tokens": 1209,
+      "ephemeral_1h_input_tokens": 0,
       "ephemeral_5m_input_tokens": 0
     },
     "inference_geo": "global",
     "iterations": [
       {
-        "input_tokens": 2,
-        "output_tokens": 1057,
+        "input_tokens": 488,
+        "output_tokens": 991,
         "cache_read_input_tokens": 0,
-        "cache_creation_input_tokens": 1209,
+        "cache_creation_input_tokens": 0,
         "cache_creation": {
           "ephemeral_5m_input_tokens": 0,
-          "ephemeral_1h_input_tokens": 1209
+          "ephemeral_1h_input_tokens": 0
         },
         "type": "message"
       }
@@ -38,19 +38,19 @@
     "fallback_credit": null
   },
   "modelUsage": {
-    "claude-opus-5-5": {
-      "inputTokens": 2,
-      "outputTokens": 1057,
+    "claude-sonnet-5-5": {
+      "inputTokens": 488,
+      "outputTokens": 991,
       "cacheReadInputTokens": 0,
-      "cacheCreationInputTokens": 1209,
+      "cacheCreationInputTokens": 0,
       "webSearchRequests": 0,
-      "costUSD": 0.03082,
+      "costUSD": 0.010885999999999998,
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
-      "thinkingTokens": 444,
+      "thinkingTokens": 411,
       "cacheCreationEphemeral5mInputTokens": 0,
-      "cacheCreationEphemeral1hInputTokens": 1209,
-      "canonicalModel": "claude-opus-5-5",
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-sonnet-5-5",
       "provider": "firstParty",
       "costBasis": "list"
     }
@@ -88,134 +88,14 @@
   "num_turns": 1,
   "subtype": "success",
   "api_error_status": null,
-  "result": "Here's how it works for consumer accounts (Free, Pro, and Max), as of my last information. I can't check live pages, so please confirm the current details in the links at the end.\n\n## Is it used for training?\n\n**It's your choice.** Anthropic asks consumer users whether their chats and coding sessions can be used to train and improve future Claude models.\n\n- **On:** New and resumed conversations may be used for training.\n- **Off:** Your conversations aren't used for training. The one exception is if you explicitly send feedback, such as a thumbs up or down, which can include the conversation it's attached to.\n- **Deleted conversations** aren't used for future training, even if the setting is on.\n- **Incognito chats** aren't used for training, regardless of the setting.\n\n## How long is it kept?\n\n- **Training off:** Conversations are generally deleted from Anthropic's backend within **30 days** after you delete them.\n- **Training on:** Data may be retained for up to **5 years**.\n- **Content flagged for policy violations** can be kept longer for safety and trust work, even with training off.\n\nDeleting a conversation removes it from your history right away. Backend deletion follows the timelines above.\n\n## Where to change it\n\n1. Open Claude (web or app).\n2. Click your **name or initials** → **Settings**.\n3. Go to **Privacy**.\n4. Find the **\"Help improve Claude\"** toggle and switch it on or off.\n\nThe change applies to new chats and chats you resume. Turning it off doesn't pull back data already used in a training run that has started or finished. The setting covers your whole account, including Claude Code if you're signed in with this account.\n\n## To confirm current details\n\n- Anthropic Privacy Policy: anthropic.com/legal/privacy\n- Anthropic Privacy Center: privacy.anthropic.com\n\nPolicies can change, and my information goes up to mid-2026, so check the current versions there.",
-  "ttft_ms": 4628,
+  "result": "Here is what I know, though I can't see your account or check live policy pages, so confirm the details against Anthropic's current Privacy Policy or Privacy Center.\n\n**Training use**\n- On consumer plans (Free, Pro, Max), you choose whether your chats and coding sessions can be used to train future models. It's controlled by a setting, and I can't see what yours is set to.\n- Even with the setting off, a conversation can still be used if you submit feedback on it (e.g., thumbs up/down) or if it's flagged for safety review.\n- Conversations you delete aren't used for future training.\n\n**Retention**\n- **Setting on:** data from new or resumed chats may be kept for up to 5 years.\n- **Setting off:** the retention period is shorter, around 30 days.\n- **Deleted chats:** they disappear from your history right away and are removed from backend systems within about 30 days.\n- **Safety-flagged content:** conversations that violate usage policies can be kept longer, and safety classification data can be kept for much longer still.\n- **Feedback you submit:** it can be retained for a longer period.\n\n**Where to change it**\nGo to **Settings → Privacy** and look for the **\"Help improve Claude\"** toggle. The label or location may have shifted slightly, since interfaces change. If you can't find it, search the Help Center or Privacy Center for \"model training.\"\n\n**Caveats**\n- Changing the setting generally applies going forward, not retroactively to data already used in training.\n- Team, Enterprise, and API use fall under different commercial terms, so they work differently from the Free plan.\n- My information could be out of date, and today is well past my knowledge cutoff. For anything sensitive, treat the current Privacy Policy as authoritative, and avoid typing things you wouldn't want stored.",
+  "ttft_ms": 4418,
   "type": "result",
-  "duration_ms": 10442,
-  "uuid": "084d474a-bef4-4537-b4a9-3e1bffe80265",
-  "ttft_stream_ms": 642,
-  "time_to_request_ms": 40,
-  "time_to_request_phases_ms": {
-    "other": 1,
-    "system_prompt": 0,
-    "resume_other": 0,
-    "process_user_input": 1,
-    "input_attachments": 2,
-    "input_hooks": 1,
-    "conversation_append": 0,
-    "transcript_persist": 7,
-    "tool_pool_refresh": 1,
-    "init_message": 5,
-    "init_frame_send": 1,
-    "engine_pickup": 0,
-    "loop_entry": 9,
-    "message_prep": 1,
-    "model_config_wait": 0,
-    "autocompact": 1,
-    "request_announcements": 3,
-    "query_setup": 0,
-    "model_gates": 0,
-    "tool_schema_build": 4,
-    "message_normalization": 0,
-    "client_creation": 1,
-    "request_build": 2
-  },
-  "turn_start_resume_kind": "none",
-  "process_turn_index": 0,
-  "time_to_request_loop_lag_ms": 0,
-  "time_to_request_cpu_ms": 43,
-  "time_to_request_major_faults": 0,
-  "process_rss_mib_turn_start": 116,
-  "process_anon_mib_turn_start": 30,
-  "process_rss_mib_result": 127,
-  "process_anon_mib_result": 30,
-  "process_peak_rss_mib": 128,
-  "process_cpu_ms_turn": 152,
-  "process_wall_ms_turn": 10442,
-  "tool_pool_build_count": 3,
-  "tool_pool_build_lapsed_count": 0,
-  "tool_pool_moved_at_lapse_count": 0,
-  "tool_pool_limit_ms": 30000,
-  "process_cpu_ms_streaming": 87,
-  "process_wall_ms_streaming": 9796,
-  "main_stream_count": 1,
-  "main_stream_event_count": 130,
-  "main_stream_chunk_count": 123,
-  "process_turn_states": {
-    "main_stream": {
-      "cpu_ms": 87,
-      "wall_ms": 9796,
-      "entries": 1
-    },
-    "first_event_wait": {
-      "cpu_ms": 18,
-      "wall_ms": 601,
-      "entries": 1
-    },
-    "before_first_request": {
-      "cpu_ms": 43,
-      "wall_ms": 40,
-      "entries": 1
-    },
-    "after_last_request": {
-      "cpu_ms": 4,
-      "wall_ms": 5,
-      "entries": 1
-    }
-  },
-  "input_attachments_detail": {
-    "slowest_producer": "skill_listing",
-    "slowest_producer_ms": 1,
-    "cpu_ms": 2,
-    "major_faults": 0,
-    "setup_ms": 0,
-    "prompt_producers_ms": 0,
-    "ambient_start_ms": 0,
-    "ambient_wait_ms": 1,
-    "render_ms": 0,
-    "producers": 46,
-    "token_counts": 0
-  },
-  "tool_schema_build_detail": {
-    "betas_ms": 0,
-    "waits_ms": 4,
-    "placement_ms": 0,
-    "render_ms": 0,
-    "after_ms": 0,
-    "other_ms": 0,
-    "tools": 0,
-    "new_schemas": 0
-  },
-  "message_normalization_detail": {
-    "before_ms": 0,
-    "normalize_ms": 0,
-    "images_ms": 0,
-    "post_process_ms": 0,
-    "after_ms": 0,
-    "other_ms": 0,
-    "messages": 8,
-    "wire_messages": 2
-  },
-  "request_build_detail": {
-    "records_ms": 0,
-    "system_ms": 0,
-    "headers_ms": 0,
-    "cache_break_record_ms": 1,
-    "plans_ms": 0,
-    "retry_setup_ms": 0,
-    "sent_build_ms": 0,
-    "record_attempt_ms": 0,
-    "other_ms": 1,
-    "sent_build_safety_context_ms": 0,
-    "sent_build_cache_breakpoints_ms": 0,
-    "sent_build_surrogate_scan_ms": 0
-  },
-  "first_content_frame_ms": 642,
-  "time_to_request_from_spawn_ms": 2072903,
-  "warm_spare_claimed": false,
-  "flag_fetch_kick": "not_asked_warm",
-  "time_origin_ms": 1797409689669.915,
+  "duration_ms": 8797,
+  "uuid": "cae335c3-c081-4e42-bb4d-917dc23ab543",
+  "ttft_stream_ms": 752,
+  "time_to_request_ms": 87,
+  "first_content_frame_ms": 752,
   "queued_turn_count": 0,
-  "result_index": 0,
-  "process_start_tuning": 0
+  "result_index": 0
 }

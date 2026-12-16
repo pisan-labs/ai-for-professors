@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 59073,
+  "stop_reason": "end_turn",
+  "session_id": "e1d32670-9a7d-4c18-b78c-7beeb3d7c559",
+  "total_cost_usd": 0.0837038,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 1084,
+    "cache_read_input_tokens": 1238,
+    "output_tokens": 6591,
+    "output_tokens_details": {
+      "thinking_tokens": 3681
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1084,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 6591,
+        "cache_read_input_tokens": 1238,
+        "cache_creation_input_tokens": 1084,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1084
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 7428,
+      "thinkingTokens": 3961,
+      "cacheReadInputTokens": 1238,
+      "cacheCreationInputTokens": 2322,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 2322,
+      "webSearchRequests": 0,
+      "costUSD": 0.0837038,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "FICT 115 Lab Report 3: Comment Bank (catalase and temperature)\n\nWhere a comment has a bracket or a choice of wording, that is a spot to adapt.\n\nCRITERION 1: QUESTION AND HYPOTHESIS\n\nStrong (8 points)\n1. Your hypothesis predicts a direction and gives a biological reason. That's what it needs. Next step: name the temperature where you expect foam height to peak among 0, 22, 37, 60 and 90 C, so it's easy to check against the data.\n2. Testable, with the reasoning attached. Stretch: add one sentence on what result would make you say the hypothesis was wrong.\n3. Clear prediction, and the reason ties back to how enzymes behave. To push further, think about 0 C and 90 C separately. Would you expect low activity for the same reason at both ends?\n\nAdequate (5 points)\n1. You have a hypothesis, but the prediction is vague. \"Temperature will affect activity\" doesn't say which way. Try: \"If temperature increases from ___ to ___, foam height will ___, because ___.\"\n2. Your prediction is clear, but the reason is thin or missing. Add one sentence on what temperature does to the enzyme and why that would change foam height.\n3. Your prediction covers only part of the range. You tested five temperatures up to 90 C, so say what you expect across all of them.\n4. You gave a reason, but it's about the potato or the peroxide rather than about temperature and catalase. Rework it so the \"because\" is about the enzyme. Office hours are Tuesday 2 to 3 if you want to talk it through.\n\nBeginning (2 points)\n1. So, this restates the lab question instead of answering it. A hypothesis is your best guess at the answer. Try: \"If temperature increases, foam height will ___, because ___.\"\n2. I can't find a prediction yet. Pick a direction for foam height as temperature goes from 0 to 90 C, commit to it, and give one reason. A wrong prediction is fine. A missing one is the problem.\n3. You've got the topic. Now squeeze it into one testable sentence that names temperature, foam height and the direction you expect. Bring a draft to office hours (Tuesday 2 to 3) and we'll sharpen it.\n\nCRITERION 2: METHODS\n\nStrong (8 points)\n1. I could repeat this from your write-up. You named what you changed, what you measured and what you held constant. Stretch: pick one controlled factor and say in a clause why it matters.\n2. Amounts, temperatures and the 30-second timing are all there. Next step: point out one step where two careful people might do it differently (like reading foam height in mm) and say how you standardized it.\n3. Clear, in your own words, and in order. Stretch: say how many trials you or the class ran per temperature and why that's useful.\n\nAdequate (5 points)\n1. The main steps are here, but amounts are missing. Go through each material and add a number and unit (potato amount, peroxide volume, and so on).\n2. You describe what you did, but you never say which variable you changed, which you measured and what stayed constant. Add a sentence that names all three.\n3. Add how and when you measured. Someone repeating this needs to know you recorded foam height in mm 30 seconds after adding hydrogen peroxide, and how you got each sample to its temperature.\n\nBeginning (2 points)\n1. This is very close to the handout's wording. Rewrite it in your own words, in past tense, as what you actually did.\n2. A few steps that matter are missing, like how the samples reached 0, 22, 37, 60 and 90 C, or how foam height was measured. Read it as if you've never seen the lab. Mark every place you'd get stuck, then fill those in.\n3. Start with a three-line list: what I changed, what I measured, what I kept the same. Then build your steps around it. Office hours (Tuesday 2 to 3) are open if you'd like me to look at a draft.\n\nCRITERION 3: RESULTS\n\nStrong (12 points)\n1. Fully labelled graph, and your sentence says what happened without explaining why. Stretch: put numbers in the sentence, such as foam height in mm at the highest and lowest points.\n2. Clean graph and a plain statement of the trend. Next step: make sure your graph type suits a numerical x-axis, and be ready to say why you chose it.\n3. Good use of the class data. Stretch: if you have several values per temperature, show the spread (error bars or a range) or mention it in your sentence.\n\nAdequate (8 points)\n1. The graph is here, but the labelling is incomplete. Check for axis labels with units (temperature in C, foam height in mm) and a title that says what's being compared. The graphing guide on Canvas has a checklist.\n2. Your description slips into explanation (\"because the enzyme denatured\"). Save that for the Discussion. Under the graph, say only what the data did: how foam height changed from 0 to 90 C.\n3. The graph is solid, but there's no sentence stating the trend. Add one under it.\n4. Check which variable goes where. Temperature (what you changed) belongs on the x-axis and foam height (what you measured) on the y-axis. Also confirm you plotted the class data, not just your group's. The Canvas graphing guide shows an example.\n\nBeginning (3 points)\n1. You've given me raw numbers. Plot them: temperature (C) on the x-axis, foam height (mm) on the y-axis, with a title. The graphing guide on Canvas walks through it step by step.\n2. Results need a graph of the class data at 0, 22, 37, 60 and 90 C. Add labelled axes with units, then one sentence saying what the trend is.\n3. Well... a list of numbers doesn't show a reader what happened. Graph first, then one sentence. If the software is what's stopping you, come to office hours (Tuesday 2 to 3).\n\nCRITERION 4: DISCUSSION\n\nStrong (12 points)\n1. You said whether the data supported your hypothesis, explained the trend with denaturation and the active site, and named a specific source of error. Stretch: say what you'd change in a repeat to reduce that error.\n2. Your explanation of what happens at high temperature is solid. Stretch: address the cold end too. Why is activity low at 0 C if the enzyme isn't denatured?\n3. Specific error, with a direction for its effect. Next step: suggest a temperature you'd add in a follow-up, say between 37 and 60 C, to find where activity starts to fall.\n\nAdequate (8 points)\n1. You say whether the hypothesis was supported, but the explanation stays general (\"enzymes work best at certain temperatures\"). Add what happens to catalase's shape and active site at 60 and 90 C, and why the substrate no longer fits.\n2. \"Measurement mistakes\" is too general to evaluate. Choose one step where something could realistically have gone off, such as timing the 30 seconds, reading foam height in mm, or getting samples to temperature. Then say whether it would make your foam heights too high or too low.\n3. Your explanation is good, but you never say whether the hypothesis was supported. Open with a sentence that does, and cite one number from your graph.\n\nBeginning (3 points)\n1. So, this mostly repeats the results. The Discussion is where you say why. Start with whether the data supported your hypothesis, then explain the trend using the enzyme's structure.\n2. There's a mix-up about what temperature does to enzymes (for example, that they get \"used up\" or \"die\"). Enzymes are proteins, and heat changes their shape. Review active site and denaturation in your notes, then rewrite. Office hours are Tuesday 2 to 3.\n3. You're trying to explain, which is the right move. Use this skeleton: (1) supported or not, with one number; (2) what high temperature does to catalase's shape and active site; (3) one specific step that might have affected your foam heights, and in which direction.\n\nWHAT I ASSUMED\n\n- Adequate level: I wrote one comment per sub-case, which is why those levels sometimes have three or four comments instead of two or three. Delete any you don't need.\n- Points appear only in the headings, not in the comments, so you can paste without them.\n- I didn't assume what the class data show. The comments never say foam height peaked at 37 C or fell at 90 C, so they work whatever the numbers look like. If your data are reliably textbook-shaped, you may want to add that.\n- I assumed the graphing guide and office hours help most at Adequate and Beginning, so Strong comments don't mention them.\n- I assumed the lab involves some tracking of trials. The \"how many trials\" stretch in Methods can be dropped if it doesn't apply.\n- Your four sample comments are not reused, but I took the tone from them. \"Well...\" and \"So,\" appear only a few times, so they stay recognizable instead of repetitive.",
+  "ttft_ms": 31764,
+  "type": "result",
+  "duration_ms": 51419,
+  "uuid": "85978e96-afb9-44bc-8990-5bb9aad08d1f",
+  "ttft_stream_ms": 486,
+  "time_to_request_ms": 71,
+  "first_content_frame_ms": 486,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

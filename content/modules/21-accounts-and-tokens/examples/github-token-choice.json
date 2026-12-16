@@ -1,0 +1,19 @@
+{
+  "title": "Fine-grained or classic: which GitHub token for a course website",
+  "ranOn": "16 December 2026",
+  "how": "the claude command-line tool (2.1.348 (Claude Code)), not the claude.ai app; model claude-sonnet-5-5; no tools and no web search; a short system prompt in place of the app's, in an environment that passed on nothing from the computer it ran on beyond the network settings. The tool still adds a line saying it is an agent and a note on its environment (folder, platform, model name and date)",
+  "clean": true,
+  "auth": "the cloud session's network proxy (HTTPS_PROXY); no credential in the environment",
+  "canaryTokens": 451,
+  "system": "You are Claude, an AI assistant made by Anthropic, talking with a user in a chat. In this conversation you have no tools: you cannot search the web, open links or run code. Today's date is 16 December 2026.",
+  "turns": [
+    {
+      "role": "you",
+      "text": "I'm a professor, not a software developer. I want Claude to build my course website in a GitHub repository under my account and publish it with Netlify. A guide I'm following says to create a GitHub classic personal access token with the repo and workflow scopes. GitHub's own docs say to use a fine-grained personal access token instead.\n\nIn plain language: what's the difference between the two, and which should I use? If fine-grained, tell me exactly which settings and permissions to choose for one repository that holds a course website, and nothing more. Keep it short. If you're not sure about a menu name or a detail, say so rather than guessing."
+    },
+    {
+      "role": "claude",
+      "text": "**The difference**\n\n- **Classic token:** The `repo` scope gives access to *every* repository your account can touch, public and private, with broad control. `workflow` adds permission to change GitHub Actions automation files. If the token leaks, everything you own is exposed, and classic tokens can be set to never expire.\n- **Fine-grained token:** You pick the specific repository and the specific permissions. A leak exposes only that one repo, and it must have an expiration date.\n\n**Which to use:** Fine-grained. A course website doesn't need the access a classic token grants.\n\n**Settings** (menu names may differ slightly, so go by what's on your screen):\n\n1. Create an empty repository for the site first, through the GitHub website. I believe fine-grained tokens can't reliably create new repos on a personal account, but I'm not certain, so this is the safe route.\n2. Go to your profile picture, then Settings, then Developer settings, then Personal access tokens, then Fine-grained tokens, then Generate new token.\n3. **Resource owner:** your own account.\n4. **Expiration:** short, such as 30 to 90 days or the length of the semester.\n5. **Repository access:** \"Only select repositories\", then choose just the course website repo.\n6. **Repository permissions:**\n   - **Contents: Read and write**, which lets Claude add and change the site files.\n   - **Metadata: Read-only**, which GitHub adds automatically.\n   - Leave everything else at \"No access\". Skip Workflows unless you later want GitHub Actions files, which Netlify doesn't need.\n7. No account permissions are needed.\n\n**Netlify:** You don't give Netlify this token. In Netlify you choose \"Import from Git\", authorize its GitHub connection, and select the same repo. Do this in your browser.\n\n**Housekeeping:** Treat the token like a password, and delete it from GitHub's token page when the work is done."
+    }
+  ]
+}

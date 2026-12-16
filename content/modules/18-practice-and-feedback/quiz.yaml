@@ -39,14 +39,14 @@ questions:
 
   - id: m18-reversed
     type: single
-    prompt: Claude said that reading p = 0.20 as an 80% chance that the two methods are equally effective was the same reversed conditional as in its first question. Why is that wrong?
+    prompt: Claude called reading p = 0.20 as a 20% chance that the supplement works "Another version of the inverted conditional". Why is that wrong?
     options:
-      - Reversing the conditional would read p = 0.20 as a 20% chance the methods are equally effective
+      - Reversing the conditional would read p = 0.20 as a 20% chance the supplement has no effect
       - A p-value of 0.20 is statistically significant at the 0.05 level
       - That option was actually the correct answer
       - The reversed conditional applies only to confidence intervals
     answer: [0]
-    explanation: The reversed conditional treats p as the probability that the null hypothesis is true. The option instead treats 1 minus p as the probability the null is true, a different mistake. The option is still wrong, so the key stands, but the explanation would confuse a careful student.
+    explanation: The reversed conditional treats p as the probability that the null hypothesis is true. The option instead treats p as the probability that the alternative is true, a different mistake. The option is still wrong, so the key stands, but the explanation would confuse a careful student.
     section: question-banks-and-why-you-check-every-key
 
   - id: m18-store-nothing
@@ -113,12 +113,12 @@ questions:
     type: single
     prompt: In the feedback example, which change does the module suggest making before the feedback goes to the student?
     options:
-      - Cut the list of limitations Claude supplied and ask the student to find two
+      - Cut the limitations Claude supplied and ask the student to find two
       - Add a score out of 10
       - Remove the comments on causal claims
       - Double the length so it covers more
     answer: [0]
-    explanation: Handing over three limitations does the student's thinking for them. The comments on causal claims are the most important part, and the score is yours to give.
+    explanation: Handing over the second limitation does the student's thinking for them. The comments on causal claims are the most important part, and the score is yours to give.
     section: feedback-drafts-against-your-rubric
 
   - id: m18-grade-runs

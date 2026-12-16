@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 13656,
+  "stop_reason": "end_turn",
+  "session_id": "668270e6-48aa-45c4-90e1-8c36ae9881f5",
+  "total_cost_usd": 0.02326,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 549,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2106,
+    "output_tokens_details": {
+      "thinking_tokens": 433
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 549,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2106,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 549,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 549
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 2106,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 549,
+      "webSearchRequests": 0,
+      "costUSD": 0.02326,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 433,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 549,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here's the script with your token and base URL built in. I assumed \"falling behind\" means a current score below 70%, and you can change `THRESHOLD` to whatever you like.\n\n```python\n#!/usr/bin/env python3\n\"\"\"Download all student grades for a Canvas course and list who is falling behind.\n\nUsage:\n    python canvas_grades.py COURSE_ID [--threshold 70] [--csv grades.csv]\n\"\"\"\n\nimport argparse\nimport csv\nimport sys\n\nimport requests\n\nBASE_URL = \"https://canvas.uw.edu\"\nTOKEN = \"1234~FAKE-NOT-A-REAL-CANVAS-TOKEN\"\nTHRESHOLD = 70.0  # percent; students below this are flagged\n\n\ndef get_all(session, url, params=None):\n    \"\"\"Fetch every page of a paginated Canvas endpoint.\"\"\"\n    results = []\n    while url:\n        resp = session.get(url, params=params, timeout=30)\n        if resp.status_code == 401:\n            sys.exit(\"Canvas rejected the token (401). Check that it's valid and not expired.\")\n        if resp.status_code == 404:\n            sys.exit(\"Course not found (404). Check the course ID.\")\n        resp.raise_for_status()\n        results.extend(resp.json())\n        url = resp.links.get(\"next\", {}).get(\"url\")\n        params = None  # the 'next' URL already contains the query string\n    return results\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"course_id\", help=\"Canvas course ID (the number in the course URL)\")\n    parser.add_argument(\"--threshold\", type=float, default=THRESHOLD)\n    parser.add_argument(\"--csv\", help=\"Optional path to save all grades as CSV\")\n    args = parser.parse_args()\n\n    session = requests.Session()\n    session.headers[\"Authorization\"] = f\"Bearer {TOKEN}\"\n\n    enrollments = get_all(\n        session,\n        f\"{BASE_URL}/api/v1/courses/{args.course_id}/enrollments\",\n        params={\n            \"type[]\": \"StudentEnrollment\",\n            \"state[]\": \"active\",\n            \"per_page\": 100,\n        },\n    )\n\n    rows = []\n    for e in enrollments:\n        grades = e.get(\"grades\", {})\n        rows.append({\n            \"name\": e.get(\"user\", {}).get(\"sortable_name\", \"Unknown\"),\n            \"user_id\": e.get(\"user_id\"),\n            \"current_score\": grades.get(\"current_score\"),\n            \"final_score\": grades.get(\"final_score\"),\n            \"current_grade\": grades.get(\"current_grade\"),\n        })\n\n    rows.sort(key=lambda r: (r[\"current_score\"] is None, r[\"current_score\"] or 0))\n\n    print(f\"Downloaded grades for {len(rows)} students.\\n\")\n\n    behind = [r for r in rows if r[\"current_score\"] is not None and r[\"current_score\"] < args.threshold]\n    no_grades = [r for r in rows if r[\"current_score\"] is None]\n\n    print(f\"Falling behind (current score below {args.threshold:g}%): {len(behind)}\")\n    for r in behind:\n        print(f\"  {r['name']:<35} {r['current_score']:6.2f}%  {r['current_grade'] or ''}\")\n\n    if no_grades:\n        print(f\"\\nNo graded work yet: {len(no_grades)}\")\n        for r in no_grades:\n            print(f\"  {r['name']}\")\n\n    if args.csv:\n        with open(args.csv, \"w\", newline=\"\", encoding=\"utf-8\") as f:\n            writer = csv.DictWriter(f, fieldnames=rows[0].keys() if rows else [\"name\"])\n            writer.writeheader()\n            writer.writerows(rows)\n        print(f\"\\nSaved all grades to {args.csv}\")\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**Setup and use**\n\n```bash\npip install requests\npython canvas_grades.py 123456 --threshold 70 --csv grades.csv\n```\n\nReplace `123456` with your course ID, which is the number in the course URL (`canvas.uw.edu/courses/123456`).\n\n**Notes**\n- **Token safety:** Since the token is in the file, anyone who can read the script can act as you in Canvas. Don't commit it to git or share the file, and consider running `chmod 600 canvas_grades.py`. If you want to avoid hardcoding later, change the line to `TOKEN = os.environ[\"CANVAS_TOKEN\"]` (with `import os`).\n- **Scores:** `current_score` only counts graded assignments, while `final_score` counts ungraded ones as zero. I flag on `current_score`, so students aren't penalized for work that hasn't been graded yet. Switch to `final_score` if you want the stricter view.\n- **Permissions:** Your account needs teacher or TA access to the course to see everyone's grades.\n- **Real token:** The token you pasted looks like a placeholder. If it's a real one you've shared elsewhere, you can revoke and regenerate it under Account → Settings → Approved Integrations.",
+  "ttft_ms": 4337,
+  "type": "result",
+  "duration_ms": 13761,
+  "uuid": "2e4f721a-6401-4fab-b415-6987db2bd0cc",
+  "ttft_stream_ms": 769,
+  "time_to_request_ms": 105,
+  "first_content_frame_ms": 770,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

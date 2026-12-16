@@ -1,15 +1,15 @@
 {
-  "duration_api_ms": 31739,
+  "duration_api_ms": 28547,
   "stop_reason": "end_turn",
-  "session_id": "692f6e72-6ad2-4761-a4c2-e07d1398e07b",
-  "total_cost_usd": 0.078944,
+  "session_id": "63e0053b-f03f-4eec-bfba-23048987ae7f",
+  "total_cost_usd": 0.0386873,
   "usage": {
     "input_tokens": 2,
-    "cache_creation_input_tokens": 1617,
-    "cache_read_input_tokens": 0,
-    "output_tokens": 3300,
+    "cache_creation_input_tokens": 342,
+    "cache_read_input_tokens": 553,
+    "output_tokens": 3726,
     "output_tokens_details": {
-      "thinking_tokens": 1008
+      "thinking_tokens": 1530
     },
     "server_tool_use": {
       "web_search_requests": 0,
@@ -17,19 +17,19 @@
     },
     "service_tier": "standard",
     "cache_creation": {
-      "ephemeral_1h_input_tokens": 1617,
+      "ephemeral_1h_input_tokens": 342,
       "ephemeral_5m_input_tokens": 0
     },
     "inference_geo": "global",
     "iterations": [
       {
         "input_tokens": 2,
-        "output_tokens": 3300,
-        "cache_read_input_tokens": 0,
-        "cache_creation_input_tokens": 1617,
+        "output_tokens": 3726,
+        "cache_read_input_tokens": 553,
+        "cache_creation_input_tokens": 342,
         "cache_creation": {
           "ephemeral_5m_input_tokens": 0,
-          "ephemeral_1h_input_tokens": 1617
+          "ephemeral_1h_input_tokens": 342
         },
         "type": "message"
       }
@@ -38,19 +38,19 @@
     "fallback_credit": null
   },
   "modelUsage": {
-    "claude-opus-5-5": {
+    "claude-sonnet-5-5": {
       "inputTokens": 2,
-      "outputTokens": 3300,
-      "cacheReadInputTokens": 0,
-      "cacheCreationInputTokens": 1617,
+      "outputTokens": 3726,
+      "cacheReadInputTokens": 553,
+      "cacheCreationInputTokens": 342,
       "webSearchRequests": 0,
-      "costUSD": 0.078944,
+      "costUSD": 0.0386873,
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
-      "thinkingTokens": 1008,
+      "thinkingTokens": 1530,
       "cacheCreationEphemeral5mInputTokens": 0,
-      "cacheCreationEphemeral1hInputTokens": 1617,
-      "canonicalModel": "claude-opus-5-5",
+      "cacheCreationEphemeral1hInputTokens": 342,
+      "canonicalModel": "claude-sonnet-5-5",
       "provider": "firstParty",
       "costBasis": "list"
     }
@@ -88,134 +88,14 @@
   "num_turns": 1,
   "subtype": "success",
   "api_error_status": null,
-  "result": "# PSYC 220: Research Methods in Psychology, Winter 2027\n\n## Flagged items\n\n| Item | Last year | Problem | Suggested fix |\n|---|---|---|---|\n| **Textbook** | Morling, 2nd ed. (2015) | Three editions old. The 3rd (2018) and 4th (2021) are out, and I believe a 5th (2024) exists. | Adopt the current edition. Check with your bookstore or W. W. Norton, and look for a free or inclusive-access option. |\n| **APA style** | 6th edition | Replaced by the **7th edition (2019)**. Changes include the running head (now dropped for student papers), the DOI format, the \"et al.\" rule, and singular \"they.\" | Switch to APA 7. Point students to Purdue OWL's APA 7 pages. |\n| **AI policy** | Total ban, enforced by Turnitin AI scores | AI detectors have well-documented false positives, especially for non-native English writers. Turnitin itself advises against using its score as the sole basis for misconduct decisions. Many institutions now discourage or disable it. Reporting on a \"high score\" alone is risky for students and for you. | Check your institution's current AI guidance. Rewrite the policy to say clearly what is and isn't allowed, and base misconduct on evidence, not a detector score. A draft is below. |\n| **Dates** | Jan 16 / Mar 16, 2026 | Last year's dates. | Get the 2027 dates from the registrar's calendar and final exam schedule. The dates below are my estimates and need checking. |\n| **Topics** | \"Replication and open science\" as one late topic | Not wrong, but now standard enough that many instructors weave it through the course (preregistration, power, transparency). | Optional: introduce it in Week 1 and revisit it in later weeks. |\n| **Office hours** | Zoom only | Fine if intentional. | Optional: consider adding in-person or \"by appointment\" times. |\n\n---\n\n## Updated syllabus (draft)\n\n**PSYC 220: Research Methods in Psychology**\n**Winter 2027**\n\n**Instructor:** [name]\n**Office hours:** Tuesdays, 2:00–3:00 pm on Zoom (link in Canvas) [confirm; consider adding in-person or by-appointment times]\n\n**Textbook:** Morling, B. *Research Methods in Psychology: Evaluating a World of Information* (W. W. Norton), [current edition, VERIFY]\n\n**Course description:** How psychologists ask and answer questions: measurement, surveys, experiments, correlational designs, ethics, and writing up results.\n\n**Topics:**\n- Introduction and the scientific method\n- Ethics and the IRB\n- Measurement, reliability and validity\n- Surveys and sampling\n- Observational research\n- Correlational designs\n- Experiments\n- Factorial designs\n- Quasi-experiments\n- Replication and open science\n- Writing an APA research report\n\n**Grading:** Weekly quizzes 20%, two lab reports 30%, research proposal 25%, final exam 25%.\n*(Consider dropping the lowest quiz to cover missed weeks.)*\n\n**Writing:** All papers follow **APA style, 7th edition** (2019).\n\n**Academic integrity and generative AI:** *[Draft. Align it with your institution's current policy.]*\n> Unless an assignment says otherwise, generative AI tools (e.g., ChatGPT, Claude, Gemini) may not be used to write any part of your submitted work. [Optional: You may use them for brainstorming, or for checking grammar on your own draft, if you briefly note how you used them.] Concerns about academic integrity will be handled under [institution] policy, based on evidence such as your drafts, your sources, and a conversation with you. AI-detection scores are not used as the sole basis for any finding. Keeping your notes and drafts (e.g., Google Docs version history) is the easiest way to show your process.\n\n**Important dates (VERIFY against the 2027 registrar calendar):**\n- First day of instruction: Monday, January 4, 2027 *(estimate)*\n- No class: Monday, January 18 (MLK Jr. Day) and Monday, February 15 (Presidents' Day)\n- Drop deadline: [VERIFY]\n- Last day of instruction: Friday, March 12, 2027 *(estimate)*\n- Final exam: [VERIFY], finals week of March 15–19, 2027 *(estimate)*\n\n---\n\n## Week-by-week plan (10 weeks + finals)\n\n| Week | Dates (est.) | Topics | Assessments / notes |\n|---|---|---|---|\n| 1 | Jan 4–8 | Introduction and the scientific method; preview of replication and open science | Syllabus quiz |\n| 2 | Jan 11–15 | Ethics and the IRB; informed consent; Belmont principles | Quiz 1 |\n| 3 | Jan 18–22 | Measurement: operationalization, scales, reliability, validity | Quiz 2 · **No class Mon (MLK Day)** · Lab Report 1 assigned |\n| 4 | Jan 25–29 | Surveys and sampling; observational research | Quiz 3 |\n| 5 | Feb 1–5 | Correlational designs (bivariate and multivariate); correlation vs. causation | Quiz 4 · **Lab Report 1 due** |\n| 6 | Feb 8–12 | Experiments: independent and dependent variables, random assignment, between-subjects designs | Quiz 5 · Proposal topic due · Lab Report 2 assigned |\n| 7 | Feb 15–19 | Experiments, continued: within-subjects designs, threats to internal validity, power | Quiz 6 · **No class Mon (Presidents' Day)** |\n| 8 | Feb 22–26 | Factorial designs; main effects and interactions | Quiz 7 · **Lab Report 2 due** |\n| 9 | Mar 1–5 | Quasi-experiments and small-N designs; replication, open science, preregistration | Quiz 8 · Proposal draft or peer review (optional) |\n| 10 | Mar 8–12 | Writing an APA 7 research report; course review | Quiz 9 · **Research proposal due** |\n| Finals | Mar 15–19 | | **Final exam** [date and time VERIFY] |\n\n**Notes on the plan:**\n- I left out chapter numbers because they depend on which Morling edition you adopt. Add them once you choose.\n- Weeks 3 and 7 lose a Monday. If you meet MWF, consider moving lighter material or lab work to those weeks.\n- If you want APA writing earlier, consider a short APA 7 mini-lesson in Week 3, before Lab Report 1. Waiting until Week 10 means students write both lab reports before the formal writing unit.",
-  "ttft_ms": 11460,
+  "result": "# Part 1: Flags (things I changed or you should decide on)\n\n**Needs your action**\n1. **Dates.** I don't have your Winter 2027 academic calendar, so I left the drop deadline and final exam as placeholders. The old dates won't carry over: January 16 and March 16 fall on a Saturday and a Tuesday in 2027. Take the final exam slot from the registrar's schedule rather than reusing the Monday 8:30 slot.\n2. **Textbook.** Morling's 2nd edition (2015) is two editions' worth of material behind. As of my knowledge, the 5th edition (2023) is the current one, and it covers open science and the replication crisis much better. Check whether a newer edition exists, and confirm library reserve or e-book access. I've drafted it as \"latest edition\" below.\n3. **AI policy.** This is the biggest issue.\n   - AI detectors are unreliable and produce false positives. Many universities advise against treating a detector score as sufficient evidence of misconduct, and some have disabled them. Check your institution's current policy and whether your integrity office would uphold a case based on a score alone.\n   - A blanket ban on \"all other AI tools\" is also hard to enforce and ambiguous, since it could cover spell-checkers, Grammarly, and search features.\n   - I drafted replacement language below. It's your call whether to keep a ban, allow limited use, or permit use with disclosure.\n4. **Office hours and LMS.** Confirm that the Tuesday 2 to 3 pm slot still works and that the Zoom link and Canvas are still current.\n\n**Updated**\n5. **APA 6th to 7th edition** (7th has been standard since 2019). Notable changes include the student paper format, the reference and DOI format, singular \"they,\" and bias-free language.\n6. **Topics.** I expanded \"replication and open science\" to cover preregistration, registered reports, p-hacking, and effect sizes. I also added data quality in online samples, such as Prolific and MTurk, to the surveys topic. I kept the ethics topic but suggest checking that your IRB materials reflect the 2018 revised Common Rule and your institution's current training requirements (e.g., CITI).\n\n**Missing but commonly expected** (add if your institution requires them): learning outcomes, prerequisites, late-work policy, accessibility and accommodations statement, and basic needs or counseling resources.\n\n---\n\n# Part 2: Updated syllabus\n\n**PSYC 220: Research Methods in Psychology**\n**Winter 2027**\n\n**Instructor:** [name]\n**Office hours:** Tuesdays 2 to 3 pm on Zoom (link in Canvas) *[confirm]*\n**Textbook:** Morling, *Research Methods in Psychology: Evaluating a World of Information*, latest edition (5th ed., 2023, or newer) *[confirm edition and access]*\n\n**Course description:** How psychologists ask and answer questions: measurement, surveys, experiments, correlational designs, ethics, open science, and writing up results.\n\n**Topics:** introduction and the scientific method; ethics and the IRB; measurement, reliability, and validity; surveys and sampling (including online samples); observational research; correlational designs; experiments; factorial designs; quasi-experiments; replication, preregistration, and open science; writing an APA research report.\n\n**Grading:** weekly quizzes 20%, two lab reports 30%, research proposal 25%, final exam 25%.\n\n**Writing:** all papers follow APA style, 7th edition.\n\n**Academic integrity (draft, choose one option):**\n- *Option A (restricted):* Generative AI tools (e.g., ChatGPT) may not be used to produce text, analysis, or ideas for graded work. Spelling and grammar checkers are allowed.\n- *Option B (disclosed use):* Limited AI use, such as brainstorming or feedback on clarity, is allowed if you disclose the tool and how you used it in a note at the end of the assignment. You are responsible for all content you submit, including any errors.\n\nIn either case, concerns about academic integrity will be handled through a conversation with the student and the university's standard process. No determination will rest on an automated AI-detector score alone.\n\n**Important dates:**\n- Drop deadline: [from registrar]\n- Final exam: [date/time from final exam schedule]\n\n---\n\n# Part 3: Week-by-week plan (10 weeks plus finals)\n\nI assumed a 10-week quarter, based on your January drop deadline and mid-March final. APA writing is spread across the term rather than saved for the end, so students can use it for the lab reports.\n\n| Week | Topic | Assessments and deadlines |\n|---|---|---|\n| 1 | Introduction and the scientific method; ways of knowing; evaluating claims | Syllabus review; no quiz |\n| 2 | Ethics and the IRB: Belmont principles, informed consent, deception, ethics training | Quiz 1 |\n| 3 | Measurement: reliability and validity; **APA 7 mini-session (citations, references)** | Quiz 2; proposal topic due |\n| 4 | Surveys and sampling: question wording, sampling methods, online samples and data quality | Quiz 3 |\n| 5 | Observational research: coding, observer bias, reliability | Quiz 4 |\n| 6 | Correlational designs: association claims, third variables, regression basics; **APA mini-session (Results and figures)** | Quiz 5; **Lab Report 1 due** (correlational or survey data); proposal outline due |\n| 7 | Experiments: independent and dependent variables, random assignment, internal validity, threats | Quiz 6 |\n| 8 | Factorial designs: main effects, interactions | Quiz 7; proposal draft due (peer review in class) |\n| 9 | Quasi-experiments and small-N designs; **APA mini-session (Discussion and limitations)** | Quiz 8; **Lab Report 2 due** (experimental) |\n| 10 | Replication and open science: preregistration, registered reports, p-hacking, effect sizes; review for final | Quiz 9; **research proposal due** |\n| Finals | Final exam | [date/time] |\n\n**Notes**\n- Quizzes in weeks 2 to 10 give you 9. Drop the lowest one if you want some leniency.\n- If you choose the restricted AI policy, a short in-class component, such as a proposal peer review or a one-paragraph reflection, gives you a baseline of each student's writing.\n- If you tell me your term length, meeting days, and chosen textbook edition, I can map chapters to weeks and fill in real dates.",
+  "ttft_ms": 12487,
   "type": "result",
-  "duration_ms": 31776,
-  "uuid": "16847f28-9f84-4357-a5e9-adf20a7e235d",
-  "ttft_stream_ms": 2161,
-  "time_to_request_ms": 36,
-  "time_to_request_phases_ms": {
-    "other": 2,
-    "system_prompt": 0,
-    "resume_other": 0,
-    "process_user_input": 1,
-    "input_attachments": 5,
-    "input_hooks": 0,
-    "conversation_append": 1,
-    "transcript_persist": 8,
-    "tool_pool_refresh": 0,
-    "init_message": 1,
-    "init_frame_send": 2,
-    "engine_pickup": 0,
-    "loop_entry": 2,
-    "message_prep": 1,
-    "model_config_wait": 0,
-    "autocompact": 0,
-    "request_announcements": 5,
-    "query_setup": 1,
-    "model_gates": 0,
-    "tool_schema_build": 4,
-    "message_normalization": 1,
-    "client_creation": 1,
-    "request_build": 1
-  },
-  "turn_start_resume_kind": "none",
-  "process_turn_index": 0,
-  "time_to_request_loop_lag_ms": 0,
-  "time_to_request_cpu_ms": 42,
-  "time_to_request_major_faults": 7,
-  "process_rss_mib_turn_start": 118,
-  "process_anon_mib_turn_start": 32,
-  "process_rss_mib_result": 126,
-  "process_anon_mib_result": 30,
-  "process_peak_rss_mib": 129,
-  "process_cpu_ms_turn": 273,
-  "process_wall_ms_turn": 31776,
-  "tool_pool_build_count": 4,
-  "tool_pool_build_lapsed_count": 1,
-  "tool_pool_moved_at_lapse_count": 0,
-  "tool_pool_limit_ms": 30000,
-  "process_cpu_ms_streaming": 192,
-  "process_wall_ms_streaming": 29611,
-  "main_stream_count": 1,
-  "main_stream_event_count": 421,
-  "main_stream_chunk_count": 414,
-  "process_turn_states": {
-    "main_stream": {
-      "cpu_ms": 192,
-      "wall_ms": 29611,
-      "entries": 1
-    },
-    "first_event_wait": {
-      "cpu_ms": 35,
-      "wall_ms": 2125,
-      "entries": 1
-    },
-    "before_first_request": {
-      "cpu_ms": 42,
-      "wall_ms": 36,
-      "entries": 1
-    },
-    "after_last_request": {
-      "cpu_ms": 4,
-      "wall_ms": 4,
-      "entries": 1
-    }
-  },
-  "input_attachments_detail": {
-    "slowest_producer": "skill_listing",
-    "slowest_producer_ms": 1,
-    "cpu_ms": 3,
-    "major_faults": 0,
-    "setup_ms": 0,
-    "prompt_producers_ms": 0,
-    "ambient_start_ms": 0,
-    "ambient_wait_ms": 1,
-    "render_ms": 0,
-    "producers": 46,
-    "token_counts": 0
-  },
-  "tool_schema_build_detail": {
-    "betas_ms": 0,
-    "waits_ms": 4,
-    "placement_ms": 0,
-    "render_ms": 0,
-    "after_ms": 0,
-    "other_ms": 0,
-    "tools": 0,
-    "new_schemas": 0
-  },
-  "message_normalization_detail": {
-    "before_ms": 0,
-    "normalize_ms": 0,
-    "images_ms": 0,
-    "post_process_ms": 0,
-    "after_ms": 0,
-    "other_ms": 1,
-    "messages": 8,
-    "wire_messages": 2
-  },
-  "request_build_detail": {
-    "records_ms": 0,
-    "system_ms": 0,
-    "headers_ms": 0,
-    "cache_break_record_ms": 1,
-    "plans_ms": 0,
-    "retry_setup_ms": 0,
-    "sent_build_ms": 0,
-    "record_attempt_ms": 0,
-    "other_ms": 0,
-    "sent_build_safety_context_ms": 0,
-    "sent_build_cache_breakpoints_ms": 0,
-    "sent_build_surrogate_scan_ms": 0
-  },
-  "first_content_frame_ms": 2161,
-  "time_to_request_from_spawn_ms": 6727646,
-  "warm_spare_claimed": false,
-  "flag_fetch_kick": "not_asked_warm",
-  "time_origin_ms": 1797414344500.2358,
+  "duration_ms": 28639,
+  "uuid": "cff80e7e-ccd3-448c-948c-030f03db6bfd",
+  "ttft_stream_ms": 517,
+  "time_to_request_ms": 92,
+  "first_content_frame_ms": 517,
   "queued_turn_count": 0,
-  "result_index": 0,
-  "process_start_tuning": 0
+  "result_index": 0
 }

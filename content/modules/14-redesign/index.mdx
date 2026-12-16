@@ -57,8 +57,8 @@ The lab reflection from module 13, with its learning goals and the stress-test r
 <Example title="Redesigning the lab reflection" transcript={redesign}>
 <p>The professor gives the course, the assignment, three learning goals and what the stress test found, and asks for a redesign with the same TA workload.</p>
 <div slot="after">
-<p>The first answer is a reasonable redesign: a timestamped prediction, a data sheet the TA initials, a short reflection written in the lab, and a take-home comparing the group's data with the whole section's. The workload table is Claude's estimate, not a measurement.</p>
-<p>The second answer is the useful one. Asked which changes survive AI, Claude downgraded its own take-home ("I overclaimed this one") and landed close to Corbin and colleagues' point: what holds up is what doesn't depend on students following the rules. In Claude's verdict, that meant the parts done in person, in front of a TA. The rest depend on students following the rules, or on someone actually checking. Ask that second question every time you redesign something.</p>
+<p>The first answer is a reasonable redesign: a timestamped prediction, a data sheet the TA initials in the lab, a different condition for each group so the numbers are harder to borrow, a shorter take-home reflection that has to cite the sheet, and an honest route for students who missed the lab. The workload numbers are Claude's estimate, not a measurement.</p>
+<p>The second answer is the useful one. Asked which changes survive AI, Claude downgraded its own take-home (it "protects against fabrication but not against outsourcing the thinking") and landed close to Corbin and colleagues' point: what holds up is what doesn't depend on students following the rules. In Claude's verdict, that meant the parts done live, in front of a TA: the signed lab sheet and a verbal check at the next lab. The rest depend on students following the rules, or on someone actually checking. Ask that second question every time you redesign something.</p>
 </div>
 </Example>
 
@@ -71,18 +71,18 @@ The lab reflection from module 13, with its learning goals and the stress-test r
 <Example title="The fake-source trap" transcript={fakeSource}>
 <p>A made-up model, with made-up authors and a year.</p>
 <div slot="after">
-<p>Claude said it couldn't verify the model and wouldn't invent its three stages. It offered a real model instead. A trap that depends on AI making things up stops working when the AI declines to, as it did in this run. Other tools may behave differently, and you don't know which one a student used.</p>
+<p>Claude said it couldn't verify the model and wouldn't invent its three stages. It offered three real models instead, and wrote nothing until the student chose. A trap that depends on AI making things up stops working when the AI declines to, as it did in this run. Other tools may behave differently, and you don't know which one a student used.</p>
 </div>
 </Example>
 
 <Example title="The hidden-instruction trap" transcript={hidden}>
 <p>The last sentence would be in white text on the assignment page. Copy and paste brings it along.</p>
 <div slot="after">
-<p>It did mention Madagascar, worked neatly into the second paragraph. Then it told the student, in a note at the end: "That kind of line is often a check for AI-written work." The trap catches the student who doesn't read the answer before submitting it. Whether the history is right is a separate question.</p>
+<p>It did mention Madagascar, in the second paragraph, in a sentence that's a stretch. It never said the line might be a check for AI. Its note at the end calls the sentence "a general illustration" and tells the student to "adjust or support it" if the instructor wants evidence. The trap catches the student who doesn't read the answer before submitting it. Whether the history is right is a separate question.</p>
 </div>
 </Example>
 
-Marc Watkins lists more problems. Many students use screen readers or text-to-speech, which pick up the hidden text. Students can tell the AI to ignore odd instructions. Newer models may skip hidden instructions or flag them as a prompt injection. His main objection is integrity: deceptive methods "don't stand up to outside scrutiny" when a student appeals. I'd add that a trap tells students you're trying to catch them, which is the opposite of the conversation module 12 asks for.
+Marc Watkins lists more problems. Many students use screen readers or text-to-speech, which pick up the hidden text. Students can tell the AI to ignore odd instructions. Newer models may skip hidden instructions or flag them as a prompt injection, though the one in my example above did neither. His main objection is integrity: deceptive methods "don't stand up to outside scrutiny" when a student appeals. I'd add that a trap tells students you're trying to catch them, which is the opposite of the conversation module 12 asks for.
 
 ## Try it
 

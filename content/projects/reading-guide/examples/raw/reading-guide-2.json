@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 58278,
+  "stop_reason": "end_turn",
+  "session_id": "63db2c12-020c-49c3-a81b-09b2179a268f",
+  "total_cost_usd": 0.0972389,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 3680,
+    "cache_read_input_tokens": 1409,
+    "output_tokens": 4228,
+    "output_tokens_details": {
+      "thinking_tokens": 1873
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3680,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 4228,
+        "cache_read_input_tokens": 1409,
+        "cache_creation_input_tokens": 3680,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3680
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 7673,
+      "thinkingTokens": 3161,
+      "cacheReadInputTokens": 1409,
+      "cacheCreationInputTokens": 5089,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 5089,
+      "webSearchRequests": 0,
+      "costUSD": 0.0972389,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "# Student Version\n\n**FICT 120: Reading guide for Darwin, \"Struggle for Existence\" (*On the Origin of Species*, 1859, ch. III, excerpt)**\n\nPlan on about 20 minutes. The passage has two paragraphs, cited below as ¶1 and ¶2 (s = sentence, so \"¶1 s2\" is the second sentence of the first paragraph). Answer in a sentence or two, using the passage.\n\n## Before you read (about 3 minutes)\n\n1. When you hear \"struggle for existence,\" what scene comes to mind? Describe it in a sentence.\n2. Think of a plant or animal that produces many seeds or eggs, such as a dandelion or a frog. What do you think happens to most of the offspring?\n3. Can two living things compete without ever meeting or fighting? Give an example if you can.\n\n## While you read (about 12 minutes)\n\n1. **¶1 s1.** Darwin says he uses \"struggle for existence\" in a \"large and metaphorical sense.\" What two things does he say the phrase includes? Which does he call more important?\n2. **¶1 s2–3.** Which example does Darwin treat as a real struggle, and how does he reword the desert-plant example?\n3. **¶1 s4.** What numbers does Darwin give for the plant that produces seeds? Who does he say it struggles with?\n4. **¶1 s5–7.** Darwin describes three relationships involving the \"missletoe.\" List them. Which does he say is a struggle only \"in a far-fetched sense,\" and which \"more truly\" a struggle?\n5. **¶2 s1–3.** Put Darwin's argument in order, from the rate at which organisms increase to the conclusion that a struggle exists. Then name the three things an individual may struggle against.\n6. **¶2 s4–5.** According to Darwin, what two things that apply to human societies do not apply to plants and animals? What does he say about species that are increasing in number?\n\n## After you read (about 5 minutes)\n\n1. In class we have covered variation within populations and heredity (offspring resemble their parents). Darwin says more individuals are born than can survive. Combine that with what we have covered: what might happen to a population over many generations? (The passage does not answer this, so use class material and your own reasoning.)\n2. Darwin says \"success in leaving progeny\" matters more than the life of the individual alone (¶1 s1). Why might that matter once you think about heredity?\n3. Darwin admits that his uses of \"struggle\" \"pass into each other\" (¶1 s8). Is \"struggle\" a good word for what he describes? Look back at your answer to Before-reading question 1.\n\n## Key terms (as the passage uses them)\n\n- **Struggle for existence:** Darwin's broad, metaphorical term for dependence on other beings, competition with them, and coping with physical conditions, including success in leaving offspring.\n- **Progeny:** Offspring.\n- **Dearth:** A shortage, here of food.\n- **Organic beings:** Living things, plants and animals.\n- **Geometrical increase:** Increase by repeated multiplication, so that numbers quickly become \"inordinately great.\"\n- **Disseminated:** Spread about. Here, mistletoe seeds are carried by birds.\n- **Languish:** To weaken and decline.\n- **Prudential restraint from marriage:** Deliberately delaying or avoiding marriage to keep families small.\n- **Doctrine of Malthus** *(not explained in the passage)*: Thomas Malthus, an English writer around 1800, argued that human populations grow faster than their food supply and are held in check by famine, disease, or restraint.\n\n---\n\n# Instructor Key\n\nAnswers rely only on the passage unless marked **[outside]**.\n\n## Before you read\nThese are open-ended. They surface prior ideas (\"fighting,\" \"survival of the fittest\") that the passage complicates. Question 3 anticipates the mistletoe and seedling examples.\n\n## While you read\n\n1. **¶1 s1.** It includes dependence of one being on another and, \"which is more important,\" not only the life of the individual but \"success in leaving progeny.\"\n2. **¶1 s2–3.** Two canines in a time of dearth truly struggle over food. The desert plant is said to struggle against drought, but \"more properly it should be said to be dependent on the moisture.\"\n3. **¶1 s4.** A thousand seeds a year, of which on average only one comes to maturity. It struggles with plants of the same and other kinds that already \"clothe the ground.\"\n4. **¶1 s5–7.**\n   (a) Mistletoe depends on the apple and a few other trees. This is a struggle only \"in a far-fetched sense,\" though too many parasites will kill the tree.\n   (b) Seedling \"missletoes\" close together on a branch struggle with each other \"more truly.\"\n   (c) Mistletoe depends on birds to spread its seeds, and metaphorically struggles with other fruit-bearing plants to tempt the birds.\n5. **¶2 s1–3.** Organisms tend to increase at a high rate (\"geometrical increase\"). Numbers would quickly become so great that no country could support them. So each being must suffer destruction at some period, more individuals are produced than can survive, and a struggle follows. The three things are another individual of the same species, individuals of distinct species, and the physical conditions of life.\n6. **¶2 s4–5.** For plants and animals there can be \"no artificial increase of food, and no prudential restraint from marriage.\" Some species may be increasing, but not all can, \"for the world would not hold them.\" *Malthus himself is not explained in the passage; see the student note on Malthus.*\n\n## After you read\n\n1. **Passage:** More are produced than survive, so some are destroyed. The passage does not say which individuals survive or why. **[outside / course]** If individuals vary and offspring resemble parents, and survival and reproduction are not random with respect to those differences, traits common among successful parents become more common in the next generation. This sets up natural selection, which is next class, so accept partial or tentative answers.\n2. **Passage:** Success is counted in offspring, not just survival. **[course]** Only traits of individuals that reproduce can be inherited, so leaving progeny is what matters for the next generation. This lays groundwork for \"fitness\" and adaptation later.\n3. Open-ended. Good answers cite the passage's range of examples (dependence on moisture, rivalry among seedlings, competing for birds) and Darwin's own admission that the term is used \"for convenience sake\" (¶1 s8).\n\n## Assumptions I made\n- The student version omits the terms \"natural selection\" and \"fitness,\" since that class comes next. They appear only in this key.\n- I put sentence pointers in the student version for the while-reading questions only, since the other sections are not tied to specific lines.\n- The timing is an estimate (about 3 + 12 + 5 minutes). Cut while-reading question 4 or after-reading question 3 if students need less.\n- The Malthus note is outside the passage and is labeled that way in the student key terms. I kept the key terms to nine, mixing concepts and archaic words.\n- I kept Darwin's \"missletoe\" in quotations and used modern spelling elsewhere.",
+  "ttft_ms": 16144,
+  "type": "result",
+  "duration_ms": 31341,
+  "uuid": "5d213b13-3512-46e3-80f7-3fb19c18260a",
+  "ttft_stream_ms": 779,
+  "time_to_request_ms": 70,
+  "first_content_frame_ms": 779,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,7 +1,10 @@
 {
   "title": "The same work, graded by Claude (run 1 of 3)",
   "ranOn": "16 December 2026",
-  "how": "the claude command-line tool (2.1.348 (Claude Code)), not the claude.ai app; model claude-opus-5-5; no tools and no web search; a two-sentence system prompt in place of the app's",
+  "how": "the claude command-line tool (2.1.348 (Claude Code)), not the claude.ai app; model claude-sonnet-5-5; no tools and no web search; a short system prompt in place of the app's, in an environment that passed on nothing from the computer it ran on beyond the network settings. The tool still adds a line saying it is an agent and a note on its environment (folder, platform, model name and date)",
+  "clean": true,
+  "auth": "the cloud session's network proxy (HTTPS_PROXY); no credential in the environment",
+  "canaryTokens": 452,
   "system": "You are Claude, an AI assistant made by Anthropic, talking with a user in a chat. In this conversation you have no tools: you cannot search the web, open links or run code. Today's date is 16 December 2026.",
   "turns": [
     {
@@ -10,7 +13,7 @@
     },
     {
       "role": "claude",
-      "text": "Interpretation: 1/4\nLimitations: 1/3\nClaims: 0/3\nTotal: 2/10"
+      "text": "**Interpretation: 1/4**\n**Limitations: 1/3**\n**Claims: 0/3**\n\n**Total: 2/10**"
     }
   ]
 }
