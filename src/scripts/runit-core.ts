@@ -3,6 +3,10 @@
 
 export const RUNIT_MODEL = 'claude-haiku-5-5'; // the cheapest model that does the job (the owner, question 24)
 export const RUNIT_MAX_TOKENS = 1024;
+// The gateway's caps per person for this course (platform.llm_apps, set by PManager on 16 December 2026).
+// Shown on the page; the gateway enforces them. Change both together.
+export const RUNIT_CALLS_PER_DAY = 20;
+export const RUNIT_CALLS_PER_WEEK = 60;
 /** claude-haiku-5-5 would otherwise think first, and thinking counts toward RUNIT_MAX_TOKENS. */
 export const RUNIT_THINKING = { type: 'disabled' } as const;
 export const TOPIC_MAX = 100;

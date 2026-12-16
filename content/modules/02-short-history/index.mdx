@@ -4,7 +4,7 @@ title: A short history of AI
 description: From Turing's question and ELIZA to expert systems, deep learning, the transformer and today's assistants, and why chat assistants arrived when they did.
 minutes: 25
 version: "0.1"
-lastChecked: "not yet (draft)"
+lastChecked: "16 December 2026"
 objectives:
   - Tell the story from Turing to today's assistants in a few minutes.
   - Explain why chat assistants arrived when they did.
@@ -12,30 +12,62 @@ objectives:
 inYourCourse: Write one or two sentences of this history you could tell students on the first day, tied to your own subject. For example, a statistics course might start from "learning from data".
 sources:
   - title: A. M. Turing, "Computing Machinery and Intelligence", Mind 59 (1950)
-  - title: J. McCarthy, M. Minsky, N. Rochester and C. Shannon, "A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence" (1955)
-  - title: J. Weizenbaum, "ELIZA", Communications of the ACM 9 (1966), and Computer Power and Human Reason (1976)
-    note: "The 1966 paper was read on 16 December 2026. The book (Computer Power and Human Reason) could not be read on 16 December 2026 (not available online); the secretary anecdote rests on it."
-  - title: B. Buchanan and E. Shortliffe, Rule-Based Expert Systems, The MYCIN Experiments of the Stanford Heuristic Programming Project (1984)
-    note: "Could not be read on 16 December 2026 (403 from the host; the Internet Archive copy is lending only)."
-  - title: J. McDermott, "R1, A Rule-Based Configurer of Computer Systems", Artificial Intelligence 19 (1982), the system DEC later called XCON
-    note: "Could not be read on 16 December 2026 (403 from the publisher)."
-  - title: J. Lighthill, "Artificial Intelligence, A General Survey" (dated 1972, published 1973), for the UK Science Research Council
+    url: https://courses.cs.umbc.edu/471/papers/turing.pdf
+    note: 'Read 16 December 2026, full text of the paper as a PDF from a UMBC course site (its header misprints the volume as "Mind 49"). Section 1 opens "I propose to consider the question, "Can machines think?"", says "Instead of attempting such a definition I shall replace the question by another", and describes the imitation game with answers "written, or better still, typewritten". Later: "The original question, "Can machines think?" I believe to be too meaningless to deserve discussion."'
+  - title: J. McCarthy, M. L. Minsky, N. Rochester and C. E. Shannon, "A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence" (31 August 1955)
+    url: http://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html
+    note: 'Read 16 December 2026, full text of the proposal as reformatted by McCarthy on his Stanford site. Dated "August 31, 1955": "We propose that a 2 month, 10 man study of artificial intelligence be carried out during the summer of 1956 at Dartmouth College in Hanover, New Hampshire." It says "We think that a significant advance can be made in one or more of these problems if a carefully selected group of scientists work on it together for a summer."'
+  - title: J. Weizenbaum, "ELIZA, A Computer Program for the Study of Natural Language Communication Between Man and Machine", Communications of the ACM 9 (1966)
+    url: https://linguist238.stanford.edu/p36-weizenabaum.pdf
+    note: 'Read 16 December 2026, scanned full text of the 1966 paper from a Stanford linguistics course site (the OCR is rough). The program ran on the MAC time-sharing system at MIT; input sentences are analysed by decomposition rules "triggered by key words"; when no keyword is found it uses content-free remarks such as "Please go on", "That''s very interesting" and "I see"; the scripts that exist make ELIZA respond as certain psychotherapists (Rogerians) would. The paper does not name the DOCTOR script.'
+  - title: J. Weizenbaum, Computer Power and Human Reason (1976), pp. 6-7, and "Contextual understanding by computers", Communications of the ACM 10 (1967), p. 477, as quoted by the ELIZA archaeology project
+    url: https://sites.google.com/view/elizaarchaeology/blog/3-weizenbaums-secretary
+    note: 'Read 16 December 2026: the blog post, not the book or the 1967 article themselves (the book is not available online). The post quotes the 1976 book, "my secretary, who had watched me work on the program for many months and therefore surely knew it to be merely a computer program, started conversing with it. After only a few interchanges with it, she asked me to leave the room" (pp. 6-7), and the 1967 article, "after I watched her type in a few sentences she turned to me and said "Would you mind leaving the room, please?"", and has Weizenbaum writing of "people conversing with DOCTOR". The secretary anecdote rests on Weizenbaum''s own account.'
+  - title: F. Uenuma, "Why the Computer Scientist Behind the World''s First Chatbot Dedicated His Life to Publicizing the Threat Posed by A.I.", Smithsonian Magazine (15 January 2026)
+    url: https://www.smithsonianmag.com/history/why-the-computer-scientist-behind-the-worlds-first-chatbot-dedicated-his-life-to-publicizing-the-threat-posed-by-ai-180987971/
+    note: 'Read 16 December 2026 (byline Francine Uenuma, dated 15 January 2026). "When Weizenbaum''s secretary first tested the program, he later recalled, she asked him to leave the room so she could continue the conversation privately." The reason and the word "privately" are the magazine''s, not a quotation of Weizenbaum (his own words are in the ELIZA archaeology source above). He chose the Rogerian style of psychotherapy, "in which the client rather than the therapist takes the lead". Weizenbaum "is perhaps best remembered for spending the rest of his life warning the public of the dangers posed by such convincing technology."'
+  - title: E. H. Shortliffe, R. Davis, S. G. Axline, B. G. Buchanan, C. C. Green and S. N. Cohen, "Computer-Based Consultations in Clinical Therapeutics, Explanation and Rule Acquisition Capabilities of the MYCIN System", Computers and Biomedical Research 8 (1975)
+    url: https://stacks.stanford.edu/file/druid:sz915hn2666/sz915hn2666.pdf
+    note: 'Read 16 December 2026, full text from the Stanford Digital Repository. Received 24 June 1974, from Stanford University. MYCIN "uses the clinical decision criteria of experts to advise physicians who request advice regarding selection of appropriate antimicrobial therapy for hospital patients with bacterial infections"; a "sample knowledge base of 200 decision criteria" gave "appropriate advice for many patients with bacteremia"; the knowledge base is a set of rules. This replaces the Buchanan and Shortliffe book (1984), which could not be read (403 from the host; the Internet Archive copy is lending only).'
+  - title: J. Bachant and J. McDermott, "R1 Revisited, Four Years in the Trenches", AI Magazine 5(3) (Fall 1984), pp. 21-32, the system DEC called R1 or XCON
+    url: https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/download/445/381
+    note: 'Read 16 December 2026, full text of the article (12-page PDF from AAAI''s AI Magazine archive; DOI 10.1609/aimag.v5i3.445). Abstract: "In 1980, Digital Equipment Corporation began to use a rule-based system called R1 by some and XCON by others to configure VAX-11 computer systems." Body: "The program has been used on a regular basis by Digital Equipment Corporation''s manufacturing organization since January, 1980"; given a customer''s purchase order it works out the substitutions and additions needed and draws diagrams of the 50 to 150 components in a system; "By the end of 1980, R1 had 850 rules"; when the work to cover all systems sold in significant volume "was finished in November 1983, R1 had about 3300 rules". Knowledge was collected by an engineer acting as "a domain expert" and encoded into rules by others. I also read McDermott, "R1, An Expert in the Computer Systems Domain", AAAI-80 (https://cdn.aaai.org/AAAI/1980/AAAI80-076.pdf), which describes R1 in June 1980 configuring VAX-11/780 systems with 772 rules; the page does not rely on it. McDermott, "R1", Artificial Intelligence 19 (1982) was not read (403 from the publisher).'
+  - title: J. Lighthill, "Artificial Intelligence, A General Survey" (dated July 1972, published 1973), for the UK Science Research Council
     url: https://www.aiai.ed.ac.uk/events/lighthill1973/lighthill.pdf
-  - title: J. Hendler, "Avoiding Another AI Winter", IEEE Intelligent Systems 23 (2008)
-    note: On the collapse of the specialized AI hardware market in the late 1980s. Could not be read on 16 December 2026 (the publisher page returned no text).
+    note: 'Read 16 December 2026, full text of the PDF. Section 1: the Science Research Council commissioned the report from "someone outside the AI field"; it is signed "Sir James Lighthill FRS, Lucasian Professor of Applied Mathematics, Cambridge University. July 1972". Section 3: "Workers entered the field around 1950, and even around 1960, with high hopes that are very far from having been realised in 1972"; he is inclined, as a mathematician, "to single out one rather general cause for the disappointments that have been experienced: failure to recognise the implications of the ''combinatorial explosion''" (the PDF sets the last two words in single quotes). The report does not itself say that funding was cut; the page makes no such claim.'
   - title: IBM, "Deep Blue" (IBM history)
     url: https://www.ibm.com/history/deep-blue
+    note: 'Read 16 December 2026. Deep Blue beat Garry Kasparov 3.5 to 2.5 in a six-game rematch in New York in May 1997; "It used 32 processors to perform a set of coordinated, high-speed computations in parallel"; "Deep Blue was able to evaluate 200 million chess positions per second."'
   - title: A. Krizhevsky, I. Sutskever and G. Hinton, "ImageNet Classification with Deep Convolutional Neural Networks" (2012)
+    url: https://papers.nips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf
+    note: 'Read 16 December 2026, full text (NeurIPS 2012 PDF). All three authors at the University of Toronto. Abstract: "a winning top-5 test error rate of 15.3%, compared to 26.2% achieved by the second-best entry" in ILSVRC-2012; "a very efficient GPU implementation"; about 1.2 million labeled training images; trained on two GTX 580 3GB GPUs; "our results can be improved simply by waiting for faster GPUs and bigger datasets".'
   - title: A. Vaswani and others, "Attention Is All You Need" (2017)
     url: https://arxiv.org/abs/1706.03762
+    note: 'Read 16 December 2026, full text (arXiv PDF). Authors at Google Brain and Google Research, one at the University of Toronto (work done while at Google Brain). Introduces the Transformer, "based solely on attention mechanisms, dispensing with recurrence and convolutions", "more parallelizable and requiring significantly less time to train"; recurrent models'' sequential nature "precludes parallelization within training examples, which becomes critical at longer sequence lengths"; trained on one machine with 8 NVIDIA P100 GPUs.'
   - title: A. Radford and others, "Improving Language Understanding by Generative Pre-Training" (OpenAI, 2018), the first GPT
+    url: https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf
+    note: 'Read 16 December 2026, full text (OpenAI PDF). "Although large unlabeled text corpora are abundant", the authors use "generative pre-training of a language model on a diverse corpus of unlabeled text, followed by discriminative fine-tuning on each specific task"; the model is a multi-layer Transformer decoder.'
   - title: OpenAI, "Introducing ChatGPT" (30 November 2022)
     url: https://openai.com/index/chatgpt/
-  - title: Reuters, "ChatGPT sets record for fastest-growing user base" (2 February 2023), reporting a UBS analyst estimate
-    note: "Could not be read on 16 December 2026 (the fetch tool is blocked from reuters.com)."
+    note: 'Read 16 December 2026. Dated 30 November 2022: "We trained this model using Reinforcement Learning from Human Feedback (RLHF)"; "During the research preview, usage of ChatGPT is free."'
+  - title: K. Hu, "ChatGPT sets record for fastest-growing user base, analyst note", Reuters (1 February 2023), reporting a UBS analyst estimate
+    url: https://finance.yahoo.com/news/1-chatgpt-sets-record-fastest-051929384.html
+    note: 'Read 16 December 2026, the Reuters story as syndicated by Yahoo Finance (the copy is dated 1 February 2023; reuters.com blocks the fetch tool). UBS estimated that ChatGPT reached 100 million monthly active users in January, two months after launch, "the fastest-growing consumer application in history", citing Similarweb data.'
   - title: Meta, "Introducing LLaMA" (24 February 2023)
     url: https://ai.meta.com/blog/large-language-model-llama-meta-ai/
-  - title: Anthropic, "Introducing Claude" (March 2023) and "Introducing the Model Context Protocol" (November 2024)
+    note: 'Read 16 December 2026. Dated 24 February 2023: "we are releasing our model under a noncommercial license focused on research use cases", with access "granted on a case-by-case basis to academic researchers".'
+  - title: Anthropic, "Introducing Claude" (14 March 2023)
+    url: https://www.anthropic.com/news/introducing-claude
+    note: 'Read 16 December 2026. Dated 14 March 2023; after a closed alpha, Anthropic was "ready to offer Claude more broadly", through a chat interface and an API.'
+  - title: Anthropic, "Introducing the Model Context Protocol" (25 November 2024)
+    url: https://www.anthropic.com/news/model-context-protocol
+    note: 'Read 16 December 2026. Dated 25 November 2024: "a new standard for connecting AI assistants to the systems where data lives"; "an open standard"; pre-built MCP servers for "popular enterprise systems like Google Drive, Slack, GitHub, Git, Postgres, and Puppeteer".'
+  - title: Anthropic, "Claude 3.7 Sonnet and Claude Code" (24 February 2025)
+    url: https://www.anthropic.com/news/claude-3-7-sonnet
+    note: 'Read 16 December 2026. Dated 24 February 2025. Extended thinking mode, in which Claude "self-reflects before answering"; Claude Code "enables developers to delegate substantial engineering tasks to Claude directly from their terminal", an agentic coding tool that "can search and read code, edit files, write and run tests".'
+  - title: Anthropic, "Claude can now search the web" (20 March 2025)
+    url: https://claude.com/blog/web-search
+    note: 'Read 16 December 2026. Dated 20 March 2025, updated 27 May 2025: "Claude can now search the web to deliver up-to-date, cited information in conversational responses across all plans."'
 ---
 
 import TryIt from '../../../src/components/TryIt.astro';
@@ -49,73 +81,72 @@ Today I type a sentence into Claude and it explains entropy, writes a practice p
 
 ## 1950: a question about thinking
 
-Alan Turing's 1950 paper, "Computing Machinery and Intelligence", opened with "Can machines think?" and then set the question aside as too vague to answer. He proposed a test instead, the imitation game: if you can't tell a machine's typed conversation from a person's, what grounds do you have for saying one thinks and the other doesn't?
+Alan Turing's 1950 paper, "Computing Machinery and Intelligence", opened with "Can machines think?", proposed to replace it with a more precise question, and later called the original "too meaningless to deserve discussion". The replacement was a test, the imitation game: if you can't tell a machine's typed conversation from a person's, what grounds do you have for saying one thinks and the other doesn't?
 
 Notice what the test measures. Conversation. Seventy-odd years later, conversation turned out to be the thing machines got good at first, and we are still arguing about whether that counts as thinking.
 
 ## 1956: a summer project
 
-The name "artificial intelligence" comes from a 1955 proposal by John McCarthy, Marvin Minsky, Nathaniel Rochester and Claude Shannon for a workshop at Dartmouth the following summer. They wrote that "a significant advance can be made in one or more of these problems if a carefully selected group of scientists work on it together for a summer."
+A 1955 proposal by John McCarthy, Marvin Minsky, Nathaniel Rochester and Claude Shannon for a two-month workshop at Dartmouth the following summer put the name "artificial intelligence" in its title. They wrote that "a significant advance can be made in one or more of these problems if a carefully selected group of scientists work on it together for a summer."
 
 It took a bit longer than a summer.
 
 ## 1966: ELIZA, and the effect named after it
 
-At MIT, Joseph Weizenbaum wrote ELIZA, a program that matched patterns in what you typed and reflected them back. Its best-known script, DOCTOR, played a therapist who mostly turned your statements into questions. "I am worried about my exams." "Why are you worried about your exams?"
+At MIT, Joseph Weizenbaum wrote ELIZA, a program that matched patterns in what you typed and reflected them back. Its best-known script, DOCTOR, played a Rogerian therapist who mostly turned your statements back on you. Something like this: "I am worried about my exams." "Why are you worried about your exams?"
 
-There was no understanding in it at all. People confided in it anyway. Weizenbaum later wrote that his own secretary, who had watched him build it and knew it was a machine, asked him to leave the room so she could talk to it in private. It bothered him enough that he spent much of the rest of his career warning about it.
+There was no understanding in it at all. People confided in it anyway. Weizenbaum later wrote that his own secretary, who had watched him work on the program for many months and surely knew it was just a program, asked him to leave the room after only a few exchanges with it. In Smithsonian Magazine's retelling, she wanted to continue the conversation privately. The same article says he is perhaps best remembered for spending the rest of his life warning the public about technology this convincing.
 
-**The ELIZA effect** is our habit of reading understanding into fluent text. It is the most useful idea in this module, because it didn't go away. Today's assistants are vastly more capable than ELIZA, and the effect is correspondingly stronger. When a student says "it understood my essay", or when you find yourself thanking Claude, that's the effect at work. It isn't stupid. It's how people read language. It just isn't evidence.
+**The ELIZA effect** is our habit of reading understanding into fluent text. It is the most useful idea in this module, because it didn't go away. Today's assistants are far more capable than ELIZA, and the effect has not gone away. When a student says "it understood my essay", or when you find yourself thanking Claude, that's the effect at work. It isn't stupid. It's how people read language. It just isn't evidence.
 
-## The 1970s and 1980s: rules, and two winters
+## The 1970s and 1980s: rules, and a reckoning
 
-If intelligence is reasoning, the thinking went, write down the rules. **Expert systems** captured an expert's knowledge as hundreds or thousands of if-then rules. MYCIN, at Stanford in the 1970s, recommended antibiotics for blood infections. XCON, at Digital Equipment Corporation in the 1980s, configured computer orders and saved the company real money.
+If intelligence is reasoning, the thinking went, write down the rules. **Expert systems** captured an expert's knowledge as hundreds, sometimes thousands, of if-then rules. MYCIN, at Stanford in the 1970s, advised physicians on antibiotic therapy for hospital patients with bacterial infections, including blood infections. XCON, at Digital Equipment Corporation from 1980, configured VAX computer systems. It had about 850 rules at the end of 1980 and about 3,300 by November 1983.
 
-They worked inside their narrow domain and broke at its edges. Every rule had to be written and maintained by hand, and the world kept producing cases nobody had written a rule for. (My thermodynamics system lived in this tradition. It was very good at its 150 problems.)
+They worked inside a narrow domain. Every rule had to come from an expert and be coded by hand. (My thermodynamics system lived in this tradition. It was very good at its 150 problems, and nothing else.)
 
-Twice, promises outran results and the funding dried up: in the mid-1970s, helped along by a critical report by James Lighthill for the UK Science Research Council, published in 1973, and again in the late 1980s, when the market for specialized AI hardware collapsed. These were the **AI winters**. It's worth knowing they happened. Hype cycles in this field are not new.
+Promises also outran results. In July 1972 the mathematician James Lighthill finished a survey of the field for the UK Science Research Council, published in 1973. He wrote that workers who entered the field around 1950, and even around 1960, "with high hopes" found them "very far from having been realised in 1972", and he singled out the "combinatorial explosion" as a general cause. It's worth knowing that this happened. Hype cycles in this field are not new.
 
 ## 1997: chess
 
-IBM's Deep Blue beat the world champion, Garry Kasparov, in a six-game match in 1997. It was a triumph of brute force, a machine with 32 processors working in parallel and evaluating about 200 million positions a second. It could play chess. That was all it could do.
+IBM's Deep Blue beat the world champion, Garry Kasparov, in a six-game match in 1997. It used 32 processors working in parallel and could evaluate 200 million positions a second. It could play chess. That was all it could do.
 
 ## Learning from data
 
-Meanwhile, a different idea was gaining ground: instead of writing rules, show the computer examples and let it find the patterns. Spam filters learned what spam looked like. Recommendation systems learned what you might buy next.
-
-In 2012 a deep neural network from Geoffrey Hinton's group at the University of Toronto won a major image-recognition competition, ImageNet, by a wide margin. Two things made it practical: millions of labeled images, and graphics cards. The chips built to render video games turned out to be very good at the arithmetic neural networks need. (As a gamer, I find this deeply satisfying.)
+Meanwhile, a different idea was gaining ground: instead of writing rules, show the computer examples and let it find the patterns. 
+In 2012 a deep neural network from Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton at the University of Toronto won the ImageNet image-recognition competition with a top-5 error rate of 15.3%, against 26.2% for the second-best entry. Two things made it practical: over a million labeled images, and graphics cards (GPUs), which turned out to be very good at the arithmetic neural networks need. They trained it on two of them. (As a gamer, I find this deeply satisfying.)
 
 ## 2017: the transformer
 
-In 2017 a group of researchers, most of them at Google, published "Attention Is All You Need", which introduced the **transformer**, a design for neural networks that handles long sequences of text well and trains efficiently on lots of hardware at once. It's the T in ChatGPT.
+In 2017 a group of researchers, most of them at Google, published "Attention Is All You Need", which introduced the **transformer**, a design for neural networks that dispenses with recurrence, is more parallelizable and takes much less time to train. OpenAI's first GPT, in 2018, was built on it.
 
-Through the following years, labs trained larger and larger transformers on more and more text, with one deceptively simple job: predict the next word. Abilities showed up along the way that nobody had programmed directly: translation, summarizing, writing code. Researchers still argue about how sudden and how surprising those abilities really were. Module 3 looks at how prediction becomes something that answers questions.
+That first GPT was trained as a language model on a large body of unlabeled text, then fine-tuned for specific tasks such as question answering. Module 3 looks at how a model like that becomes something that answers questions.
 
 ## November 2022: ChatGPT
 
-OpenAI released ChatGPT on 30 November 2022. A text predictor, further trained with human feedback to behave like a helpful assistant, behind a chat box anyone could use for free. An analyst estimate reported by Reuters put it at 100 million monthly users within about two months, which would make it the fastest-growing consumer application anyone had seen at the time.
+OpenAI released ChatGPT on 30 November 2022. A language model trained with reinforcement learning from human feedback, behind a chat box that was free during its research preview. A UBS analyst estimate reported by Reuters put it at 100 million monthly users in January 2023, two months after launch, which made it the fastest-growing consumer application in history at that point.
 
 If you taught in January 2023, you remember the rest: a term's worth of essay prompts that suddenly had a five-second answer.
 
 ## 2023 to now: Claude and the rest
 
-Anthropic released Claude in March 2023. Google, Microsoft and others followed with their own assistants, and Meta released LLaMA to researchers in February 2023, the start of the "open-weight" models that people can download and run on their own hardware. Module 4 sorts these out.
+Meta released LLaMA in February 2023 under a noncommercial license, with access granted case by case to academic researchers. Anthropic made Claude available more broadly in March 2023. Module 4 sorts out the tools you can choose from.
 
-Since 2024 the assistants have changed faster than any syllabus can keep up with. They can take extra time to reason before answering. They read images and long documents, search the web, and run code to check their own arithmetic. And they increasingly act as **agents**: given a goal, they plan steps, use tools and work through a task on their own. Claude Code, for example, writes, runs and fixes software in a folder on your computer. A standard called the Model Context Protocol, released by Anthropic in late 2024, connects assistants to other services, which is how Claude connects to Google Drive, GitHub and other services.
+Since then the assistants have changed faster than any syllabus can keep up with. In February 2025 Anthropic added an extended thinking mode, in which Claude "self-reflects before answering", and Claude Code, an agentic coding tool that "can search and read code, edit files, write and run tests" from a terminal. In March 2025 Claude gained web search. An **agent** is an assistant that works through a task using tools, as Claude Code does. And in November 2024 Anthropic released the Model Context Protocol, an open standard for connecting assistants to the systems where data lives, with pre-built servers for Google Drive, GitHub and others.
 
 ## Why now?
 
 So why did chat assistants arrive in 2022 and not in 1966 or 1997? Three ingredients, which had to arrive together:
 
 1. **The transformer**, a design that could learn from text at scale.
-2. **Data**: decades of text on the web to learn from.
-3. **Compute**: enough of those graphics chips, in enough data centers, to train on all of it.
+2. **Data**: large amounts of unlabeled text to learn from.
+3. **Compute**: graphics chips (GPUs), which the transformer was designed to use in parallel.
 
-And a fourth step that turned a text predictor into something you can talk to: training it on human feedback to follow instructions and be helpful. That step is also part of why assistants can be so eager to agree with you, which module 3 comes back to.
+And a fourth step that turned a text predictor into something you can talk to: training it on human feedback to follow instructions and be helpful. Module 3 comes back to that step.
 
 ## What a professor can take from this
 
-Three things, I think. First, the ELIZA effect is real and it applies to us, so build checking into how you and your students use these tools. Second, AI has had booms and winters before; healthy skepticism about any single headline is reasonable. Third, the products change every few months, so this course teaches habits that should outlast the products. The examples will date. The habits shouldn't.
+Three things, I think. First, the ELIZA effect is real and it applies to us, so build checking into how you and your students use these tools. Second, AI has had waves of high hopes and disappointment before; healthy skepticism about any single headline is reasonable. Third, the products change every few months, so this course teaches habits that should outlast the products. The examples will date. The habits shouldn't.
 
 ## Try it
 
@@ -130,7 +161,7 @@ I am worried that my students are using AI to write their essays.
 <Example title="ELIZA, then Claude" transcript={eliza}>
 <p>Five turns of ELIZA, played by Claude, and then Claude as itself. The professor's lines are mine, written for the example.</p>
 <div slot="after">
-<p>"Please go on" is a real DOCTOR move: when nothing you typed matched a keyword, the script had a stock reply ready. The last answer is a different kind of thing. Notice how much more it feels like understanding, and then remember that both came from the same model. Its point about detectors is the subject of module 10.</p>
+<p>"PLEASE GO ON." is a real DOCTOR move: when nothing you typed matched a keyword, the script had a stock reply ready. The last answer is a different kind of thing. Notice how much more it feels like understanding, and then remember that both came from the same model. Its point about detectors is the subject of module 10.</p>
 </div>
 </Example>
 

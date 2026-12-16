@@ -7,13 +7,14 @@
 // The spec holds the title and the user's turns. The script writes, next to it:
 //   <name>.json          the transcript the page shows (never edit by hand)
 //   raw/<name>-<n>.json  the tool's own output for each turn, kept as evidence;
-//   raw/<name>-canary.json  a bare run made first, to show the environment is clean.
+//   raw/<name>-canary.json  a bare run made first, to show the environment is clean;
+//   raw/<name>-canary-after.json  another after the last turn.
 // tests/unit/examples.test.ts checks the transcript against the raw output.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { dirname, basename, join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { CANARY_PROMPT, canaryLimit, promptTokens, turnLimit } from './example-bounds.mjs';
+import { CANARY_DRIFT_TOKENS, CANARY_PROMPT, canaryLimit, childEnv, findLeak, promptTokens, turnLimit } from './example-bounds.mjs';
 
 const specPath = process.argv[2];
 if (!specPath || !specPath.endsWith('.spec.json')) {
@@ -31,39 +32,34 @@ const SYSTEM =
   `You are Claude, an AI assistant made by Anthropic, talking with a user in a chat. ` +
     `In this conversation you have no tools: you cannot search the web, open links or run code. Today's date is ${today}.`;
 
-// The child run's environment is built from nothing. Inside a Claude Code
-// session the tool otherwise hands the child that session's context: the
-// signed-in person's email address, a commit-attribution reminder and the
-// session's notes. Found on 16 December 2026; removing a list of known session
-// variables was not enough, so nothing is inherited except the names below.
-const PASS = [
-  'PATH', 'TMPDIR', 'LANG', 'LC_ALL', // find the tool and a temp folder
-  'HTTPS_PROXY', 'https_proxy', 'HTTP_PROXY', 'http_proxy', 'NO_PROXY', 'no_proxy', // reach the network
-  'NODE_EXTRA_CA_CERTS', 'SSL_CERT_FILE', 'NODE_OPTIONS', // trust that network's certificates
-];
-// How the run signs in. Only these two paths, chosen on purpose and named in the
-// transcript; ANTHROPIC_API_KEY is never passed, so a run cannot bill a key.
-//   1. CLAUDE_CODE_OAUTH_TOKEN: a subscription token from `claude setup-token`
-//      (the way to run this on your own machine, where HOME is replaced below).
-//   2. A cloud session's network proxy (HTTPS_PROXY), which signs requests in
-//      for the session's own subscription; no credential is in the environment.
 const home = mkdtempSync(join(tmpdir(), 'afp-home-')); // empty: no saved account, settings or memory
 const cwd = mkdtempSync(join(tmpdir(), 'afp-example-')); // empty: no project files or instructions
-const env = { HOME: home };
-for (const k of PASS) if (process.env[k] !== undefined) env[k] = process.env[k];
-let auth;
-if (process.env.CLAUDE_CODE_OAUTH_TOKEN) {
-  env.CLAUDE_CODE_OAUTH_TOKEN = process.env.CLAUDE_CODE_OAUTH_TOKEN;
-  auth = 'a subscription token (CLAUDE_CODE_OAUTH_TOKEN)';
-} else if (process.env.HTTPS_PROXY || process.env.https_proxy) {
-  auth = "the cloud session's network proxy (HTTPS_PROXY); no credential in the environment";
-} else {
+// Built from nothing but an allowlist (scripts/example-bounds.mjs, childEnv).
+const child = childEnv(process.env, home);
+if (!child) {
+  rmSync(home, { recursive: true, force: true });
+  rmSync(cwd, { recursive: true, force: true });
   console.error('No way to sign in: run `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN. An API key is not used.');
   process.exit(2);
 }
+const { env, auth } = child;
 
 function ask(args) {
-  const out = execFileSync('claude', args, { cwd, env, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, timeout: 10 * 60 * 1000 });
+  // stdin closed: otherwise the tool waits a few seconds for piped input.
+  // Its own messages (stderr) go to this terminal only; nothing of them is saved.
+  // A failed run (non-zero exit, timeout) throws with its stdout attached, and
+  // Node would print that unscanned; it is scanned here and never passed on.
+  let out;
+  try {
+    out = execFileSync('claude', args, { cwd, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 32 * 1024 * 1024, timeout: 10 * 60 * 1000 });
+  } catch (err) {
+    const partial = String(err?.stdout ?? '');
+    const why = err?.signal ? `stopped by ${err.signal}` : `exit ${err?.status ?? err?.code ?? 'unknown'}`;
+    const shown = !partial ? '' : findLeak(partial) ? '; its output held session context and is not shown' : `: ${partial.slice(0, 500)}`;
+    throw new Error(`the claude tool failed (${why})${shown}`);
+  }
+  // The leaked text itself is not repeated in the message.
+  if (findLeak(out)) throw new Error('not clean: the output contains session context; nothing was saved');
   const raw = JSON.parse(out);
   if (raw.is_error || typeof raw.result !== 'string') throw new Error(`run failed: ${out.slice(0, 500)}`);
   return raw;
@@ -100,6 +96,15 @@ try {
     console.error(`turn ${i + 1} of ${spec.turns.length} done (${used} of ${limit} prompt tokens)`);
   }
 
+  // A second bare run after the last turn, in a fresh conversation: the
+  // environment must still be clean at the end, not only at the start.
+  const after = ask([...baseArgs, CANARY_PROMPT]);
+  const canaryAfterTokens = promptTokens(after.usage);
+  if (canaryAfterTokens > canaryTokens + CANARY_DRIFT_TOKENS) {
+    throw new Error(`not clean: the closing bare run read ${canaryAfterTokens} prompt tokens, against ${canaryTokens} at the start`);
+  }
+  writeFileSync(join(dir, 'raw', `${name}-canary-after.json`), JSON.stringify(after, null, 2) + '\n');
+
   const transcript = {
     title: spec.title,
     ranOn: today,
@@ -110,6 +115,7 @@ try {
     clean: true,
     auth,
     canaryTokens,
+    canaryAfterTokens,
     system: SYSTEM,
     turns,
   };

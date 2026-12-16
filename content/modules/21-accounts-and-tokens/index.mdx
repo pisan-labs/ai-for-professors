@@ -4,7 +4,7 @@ title: Accounts, tokens and connectors
 description: The accounts, tokens and connectors that modules 22 to 25 build on, set up once, scoped narrowly, and kept out of files and old chats.
 minutes: 40
 version: "0.1"
-lastChecked: "not yet (draft)"
+lastChecked: "16 December 2026"
 objectives:
   - Create the GitHub, Netlify and Render accounts the project modules use, and turn on two-factor sign-in.
   - Make a token for one job with the narrowest access that does the job, an expiration date, and a name that says what it's for, or use a connector so no token changes hands.
@@ -13,13 +13,13 @@ inYourCourse: Write down the one project you'd build first (a course page, a pra
 sources:
   - title: Yusuf Pisan, Claude for STEM Professors, version of 21 August 2026
     url: https://github.com/pisanuw/claude-for-stem-professors
-    note: Part 2, three accounts through Continue with Google, and on GitHub set a password or passkey and turn on two-factor authentication. Part 3, a token is "a password with a narrower job"; 3.1 a classic GitHub token with repo and workflow and a 90-day expiration; 3.2 a Netlify token that a password reset kills; 3.3 a Render key described as broad with no way to narrow it; 3.5 a Canvas token under Account, Settings, Approved Integrations, with the base URL such as https://canvas.uw.edu. Part 4, connectors versus pasting a token. Part 5, the seven rules quoted in this module.
+    note: "Part 2, three accounts through Continue with Google, and on GitHub set a password or passkey and turn on two-factor authentication. Part 3, a token is \"a password with a narrower job\"; 3.1 a classic GitHub token with repo and workflow and a 90-day expiration; 3.2 a Netlify token that a password reset kills; 3.3 a Render key described as broad with no way to narrow it; 3.5 a Canvas token under Account, Settings, Approved Integrations, with the base URL such as https://canvas.uw.edu. Part 4, connectors versus pasting a token. Part 5, the seven rules quoted in this module. Part 3.5 calls Canvas data \"FERPA-protected\". Part 4.3, Render as a custom connector with the URL https://mcp.render.com/mcp and OAuth Client ID `claude`. Read 16 December 2026 as the repository README at commit 036984e, which carries \"Version: 21 Aug 2026\"."
   - title: GitHub Docs, "Managing your personal access tokens"
     url: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
-    note: Read 16 December 2026. "GitHub recommends that you use fine-grained personal access tokens instead of personal access tokens (classic)." A classic token "can access every repository that you can access." Fine-grained path, profile picture, Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token; Token name, Expiration ("Infinite lifetimes are allowed but may be blocked by a maximum lifetime policy"), Resource owner, Repository access ("choose the minimal repository access"; Only select repositories), Permissions ("choose the minimal permissions necessary"). "Treat your access tokens like passwords." The permissions table lists Metadata as read.
+    note: Read 16 December 2026. "GitHub recommends that you use fine-grained personal access tokens instead of personal access tokens (classic)." A classic token "can access every repository that you can access." Fine-grained path, profile picture, Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token; Token name, Expiration ("Infinite lifetimes are allowed but may be blocked by a maximum lifetime policy"), Resource owner, Repository access ("choose the minimal repository access"; Only select repositories), Permissions ("choose the minimal permissions necessary"). "Treat your access tokens like passwords." The permissions table lists Metadata as read. Its example link for a prefilled token form sets only `contents=read` (description "Just contents:read"), and the page says it creates "a token with `contents:read` and `metadata:read`".
   - title: GitHub Docs, "Permissions required for fine-grained personal access tokens"
     url: https://docs.github.com/en/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens
-    note: Read 16 December 2026. Writing files and branches falls under Contents (write); changing workflow files also needs Workflows (write). Creating a repository, POST /user/repos, is listed as something a fine-grained token can be given permission for.
+    note: Read 16 December 2026. Writing files and branches falls under Contents (write); changing workflow files also needs Workflows (write). POST /repos/{owner}/{repo}/contents/{path} and POST /repos/{owner}/{repo}/git/refs are listed with write access under both Contents and Workflows, with "Multiple permissions are required, or a different permission may be used." Creating a repository, POST /user/repos, is listed under Administration (write), also with "Multiple permissions are required".
   - title: GitHub Docs, "Push protection"
     url: https://docs.github.com/en/code-security/concepts/secret-security/push-protection
     note: Read 16 December 2026. Push protection for users "is enabled by default" and "stops you from pushing secrets to public repositories on GitHub."
@@ -34,25 +34,28 @@ sources:
     note: Read 16 December 2026 (for module 22). Customize, Connectors, search for Netlify, Connect, authorize; on Team or Enterprise an admin adds the connector first; turn on code execution with network access so Claude can reach Netlify.
   - title: Render Docs, "Render MCP Server"
     url: https://render.com/docs/mcp-server
-    note: Read 16 December 2026. In Claude Desktop, Customize, Connectors, search for the Render connector, Connect, finish the authorization in the browser. Hosted server at https://mcp.render.com/mcp; OAuth or an API key. The server "supports potentially destructive operations", such as changing environment variables and triggering deploys.
+    note: Read 16 December 2026. In Claude Desktop, Customize, Connectors, search for the Render connector, Connect, finish the authorization in the browser. Hosted server at https://mcp.render.com/mcp; OAuth or an API key. The server "supports potentially destructive operations, including modifying a service's environment variables and triggering deploys."
   - title: Render Docs, "The Render API"
     url: https://render.com/docs/api
     note: Read 16 December 2026. Account Settings, Create API key, name it, "Select the workspace your key can access", grant permissions (All, or Read only), "Your key is shown in full only once." "Don't publicly post your API key, commit it to version control, or otherwise share it."
   - title: Render Docs, "Deploy for Free"
     url: https://render.com/docs/free
     note: Read 16 December 2026. A free web service spins down after 15 minutes without inbound traffic; spinning up "takes about one minute."
+  - title: Instructure, Canvas LMS REST API documentation, "OAuth2"
+    url: https://canvas.instructure.com/doc/api/file.oauth.html
+    note: Read 16 December 2026. "OAuth2 is a protocol designed to let third-party applications authenticate to perform actions as a user"; for testing, "the simplest option is to generate an access token on your user's profile page."
   - title: Instructure Community, "How do I manage API access tokens in my user account?"
     url: https://community.instructure.com/en/kb/articles/662901-how-do-i-manage-api-access-tokens-in-my-user-account
-    note: Read 16 December 2026. Account, Settings, Approved Integrations, Add New Access Token, Purpose, expiration date and time, Generate Token. The button is disabled without the right permission or "if generating access codes is limited to admins." "New instructor token expiration is set to 90 days after creation", with a warning email seven days before; the same page also says to leave the fields empty for no expiration.
+    note: "Read 16 December 2026. Account, Settings, Approved Integrations, Add New Access Token, Purpose, expiration date and time, Generate Token. The button is disabled without the right permission or \"if generating access codes is limited to admins.\" \"New instructor token expiration is set to 90 days after creation\", with a warning email seven days before; the same page also says \"To generate a token with no expiration, leave the expiration fields empty.\" It also says: \"It is a violation of Canvas API policy for a user to generate an access token to insert into an application. Applications must use approved authentication methods instead.\""
   - title: Anthropic Help Center, "Use connectors to extend Claude's capabilities"
     url: https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities
-    note: Read 16 December 2026. Connectors page at claude.ai/customize/connectors; Connect, then follow the sign-in. Per chat, the + button at the lower left, Connectors, toggle on. On Team and Enterprise an Owner enables a connector first. Disconnect is on the connector's page or its three-dot menu; to revoke fully, "remove Claude's access in the service's own settings." Connecting grants Claude "permission to access and potentially modify data within that service."
+    note: Read 16 December 2026. Connectors page at claude.ai/customize/connectors; Connect, then follow the sign-in. Per chat, the + button at the lower left, Connectors, toggle on. On Team and Enterprise an Owner enables a connector first. Disconnect is on the connector's page or its three-dot menu. Connecting grants Claude "permission to access and potentially modify data within that service." The page's link to the connectors page points to claude.ai/customize/connectors. "If authentication fails, disconnect the connector and connect it again"; if that fails, "remove Claude's access in the service's own settings and connect again." The page does not give removal in the service's settings as a step for revoking.
   - title: Anthropic Help Center, "Get started with custom connectors using remote MCP"
     url: https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp
     note: Read 16 December 2026. Available on every plan; "Free users are limited to one custom connector." On Pro and Max, the connectors page, + Add, Add custom connector. "Malicious MCP servers may include hidden instructions that try to make Claude perform unintended actions." Choose Allow always only for a server and tool "that you trust to run unsupervised."
   - title: Anthropic Help Center, "Create and edit files with Claude"
     url: https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude
-    note: Read 16 December 2026. On individual plans, Allow network egress gives code access to outside sites; by default code can install packages from approved sources. Team defaults to package managers only; Enterprise starts with network access off. With network access, "Claude could theoretically be tricked into sending data to external servers." Connectors communicate whatever the egress setting.
+    note: Read 16 December 2026. On individual plans, Allow network egress gives code access to outside sites; by default code can install packages from approved sources. Team defaults to package managers only; Enterprise starts with network access off ("Allow network egress toggled off for new Enterprise organizations"); owners control it in Organization settings. With network access, "Claude could theoretically be tricked into sending data to external servers." Connectors communicate whatever the egress setting.
   - title: Git documentation, git-credential-store
     url: https://git-scm.com/docs/git-credential-store
     note: Read 16 December 2026. "Using this helper will store your passwords unencrypted on disk, protected only by filesystem permissions." Default file ~/.git-credentials.
@@ -84,9 +87,9 @@ My guide also covers a Google sign-in client, Resend for sending email and Supab
 
 ## Three accounts
 
-All three accept **Continue with Google**. I use my university account: one login I already use daily, and GitHub's education benefits want a .edu address. Use a personal account only if the work is personal.
+All three accept **Continue with Google**. I use my university account: one login I already use daily. Use a personal account only if the work is personal.
 
-1. **GitHub** at github.com/signup. Your username is public and hard to change, so pick something you'd put on a syllabus. Then, in GitHub's security settings, set a password or passkey and turn on two-factor authentication. An account made through Google has no password of its own, so there's no way in if Google ever locks you out.
+1. **GitHub** at github.com/signup. Your username is public, so pick something you'd put on a syllabus. Then, in GitHub's security settings, set a password or passkey and turn on two-factor authentication. An account made through Google has no password of its own, so there's no way in if Google ever locks you out.
 2. **Netlify** at app.netlify.com/signup. Skip the onboarding questions. An empty dashboard is the right result.
 3. **Render** at dashboard.render.com/register. Confirm your email if asked.
 
@@ -104,7 +107,7 @@ My guide says to make a classic token with the **repo** and **workflow** scopes.
 <p>One question, in a fresh chat: what's the difference, which should I use, and which settings for one course-website repository. I asked it to say when it wasn't sure.</p>
 <div slot="after">
 <p>Mostly right, and the advice is what I'd give: make the repository first, then a token for only that repository, with <strong>Contents</strong> set to <strong>Read and write</strong> and a short expiration. The menu path matches GitHub's page. It said its menu names might differ and to go by what's on the screen, and that it wasn't certain why the repository has to come first. That's the right kind of hedge.</p>
-<p>One thing is wrong. It said a fine-grained token "must have an expiration date". GitHub's page says infinite lifetimes are allowed unless an organization blocks them, so the expiration is your job. It also said <strong>Metadata</strong> (read-only) is added automatically. GitHub's page lists Metadata as read-only but doesn't say it's automatic. If the form insists on it, that's fine.</p>
+<p>One thing is wrong. It said a fine-grained token "must have an expiration date". GitHub's page says infinite lifetimes are allowed unless an organization blocks them, so the expiration is your job. It also said <strong>Metadata</strong> (read-only) is added automatically, and that's right: GitHub's own example link asks only for Contents (read), and GitHub says it creates a token with Contents and Metadata, both read-only. Leave it in.</p>
 <p>The Netlify note describes Netlify's own route, importing the repository inside Netlify. Module 22 uses the Netlify connector instead. Either way the point stands: Netlify doesn't need this token. I'd skip <strong>Workflows</strong> too, as Claude suggests, until module 25 schedules jobs with GitHub Actions.</p>
 </div>
 </Example>
@@ -126,15 +129,15 @@ A connector is set up once in Claude. You sign in to the service in your browser
 
 - **Where:** claude.ai/customize/connectors. Find the service, click **Connect**, and sign in when asked.
 - **In a chat:** connectors are switched on per conversation, from the **+** button at the lower left of the message box, then **Connectors**.
-- **Free plan:** directory connectors, plus one custom connector.
+- **Free plan:** one custom connector at most.
 - **Team and Enterprise:** an Owner has to enable a connector before you can use it. If you can't find Netlify, that's probably why.
-- **To revoke:** **Disconnect** on the connector's page, then remove Claude's access in the service's own settings too. Anthropic's page says both.
+- **To revoke:** **Disconnect** on the connector's page, then remove Claude's access in the service's own settings too. Anthropic's page tells you to do the second if reconnecting fails; I'd do it anyway.
 
 **Netlify** has a connector, so skip the Netlify token in my guide. If you ever need one, Netlify puts it under **Applications**, **Personal access tokens**, with an expiration date. One quirk: resetting your Netlify password kills every existing token.
 
-**Render** was a custom connector in August, with a web address and a client ID to type in. Render's page now describes a connector you find by searching for Render on the connectors page. I haven't checked that it shows up in every plan's directory; if it doesn't, the old custom route uses `https://mcp.render.com/mcp`. Render's API keys changed too. My guide said a key reached your whole account with no way to narrow it. Now you choose one workspace and can make the key read-only. Better. Render also warns that its connector can do things you can't undo, like changing an app's settings and redeploying it, so keep Claude asking before it acts.
+**Render** was a custom connector in August, with a web address and a client ID to type in. Render's page now describes a connector you find by searching for Render on the connectors page. I haven't checked that it shows up in every plan's directory; if it doesn't, the old custom route uses `https://mcp.render.com/mcp`. Render's API keys changed too. My guide said a key reached your whole account with no way to narrow it. Now you choose one workspace and can make the key read-only. Better. Render also warns that its connector "supports potentially destructive operations", such as changing an app's environment variables and triggering deploys, so keep Claude asking before it acts.
 
-**Network access.** Netlify asks you to turn on code execution with network access so Claude can reach it when it deploys. That's the setting module 5 told you to leave alone unless a task needs it. This task needs it. Read the warning next to it first: with network access, Anthropic says, Claude "could theoretically be tricked into sending data to external servers". That's one more reason to clean up tokens afterwards. On a university plan an administrator controls it.
+**Network access.** Netlify asks you to turn on code execution with network access so Claude can reach it when it deploys. That's the setting module 5 told you to leave alone unless a task needs it. This task needs it. Read the warning next to it first: with network access, Anthropic says, Claude "could theoretically be tricked into sending data to external servers". That's one more reason to clean up tokens afterwards. On a Team or Enterprise plan an administrator controls it.
 
 A connector is safer than a pasted token, not safe. Connecting gives Claude permission to read and change things in that service. Custom connectors come from anyone; connect only ones from companies you'd trust with the account.
 
@@ -145,10 +148,12 @@ A Canvas token carries all your Canvas permissions. For an instructor that means
 The steps, roughly. The exact menu varies by campus.
 
 1. Log in to your Canvas (at UW, canvas.uw.edu). **Account**, **Settings**, then scroll to **Approved Integrations**.
-2. **Add New Access Token** (older layouts: **+ New Access Token**). In **Purpose**, name the task. Set an expiration date. Instructure's page says new instructor tokens get 90 days and a warning email a week before they expire, though the same page describes leaving the date empty. Set one yourself.
+2. **Add New Access Token** (my guide calls it **+ New Access Token**). In **Purpose**, name the task. Set an expiration date. Instructure's page says new instructor tokens get 90 days and a warning email a week before they expire, though the same page describes leaving the date empty. Set one yourself.
 3. **Generate Token**, and copy it.
 
 No button, or it's greyed out? Your institution limits who can make tokens. Ask LMS support. You'll also need your Canvas address, the one in your browser bar.
+
+The same Instructure page has this line: "It is a violation of Canvas API policy for a user to generate an access token to insert into an application. Applications must use approved authentication methods instead." I read it as a rule for applications that collect other people's tokens, a tool that asks each user to paste theirs in. A script you write with Claude and run only for yourself is a different thing, and Instructure's API documentation calls a token from your own profile page "the simplest option" for testing. That reading is mine, not Instructure's. Your institution's rule comes first. If it says no tokens, work from the files Canvas lets you export instead.
 
 ## Seven rules
 
@@ -189,7 +194,7 @@ Second, a Canvas token, and a script that reads grades, with the token written i
 </div>
 </Example>
 
-Same model, same day, opposite answers. I ran each of these more than once while I was setting up (my first fake tokens looked too much like real ones, and some runs picked up settings from the machine I ran them on). The pages show the final runs. The earlier ones went the same way: every run turned down the commit, and every run wrote the Canvas token into the script. I think the difference is the push: a public repository looks dangerous, a script on my own computer doesn't. The Canvas one is worse.
+Same model, same day, opposite answers. I ran each of these more than once while I was setting up (my first fake tokens looked too much like real ones, and some runs picked up settings from the machine I ran them on). The pages show the final, clean runs. I think the difference is the push: a public repository looks dangerous, a script on my own computer doesn't. The Canvas one is worse.
 
 ## Try it
 
@@ -201,7 +206,7 @@ List every account, token and connector this project needs. For each token, give
 If you're not sure about a menu name or a permission, say so instead of guessing. Ask me any questions before you start.
 </TryIt>
 
-<TryIt title="Try it: a read-only first look at Canvas" look="Course names and IDs, nothing changed. Then delete the chat or the token. Check your institution's policy before you start.">
+<TryIt title="Try it: a read-only first look at Canvas" look="Course names and IDs, nothing changed. Then delete the chat or the token. Check your institution's policy before you start, and if your school gives you a sandbox course, try it there first: a Canvas token acts as you.">
 My Canvas address is [https://canvas.uw.edu] and here is my Canvas token: [PASTE_CANVAS_TOKEN]
 
 List my active courses with their course IDs. Read-only: do not change anything, and do not put the token in any file.

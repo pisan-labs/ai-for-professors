@@ -107,8 +107,10 @@ main { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
   padding: 0.75rem 1rem; max-width: var(--measure);
 }
 
+/* The theme button and the sign-in buttons, kept together at the right of the header. */
+.header-actions { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; flex: none; }
+
 @media (max-width: 640px) {
-  .theme-toggle { margin-left: auto; }
   .site-nav { order: 3; width: 100%; margin-left: 0; }
 }
 
@@ -133,6 +135,8 @@ main { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
 .badge[data-state='in-progress'] { border-color: var(--accent); color: var(--text); }
 .badge[data-state='passed'] { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
 .badge[data-state='soon'] { border-style: dashed; }
+.badges { display: flex; flex-wrap: wrap; gap: 0.35rem; align-self: flex-start; }
+.badge[data-state='draft'] { border-style: dashed; color: var(--text); }
 
 /* Module page */
 .module-header .kicker { color: var(--muted); margin: 0; }
@@ -145,6 +149,8 @@ main { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
 .box.try { border-left: 5px solid var(--accent); }
 .box.check { border-left: 5px solid var(--focus); }
 .box.example { background: var(--surface-2); }
+/* Commands shown in a module's own text: scroll inside the block, never the page. */
+.prose > pre { overflow-x: auto; max-width: 100%; background: var(--surface-2); padding: 0.75rem; border-radius: 8px; font-size: 0.95rem; }
 .box pre { white-space: pre-wrap; word-break: break-word; background: var(--surface-2); padding: 0.75rem; border-radius: 8px; margin: 0.5rem 0; font-size: 0.95rem; }
 .box.example pre { background: var(--surface); }
 .transcript { margin: 0.6rem 0; }
@@ -159,6 +165,8 @@ main { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
 .turn .said > :last-child { margin-bottom: 0; }
 .turn .said h3, .turn .said h4 { font-size: 1.02rem; margin: 0.9rem 0 0.3rem; }
 .turn .said table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 0.92rem; }
+/* Code in a transcript wraps, but a run of spaces before a comment can still run past the box: scroll inside it. */
+.turn .said pre { overflow-x: auto; }
 .turn .said th, .turn .said td { border: 1px solid var(--border); padding: 0.25rem 0.5rem; text-align: left; }
 .copy-row { display: flex; gap: 0.5rem; align-items: center; }
 .copy-status { color: var(--muted); font-size: 0.9rem; }
@@ -192,6 +200,7 @@ main { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
 .quiz legend { font-weight: 650; padding: 0; margin-bottom: 0.5rem; }
 .quiz .q-count { display: block; color: var(--muted); font-weight: 400; font-size: 0.9rem; }
 .quiz .hint { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.5rem; }
+#map > .hint { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.75rem; }
 .option { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.5rem 0.6rem; border: 1px solid var(--border); border-radius: 8px; margin: 0.4rem 0; cursor: pointer; }
 .option input { margin-top: 0.35rem; width: 1.1rem; height: 1.1rem; flex: none; }
 .option.correct { border-color: var(--ok); background: var(--ok-bg); }
@@ -244,3 +253,17 @@ input.text { font: inherit; padding: 0.5rem 0.6rem; border: 1px solid var(--bord
 .tab-panel[role='tabpanel']:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 @media print { .tab-panel[hidden] { display: block !important; } }
 .part-note { color: var(--muted); margin: -0.25rem 0 0.75rem; }
+
+/* Said once when another account's progress replaced this browser's copy (progress-sync.ts). */
+.progress-notice {
+  display: flex; gap: 0.75rem; align-items: flex-start; flex-wrap: wrap;
+  margin: 1rem 0; padding: 0.75rem 1rem; border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  background: var(--surface-2); color: var(--text);
+}
+.progress-notice p { margin: 0; flex: 1 1 16rem; }
+.progress-notice button {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 0.25rem 0.75rem; cursor: pointer;
+}
+
+/* Source notes quote web addresses and API paths with no break points. */
+section[aria-labelledby="sources-title"] li { overflow-wrap: anywhere; }

@@ -32,6 +32,9 @@ const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); if 
   });
   await page.goto(BASE + 'gallery/');
   await page.waitForSelector('.gallery-item');
+  await page.waitForTimeout(500); // let any repeat loads arrive before counting them
+  const galleryCalls = db.filter((d) => d === 'POST /rest/v1/rpc/gallery').length;
+  ok((await page.locator('#list-status').textContent()).includes('1 shared item'), 'the status counts the items');
   ok(!(await page.locator('#demo-note').isVisible()), 'no demo note when the backend is live');
   ok((await page.locator('.gallery-item .by').textContent()).includes('Shared by Ann Example'), 'the name is shown next to the item');
   ok((await page.locator('.gallery-item .vote').textContent()).includes('4 thumbs up'), 'vote count shown');
@@ -42,7 +45,152 @@ const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); if 
   await page.goto(BASE + 'modules/how-llms-work/');
   ok(await page.locator('[data-runit] input[value="gateway"]').isEnabled(), 'the HintWise key can be chosen once the backend is live');
   ok(db.some((d) => d.includes('/rest/v1/rpc/gallery')), `the database was reached only through the stub (${[...new Set(db)].join(', ')})`);
+  ok(galleryCalls === 1, `the gallery page loads the list once (${galleryCalls} calls)`);
   ok(errors.length === 0, `no page errors or CSP violations${errors.length ? ': ' + errors.join(' | ') : ''}`);
+
+  // Phones: the sign-in buttons and the email-code panel, at each step, stay on screen (an iPhone showed
+  // the panel cut off on the left, 16 December 2026). The sign-in function is stubbed: no email is sent.
+  for (const width of [320, 375, 390, 500]) {
+    const phone = await (await browser.newContext({ viewport: { width, height: 800 } })).newPage();
+    const phoneErrors = [];
+    phone.on('pageerror', (e) => phoneErrors.push(e.message));
+    phone.on('console', (m) => { if (m.type() === 'error') phoneErrors.push(m.text()); });
+    await phone.route('https://auth.hintwise.org/**', async (route) => {
+      const req = route.request();
+      const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
+      if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
+      if (req.url().includes('/functions/v1/sign-in-link')) return route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify({ status: 'sent', withCode: true }) });
+      if (req.url().includes('/rest/v1/rpc/gallery')) return route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: '[]' });
+      return route.fulfill({ status: 404, contentType: 'application/json', headers: cors, body: '{}' });
+    });
+    const inside = async (locator, what) => {
+      // The panel redraws as its step changes; give a redrawn element a moment to be measurable.
+      let box = null;
+      for (let i = 0; i < 20 && !box; i++) {
+        box = await locator.boundingBox({ timeout: 1000 }).catch(() => null);
+        if (!box) await phone.waitForTimeout(100);
+      }
+      const vw = await phone.evaluate(() => window.innerWidth);
+      ok(box !== null && box.x >= 0 && box.x + box.width <= vw, `${width} px: ${what} stays on screen (x ${box && Math.round(box.x)}, right ${box && Math.round(box.x + box.width)}, width ${vw})`);
+    };
+    await phone.goto(BASE + 'gallery/');
+    await phone.waitForSelector('#signin .hw-signin-panel, #signin button');
+    await inside(phone.getByRole('button', { name: 'Sign in with Google' }), 'the Google button');
+    await inside(phone.getByRole('button', { name: 'Email code' }), 'the email-code button');
+    await phone.getByRole('button', { name: 'Email code' }).click();
+    const panel = phone.locator('.hw-signin-panel');
+    await panel.waitFor({ state: 'visible' });
+    await inside(panel, 'the email-code panel');
+    await inside(panel.locator('input[type="email"]'), 'the email field');
+    await inside(phone.getByRole('button', { name: 'Email me a sign-in code' }), 'the send button');
+    await panel.locator('input[type="email"]').fill('someone@example.com');
+    await phone.getByRole('button', { name: 'Email me a sign-in code' }).click();
+    await phone.getByLabel('Sign-in code').waitFor({ state: 'visible' });
+    await inside(panel, 'the code-entry panel');
+    await inside(phone.getByLabel('Sign-in code'), 'the code field');
+    ok(phoneErrors.length === 0, `${width} px: no page errors or CSP violations${phoneErrors.length ? ': ' + phoneErrors.join(' | ') : ''}`);
+    await phone.context().close();
+  }
+  // Progress across devices (0003_progress.sql), signed in, with the database stubbed: the browser sends its
+  // progress without the notes, saves the merged answer, and the home page shows what came from the other device.
+  {
+    const ctx = await browser.newContext();
+    const exp = Math.floor(Date.now() / 1000) + 3600;
+    const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+    const user = { id: '00000000-0000-0000-0000-0000000000e1', aud: 'authenticated', role: 'authenticated', email: 'ellen@example.com', app_metadata: {}, user_metadata: {}, created_at: '2026-12-16T00:00:00Z' };
+    const session = { access_token: `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: user.id, exp, role: 'authenticated', aud: 'authenticated' })}.sig`, token_type: 'bearer', expires_in: 3600, expires_at: exp, refresh_token: 'r', user };
+    const local = { version: 1, modules: { 'what-ai-is': { firstVisit: '2026-12-10T10:00:00.000Z', lastVisit: '2026-12-10T11:00:00.000Z', attempts: 1, best: 0.6 } }, notes: { 'what-ai-is': 'private note' }, last: 'what-ai-is' };
+    await ctx.addInitScript(([s, l]) => {
+      if (!sessionStorage.getItem('seeded')) {
+        localStorage.setItem('sb-auth-auth-token', s);
+        localStorage.setItem('afp:progress:v1', l);
+        sessionStorage.setItem('seeded', '1');
+      }
+    }, [JSON.stringify(session), JSON.stringify(local)]);
+    const page2 = await ctx.newPage();
+    const errs = [];
+    page2.on('pageerror', (e) => errs.push(e.message));
+    page2.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+    const sent = [];
+    await page2.route('https://auth.hintwise.org/**', async (route) => {
+      const req = route.request();
+      const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
+      if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
+      if (req.url().includes('/rest/v1/rpc/sync_progress')) {
+        sent.push(JSON.parse(req.postData() || '{}'));
+        return route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify({
+          modules: {
+            'what-ai-is': { firstVisit: '2026-12-09T08:00:00+00:00', lastVisit: '2026-12-10T11:00:00+00:00', attempts: 2, best: 0.8, passedAt: '2026-12-09T08:30:00+00:00' },
+            'short-history': { firstVisit: '2026-12-11T09:00:00+00:00', attempts: 1, best: 1, passedAt: '2026-12-11T09:30:00+00:00' },
+          },
+          capstoneDone: false,
+        }) });
+      }
+      if (req.url().includes('/auth/v1/user')) return route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify(user) });
+      return route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: 'null' });
+    });
+    await page2.goto(BASE);
+    const synced = await page2.waitForFunction(() => document.documentElement.dataset.progressSync === 'on', null, { timeout: 10000 }).then(() => true, () => false);
+    ok(synced, 'signed in: progress syncs on load');
+    ok(sent.length >= 1 && sent[0].p && !('notes' in sent[0].p) && !JSON.stringify(sent[0]).includes('private note'), 'the notes are not sent');
+    ok(sent[0]?.p?.modules?.['what-ai-is']?.best === 0.6, "the browser's progress is sent");
+    const stored = await page2.evaluate(() => JSON.parse(localStorage.getItem('afp:progress:v1')));
+    ok(stored.modules['short-history']?.passedAt === '2026-12-11T09:30:00.000Z' && stored.modules['what-ai-is'].best === 0.8, 'the merged progress is saved in the browser');
+    ok(stored.notes['what-ai-is'] === 'private note', 'the browser keeps its notes');
+    ok((await page2.locator('#progress-text').textContent()).includes('in your HintWise account'), 'the home page says the progress is in the account too');
+    ok((await page2.locator('[data-badge="short-history"]').textContent()) === 'Quiz passed', 'a pass from the other device shows on the map');
+    ok(errs.length === 0, `signed in: no page errors or CSP violations${errs.length ? ': ' + errs.join(' | ') : ''}`);
+    await ctx.close();
+  }
+  // A shared browser: its copy last synced with another account. Nothing is sent; the copy is replaced by this
+  // account's, the notes stay, and the page says so.
+  {
+    const ctx = await browser.newContext();
+    const exp = Math.floor(Date.now() / 1000) + 3600;
+    const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+    const user = { id: '00000000-0000-0000-0000-0000000000f1', aud: 'authenticated', role: 'authenticated', email: 'fran@example.com', app_metadata: {}, user_metadata: {}, created_at: '2026-12-16T00:00:00Z' };
+    const session = { access_token: `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: user.id, exp, role: 'authenticated', aud: 'authenticated' })}.sig`, token_type: 'bearer', expires_in: 3600, expires_at: exp, refresh_token: 'r', user };
+    const local = { version: 1, modules: { 'start-here': { firstVisit: '2026-12-10T10:00:00.000Z', lastVisit: '2026-12-10T11:00:00.000Z', attempts: 1, best: 0.6, passedAt: '2026-12-10T11:00:00.000Z' } }, notes: { 'start-here': 'private note' }, last: 'start-here' };
+    await ctx.addInitScript(([s, l]) => {
+      if (!sessionStorage.getItem('seeded')) {
+        localStorage.setItem('sb-auth-auth-token', s);
+        localStorage.setItem('afp:progress:v1', l);
+        localStorage.setItem('afp:progress-owner:v1', '00000000-0000-0000-0000-0000000000e1');
+        sessionStorage.setItem('seeded', '1');
+      }
+    }, [JSON.stringify(session), JSON.stringify(local)]);
+    const page3 = await ctx.newPage();
+    const errs = [];
+    page3.on('pageerror', (e) => errs.push(e.message));
+    page3.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+    const rpcs = [];
+    await page3.route('https://auth.hintwise.org/**', async (route) => {
+      const req = route.request();
+      const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
+      if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
+      const rpc = req.url().match(/\/rest\/v1\/rpc\/(\w+)/);
+      if (rpc) {
+        if (rpc[1].endsWith('_progress')) rpcs.push(rpc[1]);
+        const body = rpc[1] === 'my_progress' ? { modules: { 'short-history': { firstVisit: '2026-12-12T09:00:00+00:00', lastVisit: '2026-12-12T09:00:00+00:00', attempts: 1, best: 0.4 } }, capstoneDone: false } : { modules: {} };
+        return route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify(body) });
+      }
+      if (req.url().includes('/auth/v1/user')) return route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify(user) });
+      return route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: 'null' });
+    });
+    await page3.goto(BASE);
+    const synced = await page3.waitForFunction(() => document.documentElement.dataset.progressSync === 'on', null, { timeout: 10000 }).then(() => true, () => false);
+    ok(synced, 'another account signed in: the sync finishes');
+    ok(rpcs.length >= 1 && rpcs[0] === 'my_progress' && !rpcs.includes('sync_progress'), `another account: nothing from this browser is sent (${rpcs.join(', ')})`);
+    const stored = await page3.evaluate(() => ({ p: JSON.parse(localStorage.getItem('afp:progress:v1')), owner: localStorage.getItem('afp:progress-owner:v1') }));
+    ok(!stored.p.modules['start-here'] && stored.p.modules['short-history']?.best === 0.4, "the browser's copy is replaced by the account's");
+    ok(stored.p.notes['start-here'] === 'private note', 'the notes stay');
+    ok(stored.owner === user.id, 'the browser now remembers this account');
+    ok(await page3.locator('#progress-notice').isVisible(), 'the page says the copy was replaced');
+    ok((await page3.locator('[data-badge="start-here"]').textContent()) !== 'Quiz passed', "the other account's pass no longer shows on the map");
+    ok(errs.length === 0, `another account: no page errors or CSP violations${errs.length ? ': ' + errs.join(' | ') : ''}`);
+    await ctx.close();
+  }
+
   await browser.close();
   console.log(failures ? `${failures} failed` : 'all passed');
   process.exit(failures ? 1 : 0);
