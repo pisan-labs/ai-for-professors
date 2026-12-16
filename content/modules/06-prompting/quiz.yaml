@@ -41,12 +41,12 @@ questions:
     type: single
     prompt: What does the module say about giving Claude a role, such as "You are an experienced biology teacher"?
     options:
-      - It can help, but it does less than a brief about your course and students
+      - It can help, but in the author's view it does less than a brief about your course and students
       - It is the most important part of any prompt
       - It makes Claude refuse to answer
       - It has been shown never to make any difference
     answer: [0]
-    explanation: Anthropic suggests roles can help. But a role adds little if Claude still doesn't know who your students are.
+    explanation: Anthropic says a role can make a difference. The module's view is that it still doesn't tell Claude who your students are.
     section: five-ingredients
 
   - id: m6-examples
@@ -106,7 +106,7 @@ questions:
       - Ask Claude to copy a syllabus from the web
       - Avoid using Claude for anything that long
     answer: [0]
-    explanation: Anthropic calls this chaining prompts. Each step is a cheap place to check; a wrong outline is easier to fix than a wrong twelve-page document.
+    explanation: Anthropic describes a related technique, prompt chaining. Each step is a cheap place to check; a wrong outline is easier to fix than a wrong twelve-page document.
     section: big-jobs-in-small-steps
 
   - id: m6-save

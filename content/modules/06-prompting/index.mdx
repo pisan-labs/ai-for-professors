@@ -11,15 +11,9 @@ objectives:
   - Break a large job into steps, and keep the prompts that work.
 inYourCourse: Take the teaching task you chose in module 1 and write a full prompt for it with all five ingredients. Run it, then write down the one change that most improved the answer.
 sources:
-  - title: Anthropic, "Prompting best practices", section "Be clear and direct" (Claude documentation)
-    url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct
-    note: Show your prompt to a colleague with little context; if they would be confused, Claude probably will be too.
-  - title: Anthropic, "Use examples (multishot prompting)" (Claude documentation)
-    url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/multishot-prompting
-    note: Examples improve accuracy and consistency, especially for a format; three to five, relevant and varied.
-  - title: Anthropic, "Prompting best practices" (overview)
-    url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
-    note: Includes breaking complex tasks into steps (chaining prompts).
+  - title: Anthropic, "Prompting best practices" (Claude documentation), checked 16 December 2026
+    url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+    note: "Sections used: the colleague test (\"If they'd be confused, Claude will be too\"); Claude as a brilliant but new employee; a few relevant, varied examples improve accuracy and consistency; setting a role; chaining complex prompts, including draft, review against criteria, refine."
   - title: Y. Pisan, Claude for STEM Professors (version of 21 August 2026)
     url: https://github.com/pisanuw/claude-for-stem-professors
 ---
@@ -33,7 +27,7 @@ import askfirst from './examples/ask-first.json';
 
 There is a whole industry selling "prompt engineering" as a set of magic words. Ignore it. A good prompt is a good brief, the kind you'd write for a new teaching assistant on their first day: who the students are, what you need, what good looks like, and what to avoid.
 
-Anthropic's own documentation has a test I like. Show your prompt to a colleague who knows nothing about the task. If they'd be confused, Claude probably will be too.
+Anthropic's own documentation has a test I like. Show your prompt to a colleague with minimal context on the task. If they'd be confused, Claude will be too.
 
 ## Brief it like a new colleague
 
@@ -51,7 +45,7 @@ Most good prompts have five parts. Not every prompt needs all five, but when an 
 4. **Examples.** One or two samples of what good looks like. More on this below.
 5. **Constraints.** Length, format, reading level, what to avoid. "Plain language. No question should depend on remembering a technical term."
 
-Notice what isn't on the list: telling Claude who it is. Anthropic's documentation does suggest giving Claude a role, and it can help. But a role does less than a brief. "You are an experienced biology teacher" adds little if Claude still doesn't know who your students are.
+Notice what isn't on the list: telling Claude who it is. Anthropic's documentation does suggest giving Claude a role, and says even a single sentence makes a difference. In my view a role still does less than a brief. "You are an experienced biology teacher" doesn't tell Claude who your students are.
 
 ## Show, don't describe: examples
 
@@ -65,7 +59,7 @@ This is the habit from module 1, and it's the single most useful sentence in the
 
 > Ask me any questions before you start.
 
-Claude will usually come back with a short list of questions: about your students, your constraints, the things you forgot to mention. Answering them takes a minute, and the first draft gets much closer to what you wanted. It also shows you what your prompt left out, which makes the next prompt better.
+Claude often comes back with a list of questions: about your course, your constraints, the things you forgot to mention. The example below got eleven. Answering them takes a minute, and the first draft gets much closer to what you wanted. It also shows you what your prompt left out, which makes the next prompt better.
 
 ## The first answer is a draft
 
@@ -73,12 +67,12 @@ Treat the first answer the way you'd treat a first draft from a student: somethi
 
 - **Be specific about what's wrong.** "Question 3 is too easy, and the distractors in question 4 are implausible" works. "Make it better" doesn't.
 - **Ask for options.** "Give me three different openings" and pick one. Choosing is faster than describing.
-- **Ask for a critique.** "What would a struggling student misunderstand in this?" Claude is often better at finding problems in a draft than at avoiding them in the first place.
+- **Ask for a critique.** "What would a struggling student misunderstand in this?" In my experience Claude is better at finding problems in a draft than at avoiding them in the first place; Anthropic's documentation recommends a similar pattern of draft, review, refine.
 - **Start over when it drifts.** After many rounds, a fresh chat with a better prompt often beats a long repair (module 3).
 
 ## Big jobs in small steps
 
-"Write my syllabus" is too big for one prompt. "Draft the course description" is not. For a large job, go step by step: an outline first, which you correct; then one section at a time; then a pass for consistency. Anthropic's documentation calls this chaining prompts. You'd call it how you'd supervise anyone.
+"Write my syllabus" is too big for one prompt. "Draft the course description" is not. For a large job, go step by step: an outline first, which you correct; then one section at a time; then a pass for consistency. Anthropic's documentation describes a related technique, prompt chaining. You'd call it how you'd supervise anyone.
 
 The steps also give you natural places to check. A wrong outline is cheap to fix. A wrong twelve-page document isn't.
 
@@ -99,7 +93,7 @@ I think of prompts as source code: they're worth writing carefully, saving, and 
 <Example title="A vague prompt" transcript={vague}>
 <p>The one-line version.</p>
 <div slot="after">
-<p>Twenty questions in three formats, with an answer key. Competent, and almost all of it tests vocabulary: where, which pigment, which gas. That's what an average quiz for an average course looks like, because that's what Claude had to assume.</p>
+<p>Twenty questions in three formats, with an answer key. Competent, and most of the multiple-choice questions test vocabulary or recall: where, which pigment, which gas. That's what an average quiz for an average course looks like, because that's what Claude had to assume.</p>
 </div>
 </Example>
 
@@ -122,5 +116,5 @@ Help me write [something you need this week: a late-work policy, an email to a s
 </Example>
 
 <CheckIt>
-Take the briefed quiz above, or your own from the first Try it, and check the "misconception" notes against what you know about your students. Are those really the mistakes they make? Claude's misconceptions come from the research literature and from the internet in general; yours come from grading.
+Take the briefed quiz above, or your own from the first Try it, and check the "misconception" notes against what you know about your students. Are those really the mistakes they make? Claude's misconceptions are probably drawn from published teaching material; yours come from grading.
 </CheckIt>
