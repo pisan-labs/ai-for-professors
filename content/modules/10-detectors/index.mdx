@@ -13,7 +13,7 @@ inYourCourse: Write down what you'll do the next time a piece of work makes you 
 sources:
   - title: W. Liang and others, "GPT detectors are biased against non-native English writers", Patterns 4(7) (2023)
     url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10382961/
-    note: Seven widely used detectors; 91 TOEFL essays and 88 US eighth-grade essays; average false positive rate on the TOEFL essays 61.3%, near-perfect on the eighth-grade essays; asking ChatGPT to enhance the TOEFL essays' word choices reduced misclassification. DOI 10.1016/j.patter.2023.100779.
+    note: Seven widely used detectors; non-native writers show less lexical richness and syntactic diversity, which lowers perplexity; 91 TOEFL essays and 88 US eighth-grade essays; average false positive rate on the TOEFL essays 61.3%, near-perfect on the eighth-grade essays; asking ChatGPT to enhance the TOEFL essays' word choices reduced misclassification. DOI 10.1016/j.patter.2023.100779.
   - title: Turnitin, "Understanding the false positive rate for sentences of our AI writing detection capability" (2023)
     url: https://www.turnitin.co.uk/blog/understanding-the-false-positive-rate-for-sentences-of-our-ai-writing-detection-capability
     note: Document false positive rate less than 1% for documents with 20% or more AI writing; sentence-level false positive rate around 4%, more common next to real AI writing.
@@ -34,16 +34,19 @@ sources:
     note: Twelve public tools and two commercial systems (Turnitin and PlagiarismCheck); "neither accurate nor reliable", with a main bias toward classifying output as human-written.
   - title: OpenAI, "New AI classifier for indicating AI-written text" (31 January 2023, with a note added 20 July 2023)
     url: https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/
-    note: Correctly identified 26% of AI-written text and wrongly labeled human text 9% of the time; withdrawn on 20 July 2023 "due to its low rate of accuracy".
+    note: A language model fine-tuned on pairs of human-written and AI-written text on the same topic. Correctly identified 26% of AI-written text and wrongly labeled human text 9% of the time; withdrawn on 20 July 2023 "due to its low rate of accuracy".
   - title: B. Jabarian and A. Imas, "Artificial Writing and Automated Detection", NBER Working Paper 34223 (2025)
     url: https://www.nber.org/papers/w34223
     note: Pangram, Originality.ai, GPTZero and RoBERTa on a corpus built by the authors; commercial tools below 1% false positives; Pangram near zero and robust to the StealthGPT humanizer; GPTZero's false negatives around 50% and above on humanized text; the authors warn of an arms race. A working paper, not peer reviewed.
   - title: Chicago Booth Review, "Do AI Detectors Work Well Enough to Trust?" (December 2025)
     url: https://www.chicagobooth.edu/review/2025/december/do-ai-detectors-work-well-enough-trust
-    note: Summary of the Jabarian and Imas paper; all three commercial tools kept false positive rates below 1 percent; all lost accuracy on passages under 50 words.
+    note: Summary of the Jabarian and Imas paper; all three commercial tools kept false positive rates below 1 percent; all lost accuracy on passages under 50 words (the paper says Pangram's error rates rose only slightly).
   - title: J. Fleckenstein and others, "Do teachers spot AI? Evaluating the detectability of AI-generated texts among student essays", Computers and Education, Artificial Intelligence 6 (2024)
     url: https://doi.org/10.1016/j.caeai.2024.100209
     note: Two experiments; novice (89) and experienced (200) teachers could not identify ChatGPT texts among student essays; experienced teachers somewhat more accurate; both groups overconfident.
+  - title: M. Perkins, J. Roe and L. Furze, "The AI Assessment Scale Revisited, A Framework for Educational Assessment" (arXiv 2412.09029, December 2024)
+    url: https://arxiv.org/abs/2412.09029
+    note: Document tracking and version control "are fallible and can be circumvented by determined students".
   - title: Google Docs Editors Help, "Find what's changed in a file"
     url: https://support.google.com/docs/answer/190843
     note: Version history in Docs, Sheets and Slides.
@@ -52,7 +55,7 @@ sources:
     note: Version history works for files stored in OneDrive or SharePoint in Microsoft 365.
   - title: Plagiarism Today, "Adelphi Student Wins AI Plagiarism Lawsuit" (11 February 2026)
     url: https://www.plagiarismtoday.com/2026/02/11/adelphi-student-wins-ai-plagiarism-lawsuit/
-    note: A secondary report, citing Newsday. Turnitin flagged a fall 2024 essay as wholly AI-generated; the student had been treated for learning and neurological differences since age 2; the judge found the allegations "completely false" and ordered the school to reverse its action.
+    note: A secondary report, citing Newsday. Turnitin flagged a fall 2024 essay as wholly AI-generated; the student had been treated for learning and neurological differences since age 2; the judge found the allegations "completely false" and ordered the school to reverse its action. The medical history is as reported by the student and parents; the article gives no ruling date.
 ---
 
 import TryIt from '../../../src/components/TryIt.astro';
@@ -75,7 +78,7 @@ So a detector's score is a guess about the text: how much it resembles the AI wr
 
 ## The arithmetic of false positives
 
-Turnitin, which many universities license, says its false positive rate for whole documents is under 1% (when it reports 20% or more AI writing) and about 4% for individual sentences. Take the 1% at face value. It sounds small until you multiply it.
+Turnitin says its false positive rate for whole documents is under 1% (when it reports 20% or more AI writing) and about 4% for individual sentences. Take the 1% at face value. It sounds small until you multiply it.
 
 Vanderbilt did the multiplication in 2023. It had sent 75,000 papers to Turnitin the year before, so a 1% rate would have meant around 750 papers wrongly labeled. Washington State University did it again in February 2026: 148,547 assessments in one term, so almost 1,485 wrongly flagged, even at 1%.
 
@@ -85,13 +88,13 @@ In one course the numbers are smaller, but the problem is the same. Say 200 of y
 
 The mistakes don't fall evenly. In 2023 a Stanford team ran seven widely used detectors on 91 essays written for the TOEFL exam by non-native English speakers, and on 88 essays by US eighth-graders. The detectors were close to perfect on the eighth-graders. On the TOEFL essays, their average false positive rate was 61%: more than half of the human-written essays were labeled AI.
 
-The cause is the predictability above. Writing in a second language often means a smaller vocabulary and simpler sentences, which look like AI to a tool that measures predictability. The team then asked ChatGPT to improve the word choices in the TOEFL essays, and the detectors flagged far fewer of them. The tools penalized students for writing their own work and went easier on the AI-polished version.
+The cause is the predictability above. Writing in a second language often means less varied vocabulary and sentence structure, which makes the text more predictable, and so more like AI to these tools. The team then asked ChatGPT to improve the word choices in the TOEFL essays, and the detectors flagged far fewer of them. The tools penalized students for writing their own work and went easier on the AI-polished version.
 
-Washington State's memo raises the same worry for neurodivergent students. That's harder to measure, but one case shows what's at stake. In February 2026 a judge ordered Adelphi University to reverse its finding against a student whose essay Turnitin had flagged as wholly AI-generated. The student had been treated for learning and neurological differences since the age of two, and the judge found the allegations "completely false".
+Washington State's memo raises the same worry for neurodivergent students. That's harder to measure, but one case shows what's at stake. In a ruling reported in February 2026, a judge ordered Adelphi University to reverse its finding against a student whose essay Turnitin had flagged as wholly AI-generated, and found the allegations "completely false". According to the student's family, the student had been treated for learning and neurological differences since the age of two.
 
 ## Easy to fool
 
-Detectors are also easy to get around, and students know it. In a 2024 study, Mike Perkins and colleagues tested widely used detectors, Turnitin among them, on 805 samples. On unaltered AI text their accuracy averaged 39.5%. After simple tricks, such as asking the AI to add spelling errors or vary its sentence lengths, it fell to about 22%. On the human-written samples they were right only 67% of the time.
+Detectors are also easy to get around. In a 2024 study, Mike Perkins and colleagues ran 805 tests on widely used detectors, Turnitin among them. On unaltered AI text their accuracy averaged 39.5%. After simple tricks, such as asking the AI to add spelling errors or vary its sentence lengths, it fell to about 22%. On the human-written samples they were right only 67% of the time.
 
 A 2023 study led by Debora Weber-Wulff tested 14 tools, including Turnitin, and concluded that they were "neither accurate nor reliable", with a bias toward calling AI text human.
 
@@ -102,7 +105,7 @@ What about asking Claude?
 <Example title="Asking Claude to be the detector" transcript={detect}>
 <p>Asked before pasting anything, to see what it would claim.</p>
 <div slot="after">
-<p>A good answer, and the right refusal. Two claims to check. It says human judgment shares the detectors' bias against non-native writers; the research above shows it for software, and I haven't seen good evidence either way for people. And "light paraphrasing defeats most detection" was true of the tools tested in 2023 and 2024, but the next section has a 2025 study where one commercial detector held up against a humanizer.</p>
+<p>A good answer, and the right refusal. Two claims to check. It says human judgment shares the detectors' bias against non-native writers; the research above shows that bias in software, not in people. And its claim that light paraphrasing defeats most detection was true of the tools tested in 2023 and 2024, but the next section has a 2025 study where one commercial detector held up against a humanizer.</p>
 </div>
 </Example>
 
@@ -114,13 +117,13 @@ So "all detectors are useless" is out of date too. But three things haven't chan
 
 First, it's an arms race. The authors say so themselves: detectors, models and humanizers keep changing, and this year's result may not hold next year.
 
-Second, a near-zero rate on a researcher's test set isn't a guarantee for your student's essay. Every tool in the study lost accuracy on passages under 50 words, and your students write in their own ways, in their own second languages, in your discipline's style.
+Second, a near-zero rate on a researcher's test set isn't a guarantee for your student's essay. The tools did worse on passages under 50 words (Pangram only slightly), and your students write in their own ways, in their own second languages, in your discipline's style.
 
-Third, and most important, a detector answers "does this text look like AI?" Your policy asks a different question: did this student use AI in a way the course doesn't allow? If your policy allows AI for brainstorming, grammar or translation (module 11), a detector can't separate the allowed use from the rest. The Chicago authors make the same point about grammar correction.
+Third, and most important, a detector answers "does this text look like AI?" Your policy asks a different question: did this student use AI in a way the course doesn't allow? If your policy allows AI for brainstorming, grammar or translation (module 11), a detector can't separate the allowed use from the rest. The Chicago authors raise the same question about grammar correction, and note that detectors can't yet tell at which stage of the writing AI was used.
 
 ## Can you tell by reading?
 
-If the software can't do it reliably, maybe you can? Probably not. In two experiments, 89 trainee teachers and 200 experienced teachers read a mix of student essays and essays written by ChatGPT. Neither group could reliably tell them apart. The experienced teachers did a little better, and both groups were overconfident.
+If the software can't do it reliably, maybe you can? Probably not. In two experiments, 89 novice teachers and 200 experienced teachers read a mix of student essays and essays written by ChatGPT. Neither group could reliably tell them apart. The experienced teachers did a little better, and both groups were overconfident.
 
 "This doesn't sound like them" is a good reason to talk with a student. It isn't a finding. Students improve, visit the writing center, and sometimes care about one assignment more than the others.
 
@@ -135,7 +138,7 @@ Check your own institution's position before you use one. Some have turned the f
 None of this means you have to shrug. It means you collect a different kind of evidence, and you design so that you need less of it.
 
 1. **Make the rules clear first.** Students can't follow a policy they haven't seen. Say what's allowed in each assignment and how to disclose it (module 11). A student who writes "I used Claude for the outline, as allowed" is telling you something no detector can.
-2. **Ask for the process, not just the product.** Proposals, outlines, drafts, notes and version history (Google Docs keeps it, and so does Word for files saved in OneDrive or SharePoint) show how a piece of work came together. Grade some of it, so it isn't extra work students skip.
+2. **Ask for the process, not just the product.** Proposals, outlines, drafts, notes and version history (Google Docs keeps it, and so does Word for files saved in OneDrive or SharePoint) show how a piece of work came together. Grade some of it, so it isn't extra work students skip. None of it is proof either: a determined student can fake a version history. It's evidence, and it gives you something to talk about.
 3. **Talk to the student.** A short conversation about their work tells you more than any score. Can they explain their argument, say why they chose a source, answer an objection? Students who wrote it usually can, even when they're nervous. If you have these conversations routinely, with lots of students, one of them stops feeling like an accusation.
 4. **Design for the world as it is.** Some tasks should happen where you can see the thinking: in class, out loud, by hand. Others should assume students will use AI and assess what they do with it. That's modules 13 to 15.
 5. **If you still have concerns, follow your institution's process.** Write down what you noticed and what the student said. A detector score, if you have one, is at most one piece of the picture, never the picture.

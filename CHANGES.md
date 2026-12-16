@@ -21,3 +21,4 @@
 2026-12-16 [doc] Module 9 fact check applied: CS share given both ways (38.6%/36.8%), Kestin as a crossover of two lessons, "crutch" quoted from Bastani, Gallup weekly not "most", floor marked as my guess.
 2026-12-16 [doc] Module 10 drafted: detectors (Liang, Turnitin, Vanderbilt, WSU, Waterloo, Perkins, Weber-Wulff, OpenAI, Jabarian-Imas, Fleckenstein, Adelphi); two examples; 10-question quiz.
 2026-12-16 [note] Perkins 2024: 17.4% is the mean drop in accuracy; accuracy after manipulation was 22.1%. Several secondary summaries misread it.
+2026-12-16 [doc] Module 10 fact check applied: 805 tests not samples, short-passage claim softened, Adelphi history attributed to the family, novice not trainee, grammar point as an open question, version history fallible (AIAS revisited). WSU figures checked against the memo directly.

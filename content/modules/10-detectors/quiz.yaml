@@ -94,16 +94,16 @@ questions:
       - A detector can't separate uses your policy allows, like grammar help, from uses it doesn't
       - Commercial detectors are banned by law in most countries
     answer: [0, 1, 2]
-    explanation: The study itself warns of an arms race, and all three tools lost accuracy on short passages. The last option is not true.
+    explanation: The study itself warns of an arms race, and the tools did worse on short passages. The last option is not true.
     section: the-better-tools
 
   - id: m10-teachers
     type: single
     prompt: In Fleckenstein and colleagues' experiments, how well did teachers spot essays written by ChatGPT among student essays?
     options:
-      - They couldn't reliably tell them apart, and both trainee and experienced teachers were overconfident
+      - They couldn't reliably tell them apart, and both novice and experienced teachers were overconfident
       - Experienced teachers spotted nearly all of them
-      - Trainee teachers did better than experienced ones
+      - Novice teachers did better than experienced ones
       - They did better than any software detector
     answer: [0]
     explanation: Experienced teachers did a little better, but "this doesn't sound like them" is a reason to talk with a student, not a finding.
