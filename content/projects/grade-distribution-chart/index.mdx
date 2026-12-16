@@ -3,13 +3,13 @@ title: A grade distribution chart
 description: An interactive chart of a de-identified grade distribution, with a histogram, letter-grade counts and summary statistics, built as an artifact from a small CSV.
 minutes: 25
 order: 7
-lastChecked: "not yet (draft)"
+lastChecked: "16 December 2026"
 youGet: A self-contained page that charts final percentages in 5-point bands and by letter grade, shows the mean, median and standard deviation with the working, and switches between sections, with no names or IDs anywhere in it.
 relatedModules: [7, 8]
 sources:
   - title: 34 CFR 99.3, definition of "Personally Identifiable Information" (FERPA regulations), Legal Information Institute
     url: https://www.law.cornell.edu/cfr/text/34/99.3
-    note: Read 16 December 2026. Includes "The student's name;", "A personal identifier, such as the student's social security number, student number, or biometric record;" and "Other information that, alone or in combination, is linked or linkable to a specific student" that would let a reasonable person in the school community identify the student with reasonable certainty.
+    note: Read 16 December 2026. Includes "The student's name;", "A personal identifier, such as the student's social security number, student number, or biometric record;" and "Other information that, alone or in combination, is linked or linkable to a specific student" that would allow a reasonable person in the school community, "who does not have personal knowledge of the relevant circumstances", to identify the student with reasonable certainty.
   - title: 34 CFR 99.31(b)(1), release of de-identified records (FERPA regulations), Legal Information Institute
     url: https://www.law.cornell.edu/cfr/text/34/99.31
     note: Read 16 December 2026. An institution "may release the records or information without the consent required by § 99.30" once all personally identifiable information is removed, provided it has reasonably determined that a student's identity is not personally identifiable, taking into account other reasonably available information.
@@ -22,7 +22,7 @@ import chart from './examples/grade-chart.json';
 
 At the end of term I like to see the shape of the grades before I submit them. Is there a cluster just under a cutoff? Is one section doing worse? A histogram answers that at a glance. Making one in a spreadsheet takes me longer than it should.
 
-First, the data. Real grades are student data, so before any of them go into a chat, take out everything that identifies a student: names, student numbers, emails. FERPA's definition of personally identifiable information starts with "The student's name" and includes "A personal identifier, such as the student's social security number, student number, or biometric record". The regulations let an institution release de-identified records, but only once it has reasonably concluded that no student can be identified from what's left. Removing the names is the start, not the end, as the example shows. Check your institution's rules too (module 7).
+First, the data. Real grades are student data, so before any of them go into a chat, take out everything that identifies a student: names, student numbers, emails. FERPA's definition of personally identifiable information starts with "The student's name" and includes "A personal identifier, such as the student's social security number, student number, or biometric record". The regulations let an institution release de-identified records, but only once it has made a reasonable determination that no student's identity is personally identifiable, taking other reasonably available information into account. Removing the names is the start, not the end, as the example shows. Check your institution's rules too (module 7).
 
 The CSV here is fictional. I made up 32 final percentages for two sections of a statistics course that doesn't exist. Two columns, section and percentage, and nothing else.
 
@@ -43,10 +43,10 @@ Ask me any questions before you start.
 <Example title="A grade distribution chart from a fictional CSV (a fictional statistics course)" transcript={chart}>
 <p>The starter prompt with the fictional CSV, then my answers: my letter-grade cutoffs, a section toggle, sample standard deviation, and a checkbox that leaves out the 31.0.</p>
 <div slot="after">
-<p>Six questions, and every one changed the numbers: my letter cutoffs, sample or population standard deviation, how the bands treat their edges, and what to do with the 31.0. It pointed out that population SD might suit a whole class, since it isn't a sample from anything. A good catch, and the question I'd want a statistics student to ask.</p>
+<p>Six questions, and four of them changed the numbers: my letter cutoffs, sample or population standard deviation, how the bands treat their edges, and what to do with the 31.0. It pointed out that population SD might suit a whole class, since it isn't a sample from anything. A good catch, and the question I'd want a statistics student to ask.</p>
 <p>It said "I can't create or save files in this conversation", which is true for this run, and gave me the HTML to save. In the app it would open as an artifact.</p>
 <p>I didn't trust the numbers until I'd checked them. I computed the statistics myself in Python, then loaded the page in a headless browser. They match: mean 80.41, median 81.00, sample SD 12.76, population SD 12.56, and every band and letter count, for both sections and with the 31.0 left out. Its hand-worked check values were right too. It also found a gap in my own cutoffs. I said A- is 90 to 92.9 and A is 93 and above, so where does 92.95 go? It put it in A- and said so. Fair. My syllabus needs fixing.</p>
-<p>What it didn't say is the important part. The data has no names, but it isn't anonymous in a room. Section B has 16 students, and one of them has 31. Show this chart to the class and that student knows it's them, and so might their friends. FERPA's definition covers information that is "linked or linkable to a specific student". So this chart is for me, or a department meeting at most. And the scores are embedded in the page, so sharing the link shares every score.</p>
+<p>What it didn't say is the important part. The data has no names, but a small section isn't anonymous to the people in it. Section B has 16 students, and one of them has 31. Show this chart to the class and that student knows it's them, and so might their friends. Whether that counts as personally identifiable information is a closer call than it sounds. FERPA's "linked or linkable" clause asks about a reasonable person "who does not have personal knowledge of the relevant circumstances", and classmates have exactly that knowledge. So the regulation may not be the test that matters here, and your registrar may read it differently. Either way, this chart is for me, or a department meeting at most. And the scores are embedded in the page, so sharing the link shares every score.</p>
 </div>
 </Example>
 

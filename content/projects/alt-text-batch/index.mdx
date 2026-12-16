@@ -3,7 +3,7 @@ title: Alt text for a batch of figures
 description: Draft alt text for all the figures in a unit at once, as a spreadsheet that says which images are decorative, which need a long description and what you still have to check.
 minutes: 25
 order: 9
-lastChecked: "not yet (draft)"
+lastChecked: "16 December 2026"
 youGet: A table of alt text for a unit's figures, one row per figure, with decorative images marked, long descriptions for charts, diagrams and maps, and a column of things to check in each image.
 relatedModules: [19, 17]
 sources:
@@ -32,9 +32,9 @@ sources:
 
 import batch from './examples/alt-text-batch.json';
 
-Module 19 wrote alt text for one chart. Real courses have forty figures, and where I get stuck isn't writing alt text. It's deciding which figures need it, how much, and where the long description goes. So this project does a unit at a time, as a table: one row per figure, a decision for each, and a column for what I still have to check. Next term, when a figure changes, you change one row.
+Module 19 wrote alt text for one chart. Real courses have forty figures, and where I get stuck is deciding which need it, how much, and where the long description goes. So this project does a unit at a time, as a table: one row per figure, a decision for each, and a column for what I still have to check. When a figure changes, you change one row.
 
-W3C's alt decision tree does the sorting. Decorative images get an empty alt, and so do images whose information is already in the text next to them. Charts and diagrams need their information somewhere on the page. An image of text needs the same text in its alt. Claude knows the tree. The decisions depend on what each figure is for, which only you know.
+W3C's alt decision tree does the sorting. Decorative images get an empty alt, and so do images whose information is already in the text next to them. Charts and diagrams need their information somewhere on the page. An image of text needs the same text in its alt. Claude knows the tree, but only you know what each figure is for.
 
 ## The starter prompt
 
@@ -50,26 +50,25 @@ In claude.ai, upload the images themselves: JPEG, PNG, GIF or WebP, up to 20 fil
 
 ## What came back
 
-The runner I use for these examples sends text only, with no tools and no images, so Claude never saw a figure. For each one I wrote its caption, its data or a description, and my prompt said so. Everything it wrote comes from my words, which is why the "check" column matters. The course, FICT 160, Introduction to Earth Science, is made up, and so is the data.
+The runner I use for these examples sends text only, so Claude never saw a figure. For each one I wrote its caption, its data or a description. Everything it wrote comes from my words, which is why the "check" column matters. The course, FICT 160, Introduction to Earth Science, is made up, and so is the data.
 
 <Example title="Alt text for eight figures, from descriptions (a fictional earth science course)" transcript={batch}>
 <p>Eight figures described in text, from a title-slide photo to a storm hydrograph, then my answers: where the text goes, who the students are, one sentence for short alt text.</p>
 <div slot="after">
-<p>Its first question made me laugh. I wrote that the title photo was for "atmosphere". In an earth science course, it asked, did I mean mood, or the atmosphere? Fair.</p>
-<p>The decorative calls are right: the title photo, and the warning icon next to a heading that already says "Field safety". It also asked whether that icon appears elsewhere without a heading. Then those uses aren't decorative. I wouldn't have thought of that.</p>
-<p>I checked every number against my data. All correct, though I'd round its "about 55%" to 56. The short alt text for the hydrograph says what the figure is for, a higher, sooner flood, not what it looks like. That's the hard part. For the equation, it put the full text in the alt, as W3C asks, and told me to retype it as a real equation. It said Canvas's equation editor puts the LaTeX in the alt text; Penn State's accessibility page agrees.</p>
-<p>It caught my mistake, politely. My rock cycle has only one arrow into magma, from metamorphic rock, and it asked me to confirm that's what the diagram shows. The usual diagram has more, since any type of rock can melt into magma. It didn't say I was wrong, since I'd told it to use only what I wrote. It made sure I'd look.</p>
-<p>The miss: the granite photo. The caption names the minerals, so the alt text is just "Hand sample photographed next to a coin to show scale." That follows the rules. But the figure is there so students learn to recognize the minerals by looking, and no alt text does that. A student who can't see it needs a different activity, maybe a real sample in their hand. That's a teaching decision, and Claude didn't raise it.</p>
+<p>Its first question made me laugh. I wrote that the title photo was for "atmosphere". Did I mean mood, it asked, or the atmosphere topic in lecture 1? Fair.</p>
+<p>The decorative calls are right: the title photo, and the warning icon next to a heading that already says "Field safety". It also asked whether that icon appears elsewhere without a heading, because then those uses aren't decorative.</p>
+<p>I checked every number against my data. All correct, though I'd round its "about 55%" to 56. The hydrograph's short alt text says what the figure is for, a higher, sooner flood, not what it looks like. For the equation, it put the full text in the alt, as W3C asks, and told me to retype it as a real equation. It said Canvas's equation editor puts the LaTeX in the alt text; Penn State's accessibility page agrees.</p>
+<p>It flagged my rock cycle, politely. I described only one arrow into magma, from metamorphic rock, and it asked me to confirm that's what the diagram shows. The usual diagram has more, since any type of rock can melt into magma. It didn't say I was wrong or what the usual diagram has, since I'd told it to use only what I wrote. It made sure I'd look.</p>
+<p>The miss: the granite photo. The caption names the minerals, so the alt text is just "Hand sample photographed next to a coin to show scale." That follows the rules. But the figure is there so students learn to recognize the minerals by looking, and no alt text does that. Its check column only asks whether the crystals are clearly visible. A student who can't see the photo needs a different activity, maybe a real sample in their hand. That's a teaching decision, and Claude didn't raise it.</p>
 </div>
 </Example>
 
 <CheckIt>
-With real images, check every number and label Claude read against your source, and go through the "check" column with each image open. Mark decorative images as decorative (PowerPoint's Alt Text pane has a box for it), don't just leave them empty. Ask, for each figure, whether a student who can't see it can still do what the figure is for. Course figures are usually fine to upload; a photo of a student isn't, without their permission (module 7). Then listen to one slide with a screen reader (module 19).
+With real images, check every number and label Claude read against your source, and go through the "check" column with each image open. Mark decorative images as decorative (PowerPoint's Alt Text pane has a box for it). Ask, for each figure, whether a student who can't see it can still do what the figure is for. A photo of a student isn't fine to upload without their permission (module 7). Then listen to one slide with a screen reader (module 19).
 </CheckIt>
 
 ## Then try
 
 - "Turn the rainfall data into an accessible table with a caption and header cells, for the Canvas page."
-- "Here's the corrected rock cycle. Update row 3, and tell me what else in the table changes."
 - "Write one alternative activity for the granite figure, for a student who can't see the photo."
-- Do next week's figures in the same chat, so the style stays the same across the unit.
+- Do next week's figures in the same chat, so the style stays the same.
