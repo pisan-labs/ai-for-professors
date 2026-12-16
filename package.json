@@ -10,7 +10,8 @@
     "test": "node --test \"tests/unit/*.test.ts\" && vitest run",
     "e2e": "node tests/e2e/flow.cjs",
     "check": "astro build && node tests/check-build.mjs",
-    "test:db": "tests/db/run.sh"
+    "test:db": "tests/db/run.sh",
+    "e2e:live": "AFP_BACKEND=on AFP_OUT_DIR=dist-live astro build >/dev/null && (node tests/e2e/serve.cjs dist-live 4322 & PID=$!; sleep 1; node tests/e2e/live.cjs; S=$?; kill $PID; exit $S)"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.21.0",
