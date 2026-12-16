@@ -1,0 +1,125 @@
+---
+number: 11
+title: Writing your course AI policy
+description: Picking a stance, labeling each assignment, asking for disclosure, citing AI, explaining why, and testing your policy the way a clever student would. With a policy builder.
+minutes: 30
+version: "0.1"
+lastChecked: "not yet (draft)"
+objectives:
+  - Choose an overall stance on AI for your course, and say why.
+  - Label each assignment with the AI use it allows, and know which labels you can enforce.
+  - Write disclosure and citation rules students can follow, and test them for loopholes before your students do.
+inYourCourse: Your course AI policy. Use the builder or your own draft, then edit it until it sounds like you and fits your institution's rules. This is part 1 of your capstone.
+sources:
+  - title: M. Perkins, J. Roe and L. Furze, "The AI Assessment Scale Revisited, A Framework for Educational Assessment" (arXiv 2412.09029, December 2024)
+    url: https://arxiv.org/abs/2412.09029
+    note: Five levels, No AI, AI-Assisted Planning, AI-Assisted Task Completion, Full AI and AI Exploration; the revision drops the traffic-light colors for a neutral palette that avoids implied hierarchies; Level 1 assessments "should occur in supervised settings where the absence of AI can be assured"; declaring AI "only for planning" is insufficient without tasks designed for it; blanket technology bans can create barriers for students with disabilities.
+  - title: APA Style Blog, "Citing generative AI in APA Style, Part 1, Reference formats" (T. McAdoo, S. Denneny and C. Lee, 9 September 2025)
+    url: https://apastyle.apa.org/blog/cite-generative-ai-references
+    note: Template "AI Company Name. (year, month day). Title of chat [Description, such as Generative AI chat]. Tool Name/Model. URL of the chat"; the company is the author because "AI itself cannot be an author"; citing the tool generally remains possible, consistent with the 2023 advice.
+  - title: MLA Style Center, "How do I cite generative AI in MLA style? (Updated and Revised)" (13 August 2025)
+    url: https://style.mla.org/citing-generative-ai-updated-revised/
+    note: MLA writes "We do not recommend treating the AI tool as an author"; the AI tool goes in the Title of Container element and the model in Version.
+  - title: H. Bastani and others, "Generative AI without guardrails can harm learning, Evidence from high school mathematics", PNAS 122 (2025)
+    url: https://doi.org/10.1073/pnas.2422633122
+    note: Students with an unrestricted assistant used it as a "crutch" in practice and did 17% worse than the control group on the exam without it (module 9).
+  - title: University of Missouri Teaching for Learning Center, "Syllabi Policies for AI Generative Tools" (26 July 2024)
+    url: https://tlc.missouri.edu/syllabi-policies-for-ai-generative-tools/
+    note: Describes Lance Eaton's collaborative Google Doc of over 100 sample syllabus statements, sortable by discipline.
+---
+
+import TryIt from '../../../src/components/TryIt.astro';
+import CheckIt from '../../../src/components/CheckIt.astro';
+import Example from '../../../src/components/Example.astro';
+import PolicyBuilder from '../../../src/components/PolicyBuilder.astro';
+import loopholes from './examples/policy-and-loopholes.json';
+
+Your students are already deciding how to use AI in your course. A policy moves those decisions into the open, where you can shape them. Module 9 made the case: a rule that doesn't match the tools in their pockets doesn't stop the use, it stops students telling you about it. This module is about writing one they can follow.
+
+## Start with your institution
+
+Before you write a word, find three things:
+
+1. **Your institution's AI guidance.** Does it leave the decision to you, set a default for when you say nothing, or require a statement in your syllabus?
+2. **Its academic integrity policy.** Your policy decides what's allowed. That policy decides what happens when someone breaks the rules, and yours should point to it rather than invent penalties.
+3. **Which AI tools it licenses.** If there's an institutional tool with better privacy terms, your policy can steer students to it (module 7).
+
+Your teaching center is a good place to ask, and may have sample policies from colleagues. Lance Eaton's crowdsourced collection of syllabus statements, with over a hundred examples sortable by discipline, is another place to see what others have written.
+
+## Pick a stance
+
+Most policies sit somewhere on a spectrum:
+
+- **No AI,** unless an assignment says otherwise.
+- **AI only where an assignment allows it.**
+- **AI allowed, with disclosure,** with tighter limits on some assignments.
+- **AI expected, and taught,** because using it well is part of what the course teaches.
+
+Each of these is right for some course. A first-year writing course where the struggle is the point, and a senior design studio where students will use AI at work next year, shouldn't have the same policy. But be honest about one thing: "No AI" for work done at home is a hope, not a rule. You can't see it happen, and module 10 explains why a detector won't help. If you choose it, choose it for the work you can supervise.
+
+For most courses I'd pick one of the middle two, with a label for each assignment.
+
+## Label each assignment
+
+One rule for the whole course rarely fits. A problem set, an in-class exam and a term paper are for different things, so they deserve different rules.
+
+The best-known scheme for this is the AI Assessment Scale by Mike Perkins, Jasper Roe and Leon Furze. Its revised version (December 2024) has five levels:
+
+1. **No AI**
+2. **AI-Assisted Planning:** brainstorming, structure, research, early ideas
+3. **AI-Assisted Task Completion:** drafting and revising with AI, with the student evaluating it and keeping their own voice
+4. **Full AI:** using AI strategically to meet the learning outcomes
+5. **AI Exploration:** using AI to create new methods, media and kinds of work
+
+I think three lessons from the revision matter more than the levels themselves. First, the authors say Level 1 belongs in supervised settings where the absence of AI can be assured, not on take-home work. Second, declaring "AI for planning only" isn't enough; the task has to be designed so that the planning is what you assess. Third, they dropped the original traffic-light colors, partly because red and green imply that some levels are better than others. They aren't. They're for different jobs.
+
+The builder below uses four labels, close to the first four levels. Use whatever names your students will remember, as long as each assignment has one.
+
+## Ask for disclosure, not confession
+
+In my view, a disclosure rule only works if disclosing is safe. If students who say "I used Claude for the outline" lose points for it while students who say nothing don't, you've taught them to say nothing.
+
+A good disclosure is short and specific: which tool, what they asked it to do, and what they changed. For example: "I used Claude to suggest an outline and to check my grammar. The argument and the examples are mine." Asking students to keep their chats until grades are final gives you something to look at if a question comes up.
+
+When students quote or paraphrase AI output, they should cite it like any other source. Both major style guides updated their advice in 2025:
+
+- **APA** (September 2025) now cites a specific chat when it can be shared: the company as author, the date, the chat's title with "[Generative AI chat]", the tool or model, and the share link. APA's own example: *Anthropic. (2025, May 20). Essential grammar topics for high school graduates [Generative AI chat]. Claude Sonnet 4.* followed by the link. APA's reason for listing the company: "AI itself cannot be an author."
+- **MLA** (August 2025) also says not to treat the AI tool as an author. The tool goes where the container goes, and the model where the version goes.
+
+Citation isn't the same as disclosure. A citation covers words a student used; a disclosure covers how they worked. Most policies need both.
+
+## Explain why
+
+Students follow rules they understand. A label without a reason reads as arbitrary, and arbitrary rules get bent.
+
+Tie each label to what the assignment is for. "The problem sets are where you build the skill the exam tests. If AI does them, you'll meet the exam unprepared." That one has evidence behind it: in the Turkish high school study from module 9, students who had an unrestricted assistant during practice did 17% worse on the exam, once it was taken away, than students who never had it. A sentence like that does more than a list of prohibitions.
+
+## Test it like a student
+
+Every policy has loopholes. Better that you find them than your sharpest student. Here's a policy drafted for a psychology methods course, then read back by Claude as a student looking for gaps.
+
+<Example title="A draft policy, then the loopholes" transcript={loopholes}>
+<p>Research Methods in Psychology, about 35 students, four kinds of graded work.</p>
+<div slot="after">
+<p>The draft is a reasonable start, and the second answer is the useful one. Loophole 5 is the kind you'd never spot yourself: "disclosed, permitted use will never lower your grade" can be read as "you can't mark down weak work if I disclosed it". The fix keeps disclosure safe without promising a grade. Loophole 9, translation, is a decision only you can make.</p>
+<p>Don't try to close all fifteen. A policy isn't a contract, and a thousand-word policy nobody reads protects no one. Fix the gaps that matter for learning, and handle the rest when they come up, by talking to the student. Two to check yourself: requiring students to turn off temporary chats (loophole 4) has privacy costs, and your exam rules probably already cover devices (loophole 15).</p>
+</div>
+</Example>
+
+## Build yours
+
+<PolicyBuilder />
+
+The builder gives you a start, not a finished policy. Replace the bracketed "why" with your own sentences, check the wording against your institution's rules, and then run the Try it below to find its loopholes.
+
+## Try it
+
+<TryIt title="Try it: find the loopholes in your policy" look="Loopholes about tools built into other software, help from other people, vague disclosures, and uses your policy doesn't mention, such as translation. Then decide which ones matter for learning in your course.">
+Here is the AI policy from my syllabus for [course and level]: [paste your policy]. Read it as a clever student who wants to use AI as much as possible without technically breaking it. List the loopholes and ambiguities you would exploit, then suggest the smallest edit that closes each one.
+</TryIt>
+
+If you set up a Project for your course in module 5, run it there, with your syllabus uploaded, and ask Claude to check the policy against the assignments in the syllabus too.
+
+<CheckIt>
+Read your policy as a student would, and answer these from the policy alone: Can I use Grammarly? Can I have AI translate my own writing? Can a friend run the AI for me? What exactly do I write in a disclosure? If the policy doesn't answer one, either add a sentence or decide you're happy to answer it when someone asks.
+</CheckIt>

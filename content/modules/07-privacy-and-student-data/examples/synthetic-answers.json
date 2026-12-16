@@ -1,0 +1,16 @@
+{
+  "title": "Practice answers, with no student data",
+  "ranOn": "16 December 2026",
+  "how": "the claude command-line tool (2.1.348 (Claude Code)), not the claude.ai app; model claude-opus-5-5; no tools and no web search; a two-sentence system prompt in place of the app's",
+  "system": "You are Claude, an AI assistant made by Anthropic, talking with a user in a chat. In this conversation you have no tools: you cannot search the web, open links or run code. Today's date is 16 December 2026.",
+  "turns": [
+    {
+      "role": "you",
+      "text": "I'm calibrating a rubric for this short-answer question in my introductory economics course: \"Explain why a price ceiling set below the market price can lead to a shortage.\"\n\nWrite three answers of about 80 words each, in the voice of a first-year student: one strong, one partly right with a common misconception, and one that is confused. Label which is which, and after each, say in one sentence what a grader should notice."
+    },
+    {
+      "role": "claude",
+      "text": "## Strong answer\n\nA price ceiling is a legal maximum price. If it is set below the equilibrium price, it is binding, so the price can't rise to where the market would normally clear. At the lower price, consumers want to buy more, so quantity demanded increases. Producers earn less per unit, so they are willing to supply less and quantity supplied falls. Because quantity demanded is now greater than quantity supplied, there is a shortage. Normally the price would rise to fix this, but the ceiling prevents it.\n\n**What a grader should notice:** The answer explains that the ceiling must be below equilibrium to bind, describes movements along both curves, states that Qd > Qs, and explains why the shortage persists.\n\n## Partly right (common misconception)\n\nA price ceiling means the government sets a maximum price that sellers can charge. When the price is lower than the market price, more people can afford the good, so the demand curve shifts to the right. Sellers make less profit, so the supply curve shifts to the left. Since demand has gone up and supply has gone down, there is not enough of the good for everyone who wants it. This creates a shortage, like when rent control makes apartments hard to find.\n\n**What a grader should notice:** The conclusion and the example are correct, but the student confuses shifts of the curves with movements along them, because a price change alters quantity demanded and quantity supplied, not demand and supply themselves.\n\n## Confused\n\nA price ceiling is when the government puts a limit on the price so it can't go too low, which protects the businesses. If the ceiling is below the market price, then the businesses have to sell for less, so they lose money and some of them go out of business. This means there are fewer companies, so there is less of the product. Also people might buy too much because it is cheap, which causes a surplus at first and then later a shortage when it runs out.\n\n**What a grader should notice:** The student mixes up a ceiling with a floor, gives a vague long-run story about firms exiting instead of comparing quantity supplied and demanded at the capped price, and uses \"surplus\" and \"shortage\" inconsistently."
+    }
+  ]
+}

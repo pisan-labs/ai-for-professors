@@ -1,0 +1,109 @@
+---
+// Tabs for content the reader picks one of (for example, their discipline).
+// Children are <TabPanel>s. Without JavaScript every panel shows, one after
+// another. With it, the panels become tabs, and the choice is remembered on
+// this device only.
+interface Props {
+  label: string; // accessible name for the tab list
+  remember: string; // key for remembering the choice, e.g. "discipline"
+}
+const { label, remember } = Astro.props;
+---
+
+<div class="tabs" data-tabs-label={label} data-tabs-remember={remember}>
+  <slot />
+</div>
+
+<script>
+  import { initialTab, nextTab } from '../scripts/tabs-core';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.tabs')) {
+    if (root.dataset.bound) continue;
+    root.dataset.bound = '1';
+    const panels = [...root.querySelectorAll<HTMLElement>(':scope > .tab-panel')];
+    if (panels.length < 2) continue;
+    const key = `afp-tab-${root.dataset.tabsRemember}`;
+    const ids = panels.map((p) => p.dataset.tabId!);
+
+    const list = document.createElement('div');
+    list.setAttribute('role', 'tablist');
+    list.setAttribute('aria-label', root.dataset.tabsLabel ?? 'Tabs');
+    list.className = 'tab-list no-print';
+    const tabs = panels.map((panel, i) => {
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.id = `tab-${ids[i]}`;
+      tab.className = 'tab';
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', panel.id);
+      tab.textContent = panel.dataset.label ?? ids[i];
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      panel.tabIndex = 0;
+      list.append(tab);
+      return tab;
+    });
+    root.prepend(list);
+
+    function show(i: number, focus: boolean, save: boolean) {
+      tabs.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[j].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+      if (save) {
+        try {
+          localStorage.setItem(key, ids[i]);
+        } catch {
+          /* storage blocked: the choice just isn't remembered */
+        }
+      }
+    }
+
+    // Which panel holds the element a link points at, if any.
+    function panelForHash(): string | null {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (!id) return null;
+      const target = document.getElementById(id);
+      const panel = target?.closest<HTMLElement>('.tab-panel');
+      return panel && root.contains(panel) ? panel.dataset.tabId! : null;
+    }
+
+    let remembered: string | null = null;
+    try {
+      remembered = localStorage.getItem(key);
+    } catch {
+      remembered = null;
+    }
+    show(initialTab(ids, remembered, panelForHash()), false, false);
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => show(i, false, true));
+      tab.addEventListener('keydown', (e) => {
+        const n = nextTab(i, e.key, tabs.length);
+        if (n === null) return;
+        e.preventDefault();
+        show(n, true, true);
+      });
+    });
+
+    // A link to a heading inside a hidden panel (the quiz's "Read that
+    // section again", for one) opens that panel first, so the browser can
+    // scroll to it. hashchange covers back and forward.
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element | null)?.closest?.('a[href^="#"]');
+      if (!a) return;
+      const target = document.getElementById(decodeURIComponent(a.getAttribute('href')!.slice(1)));
+      const panel = target?.closest<HTMLElement>('.tab-panel');
+      if (panel && root.contains(panel) && panel.hidden) show(ids.indexOf(panel.dataset.tabId!), false, true);
+    });
+    window.addEventListener('hashchange', () => {
+      const id = panelForHash();
+      if (id === null) return;
+      show(ids.indexOf(id), false, true);
+      document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+    });
+  }
+</script>

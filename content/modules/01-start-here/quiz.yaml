@@ -34,7 +34,7 @@ questions:
       - In your Claude account
       - Nowhere; it is lost when you close the page
     answer: [0]
-    explanation: Until you sign in, progress, scores and notes stay in this browser. Clearing the browser's site data removes them.
+    explanation: Until you sign in, progress, scores and notes stay in this browser, on this device. The About page explains it and has a delete button.
     section: how-the-course-works
 
   - id: m1-good-at

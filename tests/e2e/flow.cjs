@@ -27,6 +27,7 @@ async function shot(page, name) {
 /** Answer the current quiz attempt, getting `wrong` questions wrong on purpose. */
 async function takeQuiz(page, wrong) {
   await page.getByRole('button', { name: /Start the quiz|Try again/ }).click();
+  ok(!(await page.locator('.quiz button.start').isVisible()), 'start button is hidden while a quiz is under way');
   const data = JSON.parse(await page.locator('.quiz-data').textContent());
   for (let i = 0; i < data.draw; i++) {
     const prompt = await page.locator('.quiz legend').evaluate((l) => l.lastChild.textContent);
@@ -61,6 +62,10 @@ async function firstWrongIndex(labels, right, n) {
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
+  // Certificate locked before any quiz is passed.
+  await page.goto(BASE + 'certificate/');
+  ok(await page.locator('#show-preview').isDisabled(), 'certificate preview locked before module 1 is passed');
+
   // Home: map of 20, nothing started.
   await page.goto(BASE);
   ok((await page.locator('.tile').count()) === 20, 'home shows 20 module tiles');
@@ -68,10 +73,9 @@ async function firstWrongIndex(labels, right, n) {
   await axe(page, 'home (light)');
   await shot(page, '01-home.png');
 
-  // Jump straight to an unwritten module.
-  await page.goto(BASE + 'modules/stress-test/');
-  ok((await page.locator('h1').textContent()).includes('Stress-test'), 'can jump to module 13');
-  ok((await page.locator('.notice').textContent()).includes('being written'), 'unwritten module says so');
+  // Jump straight to the last module without going through the others.
+  await page.goto(BASE + 'modules/research-and-next/');
+  ok((await page.locator('h1').textContent()).includes('Research'), 'can jump to module 20');
 
   // Module 1: fail once, then pass.
   await page.goto(BASE + 'modules/start-here/');
@@ -112,6 +116,7 @@ async function firstWrongIndex(labels, right, n) {
 
   // Certificate preview unlocked by module 1.
   await page.goto(BASE + 'certificate/');
+  ok(!(await page.locator('#certificate').isVisible()) && !(await page.locator('#print').isVisible()), 'certificate and print button hidden until the preview is asked for');
   ok(await page.locator('#show-preview').isEnabled(), 'certificate preview unlocked after module 1');
   await page.locator('#cert-name').fill('Ada Lovelace');
   await page.locator('#show-preview').click();
@@ -142,6 +147,64 @@ async function firstWrongIndex(labels, right, n) {
   }
   await pp.goto(BASE + 'modules/start-here/');
   await shot(pp, '05-phone-module-1.png');
+
+  // Policy builder (module 11): choices become text, and nothing leaves the site.
+  const offsite = [];
+  const watch = (r) => { if (!r.url().startsWith(BASE)) offsite.push(r.url()); };
+  page.on('request', watch);
+  await page.goto(BASE + 'modules/course-ai-policy/');
+  const pb = page.locator('.policy-builder');
+  await pb.locator('input[name="course"]').fill('PSYC 301');
+  await pb.locator('input[name="stance"][value="disclose"]').check();
+  await pb.locator('input[name="a0"]').fill('Final exam');
+  await pb.locator('select[name="l0"]').selectOption('none');
+  await pb.locator('textarea[name="why"]').fill('The exam checks what you can do on your own.');
+  const policy = await pb.locator('#pb-output').inputValue();
+  ok(policy.includes('In PSYC 301, you may use generative AI tools') && policy.includes('- Final exam: No AI.') && policy.includes('Why: The exam checks'),
+    'policy builder turns choices into text');
+  ok(offsite.length === 0, `policy builder sends nothing off the site${offsite.length ? ': ' + offsite.join(' ') : ''}`);
+  page.off('request', watch);
+
+  // Discipline tabs: one panel at a time, arrow keys move, the choice is
+  // remembered, and a link to a heading in a hidden panel opens it.
+  await page.evaluate(() => localStorage.removeItem('afp-tab-discipline'));
+  await page.goto(BASE + 'modules/discipline-playbooks/');
+  const tabNames = await page.locator('[role="tab"]').allTextContents();
+  ok(tabNames.join('|') === 'STEM|Humanities|Social sciences|Professional and arts', `four discipline tabs: ${tabNames.join(', ')}`);
+  const visible = () => page.evaluate(() => [...document.querySelectorAll('.tab-panel')].filter((p) => !p.hidden).map((p) => p.dataset.tabId).join(','));
+  ok((await visible()) === 'stem', 'STEM shows first, alone');
+  await page.getByRole('tab', { name: 'Humanities' }).click();
+  ok((await visible()) === 'humanities', 'clicking Humanities shows only its panel');
+  await page.keyboard.press('ArrowRight');
+  const focused = await page.evaluate(() => document.activeElement?.textContent);
+  ok((await visible()) === 'social-sciences' && focused === 'Social sciences', 'ArrowRight moves to the next tab and focuses it');
+  await page.reload();
+  ok((await visible()) === 'social-sciences', 'the chosen tab is remembered after a reload');
+  await page.evaluate(() => {
+    const a = document.createElement('a');
+    a.href = '#professional-and-arts';
+    a.id = 'test-link';
+    a.textContent = 'jump';
+    document.querySelector('main').prepend(a);
+  });
+  await page.click('#test-link');
+  ok((await visible()) === 'professional-and-arts', 'a link to a heading in a hidden panel opens that panel');
+  await page.evaluate(() => localStorage.removeItem('afp-tab-discipline'));
+
+  // Every written module: axe in light and dark, and no sideways scroll at 375 px.
+  const written = fs.readdirSync(path.join(__dirname, '../../content/modules'))
+    .filter((d) => /^\d\d-/.test(d) && d !== '01-start-here')
+    .map((d) => d.replace(/^\d\d-/, ''));
+  for (const slug of written) {
+    for (const theme of ['light', 'dark']) {
+      await page.evaluate((t) => localStorage.setItem('afp:theme', t), theme);
+      await page.goto(BASE + `modules/${slug}/`);
+      await axe(page, `${slug} (${theme})`);
+    }
+    await pp.goto(BASE + `modules/${slug}/`);
+    const over = await pp.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    ok(over <= 0, `375 px, no sideways scroll: /modules/${slug}/ (${over}px over)`);
+  }
 
   ok(errors.length === 0, `no console errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
   await browser.close();

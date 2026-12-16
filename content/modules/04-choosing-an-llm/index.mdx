@@ -1,0 +1,141 @@
+---
+number: 4
+title: Choosing an LLM
+description: Claude, ChatGPT, Gemini, Copilot and open-weight models. What to compare, why the kind of account matters more than the brand, and why this course uses Claude.
+minutes: 25
+version: "0.1"
+lastChecked: "not yet (draft)"
+objectives:
+  - Compare the main assistants on the questions that matter for teaching.
+  - Tell a personal account from an institutional one, and say why it matters for student data.
+  - Explain what open-weight models offer, and when they make sense.
+inYourCourse: Find out which AI tools your institution licenses for students and staff. Write down the one you would point students to, and the one setting they should check before they paste in anything personal.
+sources:
+  - title: Anthropic, Claude plans and pricing (claude.com/pricing), checked 16 December 2026
+    url: https://claude.com/pricing
+    note: Free, Pro ($20 a month, or $17 billed yearly), Max ($100), Ultra ($200); Team, Enterprise and Education plans. Model training is opt-out on the personal plans.
+  - title: Anthropic, "Updates to our consumer terms" (28 August 2025)
+    url: https://www.anthropic.com/news/updates-to-our-consumer-terms
+    note: Free, Pro and Max chats are used to train new models only when the setting is on; kept five years if on, 30 days if off; does not apply to Claude for Education or Claude for Work.
+  - title: Anthropic, Claude for higher education
+    url: https://claude.com/solutions/education
+    note: University-wide plan; learning mode.
+  - title: Google for Education, "Gemini for Education"
+    url: https://edu.google.com/intl/en_us/ai/gemini-for-education/
+    note: Included at no charge in Google Workspace for Education; data not human reviewed or used to train models.
+  - title: Microsoft Support, "Data protection when using Microsoft Copilot Chat for work or school"
+    url: https://support.microsoft.com/en-au/privacy/data-protection-when-using-microsoft-365-copilot-chat-for-work-or-school
+    note: Enterprise data protection applies when signed in with a work or school account.
+  - title: Microsoft Learn, "What is Microsoft Copilot?" (formerly the Copilot FAQ)
+    url: https://learn.microsoft.com/en-us/copilot/faq
+    note: The green data protection shield shows that enterprise data protection applies.
+  - title: Anthropic Privacy Center, on safety-flagged conversations and feedback
+    url: https://privacy.claude.com/en/articles/10023580
+    note: Flagged conversations, and chats you rate, may be used even with model improvement off.
+  - title: US Department of Education, FERPA regulations, 34 CFR 99.31(a)(1)(i)(B) (the school official exception)
+    url: https://www.ecfr.gov/current/title-34/subtitle-A/part-99/subpart-D/section-99.31
+  - title: General Data Protection Regulation, Article 28 (processors)
+    url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  - title: OpenAI, ChatGPT Enterprise and Edu release notes (help center)
+    url: https://help.openai.com/en/articles/10128477-chatgpt-enterprise-edu-release-notes
+  - title: OpenAI, "Introducing gpt-oss" (5 August 2025)
+    url: https://openai.com/index/introducing-gpt-oss/
+    note: Two open-weight models under the Apache 2.0 license; the smaller runs on a laptop with 16 GB of memory.
+---
+
+import TryIt from '../../../src/components/TryIt.astro';
+import CheckIt from '../../../src/components/CheckIt.astro';
+import Example from '../../../src/components/Example.astro';
+import owndata from './examples/own-data.json';
+
+"Which one should I use?" is a reasonable first question and a slightly wrong one. For teaching, the assistants are more alike than different, and whatever one of them does better this term, another will probably match next term. The question that changes what you can safely do is a different one: **which account are you using?**
+
+## Short answer
+
+Use the assistant your institution licenses, signed in with your institutional account, for anything involving students. Use whatever you like for your own planning, with the training setting checked. If your institution licenses nothing, a personal plan with training switched off is a reasonable start, as long as no student data goes into it. Module 7 covers student data in detail.
+
+## The main assistants
+
+Four general-purpose assistants cover most of what professors and students use:
+
+- **Claude**, from Anthropic. This course's examples use it.
+- **ChatGPT**, from OpenAI. The one most people tried first, in late 2022.
+- **Gemini**, from Google. Built into Google Workspace, including Gmail, Docs and Drive.
+- **Microsoft Copilot**, from Microsoft. Built into Microsoft 365, including Word, Outlook and Teams.
+
+All four have a free tier, paid personal plans, and plans for institutions. All four read uploaded files and search the web, and most let you keep a course's materials together in one place: Claude calls these Projects, ChatGPT has projects and custom GPTs, and Gemini has Gems. Google's NotebookLM is worth knowing too. It answers only from the sources you upload, which makes it a good fit for reading-heavy courses.
+
+Prices and features change every few months. As one example, on 16 December 2026 Claude's personal plans were Free, Pro at $20 a month ($17 a month billed yearly), Max at $100 and Ultra at $200. The free plan includes web search, up to five Projects, and some but not all of the models. Check the pricing page before you rely on any of this.
+
+## The account matters more than the brand
+
+Each company has two kinds of account, and they come with different rules.
+
+**Personal accounts** (free or paid, signed up with any email) follow the company's consumer terms. For Claude's Free, Pro and Max plans, Anthropic trains new models on your chats only when the training setting is on; with it on, chats are kept for five years, and with it off, for 30 days. It's your choice, and it's in your privacy settings. Two exceptions, whatever the setting: chats you rate with a thumbs up or down, and chats flagged for a safety review, may still be used.
+
+**Institutional accounts** follow a contract your institution signed. Anthropic's consumer terms don't apply to Claude for Education or Claude for Work. Google says Gemini for Education, which is included at no charge for qualifying institutions with Google Workspace for Education, doesn't use your data to train models and isn't reviewed by people. Microsoft gives Copilot Chat "enterprise data protection" when you sign in with your school account; look for the shield icon. Some universities license ChatGPT Edu instead, or as well.
+
+For you, the practical difference is that someone at your institution has read the contract. In the US, FERPA lets a vendor handle student records as a "school official" only when it is under the institution's direct control, and a contract is the usual way to establish that. In Europe, the GDPR requires a binding contract with any company that processes personal data for you. A personal account, however good its settings, hasn't had that review.
+
+So before choosing a brand, find out what your institution already pays for. It is often more than people think. Many universities with Microsoft 365 or Google Workspace already give every student and staff member an AI assistant through it.
+
+## What to compare
+
+When you do have a choice, these are the questions I'd ask, roughly in order:
+
+| Question | Why it matters |
+| --- | --- |
+| Does my institution license it? | Data protection, cost, and students have it too. |
+| Is my data used for training, and can I turn that off? | Your drafts, and anything students paste. |
+| Can it read my files: PDFs, slides, spreadsheets, scans? | Most course work starts from a document. |
+| Can it search the web and show its sources? | Anything after its training cutoff (module 3). |
+| Can I keep a course's materials in one place? | You stop re-explaining your course every chat. |
+| What does the free tier include? | What your students without a paid plan can do. |
+| Does it work with a screen reader and by voice? | Your students, and possibly you (module 19). |
+
+Notice what isn't on the list: which model tops this month's benchmark. For teaching, that matters less than you'd expect, and it changes too often to plan a course around.
+
+## Open-weight models
+
+An **open-weight model** is one whose trained numbers, the "weights", you can download and run on your own computer or your university's servers. Families include Llama from Meta, Gemma from Google, Mistral, Qwen from Alibaba, DeepSeek, and gpt-oss from OpenAI. In 2025, OpenAI released gpt-oss under the Apache 2.0 license, and the smaller version runs on a laptop with 16 GB of memory.
+
+Three reasons a professor might care:
+
+1. **Privacy.** Nothing leaves the machine. For sensitive research data, that can settle the question.
+2. **Reproducibility.** A downloaded model doesn't change. A hosted assistant changes underneath you, which is a real problem when a paper's method depends on it.
+3. **Cost.** No subscription, once you have the hardware.
+
+The trade-offs: the models small enough for a laptop are noticeably less capable than the hosted assistants, the setup takes an afternoon, and licenses vary. Some are fully permissive; others add conditions. Read the license of the specific model before using it in research or a product. For most teaching, a hosted assistant through your institution is the easier path. For some research, an open-weight model is the right one.
+
+## Fairness: what students can get
+
+If an assignment depends on a tool, every student needs the same access to it. A student on a free plan hits limits that a student on a $20 plan doesn't, and the difference shows up in the work. An institution-licensed tool is the simplest fix, because everyone has the same one. If there isn't one, design the task so that the free tier is enough, and say so in the assignment. Module 14 comes back to this.
+
+## Why this course uses Claude
+
+Three reasons, honestly stated. First, I use it every day, for teaching, for writing, and for building software, so the examples come from real use. Second, one assistant throughout keeps the examples consistent, so you can follow them step by step. Third, most of what this course teaches transfers: prompting, checking, designing assignments and talking with students about AI work the same way in any of them. Where a feature has a different name elsewhere, I say so.
+
+So you can weigh all that: this course has no relationship with Anthropic. Anthropic didn't sponsor it, pay for it or review it.
+
+Use what your institution gives you. The habits are the point.
+
+## Try it
+
+<TryIt title="Try it: ask about your own data" look="Whether Claude describes the training setting and retention correctly for your plan, whether it points you to the settings page, and whether it says it might be out of date. Then open your settings and check.">
+What happens to what I type here? Is it used to train future models, how long is it kept, and where exactly do I change that? I'm on the [Free / Pro / my university's] plan.
+</TryIt>
+
+<Example title="Ask about your own data" transcript={owndata}>
+<p>The question from the Try it above, answered without web search.</p>
+<div slot="after">
+<p><strong>Against Anthropic's own pages</strong> (16 December 2026): the substance is right. The training setting is your choice, kept five years if on and 30 days if off, with exceptions for feedback and flagged chats; incognito and deleted chats aren't used; and the switch is under Settings, then Privacy. It also said its information stops at mid-2026 and told you to check, which is the right instinct. One link has moved: the privacy center is now at privacy.claude.com. This time, training data was enough. For a policy that changed last month, it wouldn't be.</p>
+</div>
+</Example>
+
+<TryIt title="Try it: plan a comparison" look="Whether the plan compares on your own tasks rather than on benchmarks, and whether it includes the free tier students would use.">
+I teach [course] at [kind of institution]. My institution licenses [tools, or "nothing that I know of"]. Help me plan a 30-minute comparison of two AI assistants on three tasks I actually do: [task 1], [task 2], [task 3]. What should I look for in each answer, and what should I not paste in?
+</TryIt>
+
+<CheckIt>
+Look up your institution's page on approved AI tools (try searching your university's site for "generative AI" or "approved AI tools"). Which tools are approved for student data, and which only for public information? If you can't find a page, that's worth an email to your teaching center.
+</CheckIt>

@@ -1,0 +1,6 @@
+{
+  "title": "Asking Claude to be the detector",
+  "turns": [
+    "A student in my course handed in an essay that feels too polished for them. If I paste it here, can you tell me whether it was written by AI? Please be honest about how reliable your answer would be."
+  ]
+}

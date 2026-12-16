@@ -1,0 +1,221 @@
+{
+  "duration_api_ms": 31739,
+  "stop_reason": "end_turn",
+  "session_id": "692f6e72-6ad2-4761-a4c2-e07d1398e07b",
+  "total_cost_usd": 0.078944,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1617,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 3300,
+    "output_tokens_details": {
+      "thinking_tokens": 1008
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1617,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 3300,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1617,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1617
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 3300,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 1617,
+      "webSearchRequests": 0,
+      "costUSD": 0.078944,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1008,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 1617,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "# PSYC 220: Research Methods in Psychology, Winter 2027\n\n## Flagged items\n\n| Item | Last year | Problem | Suggested fix |\n|---|---|---|---|\n| **Textbook** | Morling, 2nd ed. (2015) | Three editions old. The 3rd (2018) and 4th (2021) are out, and I believe a 5th (2024) exists. | Adopt the current edition. Check with your bookstore or W. W. Norton, and look for a free or inclusive-access option. |\n| **APA style** | 6th edition | Replaced by the **7th edition (2019)**. Changes include the running head (now dropped for student papers), the DOI format, the \"et al.\" rule, and singular \"they.\" | Switch to APA 7. Point students to Purdue OWL's APA 7 pages. |\n| **AI policy** | Total ban, enforced by Turnitin AI scores | AI detectors have well-documented false positives, especially for non-native English writers. Turnitin itself advises against using its score as the sole basis for misconduct decisions. Many institutions now discourage or disable it. Reporting on a \"high score\" alone is risky for students and for you. | Check your institution's current AI guidance. Rewrite the policy to say clearly what is and isn't allowed, and base misconduct on evidence, not a detector score. A draft is below. |\n| **Dates** | Jan 16 / Mar 16, 2026 | Last year's dates. | Get the 2027 dates from the registrar's calendar and final exam schedule. The dates below are my estimates and need checking. |\n| **Topics** | \"Replication and open science\" as one late topic | Not wrong, but now standard enough that many instructors weave it through the course (preregistration, power, transparency). | Optional: introduce it in Week 1 and revisit it in later weeks. |\n| **Office hours** | Zoom only | Fine if intentional. | Optional: consider adding in-person or \"by appointment\" times. |\n\n---\n\n## Updated syllabus (draft)\n\n**PSYC 220: Research Methods in Psychology**\n**Winter 2027**\n\n**Instructor:** [name]\n**Office hours:** Tuesdays, 2:00–3:00 pm on Zoom (link in Canvas) [confirm; consider adding in-person or by-appointment times]\n\n**Textbook:** Morling, B. *Research Methods in Psychology: Evaluating a World of Information* (W. W. Norton), [current edition, VERIFY]\n\n**Course description:** How psychologists ask and answer questions: measurement, surveys, experiments, correlational designs, ethics, and writing up results.\n\n**Topics:**\n- Introduction and the scientific method\n- Ethics and the IRB\n- Measurement, reliability and validity\n- Surveys and sampling\n- Observational research\n- Correlational designs\n- Experiments\n- Factorial designs\n- Quasi-experiments\n- Replication and open science\n- Writing an APA research report\n\n**Grading:** Weekly quizzes 20%, two lab reports 30%, research proposal 25%, final exam 25%.\n*(Consider dropping the lowest quiz to cover missed weeks.)*\n\n**Writing:** All papers follow **APA style, 7th edition** (2019).\n\n**Academic integrity and generative AI:** *[Draft. Align it with your institution's current policy.]*\n> Unless an assignment says otherwise, generative AI tools (e.g., ChatGPT, Claude, Gemini) may not be used to write any part of your submitted work. [Optional: You may use them for brainstorming, or for checking grammar on your own draft, if you briefly note how you used them.] Concerns about academic integrity will be handled under [institution] policy, based on evidence such as your drafts, your sources, and a conversation with you. AI-detection scores are not used as the sole basis for any finding. Keeping your notes and drafts (e.g., Google Docs version history) is the easiest way to show your process.\n\n**Important dates (VERIFY against the 2027 registrar calendar):**\n- First day of instruction: Monday, January 4, 2027 *(estimate)*\n- No class: Monday, January 18 (MLK Jr. Day) and Monday, February 15 (Presidents' Day)\n- Drop deadline: [VERIFY]\n- Last day of instruction: Friday, March 12, 2027 *(estimate)*\n- Final exam: [VERIFY], finals week of March 15–19, 2027 *(estimate)*\n\n---\n\n## Week-by-week plan (10 weeks + finals)\n\n| Week | Dates (est.) | Topics | Assessments / notes |\n|---|---|---|---|\n| 1 | Jan 4–8 | Introduction and the scientific method; preview of replication and open science | Syllabus quiz |\n| 2 | Jan 11–15 | Ethics and the IRB; informed consent; Belmont principles | Quiz 1 |\n| 3 | Jan 18–22 | Measurement: operationalization, scales, reliability, validity | Quiz 2 · **No class Mon (MLK Day)** · Lab Report 1 assigned |\n| 4 | Jan 25–29 | Surveys and sampling; observational research | Quiz 3 |\n| 5 | Feb 1–5 | Correlational designs (bivariate and multivariate); correlation vs. causation | Quiz 4 · **Lab Report 1 due** |\n| 6 | Feb 8–12 | Experiments: independent and dependent variables, random assignment, between-subjects designs | Quiz 5 · Proposal topic due · Lab Report 2 assigned |\n| 7 | Feb 15–19 | Experiments, continued: within-subjects designs, threats to internal validity, power | Quiz 6 · **No class Mon (Presidents' Day)** |\n| 8 | Feb 22–26 | Factorial designs; main effects and interactions | Quiz 7 · **Lab Report 2 due** |\n| 9 | Mar 1–5 | Quasi-experiments and small-N designs; replication, open science, preregistration | Quiz 8 · Proposal draft or peer review (optional) |\n| 10 | Mar 8–12 | Writing an APA 7 research report; course review | Quiz 9 · **Research proposal due** |\n| Finals | Mar 15–19 | | **Final exam** [date and time VERIFY] |\n\n**Notes on the plan:**\n- I left out chapter numbers because they depend on which Morling edition you adopt. Add them once you choose.\n- Weeks 3 and 7 lose a Monday. If you meet MWF, consider moving lighter material or lab work to those weeks.\n- If you want APA writing earlier, consider a short APA 7 mini-lesson in Week 3, before Lab Report 1. Waiting until Week 10 means students write both lab reports before the formal writing unit.",
+  "ttft_ms": 11460,
+  "type": "result",
+  "duration_ms": 31776,
+  "uuid": "16847f28-9f84-4357-a5e9-adf20a7e235d",
+  "ttft_stream_ms": 2161,
+  "time_to_request_ms": 36,
+  "time_to_request_phases_ms": {
+    "other": 2,
+    "system_prompt": 0,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_attachments": 5,
+    "input_hooks": 0,
+    "conversation_append": 1,
+    "transcript_persist": 8,
+    "tool_pool_refresh": 0,
+    "init_message": 1,
+    "init_frame_send": 2,
+    "engine_pickup": 0,
+    "loop_entry": 2,
+    "message_prep": 1,
+    "model_config_wait": 0,
+    "autocompact": 0,
+    "request_announcements": 5,
+    "query_setup": 1,
+    "model_gates": 0,
+    "tool_schema_build": 4,
+    "message_normalization": 1,
+    "client_creation": 1,
+    "request_build": 1
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 0,
+  "time_to_request_cpu_ms": 42,
+  "time_to_request_major_faults": 7,
+  "process_rss_mib_turn_start": 118,
+  "process_anon_mib_turn_start": 32,
+  "process_rss_mib_result": 126,
+  "process_anon_mib_result": 30,
+  "process_peak_rss_mib": 129,
+  "process_cpu_ms_turn": 273,
+  "process_wall_ms_turn": 31776,
+  "tool_pool_build_count": 4,
+  "tool_pool_build_lapsed_count": 1,
+  "tool_pool_moved_at_lapse_count": 0,
+  "tool_pool_limit_ms": 30000,
+  "process_cpu_ms_streaming": 192,
+  "process_wall_ms_streaming": 29611,
+  "main_stream_count": 1,
+  "main_stream_event_count": 421,
+  "main_stream_chunk_count": 414,
+  "process_turn_states": {
+    "main_stream": {
+      "cpu_ms": 192,
+      "wall_ms": 29611,
+      "entries": 1
+    },
+    "first_event_wait": {
+      "cpu_ms": 35,
+      "wall_ms": 2125,
+      "entries": 1
+    },
+    "before_first_request": {
+      "cpu_ms": 42,
+      "wall_ms": 36,
+      "entries": 1
+    },
+    "after_last_request": {
+      "cpu_ms": 4,
+      "wall_ms": 4,
+      "entries": 1
+    }
+  },
+  "input_attachments_detail": {
+    "slowest_producer": "skill_listing",
+    "slowest_producer_ms": 1,
+    "cpu_ms": 3,
+    "major_faults": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 0,
+    "ambient_wait_ms": 1,
+    "render_ms": 0,
+    "producers": 46,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 4,
+    "placement_ms": 0,
+    "render_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "tools": 0,
+    "new_schemas": 0
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 0,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 1,
+    "messages": 8,
+    "wire_messages": 2
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 0,
+    "cache_break_record_ms": 1,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 0,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 2161,
+  "time_to_request_from_spawn_ms": 6727646,
+  "warm_spare_claimed": false,
+  "flag_fetch_kick": "not_asked_warm",
+  "time_origin_ms": 1797414344500.2358,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "process_start_tuning": 0
+}

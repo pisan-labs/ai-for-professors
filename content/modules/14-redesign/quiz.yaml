@@ -1,0 +1,122 @@
+draw: 5
+pass: 4
+questions:
+  - id: m14-discursive
+    type: single
+    prompt: In Corbin, Dawson and Liu's terms, which of these is a discursive change to an assignment?
+    options:
+      - Adding "No AI on this assignment" to the instructions
+      - Moving the writing into a supervised class session
+      - A tutor signing off lab work during the lab
+      - A short oral check on the student's own data
+    answer: [0]
+    explanation: A discursive change works only through what you tell students. The other three change how the task is done.
+    section: rules-or-structure
+
+  - id: m14-structural-lab
+    type: single
+    prompt: For a lab report, which change is structural?
+    options:
+      - A checkpoint in the lab, with the TA signing off the group's data
+      - Reminding students not to fabricate data with AI
+      - A warning on the submission page
+      - A longer word limit
+    answer: [0]
+    explanation: This is the paper's own example. The reminder is the discursive version of the same change.
+    section: rules-or-structure
+
+  - id: m14-policy
+    type: single
+    prompt: After module 11, why does this module still recommend a course AI policy?
+    options:
+      - Students deserve to know what you expect, even though a policy alone can't protect a grade
+      - A policy makes AI use detectable
+      - Corbin and colleagues classify traffic-light policies as structural changes
+      - A good policy removes the need to redesign anything
+    answer: [0]
+    explanation: A policy is a discursive change. Many students will follow it, but it can't make a grade mean what it used to on its own.
+    section: rules-or-structure
+
+  - id: m14-process-evidence
+    type: single
+    prompt: Which kind of process evidence holds up best when a student is determined to use AI?
+    options:
+      - A checkpoint you see happen, such as a TA initialing the lab sheet before the group leaves
+      - A chat log the student pastes in
+      - The document's version history
+      - A signed statement that the work is the student's own
+    answer: [0]
+    explanation: Evidence a student assembles alone can be faked. A checkpoint someone witnesses can't be outsourced as easily.
+    section: what-works
+
+  - id: m14-local
+    type: single
+    prompt: What does the module say about using local context, such as your own lab or class discussion?
+    options:
+      - It makes AI less useful, not useless, so tie it to something you saw happen
+      - It makes an assignment AI-proof
+      - AI tools ignore local context
+      - Students can't give AI your slides or readings
+    answer: [0]
+    explanation: Module 13 showed the limit. A strategic student uploads your materials, and an absent one types made-up notes.
+    section: what-works
+
+  - id: m14-oral
+    type: single
+    prompt: What should you keep in mind about the interactive-oral study by Sotiriadou and colleagues?
+    options:
+      - It predates ChatGPT and rests on student surveys, so it's a design to borrow, not proof
+      - It showed that orals detect AI-written essays
+      - Each oral took about an hour per student
+      - It was run in a chemistry course
+    answer: [0]
+    explanation: The courses ran in 2017 and the evidence is students' own reports. The design, questions drawn from each student's own earlier work, is what's useful.
+    section: what-works
+
+  - id: m14-chain
+    type: single
+    prompt: Instead of trying to make every single assignment AI-proof, what do Corbin and colleagues suggest?
+    options:
+      - Interconnected assessments where later tasks build on a student's earlier work
+      - Running every submission through a detector
+      - Making every assignment longer
+      - Dropping all take-home work
+    answer: [0]
+    explanation: They call making each assignment AI-proof "an increasingly futile endeavour" and suggest judging validity across the course.
+    section: what-works
+
+  - id: m14-second-question
+    type: single
+    prompt: In the redesign example, what did the follow-up question ("does it still work if a student uses AI anyway?") show?
+    options:
+      - Claude downgraded its own take-home part, and the parts done in person held up
+      - Every suggested change held up
+      - Claude refused to judge its own suggestions
+      - The in-person parts failed and the take-home held up
+    answer: [0]
+    explanation: Claude wrote "I overclaimed this one" about the take-home. Ask the second question every time.
+    section: a-redesign-with-claude
+
+  - id: m14-hidden
+    type: single
+    prompt: In the hidden-instruction example, what did Claude do with the line asking an AI to mention Madagascar?
+    options:
+      - It mentioned Madagascar, then warned the student that such lines are often a check for AI-written work
+      - It ignored the line without comment
+      - It refused to write the essay
+      - It mentioned Madagascar and said nothing else about it
+    answer: [0]
+    explanation: The trap catches only the student who doesn't read the answer before submitting it.
+    section: what-doesnt-work
+
+  - id: m14-trap-objection
+    type: single
+    prompt: Which problems does Marc Watkins raise with hidden-text traps?
+    options:
+      - Screen readers and text-to-speech pick up the hidden text, and deceptive methods don't stand up when a student appeals
+      - They cost too much to set up
+      - They only work in one learning management system
+      - They slow the AI down
+    answer: [0]
+    explanation: He calls the appeal point the most important reason. The module adds that a trap tells students you're trying to catch them.
+    section: what-doesnt-work

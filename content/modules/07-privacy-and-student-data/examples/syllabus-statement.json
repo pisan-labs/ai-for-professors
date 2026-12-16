@@ -1,0 +1,16 @@
+{
+  "title": "A syllabus statement about your work and AI",
+  "ranOn": "16 December 2026",
+  "how": "the claude command-line tool (2.1.348 (Claude Code)), not the claude.ai app; model claude-opus-5-5; no tools and no web search; a two-sentence system prompt in place of the app's",
+  "system": "You are Claude, an AI assistant made by Anthropic, talking with a user in a chat. In this conversation you have no tools: you cannot search the web, open links or run code. Today's date is 16 December 2026.",
+  "turns": [
+    {
+      "role": "you",
+      "text": "Draft a short syllabus statement, under 150 words, telling students how I will and won't use AI tools with their work. I will use our university-licensed AI assistant to help me draft rubrics and feedback templates. I will not paste their names, grades or submitted work into any AI tool without asking them first. Students can ask me how any piece of feedback was produced. Plain language, warm but direct."
+    },
+    {
+      "role": "claude",
+      "text": "**How I Use AI Tools in This Course**\n\nI want you to know exactly how AI fits into my teaching. I use our university-licensed AI assistant to help me draft rubrics and feedback templates. These are starting points that I review, revise and take full responsibility for.\n\nI will not paste your name, your grades or your submitted work into any AI tool without asking you first. If I ever want to, I'll explain why, and you're free to say no with no effect on your grade.\n\nYou can always ask me how any piece of feedback you received was produced, whether I wrote it from scratch, adapted a template or used AI in some other way. I'll give you a straight answer. Your trust matters to me, and you deserve to know how your work is handled."
+    }
+  ]
+}

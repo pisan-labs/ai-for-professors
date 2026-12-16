@@ -17,7 +17,7 @@ export interface PartInfo {
 export const COURSE = {
   title: 'AI for Professors',
   subtitle: 'Teaching, assignments and your own tools, with examples in Claude',
-  hours: 'about 9 hours',
+  hours: 'about 8 hours',
   version: '0.1 (preview)',
 };
 

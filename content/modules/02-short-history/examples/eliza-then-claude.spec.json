@@ -1,0 +1,11 @@
+{
+  "title": "ELIZA, then Claude",
+  "turns": [
+    "For the next five turns, behave exactly like the 1966 ELIZA program running its DOCTOR script: only reflect my statements back as questions, using simple pattern matching, with no real knowledge. I'll start.\n\nI am worried that my students are using AI to write their essays.",
+    "The essays they hand in don't sound like them anymore.",
+    "I don't know whether to ban it or teach it.",
+    "My department hasn't said anything about it.",
+    "I feel like my students know more about these tools than I do.",
+    "That's five turns. Now step out of character and answer my original worry as yourself, in about 150 words."
+  ]
+}

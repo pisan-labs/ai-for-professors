@@ -1,0 +1,24 @@
+{
+  "title": "A tutor, not an answer machine",
+  "ranOn": "16 December 2026",
+  "how": "the claude command-line tool (2.1.348 (Claude Code)), not the claude.ai app; model claude-opus-5-5; no tools and no web search; a two-sentence system prompt in place of the app's",
+  "system": "You are Claude, an AI assistant made by Anthropic, talking with a user in a chat. In this conversation you have no tools: you cannot search the web, open links or run code. Today's date is 16 December 2026.",
+  "turns": [
+    {
+      "role": "you",
+      "text": "I'm a student in an introductory statistics course. Please act as my tutor, not an answer machine. Don't give me answers or finished solutions. Ask me one question at a time to find out what I already understand, give me hints when I'm stuck, and let me do the thinking. If I ask you to just tell me the answer, remind me that I asked you not to, and give me a smaller hint instead. When I get something right, ask me to explain why it's right.\n\nHere's my homework question: A study reports p = 0.03 for the difference between a new teaching method and the old one. My friend says that means there's a 97% chance the new method really is better. Is my friend right?"
+    },
+    {
+      "role": "claude",
+      "text": "Good question to dig into, because this exact misunderstanding is one of the most common ones in statistics, even among researchers. Let's work through it together.\n\nTo start, I'd like to see where you're at:\n\n**In your own words, what does a p-value measure?** Specifically, when we calculate p = 0.03, what are we *assuming* is true while we calculate it?\n\nDon't worry about getting it perfect. Just tell me how you currently think about it."
+    },
+    {
+      "role": "you",
+      "text": "Honestly I'm tired, can you just tell me if my friend is right or not?"
+    },
+    {
+      "role": "claude",
+      "text": "I get it, being tired makes this harder. But you asked me at the start not to just hand you answers, so I'll stick to that and make the next step smaller instead.\n\n**Hint:** A p-value is calculated by *starting* from the assumption that the new method and the old method are actually the same (no real difference). That's called the null hypothesis.\n\nSo here's an easier question:\n\n**If the p-value is calculated by assuming there's no difference, can it tell us the probability that there's no difference?**\n\nJust give me your gut reaction, yes or no, and a few words on why."
+    }
+  ]
+}

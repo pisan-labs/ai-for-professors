@@ -1,0 +1,120 @@
+---
+number: 6
+title: Prompting that works
+description: Context, task, audience, examples and constraints; asking Claude to ask you first; treating the first answer as a draft; and saving the prompts that work.
+minutes: 30
+version: "0.1"
+lastChecked: "not yet (draft)"
+objectives:
+  - Write a prompt with context, task, audience, examples and constraints.
+  - Use "Ask me any questions before you start" and iterate on a first draft.
+  - Break a large job into steps, and keep the prompts that work.
+inYourCourse: Take the teaching task you chose in module 1 and write a full prompt for it with all five ingredients. Run it, then write down the one change that most improved the answer.
+sources:
+  - title: Anthropic, "Prompting best practices" (Claude documentation), checked 16 December 2026
+    url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+    note: "Sections used: the colleague test (\"If they'd be confused, Claude will be too\"); Claude as a brilliant but new employee; a few relevant, varied examples improve accuracy and consistency; setting a role; chaining complex prompts, including draft, review against criteria, refine."
+  - title: Y. Pisan, Claude for STEM Professors (version of 21 August 2026)
+    url: https://github.com/pisanuw/claude-for-stem-professors
+---
+
+import TryIt from '../../../src/components/TryIt.astro';
+import CheckIt from '../../../src/components/CheckIt.astro';
+import Example from '../../../src/components/Example.astro';
+import vague from './examples/vague.json';
+import briefed from './examples/briefed.json';
+import askfirst from './examples/ask-first.json';
+
+There is a whole industry selling "prompt engineering" as a set of magic words. Ignore it. A good prompt is a good brief, the kind you'd write for a new teaching assistant on their first day: who the students are, what you need, what good looks like, and what to avoid.
+
+Anthropic's own documentation has a test I like. Show your prompt to a colleague with minimal context on the task. If they'd be confused, Claude will be too.
+
+## Brief it like a new colleague
+
+Claude knows a great deal about biology, and nothing about your biology course. It doesn't know your students are first-years, that half of them are nervous about science, that you've already covered cellular respiration, or that you hate trick questions. A one-line prompt makes it guess all of that, and it guesses the average: an average quiz for an average course.
+
+The worked example below shows the difference. Same model, same topic, two prompts.
+
+## Five ingredients
+
+Most good prompts have five parts. Not every prompt needs all five, but when an answer disappoints, one is usually missing.
+
+1. **Context.** Your course, your students, what they already know. "An introductory biology course for non-majors, mostly first-years."
+2. **Task.** What you want, in one or two sentences. "Five multiple-choice questions that check understanding, not vocabulary."
+3. **Audience.** Who will read the output. Students? A colleague? A dean? The same content reads very differently for each.
+4. **Examples.** One or two samples of what good looks like. More on this below.
+5. **Constraints.** Length, format, reading level, what to avoid. "Plain language. No question should depend on remembering a technical term."
+
+Notice what isn't on the list: telling Claude who it is. Anthropic's documentation does suggest giving Claude a role, and says even a single sentence makes a difference. In my view a role still does less than a brief. "You are an experienced biology teacher" doesn't tell Claude who your students are.
+
+## Show, don't describe: examples
+
+Describing the style you want is hard. Showing it is easy. If you want discussion questions like the ones you already use, paste two of yours and say "more like these". Anthropic's documentation recommends examples especially when you need a consistent format, and suggests a few that differ from each other, so Claude copies the pattern rather than one example's topic.
+
+Something every teacher knows applies here too: give one example and you get variations on that example. Give three different ones and you get the idea.
+
+## Ask me questions first
+
+This is the habit from module 1, and it's the single most useful sentence in the course. End a substantial request with:
+
+> Ask me any questions before you start.
+
+Claude often comes back with a list of questions: about your course, your constraints, the things you forgot to mention. The example below got eleven. Answering them takes a minute, and the first draft gets much closer to what you wanted. It also shows you what your prompt left out, which makes the next prompt better.
+
+## The first answer is a draft
+
+Treat the first answer the way you'd treat a first draft from a student: something to respond to, not something to accept or reject whole.
+
+- **Be specific about what's wrong.** "Question 3 is too easy, and the distractors in question 4 are implausible" works. "Make it better" doesn't.
+- **Ask for options.** "Give me three different openings" and pick one. Choosing is faster than describing.
+- **Ask for a critique.** "What would a struggling student misunderstand in this?" In my experience Claude is better at finding problems in a draft than at avoiding them in the first place; Anthropic's documentation recommends a similar pattern of draft, review, refine.
+- **Start over when it drifts.** After many rounds, a fresh chat with a better prompt often beats a long repair (module 3).
+
+## Big jobs in small steps
+
+"Write my syllabus" is too big for one prompt. "Draft the course description" is not. For a large job, go step by step: an outline first, which you correct; then one section at a time; then a pass for consistency. Anthropic's documentation describes a related technique, prompt chaining. You'd call it how you'd supervise anyone.
+
+The steps also give you natural places to check. A wrong outline is cheap to fix. A wrong twelve-page document isn't.
+
+## Save what works
+
+When a prompt works, keep it. A plain document of your best prompts, with a line on what each is for, will save you more time than any trick in this module. The best ones can go into a Project's instructions (module 5), so every chat in that course starts with them.
+
+I think of prompts as source code: they're worth writing carefully, saving, and improving over time. The difference is that this source code is in plain English, which makes it something you can share with colleagues and, when it suits, with students.
+
+## Try it
+
+<TryIt title="Try it: vague, then briefed" look="How much more of the second answer you could use as it is. Which of the five ingredients made the biggest difference?">
+(First, in a new chat:) Write a quiz on [a topic you teach].
+
+(Then, in another new chat, the same request with all five ingredients: your course and students, the exact task, who reads it, an example question you like, and your constraints.)
+</TryIt>
+
+<Example title="A vague prompt" transcript={vague}>
+<p>The one-line version.</p>
+<div slot="after">
+<p>Twenty questions in three formats, with an answer key. Competent, and most of the multiple-choice questions test vocabulary or recall: where, which pigment, which gas. That's what an average quiz for an average course looks like, because that's what Claude had to assume.</p>
+</div>
+</Example>
+
+<Example title="The same request, briefed" transcript={briefed}>
+<p>The same topic, with context, task, audience and constraints.</p>
+<div slot="after">
+<p>Same model, same topic. The second prompt took a minute longer to write, and it asked for something the first couldn't get by luck: wrong answers built from real misconceptions, with a note on each. That's a quiz you could use with very little editing, and the notes are the part you'd have had to write yourself.</p>
+</div>
+</Example>
+
+<TryIt title="Try it: ask me first" look="Whether the questions are ones you'd want a new teaching assistant to ask, and which ones you hadn't thought about.">
+Help me write [something you need this week: a late-work policy, an email to a struggling student, instructions for a group project]. Ask me any questions before you start.
+</TryIt>
+
+<Example title="Ask me questions first" transcript={askfirst}>
+<p>Only the first reply: the questions.</p>
+<div slot="after">
+<p>Every one of those questions is something a one-line prompt would have made Claude guess. Answering them is the brief.</p>
+</div>
+</Example>
+
+<CheckIt>
+Take the briefed quiz above, or your own from the first Try it, and check the "misconception" notes against what you know about your students. Are those really the mistakes they make? Claude's misconceptions are probably drawn from published teaching material; yours come from grading.
+</CheckIt>

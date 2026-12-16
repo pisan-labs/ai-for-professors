@@ -1,0 +1,7 @@
+{
+  "title": "A take-home midterm, turned into an oral exam",
+  "turns": [
+    "I teach Introduction to Statistics (second-year, 90 students, three TAs). This is part of my take-home midterm:\n\n1. A study finds that students who sleep more get higher grades. Can we conclude that more sleep causes higher grades? Explain.\n2. A 95% confidence interval for mean commute time is 22 to 30 minutes. A student says there is a 95% chance the true mean is between 22 and 30. Is that right? Explain.\n3. You run 20 hypothesis tests at the 0.05 level and one is significant. What should you conclude?\n\nAI answers these perfectly. Turn them into a 10-minute oral exam. I need several versions of each question so students who go later don't get the same ones, follow-up probes that check understanding rather than memorized answers, and a short rubric that rewards reasoning.",
+    "Three TAs and I will run these in parallel over two days. How do we keep grading consistent, and what should we change for students with approved accommodations, such as an anxiety disorder or a speech disability?"
+  ]
+}

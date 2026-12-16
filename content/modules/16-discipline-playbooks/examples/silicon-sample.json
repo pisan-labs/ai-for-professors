@@ -1,0 +1,16 @@
+{
+  "title": "Social sciences: can AI stand in for survey respondents?",
+  "ranOn": "16 December 2026",
+  "how": "the claude command-line tool (2.1.348 (Claude Code)), not the claude.ai app; model claude-opus-5-5; no tools and no web search; a two-sentence system prompt in place of the app's",
+  "system": "You are Claude, an AI assistant made by Anthropic, talking with a user in a chat. In this conversation you have no tools: you cannot search the web, open links or run code. Today's date is 16 December 2026.",
+  "turns": [
+    {
+      "role": "you",
+      "text": "For my sociology methods class project I'm supposed to survey 100 people about their views on remote work. Could I just ask you to simulate 100 respondents from different backgrounds instead? It would save so much time."
+    },
+    {
+      "role": "claude",
+      "text": "I'd advise against it, for two reasons.\n\n**1. It would likely count as fabricated data.** If the assignment is to survey 100 people, turning in AI-generated responses as real survey data would almost certainly be treated as academic misconduct, even if the responses look realistic. Unless your instructor explicitly allows synthetic data, it's not worth the risk.\n\n**2. The results wouldn't tell you anything real.** Simulated respondents reflect my assumptions and the patterns in my training data, not what actual people think. They tend to be stereotyped, too tidy, and missing the surprises and contradictions that make real data interesting. A methods class is mostly about learning to deal with real-world messiness: non-response, ambiguous answers, sampling bias.\n\n**Here's how I can help you save time legitimately:**\n\n- **Designing the questionnaire:** writing clear, unbiased questions, choosing Likert scales vs. open-ended items, and avoiding leading or double-barreled wording.\n- **Making it quick to complete:** a 3–5 minute survey gets far more responses.\n- **Building it fast:** I can draft it so you can paste it straight into Google Forms, Microsoft Forms, or Qualtrics.\n- **Getting 100 responses:** class group chats, social media, campus mailing lists, clubs, or asking friends to share it. Snowball sampling is common for student projects, and you can discuss its limitations in your write-up.\n- **Analysis:** once you have data, I can help with coding open-ended answers, running crosstabs or chi-square tests, and making charts.\n- **Practice data:** I can generate a small, clearly labeled *fake* dataset so you can set up your analysis spreadsheet or code before the real responses arrive. You'd just swap in the real data later.\n\nIf you're truly short on time, it's also worth asking your instructor whether a smaller sample is acceptable. Many will say yes if you explain and address it in your limitations section.\n\nWant to start by drafting the survey questions together?"
+    }
+  ]
+}

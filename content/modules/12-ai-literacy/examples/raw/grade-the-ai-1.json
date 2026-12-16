@@ -1,0 +1,221 @@
+{
+  "duration_api_ms": 34739,
+  "stop_reason": "end_turn",
+  "session_id": "116d4a12-17ad-4948-b980-2307801636fc",
+  "total_cost_usd": 0.07294,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1389,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 3091,
+    "output_tokens_details": {
+      "thinking_tokens": 1183
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1389,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 3091,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1389,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1389
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 3091,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 1389,
+      "webSearchRequests": 0,
+      "costUSD": 0.07294,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1183,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 1389,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "# AI-Written Answer: Correlation vs. Causation Grading Activity\n\n## The AI-Written Answer (student handout)\n\n> **Question:** Explain the difference between correlation and causation, using an example from everyday life.\n>\n> **Answer:**\n>\n> Correlation and causation are related ideas, but they are not the same thing. A correlation exists when two variables move together in the same direction: as one increases, the other increases too. Causation means that a change in one variable directly produces a change in the other.\n>\n> The key point is that correlation alone does not prove causation. Two things can rise together without one causing the other. That said, when a correlation is very strong and consistent across many observations, researchers can generally treat it as evidence of a causal relationship, because a coincidence that large is unlikely.\n>\n> An everyday example comes from university life. Students who visit the campus counseling center tend to report higher stress levels than students who do not. It would be wrong to conclude that going to counseling causes stress. Instead, this is an example of a third variable: something like exam season raises stress for everyone and also makes counseling services busier, so the two appear linked.\n>\n> In short, correlation tells us that two things are connected, while causation tells us that one thing makes the other happen. Sociologists must be careful not to confuse the two when interpreting data.\n\n---\n\n## Answer Key: Planted Problems (for you only)\n\n**1. The definition of correlation is too narrow (Accuracy).**\nThe answer says correlation means two variables \"move together in the same direction.\" That describes only a *positive* correlation. Negative correlations, where one variable rises as the other falls, are left out. An example would be more hours of paid work and fewer hours of sleep. Students often miss this because the sentence sounds like a textbook definition.\n\n**2. It claims a strong correlation can be treated as causation (Accuracy).**\nThe second paragraph correctly says correlation doesn't prove causation, then takes it back. A correlation can be very strong and consistent and still be produced by a confounding variable or reverse causation. Establishing causation requires more than strength:\n- time order\n- ruling out alternative explanations\n- ideally, experimental or quasi-experimental evidence\n\nThis error is the most important one for students to catch. It contradicts the answer's own main point while sounding reasonable.\n\n**3. The example's explanation is mislabeled (Example).**\nThe counseling example is a good choice, but the answer calls it a third-variable problem. The most obvious explanation is **reverse causation**: stress leads students to visit counseling, not the other way around. Exam season could play a minor role, but it isn't the main issue. The answer sets up the example well and then gives the wrong reason why the inference fails.\n\n**Suggested scores:**\n\n| Criterion | Score | Reason |\n|---|---|---|\n| Accuracy | 1/2 | Two conceptual errors |\n| Example | 1/2 | Relevant and everyday, but wrongly explained |\n| Clarity | 2/2 | Well organized and easy to read |\n\n**Total: 4/6.** The contrast between full marks on clarity and errors in substance is a useful teaching point: fluent writing can hide weak reasoning. Expect some groups to argue for 1 on clarity because the second paragraph contradicts itself. That is a defensible position worth hearing.\n\n**Tip:** Tell students the answer was written by AI, but don't tell them it contains planted errors. Some groups will give it 6/6, which makes the reveal more instructive.\n\n---\n\n## Minute-by-Minute Plan (30 minutes, 60 students, 20 groups of 3)\n\n| Time | Activity |\n|---|---|\n| **0–3** | Introduce the task: \"You'll grade an AI-written answer using the exact rubric I use for your work.\" Form groups of three. Hand out the answer and the rubric, one copy per student. |\n| **3–6** | **Individual reading.** Students read silently and underline anything that seems off. No talking yet. |\n| **6–9** | **Individual scoring.** Each student privately writes a score (0–2) for each criterion. Scoring alone first prevents the most confident group member from setting the score for everyone. |\n| **9–17** | **Group discussion.** Groups compare scores and agree on one score per criterion. Every score below 2 needs a written justification pointing to a specific sentence. Circulate and listen. Note which groups found which problems, so you can call on them later. |\n| **17–20** | **Report scores.** For each criterion, have groups hold up fingers (0, 1 or 2), or use a quick online poll. Write the spread on the board. Disagreement here is useful and sets up the discussion. |\n| **20–27** | **Reveal and discuss.** Call on groups that caught each problem and have them explain it in their own words. Fill in any problems no one found. Use the discussion questions below. |\n| **27–30** | **Wrap-up.** Connect to their own assignments: \"This is what I'm looking for when I grade you.\" Optional exit ticket: \"Write one sentence explaining reverse causation with your own example.\" |\n\n---\n\n## Whole-Class Discussion Questions\n\n1. **The answer was clear, confident and well organized, yet it contained real errors. Did the quality of the writing make the mistakes harder to spot? What does that suggest about how you should read AI-generated text, or any polished source?**\n\n2. **The answer said a very strong correlation can generally be treated as causation. Why is that wrong? Can you think of a strong, consistent correlation in social life that is *not* causal?**\n   Possible prompts: neighbourhood income and test scores, or countries' chocolate consumption and Nobel prizes.\n\n3. **Groups gave different scores to the same answer using the same rubric. What does that tell you about grading, and about what you need to do in your own answers to show me you understand a concept, not just that you can describe it?**",
+  "ttft_ms": 15401,
+  "type": "result",
+  "duration_ms": 34767,
+  "uuid": "69e5de4f-616a-4b8e-9e23-eb303d2956cb",
+  "ttft_stream_ms": 1397,
+  "time_to_request_ms": 26,
+  "time_to_request_phases_ms": {
+    "other": 1,
+    "system_prompt": 0,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_attachments": 1,
+    "input_hooks": 1,
+    "conversation_append": 0,
+    "transcript_persist": 6,
+    "tool_pool_refresh": 0,
+    "init_message": 1,
+    "init_frame_send": 1,
+    "engine_pickup": 0,
+    "loop_entry": 5,
+    "message_prep": 0,
+    "model_config_wait": 0,
+    "autocompact": 0,
+    "request_announcements": 3,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 3,
+    "message_normalization": 1,
+    "client_creation": 1,
+    "request_build": 1
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 0,
+  "time_to_request_cpu_ms": 36,
+  "time_to_request_major_faults": 0,
+  "process_rss_mib_turn_start": 116,
+  "process_anon_mib_turn_start": 31,
+  "process_rss_mib_result": 127,
+  "process_anon_mib_result": 30,
+  "process_peak_rss_mib": 128,
+  "process_cpu_ms_turn": 256,
+  "process_wall_ms_turn": 34767,
+  "tool_pool_build_count": 4,
+  "tool_pool_build_lapsed_count": 1,
+  "tool_pool_moved_at_lapse_count": 0,
+  "tool_pool_limit_ms": 30000,
+  "process_cpu_ms_streaming": 199,
+  "process_wall_ms_streaming": 33366,
+  "main_stream_count": 1,
+  "main_stream_event_count": 408,
+  "main_stream_chunk_count": 401,
+  "process_turn_states": {
+    "main_stream": {
+      "cpu_ms": 199,
+      "wall_ms": 33366,
+      "entries": 1
+    },
+    "first_event_wait": {
+      "cpu_ms": 17,
+      "wall_ms": 1371,
+      "entries": 1
+    },
+    "before_first_request": {
+      "cpu_ms": 35,
+      "wall_ms": 26,
+      "entries": 1
+    },
+    "after_last_request": {
+      "cpu_ms": 5,
+      "wall_ms": 4,
+      "entries": 1
+    }
+  },
+  "input_attachments_detail": {
+    "slowest_producer": "skill_listing",
+    "slowest_producer_ms": 1,
+    "cpu_ms": 1,
+    "major_faults": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 0,
+    "ambient_wait_ms": 0,
+    "render_ms": 0,
+    "producers": 46,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 3,
+    "placement_ms": 0,
+    "render_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "tools": 0,
+    "new_schemas": 0
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 0,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 1,
+    "messages": 8,
+    "wire_messages": 2
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 0,
+    "cache_break_record_ms": 0,
+    "plans_ms": 1,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 0,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 1398,
+  "time_to_request_from_spawn_ms": 4044296,
+  "warm_spare_claimed": false,
+  "flag_fetch_kick": "not_asked_warm",
+  "time_origin_ms": 1797411661181.208,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "process_start_tuning": 0
+}

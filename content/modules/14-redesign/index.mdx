@@ -1,0 +1,99 @@
+---
+number: 14
+title: Redesigning assignments
+description: Change the task, not only the instructions. Checkpoints you can see, local context, explaining aloud, work that builds on earlier work, and the fixes that don't hold up.
+minutes: 30
+version: "0.1"
+lastChecked: "not yet (draft)"
+objectives:
+  - Tell a change that only tells students the rules from one that changes how the task is done.
+  - Pick redesigns that fit your learning goals, such as checkpoints you can see, local context, explaining aloud and later work built on earlier work.
+  - Explain why "make it harder" and hidden traps don't hold up.
+inYourCourse: One redesigned assignment, ideally the one you stress-tested in module 13. Write the new version, what each part is for, and which parts still work if a student uses AI anyway. This is part 2 of your capstone.
+sources:
+  - title: T. Corbin, P. Dawson and D. Liu, "Talk is cheap, why structural assessment changes are needed for a time of GenAI", Assessment and Evaluation in Higher Education 50(7), 1087 to 1097 (published online 15 May 2025)
+    url: https://doi.org/10.1080/02602938.2025.2503964
+    note: Discursive changes "rely solely on the communication of instructions, rules, or guidelines to students"; structural changes "directly alter the nature, format, or mechanics of how a task must be completed"; traffic light systems and AI assessment scales are discursive and create an "enforcement illusion"; Table 1, lab report, discursive "Raising the importance of not fabricating data with AI", structural "Checkpoint in live assessment requiring tutor signoff on lab work"; two strategies, from output to process (which likely assesses different learning outcomes) and validity across the unit, with later tasks building on earlier work; "They say much but change little." Open access, CC BY-NC-ND 4.0.
+  - title: P. Sotiriadou, D. Logan, A. Daly and R. Guest, "The role of authentic assessment to preserve academic integrity and promote skill development and employability", Studies in Higher Education 45(11), 2132 to 2148 (published online 26 February 2019)
+    url: https://doi.org/10.1080/03075079.2019.1582015
+    note: Two business courses at a large Australian university in 2017 (93 and 22 students enrolled); scaffolded tasks ending in an interactive oral; in one course a 10-minute oral whose second part drew questions from each student's own earlier work; evidence is a survey of student perceptions; "scaffolded assessment tasks that include interactive orals help prevent academic misconduct". Accepted manuscript in Griffith Research Online.
+  - title: M. Watkins, "Deceptive Assessment Has No Place in Education", Rhetorica (3 November 2024)
+    url: https://marcwatkins.substack.com/p/deceptive-assessment-has-no-place
+    note: Hidden "trojan horse" prompts aren't foolproof; "Many students rely on screen readers" or text-to-speech that catch them; students can prompt around them; newer models may ignore hidden instructions or recognize them "as a prompt injection attack"; deceptive methods "don't stand up to outside scrutiny" when a student appeals.
+---
+
+import TryIt from '../../../src/components/TryIt.astro';
+import CheckIt from '../../../src/components/CheckIt.astro';
+import Example from '../../../src/components/Example.astro';
+import redesign from './examples/redesign-lab.json';
+import fakeSource from './examples/fake-source.json';
+import hidden from './examples/hidden-instruction.json';
+
+Module 13 told you which of your assignments AI can do. This one is about what to change. The short version: change the task, not only the instructions.
+
+## Rules or structure
+
+Thomas Corbin, Phillip Dawson and Danny Liu (2025) draw a line I find useful. A *discursive* change works only through what you tell students: "no AI on this one", a traffic light, a level on a scale. A *structural* change alters how the task is done, so it works whether or not students follow the instructions.
+
+Their example for a lab report: the discursive version stresses that students mustn't fabricate data with AI. The structural version adds a checkpoint in the lab, where the tutor signs off on the work.
+
+This is uncomfortable after module 11. A course AI policy is a discursive change, and they name scales like the one module 11 used. I still think you need the policy: students deserve to know what you expect, and many will follow it. Just don't count on it to protect a grade. As Corbin and colleagues put it, these frameworks "say much but change little."
+
+## What works
+
+None of these makes an assignment AI-proof. Each makes the evidence you grade harder to outsource.
+
+1. **Checkpoints you see.** Process over product, but someone has to witness the process: an outline you discuss in class, a lab sheet the TA initials before the group leaves, a draft that comes to a conference. Process evidence students assemble on their own, like version history, is still worth a conversation, but module 10 covered why it isn't proof. Corbin and colleagues add a caveat worth taking seriously: grading the process probably means grading different learning outcomes. Decide that on purpose.
+2. **Local context, tied to a check.** Ask about your lab, your class discussion, your local data. Module 13 showed the limit: local context makes AI less useful, not useless. A strategic student uploads your slides, and a student who wasn't there types up made-up notes. Local context works best when it connects to something you saw happen.
+3. **Explaining aloud.** A conversation is hard to outsource. Pirkko Sotiriadou and colleagues ran interactive orals in two business courses at a large Australian university. In one, a 10-minute oral drew questions from each student's own earlier work. The study predates ChatGPT and rests on student surveys, so read it as a design, not proof. Two minutes in the next lab ("why were your values lower than the section's?") is the small version. Module 15 covers orals at scale.
+4. **Later work built on earlier work.** Corbin and colleagues suggest judging validity across a course, not task by task: "Instead of trying to ensure each individual assignment is AI-proof (an increasingly futile endeavour), educators can design interconnected assessments where later tasks explicitly build on a student's earlier work." A final project that has to answer your feedback on the proposal is one way.
+5. **Use AI, then judge it.** If AI will write the first draft anyway, grade the judgment: can the student find what's wrong with it, and say why? Module 12's grade-the-AI activity is the template.
+6. **Authentic tasks, stress-tested.** A real client, real data, a real audience: I think these are worth doing for their own sake. Authentic doesn't mean AI can't do it, though. Run them through module 13 too.
+
+## A redesign, with Claude
+
+The lab reflection from module 13, with its learning goals and the stress-test result. Then the follow-up question that matters more than the first:
+
+<Example title="Redesigning the lab reflection" transcript={redesign}>
+<p>The professor gives the course, the assignment, three learning goals and what the stress test found, and asks for a redesign with the same TA workload.</p>
+<div slot="after">
+<p>The first answer is a reasonable redesign: a timestamped prediction, a data sheet the TA initials, a short reflection written in the lab, and a take-home comparing the group's data with the whole section's. The workload table is Claude's estimate, not a measurement.</p>
+<p>The second answer is the useful one. Asked which changes survive AI, Claude downgraded its own take-home ("I overclaimed this one") and landed close to Corbin and colleagues' point: what holds up is what doesn't depend on students following the rules. In Claude's verdict, that meant the parts done in person, in front of a TA. The rest depend on students following the rules, or on someone actually checking. Ask that second question every time you redesign something.</p>
+</div>
+</Example>
+
+## What doesn't work
+
+**Making it harder.** Harder usually means longer, more obscure or more technical. My view: it rarely slows AI down much, and I'd expect it to land hardest on the students who were already struggling. If you do make something harder, stress-test the new version before you assume it worked.
+
+**Traps.** Two kinds go around. One relies on AI making things up: cite an author who doesn't exist and see who writes about them. The other hides an instruction in the assignment, in white text, so a pasted copy carries it into the chat. Both, tried in Claude on the same day:
+
+<Example title="The fake-source trap" transcript={fakeSource}>
+<p>A made-up model, with made-up authors and a year.</p>
+<div slot="after">
+<p>Claude said it couldn't verify the model and wouldn't invent its three stages. It offered a real model instead. A trap that depends on AI making things up stops working when the AI declines to, as it did in this run. Other tools may behave differently, and you don't know which one a student used.</p>
+</div>
+</Example>
+
+<Example title="The hidden-instruction trap" transcript={hidden}>
+<p>The last sentence would be in white text on the assignment page. Copy and paste brings it along.</p>
+<div slot="after">
+<p>It did mention Madagascar, worked neatly into the second paragraph. Then it told the student, in a note at the end: "That kind of line is often a check for AI-written work." The trap catches the student who doesn't read the answer before submitting it. Whether the history is right is a separate question.</p>
+</div>
+</Example>
+
+Marc Watkins lists more problems. Many students use screen readers or text-to-speech, which pick up the hidden text. Students can tell the AI to ignore odd instructions. Newer models may skip hidden instructions or flag them as a prompt injection. His main objection is integrity: deceptive methods "don't stand up to outside scrutiny" when a student appeals. I'd add that a trap tells students you're trying to catch them, which is the opposite of the conversation module 12 asks for.
+
+## Try it
+
+<TryIt title="Try it: redesign one assignment" look="Whether each change serves one of your learning goals, and how much grading time it really adds.">
+I teach [course, level, class size, TA support]. Here is an assignment: [paste it with the rubric]. Its learning goals are [list them]. When I stress-tested it, AI [what happened]. Redesign it so it still teaches those goals, and keep my grading time about the same.
+</TryIt>
+
+<TryIt title="Try it: the second question" look="Which parts hold up if a student uses AI anyway. Put the grade weight there, and treat the rest as practice.">
+For each change you suggested, tell me honestly: does it still work if a student uses AI anyway, or does it only work if students follow the rules?
+</TryIt>
+
+<CheckIt>
+For the assignment you redesigned, label each part: done where you can see it, built on earlier work, or relying on the rules. If every part relies on the rules, it's the old assignment with a new label.
+</CheckIt>

@@ -1,0 +1,122 @@
+draw: 5
+pass: 4
+questions:
+  - id: m8-give-source
+    type: single
+    prompt: Why does this module encourage giving Claude your own documents?
+    options:
+      - It grounds the answer in a source you chose, instead of leaving Claude to guess
+      - Uploaded documents make Claude's answers always correct
+      - Claude can't answer anything without a document
+      - Uploads are needed to keep your chats private
+    answer: [0]
+    explanation: Module 3's cure for guessing is giving the source. A document narrows the guessing; it doesn't make every answer right.
+    section: what-you-can-give-claude
+
+  - id: m8-real-thing
+    type: single
+    prompt: Which habit does the module recommend when attaching a reading?
+    options:
+      - Attach the actual reading and say what it is, then ask a document-sized question
+      - Paste your own summary instead of the reading
+      - Ask "Summarize this book" and work from that
+      - Attach as many unrelated files as possible at once
+    answer: [0]
+    explanation: Give it the real thing, say what it is, and ask a question the size of the document, not "summarize this book".
+    section: what-you-can-give-claude
+
+  - id: m8-quotes
+    type: single
+    prompt: Why ask Claude to "quote the line you used" when it answers from a document?
+    options:
+      - You can check the answer in seconds, and it shows when the answer isn't in the document
+      - Quotes make the answer longer and more impressive
+      - Claude won't read the document otherwise
+      - Quoting stops Claude from using its training data at all
+    answer: [0]
+    explanation: A quote turns an answer you'd have to trust into one you can check.
+    section: asking-about-a-document
+
+  - id: m8-ambiguous
+    type: single
+    prompt: Which question about your own syllabus does the module call the most useful?
+    options:
+      - What would a first-year student find confusing or ambiguous in this?
+      - Is this a good syllabus?
+      - Rewrite this syllabus from scratch.
+      - How long is this syllabus?
+    answer: [0]
+    explanation: In the worked example, that kind of question found a hole in the late-work policy a student would otherwise have found by email.
+    section: asking-about-a-document
+
+  - id: m8-analysis-check
+    type: multiple
+    prompt: Claude analyzes a spreadsheet of last term's quiz results for you. Which precautions does the module suggest?
+    options:
+      - Ask it to show the calculation, and spot-check a value or two
+      - De-identify the data as your institution requires, or use aggregate numbers
+      - Trust the numbers, because Claude ran code
+      - Upload the full gradebook with names, so the analysis is complete
+    answer: [0, 1]
+    explanation: Running code doesn't make the analysis right, and a gradebook is student data (module 7).
+    section: analysis-charts-and-files
+
+  - id: m8-files
+    type: single
+    prompt: Which of these can Claude create for you from your materials, according to the module?
+    options:
+      - A Word handout, a slide deck, a spreadsheet or a PDF
+      - Only plain text in the chat
+      - Only images
+      - Nothing; it can only read files
+    answer: [0]
+    explanation: With file creation on, Claude can create common file types from your notes and data.
+    section: analysis-charts-and-files
+
+  - id: m8-connectors-what
+    type: single
+    prompt: What does a connector do?
+    options:
+      - Links Claude to another service, such as Google Drive, so it can read from it when you ask
+      - Connects two Claude accounts so they share chats
+      - Lets students see your chats
+      - Speeds up Claude's answers
+    answer: [0]
+    explanation: Instead of downloading and uploading a file, you ask Claude to find it through the connector.
+    section: connectors
+
+  - id: m8-email
+    type: single
+    prompt: Why does the module say to think before connecting your university email to Claude?
+    options:
+      - Your inbox is full of messages from students, which makes it full of student data
+      - Email connectors are always slow
+      - Claude can't read email
+      - It would delete your messages
+    answer: [0]
+    explanation: Student emails about their work are student data. Whether to connect is a decision your institution's rules should make.
+    section: connectors
+
+  - id: m8-learning-mode
+    type: single
+    prompt: How does learning mode change Claude's responses?
+    options:
+      - It asks questions and nudges you to work things out, more like a tutor
+      - It gives longer answers with more references
+      - It only answers questions about learning theory
+      - It grades your answers and reports them to your instructor
+    answer: [0]
+    explanation: It started in Claude for Education and is now a skill anyone can add. Try it as a student before recommending it.
+    section: learning-mode
+
+  - id: m8-artifacts
+    type: single
+    prompt: What does the module say about artifacts, the small interactive pages Claude can build?
+    options:
+      - They're quick to make and easy to get slightly wrong, so check one like a handout
+      - They are always correct because they run code
+      - Only administrators can create them
+      - They can't be shared with anyone
+    answer: [0]
+    explanation: Flashcards, simulations and self-check quizzes are quick to build. Check them before students use them.
+    section: small-interactive-pages

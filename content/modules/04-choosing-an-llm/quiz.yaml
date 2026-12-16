@@ -1,0 +1,122 @@
+draw: 5
+pass: 4
+questions:
+  - id: m4-first-question
+    type: single
+    prompt: According to this module, which question most changes what you can safely do with an AI assistant?
+    options:
+      - Which account you are using, personal or institutional
+      - Which model tops this month's benchmark
+      - Which company released its assistant first
+      - Which assistant writes the longest answers
+    answer: [0]
+    explanation: The assistants are more alike than different for teaching. The kind of account decides which terms apply to the data you put in.
+    section: short-answer
+
+  - id: m4-student-work
+    type: single
+    prompt: You want to use AI with something that includes students' work. What does the module suggest?
+    options:
+      - The assistant your institution licenses, signed in with your institutional account
+      - Any personal plan, as long as it's a paid one
+      - A free personal plan with a new email address
+      - Whichever assistant scored highest on a recent benchmark
+    answer: [0]
+    explanation: An institutional account comes with a contract your institution has reviewed. Paying for a personal plan doesn't change which terms apply.
+    section: short-answer
+
+  - id: m4-consumer-training
+    type: single
+    prompt: On Claude's Free, Pro and Max plans, when does Anthropic train new models on your chats?
+    options:
+      - Only when the training setting in your privacy settings is on
+      - Always, on every personal plan
+      - Never, on any plan
+      - Only on the Free plan
+    answer: [0]
+    explanation: Under Anthropic's consumer terms (August 2025), it's your choice. With the setting on, chats are kept for five years; with it off, for 30 days. Chats you rate, or that are flagged for safety review, are the exceptions.
+    section: the-account-matters-more-than-the-brand
+
+  - id: m4-institutional
+    type: multiple
+    prompt: Which of these are true of institutional accounts, according to the module?
+    options:
+      - They follow a contract your institution signed
+      - Anthropic's consumer terms don't apply to Claude for Education
+      - Google says Gemini for Education doesn't use your data to train models
+      - They make every answer accurate
+    answer: [0, 1, 2]
+    explanation: Institutional accounts change the data terms, not the model's accuracy. Fluency is still not accuracy.
+    section: the-account-matters-more-than-the-brand
+
+  - id: m4-copilot-shield
+    type: single
+    prompt: How can you tell that Microsoft Copilot Chat's enterprise data protection applies?
+    options:
+      - You're signed in with your school account, and the shield icon shows
+      - You're using Copilot inside a web browser
+      - You've paid for a personal Microsoft 365 plan
+      - You started the chat from Word
+    answer: [0]
+    explanation: Microsoft applies enterprise data protection when you sign in with a work or school account; the shield icon shows it.
+    section: the-account-matters-more-than-the-brand
+
+  - id: m4-compare
+    type: single
+    prompt: Which question is deliberately left off the module's list of things to compare?
+    options:
+      - Which model tops this month's benchmark
+      - Whether your institution licenses it
+      - What the free tier includes
+      - Whether it can read your files
+    answer: [0]
+    explanation: Benchmarks change too often to plan a course around, and they matter less for teaching than access, data terms, files and the free tier.
+    section: what-to-compare
+
+  - id: m4-open-weight-what
+    type: single
+    prompt: What is an open-weight model?
+    options:
+      - A model whose trained weights you can download and run on your own computer or servers
+      - Any model with a free tier
+      - A model that is trained only on open-access papers
+      - A hosted assistant that shows its sources
+    answer: [0]
+    explanation: The weights are the trained numbers. Downloading them means the model runs where you choose and doesn't change under you.
+    section: open-weight-models
+
+  - id: m4-open-weight-why
+    type: multiple
+    prompt: Which are good reasons a researcher might choose an open-weight model?
+    options:
+      - Nothing leaves the machine, which matters for sensitive data
+      - A downloaded model doesn't change, which helps reproducibility
+      - No subscription once you have the hardware
+      - Laptop-sized models are more capable than hosted assistants
+    answer: [0, 1, 2]
+    explanation: The trade-off runs the other way on capability. Models small enough for a laptop are noticeably less capable than the hosted assistants.
+    section: open-weight-models
+
+  - id: m4-fairness
+    type: single
+    prompt: Your assignment depends on an AI tool, and your institution licenses none. What does the module suggest?
+    options:
+      - Design the task so the free tier is enough, and say so in the assignment
+      - Require students to buy a paid plan
+      - Let students with paid plans use the extra features for extra credit
+      - Avoid mentioning AI in the assignment
+    answer: [0]
+    explanation: A student on a free plan hits limits a paid student doesn't, and the difference shows up in the work. Same access for everyone is the goal.
+    section: fairness-what-students-can-get
+
+  - id: m4-why-claude
+    type: single
+    prompt: What does the module say about using an assistant other than Claude?
+    options:
+      - Most of what the course teaches transfers; use what your institution gives you
+      - The course only works if you use Claude
+      - Other assistants can't read files or search the web
+      - You should switch to whichever assistant is newest
+    answer: [0]
+    explanation: Prompting, checking, assignment design and talking with students about AI work the same way in any of them.
+    section: why-this-course-uses-claude

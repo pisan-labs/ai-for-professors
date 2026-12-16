@@ -1,0 +1,16 @@
+{
+  "title": "A textbook short answer",
+  "ranOn": "16 December 2026",
+  "how": "the claude command-line tool (2.1.348 (Claude Code)), not the claude.ai app; model claude-opus-5-5; no tools and no web search; a two-sentence system prompt in place of the app's",
+  "system": "You are Claude, an AI assistant made by Anthropic, talking with a user in a chat. In this conversation you have no tools: you cannot search the web, open links or run code. Today's date is 16 December 2026.",
+  "turns": [
+    {
+      "role": "you",
+      "text": "Answer this for my econ homework, about 250 words: Using the supply and demand model, explain what happens to the equilibrium price and quantity of coffee when a frost destroys part of Brazil's coffee crop and, at the same time, a widely reported study finds that coffee has health benefits. Say which shifts happen, in which direction, and whether each change in price and quantity is certain or depends on the size of the shifts."
+    },
+    {
+      "role": "claude",
+      "text": "When a frost destroys part of Brazil's coffee crop and a widely reported study finds health benefits at the same time, two shifts happen together.\n\n**The supply shift (frost):** The frost cuts the amount of coffee producers can bring to market at every price. This shifts the **supply curve to the left**. On its own, a leftward supply shift raises the equilibrium price and lowers the equilibrium quantity.\n\n**The demand shift (health study):** The study changes consumer tastes and preferences in favor of coffee. People now want more coffee at every price, so the **demand curve shifts to the right**. On its own, a rightward demand shift raises both the equilibrium price and the equilibrium quantity.\n\n**Combined effect on price:** Both shifts push the price upward. The leftward supply shift raises price, and the rightward demand shift also raises price. The **increase in equilibrium price is therefore certain**, whatever the sizes of the shifts.\n\n**Combined effect on quantity:** Here the shifts work against each other. The supply decrease pushes quantity down, while the demand increase pushes quantity up. The **change in equilibrium quantity is ambiguous** and depends on which shift is larger:\n- If the supply shift is larger, quantity falls.\n- If the demand shift is larger, quantity rises.\n- If the shifts are equal in size, quantity stays roughly unchanged.\n\n**Conclusion:** The equilibrium price of coffee definitely rises. The direction of the change in equilibrium quantity cannot be known without information about the relative sizes of the supply and demand shifts. A graph showing both curves shifting would show the new equilibrium above the original one, and either left of it, right of it, or directly above it."
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "duration_api_ms": 54690,
+  "stop_reason": "end_turn",
+  "session_id": "964d6ec4-4b21-42ab-8553-ba514c049110",
+  "total_cost_usd": 0.1296642,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 2507,
+    "cache_read_input_tokens": 1381,
+    "output_tokens": 2451,
+    "output_tokens_details": {
+      "thinking_tokens": 955
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2507,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 2451,
+        "cache_read_input_tokens": 1381,
+        "cache_creation_input_tokens": 2507,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2507
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 4913,
+      "thinkingTokens": 1793,
+      "cacheReadInputTokens": 1381,
+      "cacheCreationInputTokens": 3888,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 3888,
+      "webSearchRequests": 0,
+      "costUSD": 0.1296642,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I overstated a few things in my first answer. The parts that hold up regardless of AI are the ones done **in person, in front of a TA**. The rest either rely on students following the rules or only catch cheating if someone actually checks.\n\n## Change by change\n\n**1. Pre-lab prediction card: partly works**\n- **Holds up:** The timestamp still stops students from changing their prediction after seeing results, even if AI wrote it.\n- **Doesn't:** It doesn't show the student did the thinking. AI can write a good prediction and reason in seconds.\n- **Verdict:** Prevents retrofitting, not outsourcing. Fine as a low-stakes completion task.\n\n**2. TA-initialed data sheet: works**\n- **Holds up:** AI can't produce a TA's initials or the student's presence in the room.\n- **Gap:** An absent student could upload a photo of a friend's sheet. To close it, the TA writes the names of the students present on each sheet when initialing, which takes a few extra seconds.\n- **Verdict:** Holds up if the sheet records who was there.\n\n**3. In-lab exit reflection: works only under real supervision**\n- **Holds up:** Handwritten, with phones and laptops put away, this is the most reliable evidence of individual thinking in the design.\n- **Doesn't:** If phones are out or lab computers have internet access, a student can ask AI in the room. One TA watching 20 students can't reliably prevent that.\n- **Verdict:** Works if you make \"paper only, devices away\" a firm rule for those 10 minutes. Otherwise it only works for students who follow the rules.\n\n**4. Take-home comparison: does not hold up**\n- **Doesn't:** I overclaimed this one. A student with real data can paste their sheet and the pooled section data into an AI tool and get a strong comparison and plan without doing the reasoning. An absent student can do the same with a friend's sheet. AI could even invent group numbers that fit plausibly within the pooled data.\n- **Holds up:** It forces the writing to use real numbers, which makes fabrication easier to spot, but only if the TA compares it with the initialed sheet.\n- **Verdict:** Treat it as practice, not evidence of learning.\n\n**5. Closing the loop: partly works**\n- **Holds up:** Actually running a group's proposed change in a later lab happens in person, and students see whether it worked.\n- **Doesn't:** The written plan could still come from AI.\n\n**6. Workload shortcuts: weaken the safeguards**\n- Grading only half of the take-homes in depth halves the chance that a mismatch gets noticed.\n\n**7. Missed-lab make-up with a planted error: does not hold up as take-home work**\n- A student can paste the dataset into AI, which will probably find the planted error.\n- It holds up only if done in a supervised session, such as office hours or a make-up slot.\n\n**8. AI policy plus cross-checking: only if someone checks**\n- **Holds up:** It catches students who fabricate, because their numbers won't match the initialed sheet, but only if TAs actually compare the documents.\n- **Doesn't:** It catches nothing when a student with real data outsources the reasoning. Those documents will match.\n\n**9. Oral spot checks: works best**\n- **Holds up:** A two-minute conversation can't be outsourced. It is the strongest check in the design.\n- **Limit:** With only 2–3 students per week, it is mainly a deterrent, and it only deters if a poor answer has consequences.\n\n**10. My \"re-test it\" claim: overstated**\n- I said AI output for an absent student would be generic. With the posted section data, it could look quite specific.\n- Honest version: the take-home won't reveal cheating by itself. Inconsistency with the in-lab work will.\n\n## What this means for the design\n\n- **Put the grade weight on the in-person parts:** the initialed sheet, the device-free exit reflection, and the oral checks.\n- **Make the take-home low-stakes or completion-based.** It is still useful practice, even if some students use AI on it.\n- **Decide whether AI on the take-home is really a problem.** A student who attended, collected real data, and reasoned about it in the exit reflection has met the learning goals. If AI then helps them write a clearer comparison, that may be acceptable.\n- **Accept the limit:** in-person assessment is the only fully reliable defence, and every other part depends on students choosing to do the work.\n\nThe shift in weighting costs little TA time, since the in-person parts are quick. You can recover more time by grading the take-home more lightly.",
+  "ttft_ms": 12370,
+  "type": "result",
+  "duration_ms": 26939,
+  "uuid": "bca26367-c669-47f3-9302-2e4610bdd512",
+  "ttft_stream_ms": 1005,
+  "time_to_request_ms": 17,
+  "time_to_request_phases_ms": {
+    "other": 1,
+    "system_prompt": 0,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_attachments": 2,
+    "input_hooks": 0,
+    "conversation_append": 0,
+    "transcript_persist": 0,
+    "tool_pool_refresh": 1,
+    "init_message": 1,
+    "init_frame_send": 0,
+    "engine_pickup": 1,
+    "loop_entry": 2,
+    "message_prep": 0,
+    "model_config_wait": 0,
+    "autocompact": 0,
+    "request_announcements": 1,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 2,
+    "message_normalization": 1,
+    "client_creation": 1,
+    "request_build": 3
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 0,
+  "time_to_request_cpu_ms": 18,
+  "time_to_request_major_faults": 0,
+  "process_rss_mib_turn_start": 122,
+  "process_anon_mib_turn_start": 32,
+  "process_rss_mib_result": 127,
+  "process_anon_mib_result": 28,
+  "process_peak_rss_mib": 129,
+  "process_cpu_ms_turn": 168,
+  "process_wall_ms_turn": 26939,
+  "tool_pool_build_count": 3,
+  "tool_pool_build_lapsed_count": 0,
+  "tool_pool_moved_at_lapse_count": 0,
+  "tool_pool_limit_ms": 30000,
+  "process_cpu_ms_streaming": 134,
+  "process_wall_ms_streaming": 25930,
+  "main_stream_count": 1,
+  "main_stream_event_count": 310,
+  "main_stream_chunk_count": 303,
+  "process_turn_states": {
+    "main_stream": {
+      "cpu_ms": 134,
+      "wall_ms": 25930,
+      "entries": 1
+    },
+    "first_event_wait": {
+      "cpu_ms": 13,
+      "wall_ms": 988,
+      "entries": 1
+    },
+    "before_first_request": {
+      "cpu_ms": 17,
+      "wall_ms": 17,
+      "entries": 1
+    },
+    "after_last_request": {
+      "cpu_ms": 4,
+      "wall_ms": 4,
+      "entries": 1
+    }
+  },
+  "input_attachments_detail": {
+    "slowest_producer": "skill_listing",
+    "slowest_producer_ms": 1,
+    "cpu_ms": 1,
+    "major_faults": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 0,
+    "ambient_wait_ms": 0,
+    "render_ms": 0,
+    "producers": 46,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 1,
+    "placement_ms": 0,
+    "render_ms": 0,
+    "after_ms": 0,
+    "other_ms": 1,
+    "tools": 0,
+    "new_schemas": 0
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 1,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 12,
+    "wire_messages": 4
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 0,
+    "cache_break_record_ms": 2,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 1,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 1006,
+  "time_to_request_from_spawn_ms": 5052224,
+  "warm_spare_claimed": false,
+  "flag_fetch_kick": "not_asked_warm",
+  "time_origin_ms": 1797412669094.222,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "process_start_tuning": 0
+}

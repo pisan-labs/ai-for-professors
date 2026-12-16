@@ -1,0 +1,122 @@
+draw: 5
+pass: 4
+questions:
+  - id: m7-personal-paid
+    type: single
+    prompt: You pay for a personal Claude Pro plan. Can you paste a spreadsheet of student names and grades into it?
+    options:
+      - No. Paying changes the plan, not who signed for it; a personal account has no institutional contract
+      - Yes, because paid plans are private
+      - Yes, if you turn off the training setting first
+      - Yes, if you delete the chat afterwards
+    answer: [0]
+    explanation: Rule 1 doesn't care whether you pay. Student records go to a vendor only under the institution's control, usually through a contract.
+    section: the-short-version
+
+  - id: m7-education-records
+    type: multiple
+    prompt: Which of these are education records under FERPA, as the module describes them?
+    options:
+      - A student's submitted assignment
+      - Your comments on that assignment
+      - An email a student sent you about their work
+      - The assignment prompt you wrote
+    answer: [0, 1, 2]
+    explanation: Education records are directly related to a student and kept by the institution. Your assignment prompt is about the course, not a student.
+    section: what-counts-as-student-data
+
+  - id: m7-identifying
+    type: single
+    prompt: In a class of twelve, you remove a student's name from an essay that describes their military deployment. Is it de-identified?
+    options:
+      - Probably not; distinctive details can identify someone as surely as a name
+      - Yes; removing the name is enough
+      - Yes, as long as you also remove the date
+      - It doesn't matter, because essays are not student data
+    answer: [0]
+    explanation: Identifying doesn't only mean a name. Read it as a classmate would; if they could guess the writer, it isn't de-identified.
+    section: what-counts-as-student-data
+
+  - id: m7-school-official
+    type: single
+    prompt: What usually lets a vendor's AI tool handle student records under FERPA?
+    options:
+      - Acting as a school official under the institution's direct control, usually set out in a contract
+      - The student clicking the vendor's terms of service
+      - The professor paying for the tool personally
+      - The tool being popular with other universities
+    answer: [0]
+    explanation: The school official exception covers a vendor doing the institution's work under its direct control; in practice, institutions usually set this out in the vendor's contract.
+    section: why-the-account-matters
+
+  - id: m7-institutional-limits
+    type: single
+    prompt: Your institution licenses an AI assistant. What does the module say about using it with student data?
+    options:
+      - The contract covers certain uses and data, and your institution may still restrict the most sensitive ones
+      - Anything goes, because the contract covers everything
+      - Only names are restricted; grades are fine
+      - Student data is never allowed in any AI tool, anywhere
+    answer: [0]
+    explanation: An institutional account isn't a blank cheque. Check which data and uses your institution approved it for.
+    section: why-the-account-matters
+
+  - id: m7-range
+    type: single
+    prompt: According to the module, how do universities' rules on putting student work into AI tools compare?
+    options:
+      - They range from approved tools and de-identifying, to asking permission for unlicensed tools, to never uploading coursework
+      - They all follow the same national rule
+      - They all allow it with a paid plan
+      - None of them has said anything
+    answer: [0]
+    explanation: Wisconsin–Madison, Colorado, Pennsylvania and West Georgia drew the lines differently. Yours is the one that applies.
+    section: what-universities-actually-say
+
+  - id: m7-no-rule
+    type: single
+    prompt: Your institution hasn't said anything about student work and AI tools. What does the module suggest?
+    options:
+      - Use the strictest version you can live with, and ask your registrar, privacy office or teaching center
+      - Assume anything is allowed until told otherwise
+      - Use a personal account, since there is no rule
+      - Ask the students to upload their own work for you
+    answer: [0]
+    explanation: When there is no rule, the strictest workable version is the safe default, and the people who handle privacy would rather be asked.
+    section: what-universities-actually-say
+
+  - id: m7-deidentify-places
+    type: multiple
+    prompt: Where can a student's name hide in a file you thought you'd de-identified?
+    options:
+      - The file name
+      - The document's header
+      - The document's properties
+      - Nowhere, once it's removed from the first line
+    answer: [0, 1, 2]
+    explanation: Names hide in file names, headers and document properties, as well as in the names of other people in the text.
+    section: de-identifying-is-harder-than-it-looks
+
+  - id: m7-copyright
+    type: single
+    prompt: Besides privacy, why should you ask before putting a student's essay into an AI tool?
+    options:
+      - Students generally own the copyright in what they write
+      - AI tools can't read essays without permission
+      - The essay becomes the AI company's property
+      - It is only a matter of politeness, with no other reason
+    answer: [0]
+    explanation: Ownership is a separate question from privacy. A UK university's guidance says putting a student's work into an AI tool without permission arguably infringes their copyright.
+    section: student-work-is-also-their-work
+
+  - id: m7-no-data
+    type: single
+    prompt: Which task gets help from Claude without using any student's data?
+    options:
+      - Asking for three practice answers at different levels to calibrate a rubric
+      - Pasting this week's submissions to rank them
+      - Uploading the gradebook to find students at risk
+      - Forwarding a student's email and asking for a reply
+    answer: [0]
+    explanation: Practice answers written to order involve no real student. The other three put student records into the tool.
+    section: help-that-needs-no-student-data

@@ -1,0 +1,115 @@
+---
+// A small form that turns choices into course AI policy text to copy.
+// Nothing typed here is stored or sent anywhere; the text is built in the page.
+import { LEVELS, STANCES } from '../scripts/policy-core';
+
+const rows = [0, 1, 2, 3, 4];
+---
+
+<section class="box policy-builder" aria-labelledby="pb-title">
+  <h2 class="box-title" id="pb-title">Policy builder</h2>
+  <p class="hint">Pick your options and copy the text into your syllabus. Nothing you type here leaves this page, and nothing is saved.</p>
+  <form class="pb-form" onsubmit="return false">
+    <div class="pb-two">
+      <label>Course name <input type="text" name="course" placeholder="this course" autocomplete="off" /></label>
+      <label>Institution <input type="text" name="institution" placeholder="the university" autocomplete="off" /></label>
+    </div>
+
+    <fieldset>
+      <legend>Overall stance</legend>
+      {Object.entries(STANCES).map(([value, label]) => (
+        <label class="pb-choice"><input type="radio" name="stance" value={value} checked={value === 'permission'} /> {label}</label>
+      ))}
+    </fieldset>
+
+    <fieldset>
+      <legend>Labels for your assignments (leave a name empty to skip it)</legend>
+      <p class="hint">Use "No AI" only for work you can see happen, such as in class. "AI for planning" works best when you assess the planning itself.</p>
+      {rows.map((n) => (
+        <div class="pb-row">
+          <label>Assignment {n + 1} <input type="text" name={`a${n}`} autocomplete="off" /></label>
+          <label>Label
+            <select name={`l${n}`}>
+              {Object.entries(LEVELS).map(([value, label]) => <option value={value}>{label}</option>)}
+            </select>
+          </label>
+        </div>
+      ))}
+    </fieldset>
+
+    <fieldset>
+      <legend>Saying how they used AI</legend>
+      <label class="pb-choice"><input type="checkbox" name="statement" checked /> A short note on each assignment where they used AI</label>
+      <label class="pb-choice"><input type="checkbox" name="keepChats" checked /> Keep their chats until grades are final</label>
+      <label>Citation of AI output
+        <select name="cite">
+          <option value="apa">APA Style</option>
+          <option value="mla">MLA style</option>
+          <option value="course">The course's citation style</option>
+          <option value="off">Leave out</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Care</legend>
+      <label class="pb-choice"><input type="checkbox" name="privacy" checked /> No one else's personal information in AI tools</label>
+      <label class="pb-choice"><input type="checkbox" name="access" checked /> Accommodations and assistive technology are not limited</label>
+    </fieldset>
+
+    <label>Why, in your own words (one or two sentences)
+      <textarea name="why" rows="3"></textarea>
+    </label>
+  </form>
+
+  <label for="pb-output" class="pb-out-label">Your policy</label>
+  <textarea id="pb-output" class="pb-output" rows="16" readonly></textarea>
+  <div class="copy-row no-print">
+    <button type="button" class="button secondary pb-copy">Copy policy</button>
+    <span class="pb-status" aria-live="polite"></span>
+  </div>
+</section>
+
+<script>
+  import { buildPolicy, type Citation, type Level, type Stance } from '../scripts/policy-core';
+
+  for (const box of document.querySelectorAll<HTMLElement>('.policy-builder')) {
+    if (box.dataset.bound) continue;
+    box.dataset.bound = '1';
+    const form = box.querySelector<HTMLFormElement>('form')!;
+    const out = box.querySelector<HTMLTextAreaElement>('.pb-output')!;
+    const status = box.querySelector('.pb-status')!;
+
+    const render = () => {
+      const f = new FormData(form);
+      const text = (k: string) => String(f.get(k) ?? '');
+      const assignments = [0, 1, 2, 3, 4].map((n) => ({ name: text(`a${n}`), level: text(`l${n}`) as Level }));
+      out.value = buildPolicy({
+        course: text('course'),
+        institution: text('institution'),
+        stance: text('stance') as Stance,
+        assignments,
+        statement: f.has('statement'),
+        keepChats: f.has('keepChats'),
+        cite: text('cite') as Citation,
+        privacy: f.has('privacy'),
+        access: f.has('access'),
+        why: text('why'),
+      });
+    };
+
+    form.addEventListener('input', render);
+    form.addEventListener('change', render);
+    render();
+
+    box.querySelector('.pb-copy')!.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(out.value);
+        status.textContent = 'Copied. Paste it into your syllabus and edit it.';
+      } catch {
+        out.select();
+        status.textContent = 'Copy did not work here. The text is selected: press Ctrl+C or Cmd+C.';
+      }
+    });
+  }
+</script>

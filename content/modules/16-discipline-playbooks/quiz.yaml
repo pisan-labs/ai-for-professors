@@ -1,0 +1,122 @@
+draw: 5
+pass: 4
+questions:
+  - id: m16-pattern
+    type: single
+    prompt: What are the three moves the module says every discipline's playbook shares?
+    options:
+      - Open practice, a few secure moments you can see, and grading the judgment
+      - Banning AI, using a detector, and grading the product
+      - Longer assignments, harder questions, and hidden traps
+      - Group work, peer review, and self-assessment only
+    answer: [0]
+    explanation: What they look like changes by field. The moves don't.
+    section: the-pattern
+
+  - id: m16-bastani
+    type: single
+    prompt: In the high school math study, what happened to students with unrestricted AI access?
+    options:
+      - Practice scores rose, but on the exam without AI they scored 17% lower than students who never had it
+      - Both practice and exam scores rose
+      - Practice scores fell, but exam scores rose
+      - Nothing changed
+    answer: [0]
+    explanation: A tutor with safeguards, giving hints rather than answers, largely removed the harm.
+    section: stem
+
+  - id: m16-prather
+    type: single
+    prompt: What did Prather and colleagues observe in novice programmers who struggled while using AI tools?
+    options:
+      - They often finished with an illusion of competence
+      - They refused to use the tools
+      - They outperformed the students who didn't struggle
+      - They couldn't finish the problem at all
+    answer: [0]
+    explanation: Twenty of 21 finished. Finished code isn't evidence of understanding; a walkthrough is.
+    section: stem
+
+  - id: m16-hints
+    type: single
+    prompt: In the hint example, what do the three hints miss?
+    options:
+      - The function also misses capital vowels, which the test doesn't check
+      - The loop starts at the wrong index
+      - The function returns the wrong type
+      - Nothing; they cover every problem in the function
+    answer: [0]
+    explanation: The hints fix the failing test, not the function. Ask for a hint about the case the test doesn't catch.
+    section: stem
+
+  - id: m16-kosmyna
+    type: single
+    prompt: In the essay-writing preprint by Kosmyna and colleagues, what did the group writing with an AI assistant struggle to do?
+    options:
+      - Quote their own essays accurately
+      - Finish their essays on time
+      - Use a search engine
+      - Write more than 100 words
+    answer: [0]
+    explanation: They also felt the least ownership of their essays. It's a small preprint, but it suggests talking with students about their own work.
+    section: humanities
+
+  - id: m16-close-reading
+    type: single
+    prompt: Why does the close-reading example's answer key also say which claims are sound?
+    options:
+      - So students have to check each claim against the text rather than reject everything
+      - Because the planted errors are too hard to find
+      - To give students the answers in advance
+      - Because Claude can't identify errors
+    answer: [0]
+    explanation: The skill being graded is checking claims against the lines, which is the point of a close reading.
+    section: humanities
+
+  - id: m16-silicon
+    type: single
+    prompt: What did Bisbee and colleagues find when they asked ChatGPT personas to stand in for survey respondents?
+    options:
+      - Averages were close to a real survey, but there was less variation and regression results often differed
+      - The results matched the real survey in every respect
+      - ChatGPT refused to answer as a persona
+      - The averages were completely unrelated to the real survey
+    answer: [0]
+    explanation: Answers also shifted with small wording changes and over three months. Argyle and colleagues were more optimistic, which makes the pair a good methods discussion.
+    section: social-sciences
+
+  - id: m16-goh
+    type: single
+    prompt: In the randomized trial with 50 physicians, what happened when some could use a language model alongside their usual resources?
+    options:
+      - Their diagnostic reasoning scores barely differed from the group without it
+      - Their scores rose by 16 points
+      - They refused to use the model
+      - Their scores fell sharply
+    answer: [0]
+    explanation: 76% against 74%, not significant. The model on its own scored 16 points higher than the group without it. Access isn't skill.
+    section: professional-and-arts
+
+  - id: m16-choi
+    type: single
+    prompt: How did early ChatGPT do on four University of Minnesota law school final exams, graded blind?
+    options:
+      - About a C+ on average, a low but passing grade in all four
+      - It failed every exam
+      - It got the top grade in every course
+      - The graders identified every answer as AI
+    answer: [0]
+    explanation: That was an early version. Run your own exam through module 13.
+    section: professional-and-arts
+
+  - id: m16-business
+    type: single
+    prompt: In the business-case example, where does the module suggest the grade should sit?
+    options:
+      - In the live case discussion with cold calls
+      - In the 300-word written analysis
+      - In the formatting of the analysis
+      - In a detector score for the written analysis
+    answer: [0]
+    explanation: The written analysis was solid and generic, so it says little about what a student can do. The cold calls say more.
+    section: professional-and-arts

@@ -1,0 +1,16 @@
+{
+  "title": "Ask me questions first",
+  "ranOn": "16 December 2026",
+  "how": "the claude command-line tool (2.1.348 (Claude Code)), not the claude.ai app; model claude-opus-5-5; no tools and no web search; a two-sentence system prompt in place of the app's",
+  "system": "You are Claude, an AI assistant made by Anthropic, talking with a user in a chat. In this conversation you have no tools: you cannot search the web, open links or run code. Today's date is 16 December 2026.",
+  "turns": [
+    {
+      "role": "you",
+      "text": "Help me write a late-work policy for my syllabus. Ask me any questions before you start."
+    },
+    {
+      "role": "claude",
+      "text": "Before I draft anything, here are the questions that shape a late-work policy:\n\n**Course context**\n1. What's the course (subject, level, and roughly how many students)?\n2. What kinds of work does the policy need to cover, such as homework, programming assignments, projects, quizzes, exams, or discussion posts? Should all of them follow the same rules?\n3. Do you release solutions or discuss answers in class soon after deadlines? That limits how late you can accept work.\n\n**Your philosophy**\n4. Which approach appeals to you?\n   - **Penalty-based:** for example, 10% off per day, with a cutoff\n   - **Grace/token system:** for example, 3 \"late days\" to use however students want, no questions asked\n   - **Flexible/no penalty:** accepted until a hard final date\n   - **No late work** except documented emergencies\n   - A mix, or not sure yet\n5. Is there a hard final cutoff, such as one week late or the last day of the term, after which nothing is accepted?\n\n**Exceptions and logistics**\n6. How do you want to handle illness, emergencies, and disability accommodations? Do you want to require documentation, or rely on student self-report?\n7. Do students need to notify you before the deadline to get an extension, or can they ask afterward?\n8. Do you have TAs or graders whose workload the policy needs to account for?\n9. Are there department or institution rules you need to follow or reference?\n\n**Tone and format**\n10. What tone do you want: warm and supportive, neutral and formal, or brief and firm?\n11. About how long should it be: a short paragraph, or a fuller section with examples or a FAQ?\n\nAnswer whichever of these you have opinions on. For the rest, I'll pick sensible defaults and mark them so you can adjust them."
+    }
+  ]
+}

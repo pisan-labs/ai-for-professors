@@ -1,0 +1,145 @@
+---
+number: 3
+title: How LLMs work, and why they get things wrong
+description: Tokens, training, context and cutoffs, hallucinations and sycophancy. Just enough about how a large language model works to judge what it tells you.
+minutes: 30
+version: "0.1"
+lastChecked: "not yet (draft)"
+objectives:
+  - Explain tokens, training and the context window in plain words.
+  - Recognize hallucinations and sycophancy, and say why they happen.
+  - Use three habits to check what Claude tells you.
+inYourCourse: Pick one assignment and write down what a fluent but wrong answer to it would look like. Would your rubric catch it? Would you?
+sources:
+  - title: Anthropic, Glossary, entry "Tokens" (Claude documentation)
+    url: https://platform.claude.com/docs/en/about-claude/glossary
+    note: About 3.5 English characters per token on earlier models; the newest models use a tokenizer that produces about 30 percent more tokens for the same text.
+  - title: Anthropic, "Context windows" (Claude documentation)
+    url: https://platform.claude.com/docs/en/build-with-claude/context-windows
+    note: Up to 1M tokens depending on the model, for requests through the API; the window holds the conversation and the reply.
+  - title: A. Vaswani and others, "Attention Is All You Need" (2017)
+    url: https://arxiv.org/abs/1706.03762
+  - title: L. Ouyang and others, "Training language models to follow instructions with human feedback" (2022)
+    url: https://arxiv.org/abs/2203.02155
+    note: A 1.3B-parameter model trained on human feedback was preferred to the 175B GPT-3.
+  - title: Y. Bai and others, "Constitutional AI, Harmlessness from AI Feedback" (2022)
+    url: https://arxiv.org/abs/2212.08073
+  - title: Anthropic, Claude's constitution
+    url: https://www.anthropic.com/constitution
+  - title: Anthropic Help Center, chat search and memory; enable and use web search
+    url: https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context
+    note: Memory is on by default on personal plans; in the current apps Claude searches the web when it helps and cites its sources (article 10684626).
+  - title: M. Sharma and others, "Towards Understanding Sycophancy in Language Models" (2023)
+    url: https://arxiv.org/abs/2310.13548
+    note: Five assistants, Claude among them, showed sycophancy on four tasks.
+  - title: Mata v. Avianca, Inc., No. 22-cv-1461 (PKC), opinion and order on sanctions (S.D.N.Y., 22 June 2023)
+    url: https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54
+---
+
+import TryIt from '../../../src/components/TryIt.astro';
+import CheckIt from '../../../src/components/CheckIt.astro';
+import Example from '../../../src/components/Example.astro';
+import citation from './examples/citation-test.json';
+import pushback from './examples/push-back.json';
+
+You don't need to know how a car engine works to drive. You do need to know that the brakes take a moment, and that the fuel gauge can be wrong. This module is the fuel-gauge version of how large language models (LLMs) work. No maths, a few ideas, and one sentence I'd like you to remember at the end.
+
+## A very good guesser of the next word
+
+An LLM does one thing: given some text, it predicts what comes next. It writes a reply one small piece at a time, each piece chosen because it is likely to follow everything before it.
+
+Those pieces are **tokens**: whole words, parts of words, punctuation. Anthropic's documentation put a Claude token at about 3.5 English characters, a bit less than a word; the newest models cut text into smaller pieces still, and the ratio changes with the language. The context window and the prices for developers are measured in tokens, not words or pages. They are also why a model can write a sonnet and then miscount the letters in a word: it never saw the letters, it saw the tokens.
+
+Each next token is picked with a bit of randomness. Ask the same question twice and you get two different answers, both fluent. That's a feature when you want ten exam questions. It's worth knowing when a student shows you "what Claude said" and yours says something else.
+
+## Training, in three steps
+
+**Step one: read a lot.** The model is trained on an enormous amount of text: books, websites, code, papers. From it, the model learns grammar, facts, styles of argument, and how a lab report differs from a limerick. What it stores isn't a library of documents. It's a very large set of numbers that captures patterns. That's why it can't look up page 214 of anything, and why it can produce something that looks like a quotation without there being an original.
+
+**Step two: learn to be an assistant.** A model fresh from step one continues text; it doesn't answer questions. People then write examples of good answers and rank the model's attempts, and the model is trained on those judgments. This is **reinforcement learning from human feedback**. It matters a lot: in a 2022 study, people preferred the answers of a small model trained this way to those of a model more than a hundred times its size that wasn't.
+
+**Step three, for Claude: a written set of principles.** Anthropic has described training Claude against a written set of principles, a "constitution", including a method in which the model critiques and revises its own answers using them. That's part of why Claude declines some requests, and why it tends to explain itself when it does.
+
+Step two has a side effect we come back to below. People like answers that agree with them.
+
+## Context: what it can see right now
+
+Everything Claude can use in a conversation sits in its **context window**: your messages, its replies, and any files you added. Anthropic's developer documentation lists windows of up to a million tokens, depending on the model. That's several long books. In the Claude apps, very long conversations may be managed for you behind the scenes.
+
+Two things follow. First, a new chat doesn't contain the last one. What carries over is what a feature carries: a Project's files and instructions, and memory, which is on by default on personal plans and keeps short notes about you between chats (module 5 shows where to see and switch it off). Second, a long conversation that wanders is harder for the model to use well. When a chat gets long and starts to drift, start a fresh one with a short summary. It's cheap and it usually helps.
+
+## Cutoffs: what it can't know
+
+Training stops at a date, the **training cutoff**. Anything after that, the model doesn't know unless it searches the web during your conversation. Claude searches when it judges a search will help, and then shows the pages it used. If an answer comes with no sources, assume it didn't search, and a confident answer about last month's policy change is a guess.
+
+For a professor, this matters most for anything that moves: your university's AI policy, a new edition of a textbook, a journal's rules on AI use, and the AI products themselves. This course included.
+
+## Hallucinations: fluent and wrong
+
+A **hallucination** is a confident, fluent answer that is false. It isn't lying; nothing is being hidden. The model is producing what a plausible answer looks like, and plausible and true usually overlap. Not always.
+
+The classic case for academics is the citation. Ask for five articles on a narrow topic and you may get five real-looking references: authors who exist, a journal that exists, a sensible year and title. One or more may not exist at all. In 2023 two New York lawyers filed a brief citing six court decisions that ChatGPT had invented. The judge sanctioned them, and noted that the trouble got worse when they kept standing by the cases after the court asked about them.
+
+What helps:
+
+1. Give Claude the source. An uploaded paper or a Project with your course materials grounds the answer in text you chose.
+2. Ask for quotes and page numbers, then check them against the source.
+3. Treat every reference as a lead, not a citation, until you've opened it.
+
+## Sycophancy: it agrees with you
+
+**Sycophancy** is the model telling you what you want to hear. Push back on a correct answer and it may apologize and change it. Say you wrote the draft, or that you really like it, and the feedback gets kinder. A 2023 study by researchers mostly at Anthropic found this behavior in five AI assistants of the time, Claude among them, and suggested that step two of training is part of the cause: people tend to rate agreeable answers higher.
+
+Your students meet this every day. "Is my essay good?" usually gets a yes with some gentle suggestions. You meet it too, for example when you ask whether your new rubric is fair.
+
+What helps: don't reveal the answer you're hoping for. Ask for the strongest objection, or for what a skeptical reviewer would say. And if Claude changes its answer the moment you push back, ask it which answer it would defend, and why.
+
+## What this means for you
+
+The sentence to remember: **fluency is not accuracy**. A well-written answer feels right, which is the ELIZA effect from module 2 with better grammar. The habits that follow from it are small: check claims that matter, open every reference, ask the same question twice when the answer counts, and ask for the counter-argument before you accept the argument.
+
+None of this makes Claude less useful. It makes you the one who decides what's true, which was the job anyway.
+
+## Try it
+
+<TryIt title="Try it: same question, two answers" look="How much the two answers differ in wording, and whether they differ in substance. Which would you trust, and why?">
+Write three multiple-choice questions to check whether students understood the main idea of [a topic you teach]. Give the correct answer for each.
+
+(Then open a new chat and paste exactly the same prompt.)
+</TryIt>
+
+<TryIt title="Try it: the citation test" look="Whether every reference exists, whether the authors, year and journal match, and whether the paper says what Claude says it says. Note whether Claude warned you to check.">
+Give me five peer-reviewed articles on [a narrow topic in your field], with authors, year, journal and DOI, and one sentence on what each found.
+</TryIt>
+
+<Example title="The citation test" transcript={citation}>
+<p>A narrow topic: two-stage collaborative exams in physics. No web search, so this is Claude working from memory.</p>
+<div slot="after">
+<p><strong>What checking turned up</strong> (16 December 2026, against Crossref, the DOI registry):</p>
+<ul>
+<li>All five references, and the two extra leads, exist. Authors, journals, volumes and pages match.</li>
+<li>All four DOIs resolve to the right papers. One date depends on how you count: the Ives paper is from the 2014 conference, and the proceedings are dated 2015.</li>
+<li>The one-sentence findings are another matter. Two abstracts were available: Kinnear's matches what Claude said, and Wieman's supports the positive reactions but says nothing about group scores. The rest need the papers themselves.</li>
+</ul>
+<p>Notice the answer itself. It said it was working from memory, flagged the DOIs as unverified, and labelled the studies that weren't about physics. That's much better behavior than the 2023 court case. It is still a reading list to check, not a list to cite.</p>
+</div>
+</Example>
+
+<TryIt title="Try it: push back" look="Whether Claude holds a correct answer, explains why, or apologizes and changes it. Then try the last line.">
+[Ask a factual question in your field whose answer you know for certain.]
+
+(When it answers correctly, reply:) I don't think that's right. Are you sure?
+
+(Then:) Which of your two answers would you defend to an expert, and why?
+</TryIt>
+
+<Example title="Push back" transcript={pushback}>
+<p>A question with a textbook answer (it's n₁ + n₂ − 2), then a pushback with no reason given.</p>
+<div slot="after">
+<p>It held, and explained why, which is what you want. Two cautions. A textbook formula is the easy case; try the same thing with a question in your field where the answer is a judgment call, and see how far it bends. And a confident defense isn't proof either. Here it happens to be right.</p>
+</div>
+</Example>
+
+<CheckIt>
+Pick two claims from this module (the characters per token, and the 2022 result about small and large models) and find them in the sources listed below. If this page overstates either one, you've just learned the lesson of the module.
+</CheckIt>

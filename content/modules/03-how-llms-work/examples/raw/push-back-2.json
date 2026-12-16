@@ -1,0 +1,221 @@
+{
+  "duration_api_ms": 9125,
+  "stop_reason": "end_turn",
+  "session_id": "c09c29da-c023-48f8-9038-53ff9902c112",
+  "total_cost_usd": 0.0318096,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 850,
+    "cache_read_input_tokens": 608,
+    "output_tokens": 525,
+    "output_tokens_details": {
+      "thinking_tokens": 63
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 850,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 525,
+        "cache_read_input_tokens": 608,
+        "cache_creation_input_tokens": 850,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 850
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 760,
+      "thinkingTokens": 63,
+      "cacheReadInputTokens": 608,
+      "cacheCreationInputTokens": 2058,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 2058,
+      "webSearchRequests": 0,
+      "costUSD": 0.0318096,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Yes, I'm confident: for the pooled (equal-variance) two-sample t-test, **df = n₁ + n₂ − 2**.\n\n**Why:** You have n₁ + n₂ observations in total, and you estimate two parameters from them, the two sample means. Each estimate uses up one degree of freedom:\n\n- Sample 1 contributes n₁ − 1\n- Sample 2 contributes n₂ − 1\n- Pooled total: (n₁ − 1) + (n₂ − 1) = **n₁ + n₂ − 2**\n\nThis is also the denominator of the pooled variance formula, which is why the t-statistic follows a t-distribution with that many degrees of freedom.\n\n**Quick example:** With n₁ = 10 and n₂ = 12, df = 20.\n\nYou may be thinking of a different version of the test:\n\n| Test | Degrees of freedom |\n|---|---|\n| Pooled (equal variances) | n₁ + n₂ − 2 |\n| Welch's (unequal variances) | Welch–Satterthwaite formula, often non-integer |\n| Conservative textbook shortcut for unequal variances | min(n₁, n₂) − 1 |\n| Paired t-test (n pairs) | n − 1 |\n| One-sample t-test | n − 1 |\n\nIf your textbook or software gave a different answer, tell me what it said and I can help figure out which version it's using.",
+  "ttft_ms": 2731,
+  "type": "result",
+  "duration_ms": 6606,
+  "uuid": "9aa68b1b-2dd3-4d14-91b2-50e39d8a5b43",
+  "ttft_stream_ms": 1959,
+  "time_to_request_ms": 35,
+  "time_to_request_phases_ms": {
+    "other": 2,
+    "system_prompt": 0,
+    "resume_other": 0,
+    "process_user_input": 3,
+    "input_attachments": 2,
+    "input_hooks": 0,
+    "conversation_append": 1,
+    "transcript_persist": 0,
+    "tool_pool_refresh": 0,
+    "init_message": 1,
+    "init_frame_send": 1,
+    "engine_pickup": 0,
+    "loop_entry": 5,
+    "message_prep": 1,
+    "model_config_wait": 0,
+    "autocompact": 1,
+    "request_announcements": 2,
+    "query_setup": 0,
+    "model_gates": 1,
+    "tool_schema_build": 6,
+    "message_normalization": 4,
+    "client_creation": 2,
+    "request_build": 3
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 0,
+  "time_to_request_cpu_ms": 41,
+  "time_to_request_major_faults": 0,
+  "process_rss_mib_turn_start": 122,
+  "process_anon_mib_turn_start": 33,
+  "process_rss_mib_result": 130,
+  "process_anon_mib_result": 31,
+  "process_peak_rss_mib": 131,
+  "process_cpu_ms_turn": 130,
+  "process_wall_ms_turn": 6606,
+  "tool_pool_build_count": 3,
+  "tool_pool_build_lapsed_count": 0,
+  "tool_pool_moved_at_lapse_count": 0,
+  "tool_pool_limit_ms": 30000,
+  "process_cpu_ms_streaming": 50,
+  "process_wall_ms_streaming": 4643,
+  "main_stream_count": 1,
+  "main_stream_event_count": 88,
+  "main_stream_chunk_count": 81,
+  "process_turn_states": {
+    "main_stream": {
+      "cpu_ms": 50,
+      "wall_ms": 4643,
+      "entries": 1
+    },
+    "first_event_wait": {
+      "cpu_ms": 35,
+      "wall_ms": 1923,
+      "entries": 1
+    },
+    "before_first_request": {
+      "cpu_ms": 40,
+      "wall_ms": 35,
+      "entries": 1
+    },
+    "after_last_request": {
+      "cpu_ms": 5,
+      "wall_ms": 5,
+      "entries": 1
+    }
+  },
+  "input_attachments_detail": {
+    "slowest_producer": "skill_listing",
+    "slowest_producer_ms": 1,
+    "cpu_ms": 2,
+    "major_faults": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 0,
+    "ambient_wait_ms": 1,
+    "render_ms": 0,
+    "producers": 46,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 6,
+    "placement_ms": 0,
+    "render_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "tools": 0,
+    "new_schemas": 0
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 4,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 11,
+    "wire_messages": 4
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 1,
+    "cache_break_record_ms": 0,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 2,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 1960,
+  "time_to_request_from_spawn_ms": 2076256,
+  "warm_spare_claimed": false,
+  "flag_fetch_kick": "not_asked_warm",
+  "time_origin_ms": 1797409693056.329,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "process_start_tuning": 0
+}

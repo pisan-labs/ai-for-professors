@@ -1,0 +1,7 @@
+{
+  "title": "Redesigning the lab reflection from module 13",
+  "turns": [
+    "I teach Biology 110, a first-year course with about 120 students. Labs run in sections of 20, each with a TA. After each lab, students write a 400-word reflection: what their group predicted, what they observed, one thing that went wrong, and what they would change next time. The learning goals are: connect a prediction to evidence, notice and explain sources of error, and plan a better experiment.\n\nI tested the assignment in Claude as a student would. It refused to make up data, but offered to turn any rough answers into a polished reflection, so a student who missed the lab could type made-up notes and get a good result. Redesign the assignment so it still teaches those three goals. Keep the TA workload about the same.",
+    "For each change you suggested, tell me honestly: does it still work if a student uses AI anyway, or does it only work if students follow the rules?"
+  ]
+}
