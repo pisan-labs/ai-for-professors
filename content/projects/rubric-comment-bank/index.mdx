@@ -1,0 +1,59 @@
+---
+title: A comment bank from your rubric
+description: Turn one rubric into a bank of short, reusable feedback comments for every criterion and level, in your own voice, without pasting any student work into the chat.
+minutes: 20
+order: 4
+lastChecked: "16 December 2026"
+youGet: Two or three comments for every cell of your rubric, each saying what the student did and giving one next step, ready to save in your grading tool's comment library and adapt for each student.
+relatedModules: [18, 7, 6]
+sources:
+  - title: University of Pittsburgh, University Center for Teaching and Learning, "SpeedGrader Comment Library"
+    url: https://teaching.pitt.edu/resources/speedgrader-comment-library/
+    note: Read 16 December 2026. Identify "explanations and reminders that you find yourself typing repeatedly" and "Create and save general comments based on trends"; "student feedback still needs to be personalized". The library "allows you to save comments to a library and to reuse them easily and consistently across students"; "Comments are saved per-instructor, and not per-course."
+  - title: U.S. Department of Education, Protecting Student Privacy, "What is FERPA?"
+    url: https://studentprivacy.ed.gov/faq/what-ferpa
+    note: Read 16 December 2026. FERPA "is a federal law" that covers access to education records and "the disclosure of personally identifiable information from the education records."
+---
+
+import bank from './examples/rubric-comments.json';
+
+Every term I write the same few comments over and over. "Your graph has no units." "That's the result, not the explanation." By the thirtieth report the comment has shrunk to "units!", and the student who gets that one learns less than the student who got the first.
+
+A comment bank fixes that. Pitt's teaching center suggests noticing the "explanations and reminders that you find yourself typing repeatedly" and saving them as general comments. Canvas SpeedGrader has a comment library for exactly this, and it's saved per instructor, not per course, so the bank follows you. Your rubric already describes every level. Claude can turn each cell into two or three comments, and then I edit them into something I'd actually say.
+
+The privacy rule is simple. The bank needs your rubric and a few of your old comments. It doesn't need any student's work, so don't paste any. Module 7 has the longer version.
+
+## The starter prompt
+
+<TryIt title="Try it: a comment bank from your rubric" look="Its questions first. Then every comment against its rubric cell, the length against what you really write, and how often the same line repeats.">
+Here is my rubric for [ASSIGNMENT]. Turn it into a bank of reusable feedback comments I can paste into Canvas SpeedGrader: for each criterion and each level, two or three short comments that say what the student did and give one concrete next step. Write them in my voice; below the rubric are a few comments I've written before. Don't write about any particular student; I'll adapt each comment when I use it.
+
+Ask me any questions before you start.
+
+[Paste your rubric, then three or four comments you've written before, with anything about the student taken out.]
+</TryIt>
+
+## What came back
+
+I wrote a rubric for lab report 3 in FICT 115, Introductory Biology Lab, a course I made up: how temperature affects catalase from potato, four criteria, three levels, 40 points. Below it I pasted four comments in my style. I answered Claude's questions in a second turn, by topic.
+
+<Example title="A comment bank from a lab report rubric (a fictional biology course)" transcript={bank}>
+<p>The starter prompt with the rubric and four sample comments, then my answers: how the class measured activity, a stretch goal at the top level, plain text for SpeedGrader, and my samples as voice references only.</p>
+<div slot="after">
+<p>Six questions, and the fifth was the useful one: could the comments name the lab's details, like the temperature range and foam height, or should they stay generic? With foam height at 30 seconds and five temperatures in hand, the next steps got concrete. "Someone repeating this needs to know you recorded foam height in mm 30 seconds after adding hydrogen peroxide, and how you got each sample to its temperature" is a comment a student can act on.</p>
+<p>My answers didn't line up with its questions exactly. I answered things it hadn't asked (which resources to point to, the format) and skipped one it did ask (whether to write a separate comment for each problem an Adequate cell covers). It used its own default, one comment per sub-case, and said so in its assumptions. Fine. One Discussion comment takes on the misconception I'd have named, that enzymes get "used up" or "die": "Enzymes are proteins, and heat changes their shape." That stays. The biology holds up elsewhere too: "Why is activity low at 0 C if the enzyme isn't denatured?" is the distinction I want at the top level.</p>
+<p>Now the slips. Some comments don't fit their cell. Under Discussion, Adequate, one says "you never say whether the hypothesis was supported", but my Adequate level is the one where the student does say it. Paste that and the student will rightly ask why they got 8 points. A Beginning comment for a report with no clear hypothesis opens with "You've got the topic", which is kinder than the rubric. Under Results, Adequate, one calls the graph "solid" and asks only for a trend sentence, which isn't what my Adequate cell describes. Read each comment against its cell, not just for tone.</p>
+<p>And the voice is close but not mine. My four samples are 10 to 19 words. Its 38 comments run 15 to 47, and some Strong ones read the rubric back to the student ("You said whether the data supported your hypothesis, explained the trend with denaturation and the active site, and named a specific source of error"). Office hours turn up in all four Beginning sets, so a student who struggled everywhere could get the same line four times on one report. I'd cut most comments to one sentence and keep one office-hours line.</p>
+</div>
+</Example>
+
+<CheckIt>
+Read every comment against its rubric cell: would it make sense to a student who got exactly that score? Cut each one to the length you really write. When you use a comment, add a line about that student's actual work; Pitt's page is right that feedback "still needs to be personalized." Keep student work out of the chat. The bank needs only the rubric, and if you want help with one student's feedback, read module 7 first.
+</CheckIt>
+
+## Then try
+
+- "Cut every comment to under 20 words. Keep the next step."
+- "Add one comment per criterion for a report that's strong overall but missed this one thing."
+- "Here are the comments I kept and how I edited them. Write the bank for my next rubric in this style."
+- Save the bank in your comment library and notice which comments you use most. That's what to teach better next term.

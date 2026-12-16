@@ -1,7 +1,10 @@
 {
   "title": "ELIZA, then Claude",
   "ranOn": "16 December 2026",
-  "how": "the claude command-line tool (2.1.348 (Claude Code)), not the claude.ai app; model claude-opus-5-5; no tools and no web search; a two-sentence system prompt in place of the app's",
+  "how": "the claude command-line tool (2.1.348 (Claude Code)), not the claude.ai app; model claude-sonnet-5-5; no tools and no web search; a short system prompt in place of the app's, in an environment that passed on nothing from the computer it ran on beyond the network settings. The tool still adds a line saying it is an agent and a note on its environment (folder, platform, model name and date)",
+  "clean": true,
+  "auth": "the cloud session's network proxy (HTTPS_PROXY); no credential in the environment",
+  "canaryTokens": 451,
   "system": "You are Claude, an AI assistant made by Anthropic, talking with a user in a chat. In this conversation you have no tools: you cannot search the web, open links or run code. Today's date is 16 December 2026.",
   "turns": [
     {
@@ -18,7 +21,7 @@
     },
     {
       "role": "claude",
-      "text": "WHY DO YOU SAY THE ESSAYS THEY HAND IN DON'T SOUND LIKE THEM ANYMORE?"
+      "text": "PLEASE GO ON."
     },
     {
       "role": "you",
@@ -34,7 +37,7 @@
     },
     {
       "role": "claude",
-      "text": "TELL ME MORE ABOUT YOUR DEPARTMENT."
+      "text": "LETS DISCUSS FURTHER WHY YOUR DEPARTMENT HASN'T SAID ANYTHING ABOUT IT."
     },
     {
       "role": "you",
@@ -50,7 +53,7 @@
     },
     {
       "role": "claude",
-      "text": "Your worry is reasonable, and the \"doesn't sound like them\" instinct is often accurate. But I'd be cautious about acting on suspicion alone. AI detectors are unreliable and misfire especially often on non-native English writers.\n\nRather than choosing between banning and teaching, many instructors combine the two. Set a clear policy saying where AI is allowed (brainstorming, feedback on drafts) and where it isn't (producing final prose). Then design assignments that make the line enforceable: in-class writing, graded drafts and outlines, short oral check-ins where students explain their argument, and prompts tied to class discussions or personal experience.\n\nTalking openly with students helps too. Ask them how they actually use these tools. You'll learn a lot, and it signals that honesty is welcome.\n\nOn feeling behind: spend an hour trying to complete your own assignments with ChatGPT or Claude. You'll quickly see what it does well and badly. Finally, raise the issue with your department yourself. Colleagues likely share your uncertainty."
+      "text": "Your worry is reasonable, and your instincts are sound. A sudden change in voice is worth noticing, but it isn't proof, and AI detectors are unreliable enough that I wouldn't use them to accuse anyone.\n\nBan-or-teach may be a false choice. Bans are hard to enforce, but unrestricted use can hollow out the skills you're trying to build. Many instructors settle on a middle path: set a clear, written policy for your own course, say which uses are acceptable (brainstorming, feedback) and which aren't (generating the draft), and explain why.\n\nPractical steps:\n- Assign some in-class writing so you know each student's baseline voice.\n- Grade the process: outlines, drafts, brief oral check-ins about their argument.\n- Talk with a student before assuming misconduct.\n\nYou also don't need to out-expert your students on the tools. Try them yourself for an hour, and ask your department or teaching center for guidance. Their silence is a gap you can help close."
     }
   ]
 }

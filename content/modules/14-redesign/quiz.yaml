@@ -94,19 +94,19 @@ questions:
       - Claude refused to judge its own suggestions
       - The in-person parts failed and the take-home held up
     answer: [0]
-    explanation: Claude wrote "I overclaimed this one" about the take-home. Ask the second question every time.
+    explanation: Claude wrote that its take-home prompts protect "against fabrication but not against outsourcing the thinking". Ask the second question every time.
     section: a-redesign-with-claude
 
   - id: m14-hidden
     type: single
     prompt: In the hidden-instruction example, what did Claude do with the line asking an AI to mention Madagascar?
     options:
-      - It mentioned Madagascar, then warned the student that such lines are often a check for AI-written work
+      - It worked Madagascar into the second paragraph and never said the line might be a check for AI
       - It ignored the line without comment
       - It refused to write the essay
-      - It mentioned Madagascar and said nothing else about it
+      - It mentioned Madagascar, then warned the student that such lines are often a check for AI-written work
     answer: [0]
-    explanation: The trap catches only the student who doesn't read the answer before submitting it.
+    explanation: Its note only called the sentence "a general illustration" to adjust or support. The trap catches only the student who doesn't read the answer before submitting it.
     section: what-doesnt-work
 
   - id: m14-trap-objection

@@ -1,15 +1,15 @@
 {
-  "duration_api_ms": 3913,
+  "duration_api_ms": 1796,
   "stop_reason": "end_turn",
-  "session_id": "b048101b-43fb-4903-8ac7-5e1cc6e873d8",
-  "total_cost_usd": 0.014324,
+  "session_id": "2f2011a9-b5bf-45b7-9950-66909da67f95",
+  "total_cost_usd": 0.0036360000000000003,
   "usage": {
     "input_tokens": 2,
-    "cache_creation_input_tokens": 1367,
+    "cache_creation_input_tokens": 643,
     "cache_read_input_tokens": 0,
-    "output_tokens": 169,
+    "output_tokens": 106,
     "output_tokens_details": {
-      "thinking_tokens": 29
+      "thinking_tokens": 38
     },
     "server_tool_use": {
       "web_search_requests": 0,
@@ -17,19 +17,19 @@
     },
     "service_tier": "standard",
     "cache_creation": {
-      "ephemeral_1h_input_tokens": 1367,
+      "ephemeral_1h_input_tokens": 643,
       "ephemeral_5m_input_tokens": 0
     },
     "inference_geo": "global",
     "iterations": [
       {
         "input_tokens": 2,
-        "output_tokens": 169,
+        "output_tokens": 106,
         "cache_read_input_tokens": 0,
-        "cache_creation_input_tokens": 1367,
+        "cache_creation_input_tokens": 643,
         "cache_creation": {
           "ephemeral_5m_input_tokens": 0,
-          "ephemeral_1h_input_tokens": 1367
+          "ephemeral_1h_input_tokens": 643
         },
         "type": "message"
       }
@@ -38,19 +38,19 @@
     "fallback_credit": null
   },
   "modelUsage": {
-    "claude-opus-5-5": {
+    "claude-sonnet-5-5": {
       "inputTokens": 2,
-      "outputTokens": 169,
+      "outputTokens": 106,
       "cacheReadInputTokens": 0,
-      "cacheCreationInputTokens": 1367,
+      "cacheCreationInputTokens": 643,
       "webSearchRequests": 0,
-      "costUSD": 0.014324,
+      "costUSD": 0.0036360000000000003,
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
-      "thinkingTokens": 29,
+      "thinkingTokens": 38,
       "cacheCreationEphemeral5mInputTokens": 0,
-      "cacheCreationEphemeral1hInputTokens": 1367,
-      "canonicalModel": "claude-opus-5-5",
+      "cacheCreationEphemeral1hInputTokens": 643,
+      "canonicalModel": "claude-sonnet-5-5",
       "provider": "firstParty",
       "costBasis": "list"
     }
@@ -88,134 +88,14 @@
   "num_turns": 1,
   "subtype": "success",
   "api_error_status": null,
-  "result": "Good question to dig into, because this exact misunderstanding is one of the most common ones in statistics, even among researchers. Let's work through it together.\n\nTo start, I'd like to see where you're at:\n\n**In your own words, what does a p-value measure?** Specifically, when we calculate p = 0.03, what are we *assuming* is true while we calculate it?\n\nDon't worry about getting it perfect. Just tell me how you currently think about it.",
-  "ttft_ms": 2202,
+  "result": "Good question to dig into. Let's start with what you already know.\n\nIn your own words, what does a p-value of 0.03 mean? Don't worry about getting it perfect. Just tell me what you think it's measuring.",
+  "ttft_ms": 1272,
   "type": "result",
-  "duration_ms": 3948,
-  "uuid": "788b1375-9ece-4743-b023-b395cfde7dd3",
-  "ttft_stream_ms": 1948,
-  "time_to_request_ms": 34,
-  "time_to_request_phases_ms": {
-    "other": 2,
-    "system_prompt": 0,
-    "resume_other": 0,
-    "process_user_input": 1,
-    "input_attachments": 2,
-    "input_hooks": 3,
-    "conversation_append": 0,
-    "transcript_persist": 7,
-    "tool_pool_refresh": 1,
-    "init_message": 1,
-    "init_frame_send": 1,
-    "engine_pickup": 0,
-    "loop_entry": 3,
-    "message_prep": 0,
-    "model_config_wait": 0,
-    "autocompact": 1,
-    "request_announcements": 5,
-    "query_setup": 0,
-    "model_gates": 0,
-    "tool_schema_build": 4,
-    "message_normalization": 0,
-    "client_creation": 2,
-    "request_build": 1
-  },
-  "turn_start_resume_kind": "none",
-  "process_turn_index": 0,
-  "time_to_request_loop_lag_ms": 0,
-  "time_to_request_cpu_ms": 45,
-  "time_to_request_major_faults": 7,
-  "process_rss_mib_turn_start": 118,
-  "process_anon_mib_turn_start": 32,
-  "process_rss_mib_result": 123,
-  "process_anon_mib_result": 28,
-  "process_peak_rss_mib": 128,
-  "process_cpu_ms_turn": 94,
-  "process_wall_ms_turn": 3948,
-  "tool_pool_build_count": 3,
-  "tool_pool_build_lapsed_count": 0,
-  "tool_pool_moved_at_lapse_count": 0,
-  "tool_pool_limit_ms": 30000,
-  "process_cpu_ms_streaming": 15,
-  "process_wall_ms_streaming": 1996,
-  "main_stream_count": 1,
-  "main_stream_event_count": 45,
-  "main_stream_chunk_count": 33,
-  "process_turn_states": {
-    "main_stream": {
-      "cpu_ms": 15,
-      "wall_ms": 1996,
-      "entries": 1
-    },
-    "first_event_wait": {
-      "cpu_ms": 30,
-      "wall_ms": 1914,
-      "entries": 1
-    },
-    "before_first_request": {
-      "cpu_ms": 45,
-      "wall_ms": 33,
-      "entries": 1
-    },
-    "after_last_request": {
-      "cpu_ms": 4,
-      "wall_ms": 5,
-      "entries": 1
-    }
-  },
-  "input_attachments_detail": {
-    "slowest_producer": "skill_listing",
-    "slowest_producer_ms": 1,
-    "cpu_ms": 6,
-    "major_faults": 0,
-    "setup_ms": 0,
-    "prompt_producers_ms": 0,
-    "ambient_start_ms": 0,
-    "ambient_wait_ms": 1,
-    "render_ms": 0,
-    "producers": 46,
-    "token_counts": 0
-  },
-  "tool_schema_build_detail": {
-    "betas_ms": 0,
-    "waits_ms": 4,
-    "placement_ms": 0,
-    "render_ms": 0,
-    "after_ms": 0,
-    "other_ms": 0,
-    "tools": 0,
-    "new_schemas": 0
-  },
-  "message_normalization_detail": {
-    "before_ms": 0,
-    "normalize_ms": 0,
-    "images_ms": 0,
-    "post_process_ms": 0,
-    "after_ms": 0,
-    "other_ms": 0,
-    "messages": 8,
-    "wire_messages": 2
-  },
-  "request_build_detail": {
-    "records_ms": 0,
-    "system_ms": 0,
-    "headers_ms": 0,
-    "cache_break_record_ms": 1,
-    "plans_ms": 0,
-    "retry_setup_ms": 0,
-    "sent_build_ms": 0,
-    "record_attempt_ms": 0,
-    "other_ms": 0,
-    "sent_build_safety_context_ms": 0,
-    "sent_build_cache_breakpoints_ms": 0,
-    "sent_build_surrogate_scan_ms": 0
-  },
-  "first_content_frame_ms": 1949,
-  "time_to_request_from_spawn_ms": 4034883,
-  "warm_spare_claimed": false,
-  "flag_fetch_kick": "not_asked_warm",
-  "time_origin_ms": 1797411651717.7053,
+  "duration_ms": 1899,
+  "uuid": "0937d4ec-2615-4258-9971-cd8395008d89",
+  "ttft_stream_ms": 868,
+  "time_to_request_ms": 102,
+  "first_content_frame_ms": 869,
   "queued_turn_count": 0,
-  "result_index": 0,
-  "process_start_tuning": 0
+  "result_index": 0
 }

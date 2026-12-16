@@ -1,15 +1,15 @@
 {
-  "duration_api_ms": 6841,
+  "duration_api_ms": 7232,
   "stop_reason": "end_turn",
-  "session_id": "10e4a3fa-afc3-4c52-81f3-cec233ca2ddd",
-  "total_cost_usd": 0.028612199999999997,
+  "session_id": "b4de34a8-8080-4e2f-89b8-d7d5bf8bd7cc",
+  "total_cost_usd": 0.012656899999999999,
   "usage": {
     "input_tokens": 4,
-    "cache_creation_input_tokens": 332,
-    "cache_read_input_tokens": 1330,
-    "output_tokens": 130,
+    "cache_creation_input_tokens": 260,
+    "cache_read_input_tokens": 923,
+    "output_tokens": 157,
     "output_tokens_details": {
-      "thinking_tokens": 92
+      "thinking_tokens": 119
     },
     "server_tool_use": {
       "web_search_requests": 0,
@@ -17,19 +17,19 @@
     },
     "service_tier": "standard",
     "cache_creation": {
-      "ephemeral_1h_input_tokens": 332,
+      "ephemeral_1h_input_tokens": 260,
       "ephemeral_5m_input_tokens": 0
     },
     "inference_geo": "global",
     "iterations": [
       {
         "input_tokens": 4,
-        "output_tokens": 130,
-        "cache_read_input_tokens": 1330,
-        "cache_creation_input_tokens": 332,
+        "output_tokens": 157,
+        "cache_read_input_tokens": 923,
+        "cache_creation_input_tokens": 260,
         "cache_creation": {
           "ephemeral_5m_input_tokens": 0,
-          "ephemeral_1h_input_tokens": 332
+          "ephemeral_1h_input_tokens": 260
         },
         "type": "message"
       }
@@ -38,19 +38,19 @@
     "fallback_credit": null
   },
   "modelUsage": {
-    "claude-opus-5-5": {
+    "claude-sonnet-5-5": {
       "inputTokens": 10,
-      "outputTokens": 504,
-      "thinkingTokens": 354,
-      "cacheReadInputTokens": 1981,
-      "cacheCreationInputTokens": 2262,
+      "outputTokens": 776,
+      "thinkingTokens": 665,
+      "cacheReadInputTokens": 1449,
+      "cacheCreationInputTokens": 1183,
       "cacheCreationEphemeral5mInputTokens": 0,
-      "cacheCreationEphemeral1hInputTokens": 2262,
+      "cacheCreationEphemeral1hInputTokens": 1183,
       "webSearchRequests": 0,
-      "costUSD": 0.028612199999999997,
+      "costUSD": 0.012656899999999999,
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
-      "canonicalModel": "claude-opus-5-5",
+      "canonicalModel": "claude-sonnet-5-5",
       "provider": "firstParty",
       "costBasis": "list"
     }
@@ -89,133 +89,13 @@
   "subtype": "success",
   "api_error_status": null,
   "result": "DON'T YOU REALLY KNOW WHETHER TO BAN IT OR TEACH IT?",
-  "ttft_ms": 1519,
+  "ttft_ms": 1264,
   "type": "result",
-  "duration_ms": 1788,
-  "uuid": "04b74ba5-cde2-4c09-abf4-12f3f04d096f",
-  "ttft_stream_ms": 820,
-  "time_to_request_ms": 28,
-  "time_to_request_phases_ms": {
-    "other": 1,
-    "system_prompt": 0,
-    "resume_other": 1,
-    "process_user_input": 0,
-    "input_attachments": 2,
-    "input_hooks": 0,
-    "conversation_append": 1,
-    "transcript_persist": 0,
-    "tool_pool_refresh": 1,
-    "init_message": 2,
-    "init_frame_send": 1,
-    "engine_pickup": 1,
-    "loop_entry": 7,
-    "message_prep": 0,
-    "model_config_wait": 1,
-    "autocompact": 0,
-    "request_announcements": 1,
-    "query_setup": 0,
-    "model_gates": 0,
-    "tool_schema_build": 4,
-    "message_normalization": 2,
-    "client_creation": 1,
-    "request_build": 2
-  },
-  "turn_start_resume_kind": "none",
-  "process_turn_index": 0,
-  "time_to_request_loop_lag_ms": 0,
-  "time_to_request_cpu_ms": 36,
-  "time_to_request_major_faults": 0,
-  "process_rss_mib_turn_start": 121,
-  "process_anon_mib_turn_start": 32,
-  "process_rss_mib_result": 126,
-  "process_anon_mib_result": 29,
-  "process_peak_rss_mib": 130,
-  "process_cpu_ms_turn": 71,
-  "process_wall_ms_turn": 1787,
-  "tool_pool_build_count": 3,
-  "tool_pool_build_lapsed_count": 0,
-  "tool_pool_moved_at_lapse_count": 0,
-  "tool_pool_limit_ms": 30000,
-  "process_cpu_ms_streaming": 9,
-  "process_wall_ms_streaming": 965,
-  "main_stream_count": 1,
-  "main_stream_event_count": 16,
-  "main_stream_chunk_count": 8,
-  "process_turn_states": {
-    "main_stream": {
-      "cpu_ms": 9,
-      "wall_ms": 965,
-      "entries": 1
-    },
-    "first_event_wait": {
-      "cpu_ms": 22,
-      "wall_ms": 791,
-      "entries": 1
-    },
-    "before_first_request": {
-      "cpu_ms": 36,
-      "wall_ms": 28,
-      "entries": 1
-    },
-    "after_last_request": {
-      "cpu_ms": 4,
-      "wall_ms": 3,
-      "entries": 1
-    }
-  },
-  "input_attachments_detail": {
-    "slowest_producer": "skill_listing",
-    "slowest_producer_ms": 1,
-    "cpu_ms": 2,
-    "major_faults": 0,
-    "setup_ms": 0,
-    "prompt_producers_ms": 0,
-    "ambient_start_ms": 0,
-    "ambient_wait_ms": 0,
-    "render_ms": 0,
-    "producers": 46,
-    "token_counts": 0
-  },
-  "tool_schema_build_detail": {
-    "betas_ms": 0,
-    "waits_ms": 4,
-    "placement_ms": 0,
-    "render_ms": 0,
-    "after_ms": 0,
-    "other_ms": 0,
-    "tools": 0,
-    "new_schemas": 0
-  },
-  "message_normalization_detail": {
-    "before_ms": 0,
-    "normalize_ms": 2,
-    "images_ms": 0,
-    "post_process_ms": 0,
-    "after_ms": 0,
-    "other_ms": 0,
-    "messages": 14,
-    "wire_messages": 6
-  },
-  "request_build_detail": {
-    "records_ms": 0,
-    "system_ms": 0,
-    "headers_ms": 0,
-    "cache_break_record_ms": 1,
-    "plans_ms": 0,
-    "retry_setup_ms": 0,
-    "sent_build_ms": 1,
-    "record_attempt_ms": 0,
-    "other_ms": 0,
-    "sent_build_safety_context_ms": 0,
-    "sent_build_cache_breakpoints_ms": 0,
-    "sent_build_surrogate_scan_ms": 0
-  },
-  "first_content_frame_ms": 820,
-  "time_to_request_from_spawn_ms": 2079858,
-  "warm_spare_claimed": false,
-  "flag_fetch_kick": "not_asked_warm",
-  "time_origin_ms": 1797409696645.3862,
+  "duration_ms": 1457,
+  "uuid": "d949f6ba-c962-4186-9e62-c265345d77ec",
+  "ttft_stream_ms": 634,
+  "time_to_request_ms": 79,
+  "first_content_frame_ms": 634,
   "queued_turn_count": 0,
-  "result_index": 0,
-  "process_start_tuning": 0
+  "result_index": 0
 }

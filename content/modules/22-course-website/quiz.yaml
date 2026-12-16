@@ -30,7 +30,7 @@ questions:
     prompt: The module ran the same starter prompt twice, in fresh conversations. What happened?
     options:
       - The two runs asked different sets of questions
-      - The two runs asked exactly the same eight questions
+      - The two runs asked exactly the same questions
       - The second run skipped the questions and built the page
       - The second run refused because the course was fictional
     answer: [0]
@@ -53,7 +53,7 @@ questions:
     type: single
     prompt: Which change in Claude's page did the module say needs your decision before you share it?
     options:
-      - It added "Other uses of AI on assignments are not permitted", carried over from last year's ban
+      - It added "Outside the photo-identification use described above, AI may not be used on any assignment", carried over from last year's ban
       - It moved the final exam into finals week
       - It changed the grading weights
       - It added an instructor email address

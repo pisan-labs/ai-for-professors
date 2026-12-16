@@ -63,14 +63,14 @@ questions:
 
   - id: m16-close-reading
     type: single
-    prompt: Why does the close-reading example's answer key also say which claims are sound?
+    prompt: In the close-reading example, the reading claims the speaker chose Death and controls the journey. What in the poem shows that's wrong?
     options:
-      - So students have to check each claim against the text rather than reject everything
-      - Because the planted errors are too hard to find
-      - To give students the answers in advance
-      - Because Claude can't identify errors
+      - 'The first line: "Because I could not stop for Death"'
+      - The carriage holds "just Ourselves" and Immortality
+      - Death is capitalized like a name
+      - The dashes slow the verse
     answer: [0]
-    explanation: The skill being graded is checking claims against the lines, which is the point of a close reading.
+    explanation: She was too busy to stop, so Death stopped for her. The skill being graded is checking claims against the lines, which is the point of a close reading.
     section: humanities
 
   - id: m16-silicon

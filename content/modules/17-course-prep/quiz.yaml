@@ -27,7 +27,7 @@ questions:
 
   - id: m17-zoom
     type: single
-    prompt: Claude called Zoom-only office hours "fine if intentional". Why is that a good answer?
+    prompt: Claude didn't treat Zoom-only office hours as out of date; it only asked me to confirm the slot and the link still work. Why is that a good answer?
     options:
       - Not everything old is wrong; some items are choices for the instructor
       - Zoom office hours are banned at most universities
@@ -39,21 +39,21 @@ questions:
 
   - id: m17-textbook
     type: single
-    prompt: Claude wrote "I believe a 5th (2024) exists" about the course textbook. What did checking show?
+    prompt: Claude wrote "As of my knowledge, the 5th edition (2023) is the current one" about the course textbook. What did checking show?
     options:
       - A fifth edition exists, and Norton's UK listing is dated July 2025, so the hedged year may be off
       - There is no fifth edition
       - The fifth edition came out in 2015
       - Claude was exactly right
     answer: [0]
-    explanation: The guess was marked as a guess, which made it easy to check. You still have to check it.
+    explanation: It hedged, which made the guess easy to check. You still have to check it.
     section: start-from-last-year
 
   - id: m17-detector
     type: single
     prompt: The old syllabus reported a high Turnitin AI score as misconduct. What did Claude suggest?
     options:
-      - Base misconduct on evidence, not a detector score, which Turnitin itself says shouldn't be the sole basis
+      - Let no finding rest on a detector score alone, which Turnitin itself says shouldn't be the sole basis
       - Keep the policy, since AI detectors are reliable
       - Switch to a different AI detector
       - Remove the academic integrity section
@@ -65,12 +65,12 @@ questions:
     type: single
     prompt: The syllabus didn't say how long the term was. What did Claude do?
     options:
-      - Built a ten-week plan plus finals week, and marked its dates as estimates
+      - Assumed a ten-week quarter plus finals week, from the January drop deadline and the mid-March final, and said so
       - Assumed a fifteen-week semester
       - Refused to plan without more information
       - Planned twelve weeks with no finals
     answer: [0]
-    explanation: It didn't say why; the mid-March exam date is my guess at the clue. The STEM guide's warning about fifteen-week semesters still applies.
+    explanation: It said why, and left the real dates as placeholders. I didn't test what it does without those clues, so the STEM guide's warning about fifteen-week semesters still applies.
     section: the-calendar
 
   - id: m17-calendar
@@ -99,7 +99,7 @@ questions:
 
   - id: m17-drift
     type: single
-    prompt: Claude said electrons drift at "about a millimeter per second". What did working it out from HyperPhysics' formula show?
+    prompt: Claude said electron drift speed is "about millimeters per second". What did working it out from HyperPhysics' formula show?
     options:
       - For 10 amps in a copper wire about 2 mm across, about a fifth of a millimetre per second; same point, generous number
       - Electrons drift at close to the speed of light

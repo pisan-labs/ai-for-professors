@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 70590,
+  "stop_reason": "end_turn",
+  "session_id": "4412f482-6625-4ad3-aa10-34059cc7eb5f",
+  "total_cost_usd": 0.115394,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 1215,
+    "cache_read_input_tokens": 820,
+    "output_tokens": 9784,
+    "output_tokens_details": {
+      "thinking_tokens": 3018
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1215,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 9784,
+        "cache_read_input_tokens": 820,
+        "cache_creation_input_tokens": 1215,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1215
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 10716,
+      "thinkingTokens": 3261,
+      "cacheReadInputTokens": 820,
+      "cacheCreationInputTokens": 2035,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 2035,
+      "webSearchRequests": 0,
+      "costUSD": 0.115394,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've made the artifact below. Save it as `grades.html` and open it in a browser.\n\n**Assumptions I made:**\n- **Letter grades:** I used your cutoffs on the raw value, as lower bounds (≥93 A, ≥90 A-, and so on), so 92.95 is an A- and 69.95 is a D. There is no D+/D-, since your syllabus doesn't list them.\n- **Histogram:** There are 20 bands of 5 points from 0 to 100. Each band includes its lower bound, and the top band (95-100) includes 100. I show empty bands so the axis stays the same when you toggle.\n- **Median:** For an even n, it is the mean of the two middle values.\n- **Outlier toggle:** It removes the one row (Section B, 31.0). It has no effect in the Section A view, and the page says so.\n- **Rounding:** Headline statistics are shown to 2 decimals. The calculation panel shows 4 to 6 decimals, and the sums are computed from unrounded values.\n- **No data leaves the page:** The page has a Content-Security-Policy meta tag that blocks all network requests. It uses no libraries and no storage (cookies, localStorage, etc.). The data is embedded in the file.\n\n**Quick hand-checks I did:**\n\n| View | Sum | n | Mean |\n|---|---|---|---|\n| All | 2573.1 | 32 | 80.4094 |\n| Section A | 1292.7 | 16 | 80.7938 |\n| Section B | 1280.4 | 16 | 80.025 |\n| All, without 31.0 | 2542.1 | 31 | 82.0032 |\n\nI did not compute the SD by hand, so please compare it against your own calculation.\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>FICT 230 grade distribution</title>\n<style>\n  body { font-family: system-ui, sans-serif; margin: 1.5rem auto; max-width: 960px; padding: 0 1rem; color: #1b1b1b; }\n  h1 { font-size: 1.4rem; margin-bottom: .2rem; }\n  h2 { font-size: 1.1rem; margin-top: 2rem; border-bottom: 1px solid #ccc; padding-bottom: .2rem; }\n  .note { color: #555; font-size: .9rem; }\n  .controls { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; margin: 1rem 0; padding: .7rem 1rem; background: #f3f5f8; border-radius: 6px; }\n  .cards { display: flex; flex-wrap: wrap; gap: .75rem; }\n  .card { flex: 1 1 140px; background: #f3f5f8; border-radius: 6px; padding: .6rem .9rem; }\n  .card .label { font-size: .8rem; color: #555; }\n  .card .val { font-size: 1.5rem; font-weight: 600; }\n  table { border-collapse: collapse; font-size: .85rem; }\n  th, td { border: 1px solid #ddd; padding: 3px 8px; text-align: right; }\n  th { background: #eef1f5; position: sticky; top: 0; }\n  td.l, th.l { text-align: left; }\n  .scroll { max-height: 340px; overflow: auto; border: 1px solid #ddd; display: inline-block; max-width: 100%; }\n  pre { background: #f8f8f8; padding: .8rem; overflow-x: auto; font-size: .85rem; line-height: 1.5; }\n  .sorted span { display: inline-block; margin: 2px; padding: 2px 6px; border: 1px solid #ccc; border-radius: 4px; font-size: .85rem; }\n  .sorted span.med { background: #ffe08a; border-color: #c89a00; font-weight: 600; }\n  svg text { font-size: 11px; fill: #333; }\n  .bar { fill: #3b78c4; } .bar:hover { fill: #1f5aa3; }\n  details { margin: .3rem 0; font-size: .9rem; }\n</style>\n</head>\n<body>\n<h1>FICT 230: Statistics for the Social Sciences — grade distribution</h1>\n<p class=\"note\">Fictional course, made-up data. Everything runs in this page; nothing is stored or sent.</p>\n\n<div class=\"controls\">\n  <fieldset style=\"border:0;padding:0;margin:0\">\n    <legend class=\"note\">Section</legend>\n    <label><input type=\"radio\" name=\"sec\" value=\"all\" checked> Combined</label>\n    <label><input type=\"radio\" name=\"sec\" value=\"A\"> A</label>\n    <label><input type=\"radio\" name=\"sec\" value=\"B\"> B</label>\n  </fieldset>\n  <label><input type=\"checkbox\" id=\"excl\"> Leave out the 31.0 (Section B)</label>\n  <span class=\"note\" id=\"exclNote\"></span>\n</div>\n\n<div class=\"cards\" id=\"cards\"></div>\n\n<h2>Histogram of final percentages (bands of 5 points)</h2>\n<div id=\"histo\"></div>\n<div id=\"bandDetails\"></div>\n\n<h2>Count per letter grade</h2>\n<div id=\"letters\"></div>\n<div id=\"letterDetails\"></div>\n\n<h2>Calculations</h2>\n<pre id=\"calc\"></pre>\n<p class=\"note\">Sorted values (median position highlighted):</p>\n<div class=\"sorted\" id=\"sorted\"></div>\n<p class=\"note\">Per-student working. Deviations are shown to 4 decimals, but sums are computed from unrounded values.</p>\n<div class=\"scroll\"><table id=\"rows\"></table></div>\n\n<script>\n\"use strict\";\nconst CSV = `section,final_pct\nA,88.8\nA,94.2\nA,73.4\nA,72.4\nA,84.8\nA,98.3\nA,85.3\nA,55.4\nA,73.7\nA,80.8\nA,90.6\nA,81.2\nA,77.7\nA,79.1\nA,83.0\nA,74.0\nB,77.3\nB,79.9\nB,93.4\nB,76.7\nB,86.8\nB,67.2\nB,85.7\nB,78.9\nB,31.0\nB,77.1\nB,86.2\nB,74.2\nB,87.4\nB,92.2\nB,93.2\nB,93.2`;\n\nconst data = CSV.trim().split(\"\\n\").slice(1).map((line, i) => {\n  const p = line.split(\",\");\n  return { id: i, section: p[0].trim(), v: parseFloat(p[1]) };\n});\nconst OUTLIER_ID = data.findIndex(d => d.section === \"B\" && d.v === 31.0);\n\nconst CUTOFFS = [[\"A\",93],[\"A-\",90],[\"B+\",87],[\"B\",83],[\"B-\",80],[\"C+\",77],[\"C\",73],[\"C-\",70],[\"D\",60]];\nconst LETTERS = CUTOFFS.map(c => c[0]).concat(\"F\");\nconst letterOf = v => { for (const [g, lo] of CUTOFFS) if (v >= lo) return g; return \"F\"; };\nconst letterRange = g => {\n  if (g === \"F\") return \"< 60\";\n  const i = CUTOFFS.findIndex(c => c[0] === g);\n  return i === 0 ? \"≥ 93\" : `${CUTOFFS[i][1]} to < ${CUTOFFS[i-1][1]}`;\n};\nconst NB = 20;\nconst bandOf = v => { if (v >= 95) return NB - 1; for (let k = 0; k < NB; k++) if (v >= 5*k && v < 5*k+5) return k; return 0; };\nconst bandLabel = k => k === NB-1 ? \"95–100\" : `${5*k}–<${5*k+5}`;\n\nconst fmt = (x, d) => x.toFixed(d);\nconst NS = \"http://www.w3.org/2000/svg\";\nfunction svgEl(tag, attrs, text) {\n  const e = document.createElementNS(NS, tag);\n  for (const k in attrs) e.setAttribute(k, attrs[k]);\n  if (text !== undefined) e.textContent = text;\n  return e;\n}\nfunction el(tag, text, cls) {\n  const e = document.createElement(tag);\n  if (text !== undefined) e.textContent = text;\n  if (cls) e.className = cls;\n  return e;\n}\n\nfunction barChart(container, labels, counts, xTitle, rotate) {\n  const W = 760, H = 340, ml = 48, mr = 12, mt = 16, mb = rotate ? 78 : 58;\n  const pw = W - ml - mr, ph = H - mt - mb;\n  const maxC = Math.max(1, ...counts);\n  const top = maxC + (maxC % 2 === 0 ? 0 : 1) || 1;\n  const svg = svgEl(\"svg\", { viewBox: `0 0 ${W} ${H}`, width: \"100%\", role: \"img\",\n    \"aria-label\": xTitle + \" bar chart\" });\n  const step = top <= 10 ? 1 : Math.ceil(top / 8);\n  for (let t = 0; t <= top; t += step) {\n    const y = mt + ph - (t / top) * ph;\n    svg.appendChild(svgEl(\"line\", { x1: ml, x2: W - mr, y1: y, y2: y, stroke: \"#e3e3e3\" }));\n    svg.appendChild(svgEl(\"text\", { x: ml - 6, y: y + 4, \"text-anchor\": \"end\" }, String(t)));\n  }\n  svg.appendChild(svgEl(\"line\", { x1: ml, x2: ml, y1: mt, y2: mt + ph, stroke: \"#888\" }));\n  svg.appendChild(svgEl(\"line\", { x1: ml, x2: W - mr, y1: mt + ph, y2: mt + ph, stroke: \"#888\" }));\n  const slot = pw / counts.length, bw = slot * 0.8;\n  counts.forEach((c, i) => {\n    const x = ml + i * slot + (slot - bw) / 2;\n    const h = (c / top) * ph;\n    const r = svgEl(\"rect\", { x, y: mt + ph - h, width: bw, height: h, class: \"bar\" });\n    r.appendChild(svgEl(\"title\", {}, `${labels[i]}: ${c}`));\n    svg.appendChild(r);\n    if (c > 0) svg.appendChild(svgEl(\"text\", { x: x + bw/2, y: mt + ph - h - 4, \"text-anchor\": \"middle\" }, String(c)));\n    const lx = x + bw/2, ly = mt + ph + 14;\n    const t = svgEl(\"text\", { x: lx, y: ly, \"text-anchor\": rotate ? \"end\" : \"middle\" }, labels[i]);\n    if (rotate) t.setAttribute(\"transform\", `rotate(-45 ${lx} ${ly})`);\n    svg.appendChild(t);\n  });\n  svg.appendChild(svgEl(\"text\", { x: ml + pw/2, y: H - 6, \"text-anchor\": \"middle\" }, xTitle));\n  const yt = svgEl(\"text\", { x: 12, y: mt + ph/2, \"text-anchor\": \"middle\", transform: `rotate(-90 12 ${mt+ph/2})` }, \"Number of students\");\n  svg.appendChild(yt);\n  container.replaceChildren(svg);\n}\n\nfunction groupDetails(container, keys, labelFn, groups, heading) {\n  const frag = document.createDocumentFragment();\n  keys.forEach(k => {\n    const g = groups[k] || [];\n    if (!g.length) return;\n    const d = el(\"details\");\n    d.appendChild(el(\"summary\", `${labelFn(k)}: ${g.length} → ${g.slice().sort((a,b)=>a-b).join(\", \")}`));\n    frag.appendChild(d);\n  });\n  container.replaceChildren(el(\"p\", heading, \"note\"), frag);\n}\n\nfunction render() {\n  const sec = document.querySelector('input[name=\"sec\"]:checked').value;\n  const excl = document.getElementById(\"excl\").checked;\n  const rows = data.filter(d => (sec === \"all\" || d.section === sec) && !(excl && d.id === OUTLIER_ID));\n  document.getElementById(\"exclNote\").textContent =\n    excl && sec === \"A\" ? \"(No effect in Section A: the 31.0 is in Section B.)\" : \"\";\n\n  const n = rows.length;\n  const vals = rows.map(r => r.v);\n  const sum = vals.reduce((a, b) => a + b, 0);\n  const mean = sum / n;\n  const devs = vals.map(v => v - mean);\n  const sq = devs.map(d => d * d);\n  const ss = sq.reduce((a, b) => a + b, 0);\n  const varS = n > 1 ? ss / (n - 1) : NaN, sdS = Math.sqrt(varS);\n  const varP = ss / n, sdP = Math.sqrt(varP);\n  const sorted = vals.slice().sort((a, b) => a - b);\n  const midLo = Math.floor((n + 1) / 2), midHi = Math.ceil((n + 1) / 2); // 1-based\n  const median = (sorted[midLo - 1] + sorted[midHi - 1]) / 2;\n\n  // cards\n  const cards = document.getElementById(\"cards\");\n  cards.replaceChildren();\n  [[\"Students (n)\", String(n)], [\"Mean\", fmt(mean, 2)], [\"Median\", fmt(median, 2)],\n   [\"Std dev (sample, n−1)\", n > 1 ? fmt(sdS, 2) : \"n/a\"], [\"Std dev (population, n)\", fmt(sdP, 2)]]\n  .forEach(([l, v]) => {\n    const c = el(\"div\", undefined, \"card\");\n    c.appendChild(el(\"div\", l, \"label\")); c.appendChild(el(\"div\", v, \"val\"));\n    cards.appendChild(c);\n  });\n\n  // histogram\n  const bandCounts = new Array(NB).fill(0), bandGroups = {};\n  rows.forEach(r => { const k = bandOf(r.v); bandCounts[k]++; (bandGroups[k] = bandGroups[k] || []).push(r.v); });\n  barChart(document.getElementById(\"histo\"), bandCounts.map((_, k) => bandLabel(k)), bandCounts, \"Final percentage band (lower bound included)\", true);\n  groupDetails(document.getElementById(\"bandDetails\"), [...Array(NB).keys()], bandLabel, bandGroups, \"Scores in each non-empty band:\");\n\n  // letters\n  const letCounts = LETTERS.map(() => 0), letGroups = {};\n  rows.forEach(r => { const g = letterOf(r.v); letCounts[LETTERS.indexOf(g)]++; (letGroups[g] = letGroups[g] || []).push(r.v); });\n  barChart(document.getElementById(\"letters\"), LETTERS, letCounts, \"Letter grade\", false);\n  groupDetails(document.getElementById(\"letterDetails\"), LETTERS, g => `${g} (${letterRange(g)})`, letGroups, \"Scores in each non-empty letter grade:\");\n\n  // calculations\n  const lines = [];\n  lines.push(`View: ${sec === \"all\" ? \"combined\" : \"Section \" + sec}${excl ? \", 31.0 left out\" : \"\"}`);\n  lines.push(`n = ${n}`);\n  lines.push(\"\");\n  lines.push(`MEAN   = Σx / n`);\n  lines.push(`       = ${fmt(sum, 4)} / ${n}`);\n  lines.push(`       = ${fmt(mean, 6)}`);\n  lines.push(\"\");\n  lines.push(`MEDIAN (sorted values, 1-based positions)`);\n  lines.push(midLo === midHi\n    ? `       n is odd → position ${midLo} → ${sorted[midLo-1]}`\n    : `       n is even → average of positions ${midLo} and ${midHi} = (${sorted[midLo-1]} + ${sorted[midHi-1]}) / 2 = ${fmt(median, 4)}`);\n  lines.push(\"\");\n  lines.push(`SUM OF SQUARES  SS = Σ(x − mean)²`);\n  lines.push(`       = ${fmt(ss, 6)}   (from the table below; Σ(x − mean) = ${fmt(devs.reduce((a,b)=>a+b,0), 6)}, which should be ≈ 0)`);\n  lines.push(\"\");\n  lines.push(`SAMPLE variance     = SS / (n − 1) = ${fmt(ss, 6)} / ${n - 1} = ${n > 1 ? fmt(varS, 6) : \"n/a\"}`);\n  lines.push(`SAMPLE std dev      = √variance = ${n > 1 ? fmt(sdS, 6) : \"n/a\"}`);\n  lines.push(`POPULATION variance = SS / n = ${fmt(ss, 6)} / ${n} = ${fmt(varP, 6)}`);\n  lines.push(`POPULATION std dev  = √variance = ${fmt(sdP, 6)}`);\n  document.getElementById(\"calc\").textContent = lines.join(\"\\n\");\n\n  const s = document.getElementById(\"sorted\");\n  s.replaceChildren();\n  sorted.forEach((v, i) => {\n    const sp = el(\"span\", `${i + 1}: ${v}`);\n    if (i + 1 === midLo || i + 1 === midHi) sp.className = \"med\";\n    s.appendChild(sp);\n  });\n\n  // rows table\n  const t = document.getElementById(\"rows\");\n  t.replaceChildren();\n  const head = el(\"tr\");\n  [\"#\", \"Section\", \"x\", \"x − mean\", \"(x − mean)²\", \"Letter\", \"Band\"].forEach((h, i) => head.appendChild(el(\"th\", h, i === 6 ? \"l\" : \"\")));\n  t.appendChild(head);\n  rows.forEach((r, i) => {\n    const tr = el(\"tr\");\n    [String(i + 1), r.section, String(r.v), fmt(devs[i], 4), fmt(sq[i], 4), letterOf(r.v), bandLabel(bandOf(r.v))]\n      .forEach((c, j) => tr.appendChild(el(\"td\", c, j === 6 ? \"l\" : \"\")));\n    t.appendChild(tr);\n  });\n  const foot = el(\"tr\");\n  [\"\", \"Totals\", fmt(sum, 4), fmt(devs.reduce((a,b)=>a+b,0), 4), fmt(ss, 4), \"\", \"\"]\n    .forEach(c => { const td = el(\"td\", c); td.style.fontWeight = \"600\"; foot.appendChild(td); });\n  t.appendChild(foot);\n}\n\ndocument.querySelectorAll('input[name=\"sec\"]').forEach(i => i.addEventListener(\"change\", render));\ndocument.getElementById(\"excl\").addEventListener(\"change\", render);\nrender();\n</script>\n</body>\n</html>\n```\n\n**What the page shows:**\n- **Controls:** a Combined / A / B toggle (combined is the default) and a checkbox to leave out the 31.0.\n- **Summary cards:** n, mean, median, and both the sample and population SD.\n- **Charts:** the histogram and the letter-grade chart, each with expandable lists of the actual scores in every non-empty bar, so you can verify the tallies.\n- **Calculations:** the formulas with your numbers substituted in, the sorted list with the median position highlighted, and a per-student table of x, x − mean, (x − mean)², letter, and band, with totals.\n\nOne thing to check on your side: if you edit the embedded CSV, the 31.0 toggle finds that row by matching \"Section B, 31.0\". If that row is changed, the toggle will not work.",
+  "ttft_ms": 25970,
+  "type": "result",
+  "duration_ms": 62345,
+  "uuid": "6d2d9083-acd1-46a6-9b38-05a25e07f95a",
+  "ttft_stream_ms": 1017,
+  "time_to_request_ms": 73,
+  "first_content_frame_ms": 1017,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

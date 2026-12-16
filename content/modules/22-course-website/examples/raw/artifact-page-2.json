@@ -1,15 +1,15 @@
 {
-  "duration_api_ms": 59209,
+  "duration_api_ms": 64167,
   "stop_reason": "end_turn",
-  "session_id": "0bd47892-d9d2-411c-a3ad-a1e2196f69a8",
-  "total_cost_usd": 0.1043888,
+  "session_id": "0210c165-c3e9-413b-92b9-57f2e2c6d843",
+  "total_cost_usd": 0.10952039999999999,
   "usage": {
     "input_tokens": 4,
-    "cache_creation_input_tokens": 2064,
-    "cache_read_input_tokens": 2101,
-    "output_tokens": 7551,
+    "cache_creation_input_tokens": 1965,
+    "cache_read_input_tokens": 1124,
+    "output_tokens": 8117,
     "output_tokens_details": {
-      "thinking_tokens": 2647
+      "thinking_tokens": 2548
     },
     "server_tool_use": {
       "web_search_requests": 0,
@@ -17,19 +17,19 @@
     },
     "service_tier": "standard",
     "cache_creation": {
-      "ephemeral_1h_input_tokens": 2064,
+      "ephemeral_1h_input_tokens": 1965,
       "ephemeral_5m_input_tokens": 0
     },
     "inference_geo": "global",
     "iterations": [
       {
         "input_tokens": 4,
-        "output_tokens": 7551,
-        "cache_read_input_tokens": 2101,
-        "cache_creation_input_tokens": 2064,
+        "output_tokens": 8117,
+        "cache_read_input_tokens": 1124,
+        "cache_creation_input_tokens": 1965,
         "cache_creation": {
           "ephemeral_5m_input_tokens": 0,
-          "ephemeral_1h_input_tokens": 2064
+          "ephemeral_1h_input_tokens": 1965
         },
         "type": "message"
       }
@@ -40,14 +40,14 @@
   "modelUsage": {
     "claude-sonnet-5-5": {
       "inputTokens": 6,
-      "outputTokens": 9237,
-      "thinkingTokens": 3600,
-      "cacheReadInputTokens": 3348,
-      "cacheCreationInputTokens": 2918,
+      "outputTokens": 9704,
+      "thinkingTokens": 3235,
+      "cacheReadInputTokens": 1124,
+      "cacheCreationInputTokens": 3089,
       "cacheCreationEphemeral5mInputTokens": 0,
-      "cacheCreationEphemeral1hInputTokens": 2918,
+      "cacheCreationEphemeral1hInputTokens": 3089,
       "webSearchRequests": 0,
-      "costUSD": 0.1043888,
+      "costUSD": 0.10952039999999999,
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
       "canonicalModel": "claude-sonnet-5-5",
@@ -88,134 +88,14 @@
   "num_turns": 1,
   "subtype": "success",
   "api_error_status": null,
-  "result": "Here's the page as a single HTML file, with no external resources or frameworks. Paste it into a Claude artifact to publish and share by link.\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>FICT 210: Introduction to Lichen Ecology, Winter 2027</title>\n<style>\n  :root {\n    --bg: #f7f8f4;\n    --card: #ffffff;\n    --text: #1f2a24;\n    --muted: #55645b;\n    --accent: #2f6b4f;\n    --accent-soft: #e4efe8;\n    --line: #d8ded8;\n    --warn: #8a4b08;\n    --warn-soft: #fbf0e0;\n  }\n  * { box-sizing: border-box; }\n  body {\n    margin: 0;\n    background: var(--bg);\n    color: var(--text);\n    font: 17px/1.6 system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n  }\n  header {\n    background: var(--accent);\n    color: #fff;\n    padding: 2.2rem 1rem 2rem;\n  }\n  .wrap { max-width: 780px; margin: 0 auto; padding: 0 1rem; }\n  header .wrap { padding: 0; }\n  header p { margin: 0.2rem 0; opacity: 0.92; }\n  h1 { margin: 0 0 0.4rem; font-size: 1.8rem; line-height: 1.2; }\n  h2 {\n    margin: 0 0 0.7rem;\n    font-size: 1.25rem;\n    color: var(--accent);\n  }\n  main { padding: 1rem 0 2rem; }\n  section {\n    background: var(--card);\n    border: 1px solid var(--line);\n    border-radius: 10px;\n    padding: 1.1rem 1.2rem;\n    margin: 1rem 0;\n  }\n  ul { margin: 0.4rem 0; padding-left: 1.3rem; }\n  li { margin: 0.25rem 0; }\n  p { margin: 0.5rem 0; }\n  table { width: 100%; border-collapse: collapse; }\n  th, td {\n    text-align: left;\n    padding: 0.5rem 0.6rem;\n    border-bottom: 1px solid var(--line);\n    vertical-align: top;\n  }\n  th { background: var(--accent-soft); font-size: 0.9rem; }\n  .pct { font-weight: 700; white-space: nowrap; }\n  .nc td { background: #f1f1ee; color: var(--muted); }\n  .due { color: var(--accent); font-weight: 600; }\n  .note {\n    background: var(--warn-soft);\n    border-left: 4px solid var(--warn);\n    border-radius: 6px;\n    padding: 0.6rem 0.8rem;\n    margin: 0.7rem 0;\n  }\n  .grid { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }\n  .grid > div { background: var(--accent-soft); border-radius: 8px; padding: 0.7rem 0.9rem; }\n  .grid h3 { margin: 0 0 0.3rem; font-size: 1rem; }\n  .small { font-size: 0.9rem; color: var(--muted); }\n  footer { text-align: center; padding: 1rem; color: var(--muted); font-size: 0.85rem; }\n\n  @media (max-width: 640px) {\n    body { font-size: 16px; }\n    h1 { font-size: 1.5rem; }\n    .grid { grid-template-columns: 1fr; }\n    table.sched thead { display: none; }\n    table.sched, table.sched tbody, table.sched tr, table.sched td { display: block; width: 100%; }\n    table.sched tr { border: 1px solid var(--line); border-radius: 8px; margin: 0.6rem 0; padding: 0.3rem 0; }\n    table.sched td { border: none; padding: 0.2rem 0.7rem; }\n    table.sched td::before {\n      content: attr(data-label) \": \";\n      font-weight: 700;\n      color: var(--muted);\n    }\n  }\n</style>\n</head>\n<body>\n\n<header>\n  <div class=\"wrap\">\n    <h1>FICT 210: Introduction to Lichen Ecology</h1>\n    <p>Winter 2027 &middot; Mondays and Wednesdays</p>\n    <p>Instruction: January 4 &ndash; March 12, 2027 (10 weeks)</p>\n  </div>\n</header>\n\n<main class=\"wrap\">\n\n  <section id=\"about\">\n    <h2>Course description</h2>\n    <p>What lichens are, how they live, and what they tell us about air quality. Weekly field walks on campus, rain or shine, so dress for the weather.</p>\n  </section>\n\n  <section id=\"objectives\">\n    <h2>Learning objectives</h2>\n    <p>By the end of the course you will be able to:</p>\n    <ul>\n      <li>Identify the three main growth forms of lichens.</li>\n      <li>Explain the fungal and algal partnership.</li>\n      <li>Use lichens as indicators of air quality.</li>\n      <li>Collect and record field data.</li>\n    </ul>\n  </section>\n\n  <section id=\"instructor\">\n    <h2>Instructor and contact</h2>\n    <p><strong>Dr. A. Example</strong></p>\n    <p><strong>Office hours:</strong> Thursdays, 11 am to noon, Room 104, Ecology Hall, or by appointment.</p>\n    <p><strong>Contact:</strong> Message me through Canvas.</p>\n  </section>\n\n  <section id=\"textbook\">\n    <h2>Textbook</h2>\n    <p>Brodo, I. M., Sharnoff, S. D., and Sharnoff, S. <em>Lichens of North America</em> (2001). This is the standard field guide. A copy is on reserve in the library.</p>\n  </section>\n\n  <section id=\"dates\">\n    <h2>Important dates</h2>\n    <table>\n      <tbody>\n        <tr><td>First class</td><td class=\"due\">Monday, January 4</td></tr>\n        <tr><td>Quiz 1</td><td class=\"due\">Wednesday, January 27</td></tr>\n        <tr><td>Field notebook check 1</td><td class=\"due\">Wednesday, February 3</td></tr>\n        <tr><td>Quiz 2</td><td class=\"due\">Wednesday, February 24</td></tr>\n        <tr><td>Identification project due</td><td class=\"due\">Wednesday, March 3</td></tr>\n        <tr><td>Final presentations and notebook check 2</td><td class=\"due\">Wednesday, March 10 (last class)</td></tr>\n      </tbody>\n    </table>\n    <p class=\"small\">No class on Monday, January 18 (Martin Luther King Jr. Day) or Monday, February 15 (Presidents' Day). There is nothing scheduled during finals week (March 15&ndash;19).</p>\n  </section>\n\n  <section id=\"schedule\">\n    <h2>Schedule</h2>\n    <table class=\"sched\">\n      <thead>\n        <tr><th>Week</th><th>Class dates</th><th>Topic</th><th>Due / events</th></tr>\n      </thead>\n      <tbody>\n        <tr>\n          <td data-label=\"Week\">1</td>\n          <td data-label=\"Class dates\">Mon Jan 4 &middot; Wed Jan 6</td>\n          <td data-label=\"Topic\">What is a lichen?</td>\n          <td data-label=\"Due / events\">&mdash;</td>\n        </tr>\n        <tr>\n          <td data-label=\"Week\">2</td>\n          <td data-label=\"Class dates\">Mon Jan 11 &middot; Wed Jan 13</td>\n          <td data-label=\"Topic\">Growth forms</td>\n          <td data-label=\"Due / events\">&mdash;</td>\n        </tr>\n        <tr>\n          <td data-label=\"Week\">3</td>\n          <td data-label=\"Class dates\">Mon Jan 18 (no class, MLK Day) &middot; Wed Jan 20</td>\n          <td data-label=\"Topic\">The fungal&ndash;algal partnership</td>\n          <td data-label=\"Due / events\">&mdash;</td>\n        </tr>\n        <tr>\n          <td data-label=\"Week\">4</td>\n          <td data-label=\"Class dates\">Mon Jan 25 &middot; Wed Jan 27</td>\n          <td data-label=\"Topic\">Reproduction</td>\n          <td data-label=\"Due / events\" class=\"due\">Quiz 1 (Wed Jan 27)</td>\n        </tr>\n        <tr>\n          <td data-label=\"Week\">5</td>\n          <td data-label=\"Class dates\">Mon Feb 1 &middot; Wed Feb 3</td>\n          <td data-label=\"Topic\">Lichens and air quality</td>\n          <td data-label=\"Due / events\" class=\"due\">Field notebook check 1 (Wed Feb 3)</td>\n        </tr>\n        <tr>\n          <td data-label=\"Week\">6</td>\n          <td data-label=\"Class dates\">Mon Feb 8 &middot; Wed Feb 10</td>\n          <td data-label=\"Topic\">Lichens and air quality: field survey</td>\n          <td data-label=\"Due / events\">&mdash;</td>\n        </tr>\n        <tr>\n          <td data-label=\"Week\">7</td>\n          <td data-label=\"Class dates\">Mon Feb 15 (no class, Presidents' Day) &middot; Wed Feb 17</td>\n          <td data-label=\"Topic\">Field identification</td>\n          <td data-label=\"Due / events\">&mdash;</td>\n        </tr>\n        <tr>\n          <td data-label=\"Week\">8</td>\n          <td data-label=\"Class dates\">Mon Feb 22 &middot; Wed Feb 24</td>\n          <td data-label=\"Topic\">Lichens in cities</td>\n          <td data-label=\"Due / events\" class=\"due\">Quiz 2 (Wed Feb 24)</td>\n        </tr>\n        <tr>\n          <td data-label=\"Week\">9</td>\n          <td data-label=\"Class dates\">Mon Mar 1 &middot; Wed Mar 3</td>\n          <td data-label=\"Topic\">Conservation</td>\n          <td data-label=\"Due / events\" class=\"due\">Identification project due (Wed Mar 3)</td>\n        </tr>\n        <tr>\n          <td data-label=\"Week\">10</td>\n          <td data-label=\"Class dates\">Mon Mar 8 &middot; Wed Mar 10</td>\n          <td data-label=\"Topic\">Presentation preparation (Mon); final presentations (Wed)</td>\n          <td data-label=\"Due / events\" class=\"due\">Final presentations and field notebook check 2 (Wed Mar 10)</td>\n        </tr>\n      </tbody>\n    </table>\n    <p class=\"small\">Field walks happen weekly throughout the term. The schedule may be adjusted if weather or circumstances require it, and any changes will be announced on Canvas.</p>\n  </section>\n\n  <section id=\"grading\">\n    <h2>Grading</h2>\n    <table>\n      <thead><tr><th>Component</th><th>Weight</th></tr></thead>\n      <tbody>\n        <tr><td>Field notebook</td><td class=\"pct\">30%</td></tr>\n        <tr><td>Identification project</td><td class=\"pct\">30%</td></tr>\n        <tr><td>Two quizzes</td><td class=\"pct\">20%</td></tr>\n        <tr><td>Final presentation</td><td class=\"pct\">20%</td></tr>\n        <tr><th>Total</th><th class=\"pct\">100%</th></tr>\n      </tbody>\n    </table>\n  </section>\n\n  <section id=\"policies\">\n    <h2>Policies</h2>\n    <div class=\"grid\">\n      <div>\n        <h3>Late work</h3>\n        <p>10% is deducted for each day an assignment is late, for up to three days. After three days, late work is not accepted.</p>\n      </div>\n      <div>\n        <h3>Use of AI</h3>\n        <p><strong>Allowed:</strong> using AI to help identify a lichen from a photo. If you do, you must say so in your field notebook and confirm the identification using the key.</p>\n        <p><strong>Not allowed:</strong> using AI to write the final presentation. Other uses of AI on assignments are not permitted.</p>\n      </div>\n    </div>\n  </section>\n\n</main>\n\n<footer>FICT 210 &middot; Winter 2027</footer>\n\n</body>\n</html>\n```\n\n**What I changed from last year's syllabus**\n- **Dates:** Every 2026 date is replaced with 2027 dates from your calendar. The two no-class days are marked in the schedule, which leaves 18 meetings.\n- **Website link:** Removed, since it's dead.\n- **Textbook:** Kept, with the full author list (Brodo, Sharnoff and Sharnoff) and a note that a copy is on reserve.\n- **Late work:** Added that work isn't accepted after three days.\n- **AI policy:** Rewritten to your new rules.\n- **Contact:** Canvas only, no email.\n\n**What I assumed, so please check these**\n- **Topic spread:** Air quality gets two weeks (weeks 5 and 6). Weeks 3 and 7 have one class each because of the holidays. Week 10 is presentation prep on Monday, March 8 and presentations on Wednesday, March 10.\n- **Wednesday, March 10:** It carries both the final presentations and the second notebook check, as you specified. That may be a lot for one class.\n- **Other AI uses:** You didn't say whether AI is allowed for anything besides photo ID, so I wrote that other uses are not permitted, carrying forward last year's rule. Change that sentence if you want something looser.\n- **Left out:** Meeting time, classroom and field-walk meeting point, because I don't have them. You may want to add them.\n- **Schedule line:** I added a line saying the schedule may change, with changes announced on Canvas. Delete it if you don't want it.\n- **Finals week:** The page says nothing is scheduled then, since your presentations are in the last class.\n- **Quiz coverage:** I didn't state what each quiz covers, since the syllabus didn't say.\n- **Instructor name:** I used \"Dr. A. Example\" as in the syllabus. Replace it with your name if you want it shown.\n- **Student information:** None appears on the page.",
-  "ttft_ms": 19811,
+  "result": "The page is below as one HTML file with no frameworks and no scripts. It's responsive, has a dark mode, and contains no student information and no email address.\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>FICT 210: Introduction to Lichen Ecology, Winter 2027</title>\n<style>\n  :root {\n    --bg: #f7f8f4;\n    --card: #ffffff;\n    --text: #1f2a24;\n    --muted: #55635b;\n    --accent: #2f6b4f;\n    --accent-soft: #e3efe8;\n    --line: #d8ded9;\n    --alert: #8a3b12;\n    --alert-soft: #fbece2;\n  }\n  @media (prefers-color-scheme: dark) {\n    :root {\n      --bg: #141a17;\n      --card: #1c2420;\n      --text: #e8eee9;\n      --muted: #a5b3aa;\n      --accent: #7cc3a0;\n      --accent-soft: #24362d;\n      --line: #33403a;\n      --alert: #f0b48f;\n      --alert-soft: #3a2a20;\n    }\n  }\n  * { box-sizing: border-box; }\n  html { -webkit-text-size-adjust: 100%; }\n  body {\n    margin: 0;\n    background: var(--bg);\n    color: var(--text);\n    font: 1rem/1.6 system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n  }\n  header {\n    background: var(--accent);\n    color: #fff;\n    padding: 2.5rem 1rem 2rem;\n  }\n  @media (prefers-color-scheme: dark) { header { color: #10201a; } }\n  .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1rem; }\n  header .wrap { padding: 0; }\n  header p { margin: 0.25rem 0 0; opacity: 0.95; }\n  .kicker { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }\n  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0.3rem 0 0.6rem; }\n  h2 { font-size: 1.35rem; margin: 0 0 0.75rem; color: var(--accent); }\n  h3 { font-size: 1rem; margin: 0 0 0.5rem; }\n  main { padding: 1rem 0 2rem; }\n  section {\n    background: var(--card);\n    border: 1px solid var(--line);\n    border-radius: 10px;\n    padding: 1.25rem;\n    margin: 1rem 0;\n  }\n  ul { padding-left: 1.25rem; margin: 0.5rem 0; }\n  li { margin: 0.3rem 0; }\n  p { margin: 0.5rem 0; }\n  nav { background: var(--card); border-bottom: 1px solid var(--line); }\n  nav ul {\n    list-style: none; margin: 0 auto; padding: 0.5rem 1rem;\n    max-width: 46rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem;\n  }\n  nav a { color: var(--accent); text-decoration: none; font-size: 0.95rem; }\n  nav a:hover, nav a:focus { text-decoration: underline; }\n  table { width: 100%; border-collapse: collapse; }\n  th, td { text-align: left; padding: 0.55rem 0.4rem; border-bottom: 1px solid var(--line); }\n  td:last-child, th:last-child { text-align: right; white-space: nowrap; }\n  tfoot td { font-weight: 600; border-bottom: none; }\n  .week { border-top: 1px solid var(--line); padding: 0.9rem 0 0.2rem; }\n  .week:first-of-type { border-top: none; padding-top: 0; }\n  .week h3 span { color: var(--muted); font-weight: 400; }\n  .session { display: flex; gap: 0.75rem; padding: 0.3rem 0; }\n  .date { flex: 0 0 5.5rem; color: var(--muted); font-size: 0.95rem; }\n  .what { flex: 1; }\n  .tag {\n    display: inline-block; font-size: 0.78rem; font-weight: 600;\n    padding: 0.05rem 0.5rem; border-radius: 99px; margin-left: 0.3rem;\n    background: var(--accent-soft); color: var(--accent); vertical-align: 1px;\n  }\n  .off .what { color: var(--alert); }\n  .off .tag { background: var(--alert-soft); color: var(--alert); }\n  .note { color: var(--muted); font-size: 0.95rem; }\n  footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 0 1rem 2rem; }\n  @media (max-width: 480px) {\n    h1 { font-size: 1.55rem; }\n    .session { flex-direction: column; gap: 0; padding: 0.4rem 0; }\n    .date { flex: none; font-size: 0.85rem; }\n  }\n</style>\n</head>\n<body>\n\n<header>\n  <div class=\"wrap\">\n    <p class=\"kicker\">FICT 210 &middot; Winter 2027</p>\n    <h1>Introduction to Lichen Ecology</h1>\n    <p>Instructor: Dr. A. Example</p>\n    <p>Mondays and Wednesdays &middot; January 4 to March 12, 2027</p>\n  </div>\n</header>\n\n<nav aria-label=\"Page sections\">\n  <ul>\n    <li><a href=\"#about\">About</a></li>\n    <li><a href=\"#objectives\">Objectives</a></li>\n    <li><a href=\"#schedule\">Schedule</a></li>\n    <li><a href=\"#grading\">Grading</a></li>\n    <li><a href=\"#policies\">Policies</a></li>\n    <li><a href=\"#contact\">Contact</a></li>\n  </ul>\n</nav>\n\n<main class=\"wrap\">\n\n  <section id=\"about\">\n    <h2>Course description</h2>\n    <p>What lichens are, how they live, and what they tell us about air quality. Weekly field walks on campus, rain or shine.</p>\n    <h3 style=\"margin-top:1rem\">Textbook</h3>\n    <p><em>Lichens of North America</em> by Irwin M. Brodo, Sylvia Duran Sharnoff and Stephen Sharnoff (2001). A copy is on reserve in the library.</p>\n  </section>\n\n  <section id=\"objectives\">\n    <h2>Learning objectives</h2>\n    <p>By the end of the course you will be able to:</p>\n    <ul>\n      <li>Identify the three main growth forms of lichens.</li>\n      <li>Explain the fungal and algal partnership.</li>\n      <li>Use lichens as indicators of air quality.</li>\n      <li>Collect and record field data.</li>\n    </ul>\n  </section>\n\n  <section id=\"schedule\">\n    <h2>Schedule</h2>\n    <p class=\"note\">Classes meet Mondays and Wednesdays. There is no class on January 18 or February 15. There is no meeting during finals week (March 15 to 19); final presentations are in the last class on March 10. Topics may shift slightly, so watch Canvas for updates.</p>\n\n    <div class=\"week\">\n      <h3>Week 1 <span>&middot; Jan 4 to 8</span></h3>\n      <div class=\"session\"><div class=\"date\">Mon, Jan 4</div><div class=\"what\">What is a lichen?</div></div>\n      <div class=\"session\"><div class=\"date\">Wed, Jan 6</div><div class=\"what\">Growth forms I: crustose, foliose and fruticose</div></div>\n    </div>\n\n    <div class=\"week\">\n      <h3>Week 2 <span>&middot; Jan 11 to 15</span></h3>\n      <div class=\"session\"><div class=\"date\">Mon, Jan 11</div><div class=\"what\">Growth forms II: spotting them in the field</div></div>\n      <div class=\"session\"><div class=\"date\">Wed, Jan 13</div><div class=\"what\">The partnership: fungus and alga</div></div>\n    </div>\n\n    <div class=\"week\">\n      <h3>Week 3 <span>&middot; Jan 18 to 22</span></h3>\n      <div class=\"session off\"><div class=\"date\">Mon, Jan 18</div><div class=\"what\">No class: Martin Luther King Jr. Day</div></div>\n      <div class=\"session\"><div class=\"date\">Wed, Jan 20</div><div class=\"what\">The partnership, continued: how the two partners share the work</div></div>\n    </div>\n\n    <div class=\"week\">\n      <h3>Week 4 <span>&middot; Jan 25 to 29</span></h3>\n      <div class=\"session\"><div class=\"date\">Mon, Jan 25</div><div class=\"what\">Reproduction</div></div>\n      <div class=\"session\"><div class=\"date\">Wed, Jan 27</div><div class=\"what\">Quiz 1 <span class=\"tag\">Quiz</span></div></div>\n    </div>\n\n    <div class=\"week\">\n      <h3>Week 5 <span>&middot; Feb 1 to 5</span></h3>\n      <div class=\"session\"><div class=\"date\">Mon, Feb 1</div><div class=\"what\">Lichens and air quality I: why lichens are sensitive</div></div>\n      <div class=\"session\"><div class=\"date\">Wed, Feb 3</div><div class=\"what\">Lichens and air quality II: indicator species <span class=\"tag\">Notebook check 1</span></div></div>\n    </div>\n\n    <div class=\"week\">\n      <h3>Week 6 <span>&middot; Feb 8 to 12</span></h3>\n      <div class=\"session\"><div class=\"date\">Mon, Feb 8</div><div class=\"what\">Lichens and air quality III: collecting and recording field data</div></div>\n      <div class=\"session\"><div class=\"date\">Wed, Feb 10</div><div class=\"what\">Field identification I: using a key</div></div>\n    </div>\n\n    <div class=\"week\">\n      <h3>Week 7 <span>&middot; Feb 15 to 19</span></h3>\n      <div class=\"session off\"><div class=\"date\">Mon, Feb 15</div><div class=\"what\">No class: Presidents' Day</div></div>\n      <div class=\"session\"><div class=\"date\">Wed, Feb 17</div><div class=\"what\">Field identification II: practice and troubleshooting</div></div>\n    </div>\n\n    <div class=\"week\">\n      <h3>Week 8 <span>&middot; Feb 22 to 26</span></h3>\n      <div class=\"session\"><div class=\"date\">Mon, Feb 22</div><div class=\"what\">Lichens in cities</div></div>\n      <div class=\"session\"><div class=\"date\">Wed, Feb 24</div><div class=\"what\">Quiz 2 <span class=\"tag\">Quiz</span></div></div>\n    </div>\n\n    <div class=\"week\">\n      <h3>Week 9 <span>&middot; Mar 1 to 5</span></h3>\n      <div class=\"session\"><div class=\"date\">Mon, Mar 1</div><div class=\"what\">Conservation</div></div>\n      <div class=\"session\"><div class=\"date\">Wed, Mar 3</div><div class=\"what\">Identification project due <span class=\"tag\">Due</span></div></div>\n    </div>\n\n    <div class=\"week\">\n      <h3>Week 10 <span>&middot; Mar 8 to 12</span></h3>\n      <div class=\"session\"><div class=\"date\">Mon, Mar 8</div><div class=\"what\">Course review and presentation preparation</div></div>\n      <div class=\"session\"><div class=\"date\">Wed, Mar 10</div><div class=\"what\">Final presentations <span class=\"tag\">Presentations</span> <span class=\"tag\">Notebook check 2</span></div></div>\n    </div>\n\n    <p class=\"note\" style=\"margin-top:1rem\">Field walks happen weekly, in all weather. Dress for the day.</p>\n  </section>\n\n  <section id=\"grading\">\n    <h2>Grading</h2>\n    <table>\n      <thead><tr><th scope=\"col\">Component</th><th scope=\"col\">Weight</th></tr></thead>\n      <tbody>\n        <tr><td>Field notebook</td><td>30%</td></tr>\n        <tr><td>Two quizzes</td><td>20%</td></tr>\n        <tr><td>Identification project</td><td>30%</td></tr>\n        <tr><td>Final presentation</td><td>20%</td></tr>\n      </tbody>\n      <tfoot><tr><td>Total</td><td>100%</td></tr></tfoot>\n    </table>\n\n    <h3 style=\"margin-top:1.25rem\">Key dates</h3>\n    <ul>\n      <li><strong>Wed, Jan 27:</strong> Quiz 1</li>\n      <li><strong>Wed, Feb 3:</strong> Field notebook check 1</li>\n      <li><strong>Wed, Feb 24:</strong> Quiz 2</li>\n      <li><strong>Wed, Mar 3:</strong> Identification project due</li>\n      <li><strong>Wed, Mar 10:</strong> Field notebook check 2 and final presentations</li>\n    </ul>\n  </section>\n\n  <section id=\"policies\">\n    <h2>Policies</h2>\n\n    <h3>Late work</h3>\n    <p>Late work loses 10% for each day it is late, for up to three days. After three days, late work is not accepted.</p>\n\n    <h3 style=\"margin-top:1rem\">Use of AI</h3>\n    <p><strong>Allowed:</strong> You may use AI to help identify a lichen from a photo. If you do, you must:</p>\n    <ul>\n      <li>say so in your field notebook, and</li>\n      <li>confirm the identification yourself using the key.</li>\n    </ul>\n    <p><strong>Not allowed:</strong> You may not use AI to write your final presentation. Outside the photo-identification use described above, AI may not be used on any assignment.</p>\n  </section>\n\n  <section id=\"contact\">\n    <h2>Contact and office hours</h2>\n    <p><strong>Office hours:</strong> Thursdays, 11 am to noon, Room 104, Ecology Hall, or by appointment.</p>\n    <p><strong>Questions:</strong> Please message me through Canvas.</p>\n  </section>\n\n</main>\n\n<footer>\n  FICT 210 &middot; Winter 2027 &middot; This page is the course website.\n</footer>\n\n</body>\n</html>\n```\n\n**Flagged from last year's syllabus**\n- **Dates:** All 2026 dates are gone. The first day is now Monday, January 4. MLK Day is January 18, and I added Presidents' Day on February 15.\n- **Final presentations:** Last year's March 12 date doesn't work this year. It's a Friday and the class doesn't meet then. Per your answer, presentations are on Wednesday, March 10.\n- **Course URL:** Left out, as you asked. The footer says \"This page is the course website.\"\n- **Textbook:** I kept Brodo, Sharnoff and Sharnoff (2001) as you said. I can't verify the library reserve copy, so I took your word for it.\n\n**Assumptions to check**\n- **Topic order and pacing:** Weeks 3 and 7 have only one meeting each because of the holidays. I gave air quality three sessions and the partnership, growth forms and field identification two each. Reproduction, cities and conservation get one each. The week 10 Monday is review and presentation prep.\n- **Quiz coverage:** I didn't say what each quiz covers, since the syllabus doesn't say.\n- **Week 10, Wednesday:** It carries both notebook check 2 and the final presentations. That may be a lot for one session, so you may want to collect notebooks earlier or at a set time.\n- **Field walks:** The page says they happen weekly but doesn't assign a day. I also added a short \"dress for the day\" line, which you can delete.\n- **AI policy:** I read your new rule as an exception to the old blanket ban. Quizzes and everything else stay AI-free apart from photo identification, and the page says so. If you want identification help allowed on the identification project, add that explicitly.\n- **Late days:** The page doesn't say whether weekends count as late days. Students will probably ask, so you may want to add a line.\n- **Left off the page:** Meeting time and classroom, because the syllabus doesn't give them. I also left off an email address and any student information. Office hours include Ecology Hall, as you gave them.",
+  "ttft_ms": 20174,
   "type": "result",
-  "duration_ms": 45734,
-  "uuid": "c72aef26-8268-4e87-8ada-9b75c2746176",
-  "ttft_stream_ms": 714,
-  "time_to_request_ms": 37,
-  "time_to_request_phases_ms": {
-    "other": 2,
-    "system_prompt": 1,
-    "resume_other": 0,
-    "process_user_input": 1,
-    "input_attachments": 2,
-    "input_hooks": 1,
-    "conversation_append": 0,
-    "transcript_persist": 1,
-    "tool_pool_refresh": 0,
-    "init_message": 3,
-    "init_frame_send": 1,
-    "engine_pickup": 0,
-    "loop_entry": 4,
-    "message_prep": 0,
-    "model_config_wait": 11,
-    "autocompact": 1,
-    "request_announcements": 1,
-    "query_setup": 1,
-    "model_gates": 0,
-    "tool_schema_build": 0,
-    "message_normalization": 3,
-    "client_creation": 2,
-    "request_build": 2
-  },
-  "turn_start_resume_kind": "none",
-  "process_turn_index": 0,
-  "time_to_request_loop_lag_ms": 0,
-  "time_to_request_cpu_ms": 31,
-  "time_to_request_major_faults": 0,
-  "process_rss_mib_turn_start": 139,
-  "process_anon_mib_turn_start": 34,
-  "process_rss_mib_result": 146,
-  "process_anon_mib_result": 30,
-  "process_peak_rss_mib": 148,
-  "process_cpu_ms_turn": 417,
-  "process_wall_ms_turn": 45734,
-  "tool_pool_build_count": 4,
-  "tool_pool_build_lapsed_count": 1,
-  "tool_pool_moved_at_lapse_count": 0,
-  "tool_pool_limit_ms": 30000,
-  "process_cpu_ms_streaming": 350,
-  "process_wall_ms_streaming": 45014,
-  "main_stream_count": 1,
-  "main_stream_event_count": 799,
-  "main_stream_chunk_count": 792,
-  "process_turn_states": {
-    "main_stream": {
-      "cpu_ms": 350,
-      "wall_ms": 45014,
-      "entries": 1
-    },
-    "first_event_wait": {
-      "cpu_ms": 30,
-      "wall_ms": 677,
-      "entries": 1
-    },
-    "before_first_request": {
-      "cpu_ms": 31,
-      "wall_ms": 37,
-      "entries": 1
-    },
-    "after_last_request": {
-      "cpu_ms": 6,
-      "wall_ms": 6,
-      "entries": 1
-    }
-  },
-  "input_attachments_detail": {
-    "slowest_producer": "deferred_tools_delta",
-    "slowest_producer_ms": 0,
-    "cpu_ms": 1,
-    "major_faults": 0,
-    "setup_ms": 0,
-    "prompt_producers_ms": 0,
-    "ambient_start_ms": 0,
-    "ambient_wait_ms": 0,
-    "render_ms": 0,
-    "producers": 46,
-    "token_counts": 0
-  },
-  "tool_schema_build_detail": {
-    "betas_ms": 0,
-    "waits_ms": 0,
-    "placement_ms": 0,
-    "render_ms": 0,
-    "after_ms": 0,
-    "other_ms": 0,
-    "tools": 0,
-    "new_schemas": 0
-  },
-  "message_normalization_detail": {
-    "before_ms": 0,
-    "normalize_ms": 3,
-    "images_ms": 0,
-    "post_process_ms": 0,
-    "after_ms": 0,
-    "other_ms": 0,
-    "messages": 12,
-    "wire_messages": 4
-  },
-  "request_build_detail": {
-    "records_ms": 0,
-    "system_ms": 0,
-    "headers_ms": 1,
-    "cache_break_record_ms": 0,
-    "plans_ms": 1,
-    "retry_setup_ms": 0,
-    "sent_build_ms": 0,
-    "record_attempt_ms": 0,
-    "other_ms": 0,
-    "sent_build_safety_context_ms": 0,
-    "sent_build_cache_breakpoints_ms": 0,
-    "sent_build_surrogate_scan_ms": 0
-  },
-  "first_content_frame_ms": 715,
-  "time_to_request_from_spawn_ms": 502477,
-  "warm_spare_claimed": false,
-  "flag_fetch_kick": "not_asked_warm",
-  "time_origin_ms": 1797420275199.0671,
+  "duration_ms": 51011,
+  "uuid": "455836af-3d5b-4cce-b278-27a1fa46c210",
+  "ttft_stream_ms": 870,
+  "time_to_request_ms": 109,
+  "first_content_frame_ms": 870,
   "queued_turn_count": 0,
-  "result_index": 0,
-  "process_start_tuning": 0
+  "result_index": 0
 }

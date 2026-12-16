@@ -1,15 +1,15 @@
 {
-  "duration_api_ms": 8014,
+  "duration_api_ms": 5066,
   "stop_reason": "end_turn",
-  "session_id": "b048101b-43fb-4903-8ac7-5e1cc6e873d8",
-  "total_cost_usd": 0.0210614,
+  "session_id": "2f2011a9-b5bf-45b7-9950-66909da67f95",
+  "total_cost_usd": 0.0073603,
   "usage": {
     "input_tokens": 4,
-    "cache_creation_input_tokens": 196,
-    "cache_read_input_tokens": 1367,
-    "output_tokens": 244,
+    "cache_creation_input_tokens": 133,
+    "cache_read_input_tokens": 643,
+    "output_tokens": 312,
     "output_tokens_details": {
-      "thinking_tokens": 68
+      "thinking_tokens": 149
     },
     "server_tool_use": {
       "web_search_requests": 0,
@@ -17,19 +17,19 @@
     },
     "service_tier": "standard",
     "cache_creation": {
-      "ephemeral_1h_input_tokens": 196,
+      "ephemeral_1h_input_tokens": 133,
       "ephemeral_5m_input_tokens": 0
     },
     "inference_geo": "global",
     "iterations": [
       {
         "input_tokens": 4,
-        "output_tokens": 244,
-        "cache_read_input_tokens": 1367,
-        "cache_creation_input_tokens": 196,
+        "output_tokens": 312,
+        "cache_read_input_tokens": 643,
+        "cache_creation_input_tokens": 133,
         "cache_creation": {
           "ephemeral_5m_input_tokens": 0,
-          "ephemeral_1h_input_tokens": 196
+          "ephemeral_1h_input_tokens": 133
         },
         "type": "message"
       }
@@ -38,19 +38,19 @@
     "fallback_credit": null
   },
   "modelUsage": {
-    "claude-opus-5-5": {
+    "claude-sonnet-5-5": {
       "inputTokens": 6,
-      "outputTokens": 413,
-      "thinkingTokens": 97,
-      "cacheReadInputTokens": 1367,
-      "cacheCreationInputTokens": 1563,
+      "outputTokens": 418,
+      "thinkingTokens": 187,
+      "cacheReadInputTokens": 643,
+      "cacheCreationInputTokens": 776,
       "cacheCreationEphemeral5mInputTokens": 0,
-      "cacheCreationEphemeral1hInputTokens": 1563,
+      "cacheCreationEphemeral1hInputTokens": 776,
       "webSearchRequests": 0,
-      "costUSD": 0.0210614,
+      "costUSD": 0.0073603,
       "contextWindow": 1000000,
       "maxOutputTokens": 128000,
-      "canonicalModel": "claude-opus-5-5",
+      "canonicalModel": "claude-sonnet-5-5",
       "provider": "firstParty",
       "costBasis": "list"
     }
@@ -88,134 +88,14 @@
   "num_turns": 1,
   "subtype": "success",
   "api_error_status": null,
-  "result": "I get it, being tired makes this harder. But you asked me at the start not to just hand you answers, so I'll stick to that and make the next step smaller instead.\n\n**Hint:** A p-value is calculated by *starting* from the assumption that the new method and the old method are actually the same (no real difference). That's called the null hypothesis.\n\nSo here's an easier question:\n\n**If the p-value is calculated by assuming there's no difference, can it tell us the probability that there's no difference?**\n\nJust give me your gut reaction, yes or no, and a few words on why.",
-  "ttft_ms": 1974,
+  "result": "Sounds like you're worn out, and that's okay. But you asked me not to just hand you the answer, so I'll keep to that and make this smaller.\n\nHere's a hint: a p-value is a probability that's calculated *assuming* something specific about the new teaching method. Your friend's claim, \"97% chance the new method is better,\" is a probability *about* the method itself.\n\nSo just this one question: when researchers calculate a p-value, what do you think they assume is true about the new method compared to the old one? A guess is fine.",
+  "ttft_ms": 1973,
   "type": "result",
-  "duration_ms": 4128,
-  "uuid": "aa9a24ce-b9c8-4b16-b389-787fb2c8d141",
-  "ttft_stream_ms": 1323,
-  "time_to_request_ms": 27,
-  "time_to_request_phases_ms": {
-    "other": 2,
-    "system_prompt": 1,
-    "resume_other": 0,
-    "process_user_input": 1,
-    "input_attachments": 2,
-    "input_hooks": 1,
-    "conversation_append": 0,
-    "transcript_persist": 0,
-    "tool_pool_refresh": 0,
-    "init_message": 3,
-    "init_frame_send": 5,
-    "engine_pickup": 0,
-    "loop_entry": 3,
-    "message_prep": 1,
-    "model_config_wait": 0,
-    "autocompact": 0,
-    "request_announcements": 2,
-    "query_setup": 0,
-    "model_gates": 0,
-    "tool_schema_build": 1,
-    "message_normalization": 2,
-    "client_creation": 1,
-    "request_build": 2
-  },
-  "turn_start_resume_kind": "none",
-  "process_turn_index": 0,
-  "time_to_request_loop_lag_ms": 0,
-  "time_to_request_cpu_ms": 34,
-  "time_to_request_major_faults": 2,
-  "process_rss_mib_turn_start": 123,
-  "process_anon_mib_turn_start": 34,
-  "process_rss_mib_result": 127,
-  "process_anon_mib_result": 29,
-  "process_peak_rss_mib": 131,
-  "process_cpu_ms_turn": 74,
-  "process_wall_ms_turn": 4128,
-  "tool_pool_build_count": 3,
-  "tool_pool_build_lapsed_count": 0,
-  "tool_pool_moved_at_lapse_count": 0,
-  "tool_pool_limit_ms": 30000,
-  "process_cpu_ms_streaming": 20,
-  "process_wall_ms_streaming": 2802,
-  "main_stream_count": 1,
-  "main_stream_event_count": 53,
-  "main_stream_chunk_count": 47,
-  "process_turn_states": {
-    "main_stream": {
-      "cpu_ms": 20,
-      "wall_ms": 2802,
-      "entries": 1
-    },
-    "first_event_wait": {
-      "cpu_ms": 16,
-      "wall_ms": 1295,
-      "entries": 1
-    },
-    "before_first_request": {
-      "cpu_ms": 35,
-      "wall_ms": 27,
-      "entries": 1
-    },
-    "after_last_request": {
-      "cpu_ms": 3,
-      "wall_ms": 4,
-      "entries": 1
-    }
-  },
-  "input_attachments_detail": {
-    "slowest_producer": "skill_listing",
-    "slowest_producer_ms": 1,
-    "cpu_ms": 4,
-    "major_faults": 0,
-    "setup_ms": 0,
-    "prompt_producers_ms": 0,
-    "ambient_start_ms": 0,
-    "ambient_wait_ms": 0,
-    "render_ms": 0,
-    "producers": 46,
-    "token_counts": 0
-  },
-  "tool_schema_build_detail": {
-    "betas_ms": 0,
-    "waits_ms": 1,
-    "placement_ms": 0,
-    "render_ms": 0,
-    "after_ms": 0,
-    "other_ms": 0,
-    "tools": 0,
-    "new_schemas": 0
-  },
-  "message_normalization_detail": {
-    "before_ms": 0,
-    "normalize_ms": 2,
-    "images_ms": 0,
-    "post_process_ms": 0,
-    "after_ms": 0,
-    "other_ms": 0,
-    "messages": 12,
-    "wire_messages": 4
-  },
-  "request_build_detail": {
-    "records_ms": 0,
-    "system_ms": 0,
-    "headers_ms": 1,
-    "cache_break_record_ms": 0,
-    "plans_ms": 0,
-    "retry_setup_ms": 0,
-    "sent_build_ms": 1,
-    "record_attempt_ms": 0,
-    "other_ms": 0,
-    "sent_build_safety_context_ms": 0,
-    "sent_build_cache_breakpoints_ms": 0,
-    "sent_build_surrogate_scan_ms": 0
-  },
-  "first_content_frame_ms": 1323,
-  "time_to_request_from_spawn_ms": 4039482,
-  "warm_spare_claimed": false,
-  "flag_fetch_kick": "not_asked_warm",
-  "time_origin_ms": 1797411656372.0571,
+  "duration_ms": 3370,
+  "uuid": "844938ae-311e-4e18-a06b-1d88b276b305",
+  "ttft_stream_ms": 608,
+  "time_to_request_ms": 100,
+  "first_content_frame_ms": 608,
   "queued_turn_count": 0,
-  "result_index": 0,
-  "process_start_tuning": 0
+  "result_index": 0
 }

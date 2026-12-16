@@ -162,8 +162,8 @@ The runner I use for these examples takes text only, so I described a chart in w
 <Example title="Alt text for a line chart, described in text" transcript={chart}>
 <p>A line chart for a workshop slide, made from the WebAIM Million data.</p>
 <div slot="after">
-<p>A good answer, though at 139 characters (my count) the short text is longer than the few words WebAIM says are typically enough. I'd shorten it, since the long description carries the data. No "image of". The long description has every number, plus a table. It left out red and blue, and said why: the colours "only help sighted readers tell the lines apart, and the labels already do that job." It also noticed that the chart separates the lines by style as well as colour, which is what WCAG asks for.</p>
-<p>I checked every number and trend against WebAIM's report and found no errors. It even caught that missing alt text rose in 2023 and 2025. One change I'd make: "stayed on 79 to 86%" in the short text hides the jump from 79.1% to 83.9% in 2026. For a workshop on whether things are getting better, that jump is the story.</p>
+<p>A good answer, though at 187 characters (my count) the short text is much longer than the few words WebAIM says are typically enough. I'd shorten it, since the long description carries the data. No "image of". The long description gives the start, the peak, the low and the end of each line, but not every year, and it offered a table rather than writing one. I'd take the offer. It kept the colours and line styles, and said why: it "helps anyone in the room who can see the slide." That's fine here, because the lines are also labelled and drawn in different styles, so colour isn't the only way to tell them apart.</p>
+<p>I checked every number and trend against WebAIM's report and found no errors, including the sums it did itself: down 1.4 points, a fall of 14.9, and a gap that grew from about 17 points to about 31. It caught that missing alt text rose in 2023, though not the smaller rise in 2025. One change I'd make: "stays high, from 85% to 84%" in the short text hides the dip to 79.1% in 2025 and the jump back to 83.9% in 2026. For a workshop on whether things are getting better, that jump is the story.</p>
 </div>
 </Example>
 
@@ -186,8 +186,8 @@ I wrote a dense paragraph on p-values for a made-up statistics handout, two sent
 <Example title="A dense statistics paragraph, rewritten for first-year students" transcript={handout}>
 <p>A paragraph I wrote for this course, as if from an introductory statistics handout.</p>
 <div slot="after">
-<p>Before running it, I checked my paragraph against the American Statistical Association's 2016 statement and Martha Smith's notes at UT Austin, and listed its claims. Every one survived, including the two the paragraph exists for: a p-value isn't the probability that the null is true, and missing α = 0.05 isn't evidence for the null. It added one sentence of its own, about small samples, and flagged it. That's the habit you want.</p>
-<p>Two things to notice. The rewrite is longer, about 248 words to 165 (my count), but its longest sentence is 29 words. More sentences, shorter ones. And it marked its section titles with bold text. In a Word handout, make those real headings, or a screen reader can't jump to them.</p>
+<p>Before running it, I checked my paragraph against the American Statistical Association's 2016 statement and Martha Smith's notes at UT Austin, and listed its claims. Every one survived, including the two the paragraph exists for: a p-value isn't the probability that the null is true, and missing α = 0.05 isn't evidence for the null. It added one gloss of its own, on what "at least as extreme" means, and flagged it, with a note to check it against how I define extremeness elsewhere. That's the habit you want.</p>
+<p>Two things to notice. The rewrite is longer, about 255 words to 165 (my count), but its longest sentence is 27 words. More sentences, shorter ones. And it marked its section titles with bold text. In a Word handout, make those real headings, or a screen reader can't jump to them.</p>
 </div>
 </Example>
 
@@ -207,7 +207,7 @@ An accessible table has header cells, so a screen reader can say which row and c
 <p>A made-up enzyme table, pasted as messy text from a scan.</p>
 <div slot="after">
 <p>Every number matches what I pasted, after the fixes it listed: 20, 50 and 0.4 for the O's, 2.1 for the l. Header cells for the columns and for each temperature, units in the caption. And it caught the mean. The trials at 40 °C average 3.77, not 3.71, and it didn't "fix" that. It left 3.71 as printed and asked me to check the original, because it couldn't tell whether the mean or a trial was misread. Right call.</p>
-<p>What it missed: the unit. I wrote pmol/min, which could be the real unit or a misread µmol/min, a factor of a million apart. It kept it without a word. Neither of us can know without the original, which is the point: check a rebuilt table against the scan.</p>
+<p>It caught the unit too. I wrote pmol/min, which could be the real unit or a misread µmol/min, a factor of a million apart. It kept it as written and flagged it: "It's an unusual unit for enzyme activity", and the p could be a misread µ or n. Neither of us can know without the original, which is the point: check a rebuilt table against the scan.</p>
 </div>
 </Example>
 
@@ -227,7 +227,7 @@ One caution from module 10: in a 2023 Stanford study, seven detectors labelled m
 
 ## Checking what AI gives you
 
-When DOJ extended the deadlines, one reason it gave was that generative AI "does not yet reliably automate the remediation of inaccessible content at scale." That matches what happened here. Claude did well on all three tasks, and each answer still needed checking: a summary that hid a jump, bold text standing in for headings, a unit nobody questioned.
+When DOJ extended the deadlines, one reason it gave was that generative AI "does not yet reliably automate the remediation of inaccessible content at scale." That matches what happened here. Claude did well on all three tasks, and each answer still needed checking: a summary that hid a jump, bold text standing in for headings, a mean and a unit only the original can settle.
 
 WebAIM's 2026 scan of a million home pages shows where mistakes cluster: low contrast text (on 83.9% of pages), missing alt text (53.1%), missing form labels, empty links and buttons, and a missing document language. For anything Claude drafts, check:
 

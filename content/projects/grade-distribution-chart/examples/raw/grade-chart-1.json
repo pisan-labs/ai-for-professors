@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 8318,
+  "stop_reason": "end_turn",
+  "session_id": "4412f482-6625-4ad3-aa10-34059cc7eb5f",
+  "total_cost_usd": 0.012604,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 820,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 932,
+    "output_tokens_details": {
+      "thinking_tokens": 243
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 820,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 932,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 820,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 820
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 932,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 820,
+      "webSearchRequests": 0,
+      "costUSD": 0.012604,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 243,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 820,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Before I build it, a few questions. Each has a default I'll use if you just say \"go.\"\n\n1. **Letter-grade cutoffs:** Should I use the standard A ≥ 90, B ≥ 80, C ≥ 70, D ≥ 60, F < 60, with no plus/minus? If your syllabus uses different cutoffs or plus/minus grades (A-, B+, etc.), please send them.\n2. **Boundary handling:** Should a score of exactly 90.0 count as an A (lower bound inclusive)? The same question applies to the 5-point histogram bands, e.g. 85 to <90, with the top band 95 to 100 inclusive.\n3. **Standard deviation:** Do you want the **sample** SD (divide by n−1, my default) or the **population** SD (divide by n)? I can include a toggle for both.\n4. **Sections:** Should I chart both sections combined (n = 32) by default, with a toggle to view Section A, Section B, or both? Or do you only want combined?\n5. **Outlier:** There is one low score (31.0 in Section B). I'll keep it in all statistics, since removing data without being asked would change your results. Do you want an optional \"exclude this value\" checkbox so you can see its effect on the mean and SD?\n6. **Rounding:** Should I show statistics to 2 decimal places, with the unrounded intermediate values visible in the calculations?\n7. **Format:** Should this be a single self-contained HTML file with the data embedded, no external libraries, no network calls, and no storage (no cookies, localStorage, etc.)? That is how I'd meet your \"store nothing, send nothing\" requirement, and you could verify it by reading the source.\n\nFor the \"show your calculations\" part, I plan to include:\n- A table of every value, with its deviation from the mean and squared deviation\n- The sum, n, and the mean computed from them\n- The sorted list, with the median position marked\n- The sum of squared deviations, the variance, and the SD\n- The band and letter-grade tallies, with which scores fall in each\n\nLet me know your answers or tell me to go with the defaults.",
+  "ttft_ms": 2852,
+  "type": "result",
+  "duration_ms": 8417,
+  "uuid": "4a3c26ba-d983-430d-a689-67ae7477b106",
+  "ttft_stream_ms": 654,
+  "time_to_request_ms": 98,
+  "first_content_frame_ms": 654,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

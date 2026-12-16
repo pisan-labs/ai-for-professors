@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 54476,
+  "stop_reason": "end_turn",
+  "session_id": "5785904d-b01e-4e9f-87a0-ae34fe3496fd",
+  "total_cost_usd": 0.0780168,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 3239,
+    "cache_read_input_tokens": 1068,
+    "output_tokens": 3056,
+    "output_tokens_details": {
+      "thinking_tokens": 497
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3239,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 3056,
+        "cache_read_input_tokens": 1068,
+        "cache_creation_input_tokens": 3239,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3239
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 6067,
+      "thinkingTokens": 1356,
+      "cacheReadInputTokens": 1068,
+      "cacheCreationInputTokens": 4307,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 4307,
+      "webSearchRequests": 0,
+      "costUSD": 0.0780168,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here's the revised package. I've kept the vocabulary to claim, evidence and assumption, and said \"two cases\" where I'd previously used Mill's \"hypotheses.\"\n\n## Assumptions I made\n- **Reading aloud:** the excerpt is short, so someone reads it aloud at the start, and students have it in hand or on screen.\n- **Habit focus:** two habits run through the session: *point to the line* (ground comments in the text) and *build before you add* (respond to the last speaker before making a new point).\n- **Talkers and quiet students:** the two talkers are enthusiastic rather than combative, and the quiet students are prepared but reluctant. The structure leans on written-first responses and pairs for that reason.\n- **Op-ed:** I tied a couple of prompts to what students will need in week 6 (stating a claim, handling the other side), without assigning anything.\n\n## Timeline (50 minutes)\n\n| Time | Activity |\n|---|---|\n| 0–3 | Frame. Read the passage aloud. Name the two habits for today. |\n| 3–11 | **Think-write-pair.** 3 min silent writing, 3 min pairs, 2 min share-out. Prompt below. |\n| 11–19 | Recall (A1, A3, A4; skip A2 if pairs covered it) |\n| 19–34 | Analysis (spend the most time here) |\n| 34–46 | Transfer (B1, B2, and C3 if you want the campus case) |\n| 46–50 | Close |\n\n**Opening think-write-pair prompt:** *\"In one or two sentences, what is Mill's main claim? Then write one thing in the passage that works as his evidence or reasons.\"* Pairs compare and fix anything they disagree on. Then ask two or three pairs to share, preferably ones you picked while circulating, including quieter students. Their sentences give you a shared baseline for the recall questions.\n\n## Prompts\n\n### Recall: what does it say?\n1. **The opening claim.** Restate Mill's first sentence in your own words. Who is \"he,\" and what is Mill saying he would or wouldn't be justified in doing?\n2. **Private injury vs. \"peculiar evil.\"** Mill says that if an opinion were only a personal possession, it would matter whether the injury fell on few or many. What does he say instead about who is harmed?\n3. **Who is robbed?** List the groups Mill names. Which does he say loses *more*?\n4. **The two cases.** What does Mill say is lost if the silenced opinion is right? What is lost if it is wrong?\n\n### Analysis: how does the argument work, and what does it assume?\n1. **Claim and reasons.** Mill's main claim is that silencing an opinion is wrong. What reasons does he give? Which are in this excerpt, and which does he only promise to give later?\n2. **Two arguments, not one.** He says we can never be sure an opinion is false, and also that silencing it would be an evil even if we were sure. Does the second claim need the first? Why might a writer include both?\n3. **Assumptions.** For the \"clearer perception and livelier impression of truth\" claim to be true, what has to be true about the people who hear the wrong opinion? Name one assumption. Do you accept it?\n4. **What's missing.** The excerpt says nothing about opinions that might hurt someone. Is that a gap in his argument, or is he deliberately leaving it for later? What in the text supports your answer?\n\n### Transfer: where does it apply?\n1. **Lower-stakes case.** Think of a small situation where someone's idea was ignored or laughed off: a group project, a team, a family decision, a group chat. Apply both of Mill's cases. Was the idea right, wrong, or unclear? What did the group lose?\n2. **Our own room.** What makes it hard to say a minority opinion in a class discussion? Using Mill's reasoning, who loses when it goes unsaid? What is one thing we could do to make it easier?\n3. **Campus speech dispute (optional, see handling note).** Think of a dispute about whether a campus group should be allowed to host a speaker or hold an event. Without naming anyone's own view, ask: which of Mill's claims would apply, and what assumption would someone on the other side challenge?\n4. **For your op-ed.** Mill argues against one side by saying that even if they were right, they'd still be wrong. Where could you use that kind of move in your own argument: conceding something to an opponent while still holding your claim?\n\n### Handling note for C3\n- **Set it up as a question about reasoning, not a vote.** Say: \"We're not deciding who is right about any real case. We're testing what Mill's argument can and can't do.\"\n- **Use an anonymized or hypothetical case** if a real one is currently live on campus, and make clear nobody has to share their own position.\n- **Give a pass option** and ask for written answers first, so no one is cornered.\n- **Require restating.** Before anyone replies, they restate the last speaker's point to that speaker's satisfaction.\n- **If it heats up,** return to the text: \"Show me the line that supports that.\" If it doesn't cool, pause and move to C2 or the close, and follow up individually.\n\n## Follow-up moves\n\n### When it stalls\n- **Shrink the task:** \"Pick one phrase from the passage you'd underline. Read it, and say what it claims.\"\n- **Go to pairs:** \"Turn to your neighbor for 60 seconds. What's one thing you'd push back on?\" Then call on pairs, not individuals.\n- **Name the stall:** \"We seem quiet. Is the question unclear, or is it hard? Either is useful to know.\"\n- **Use a forced choice:** \"Is Mill's claim about *whether the opinion is true* or *what silencing does to people*? Hands.\" Then ask a few from each side to cite the line.\n\n### When one student dominates (you have two)\n- **Make turn-taking the norm** at the start: \"Before you add something, respond to the previous speaker.\" This works on talkers without singling them out.\n- **Use their contributions:** \"Good point. Who can say what assumption it rests on?\" That redirects the energy to others.\n- **Count to three:** after a question, wait a full three seconds before taking a hand, to give quieter students time.\n- **Cap by structure:** \"Let's hear from someone who hasn't spoken yet today,\" said as a routine.\n- **Privately,** after class: \"I love your energy. Could you try asking questions more than making points for a while? It would help the others find their way in.\" Talk to both separately, so neither feels singled out.\n\n### When someone misreads the passage\nStart with \"Show me the line.\" Then use these repairs:\n- *\"Mill says all opinions are equally valid.\"* Ask: \"Where does he say that? He says we can't be sure an opinion is false. Is that the same as saying it's true?\"\n- *\"Mill says no speech should ever be limited.\"* Say: \"This excerpt is about silencing opinion. What does it say about harm? What don't we know yet?\"\n- *\"Mill says the minority is right.\"* Point to the two cases: \"He says even a wrong opinion has value. Which line says that?\"\n\nThank the student for the reading, since it's usually a reasonable one, and make the correction about the text, not the person.\n\n### How to close\n- **Two-minute write:** \"Which of Mill's reasons convinced you most, and what assumption of his would you still question?\" Collect them. They show you who needs more support and give you op-ed material.\n- **Habit check (one minute):** \"Did we point to the line? Did we build on each other? One thing to do better next time.\" This reinforces the discussion habits as a goal.\n- **Bridge to next week:** \"As you read next, ask: what is the claim, what is the evidence, and what is being assumed about the people on the other side?\"\n\nIf you want, I can turn the opening think-write-pair and the closing write into a one-page handout.",
+  "ttft_ms": 5418,
+  "type": "result",
+  "duration_ms": 26254,
+  "uuid": "490c5347-5aae-4c03-880d-0332e3ee890c",
+  "ttft_stream_ms": 696,
+  "time_to_request_ms": 86,
+  "first_content_frame_ms": 696,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

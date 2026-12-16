@@ -1,7 +1,10 @@
 {
   "title": "Asking about a document",
   "ranOn": "16 December 2026",
-  "how": "the claude command-line tool (2.1.348 (Claude Code)), not the claude.ai app; model claude-opus-5-5; no tools and no web search; a two-sentence system prompt in place of the app's",
+  "how": "the claude command-line tool (2.1.348 (Claude Code)), not the claude.ai app; model claude-sonnet-5-5; no tools and no web search; a short system prompt in place of the app's, in an environment that passed on nothing from the computer it ran on beyond the network settings. The tool still adds a line saying it is an agent and a note on its environment (folder, platform, model name and date)",
+  "clean": true,
+  "auth": "the cloud session's network proxy (HTTPS_PROXY); no credential in the environment",
+  "canaryTokens": 451,
   "system": "You are Claude, an AI assistant made by Anthropic, talking with a user in a chat. In this conversation you have no tools: you cannot search the web, open links or run code. Today's date is 16 December 2026.",
   "turns": [
     {
@@ -10,7 +13,7 @@
     },
     {
       "role": "claude",
-      "text": "**1. When is the midterm and what does it cover?**\n\nThe midterm is in class on **Wednesday 11 February**. It covers **weeks 1 to 5: descriptive statistics, probability, and sampling distributions**.\n\n> \"Midterm exam: 25%. In class on Wednesday 11 February.\"\n\n> \"The midterm covers weeks 1 to 5: descriptive statistics, probability, and sampling distributions.\"\n\n**2. A problem set four days late, with both grace days left**\n\nWithout grace days, it would get **no credit**:\n\n> \"Problem sets lose 10% per day late, up to three days. After three days they receive no credit.\"\n\nGrace days waive the penalty:\n\n> \"Each student has two 'grace days' for the term, which waive the penalty with no questions asked.\"\n\nThe likely reading is that each grace day covers one late day. Using both would make the work count as two days late, so it would lose **20%**.\n\nThe syllabus doesn't say this directly, though. It doesn't say whether a grace day equals one day, or whether grace days can rescue work past the three-day cutoff. Please confirm with the instructor before relying on this.\n\n**3. Can I bring a calculator to the midterm?**\n\n**The syllabus doesn't say.** It only mentions notes:\n\n> \"It is closed book, with one double-sided page of handwritten notes allowed.\"\n\n\"Closed book\" refers to books, not calculators. You should ask the instructor."
+      "text": "**(1) Midterm date and coverage**\n- Date: \"Midterm exam: 25%. In class on Wednesday 11 February.\"\n- Coverage: \"The midterm covers weeks 1 to 5: descriptive statistics, probability, and sampling distributions.\"\n\n**(2) Problem set four days late with both grace days left**\nThe syllabus gives two relevant rules:\n- \"Problem sets lose 10% per day late, up to three days. After three days they receive no credit.\"\n- \"Each student has two 'grace days' for the term, which waive the penalty with no questions asked.\"\n\nFour days late is past the three-day limit, so the base rule says no credit. The syllabus doesn't say whether grace days can extend the three-day cutoff or only waive the per-day penalty within it. It also doesn't say whether you can apply both grace days to one assignment. Two readings are possible:\n- If grace days only waive the penalty within the three-day window, then two grace days would cover two of the four days, but the work would still be past the cutoff and earn no credit.\n- If grace days effectively subtract from the days late, four days minus two leaves two days late, which would mean a 20% penalty.\n\nThe syllabus doesn't settle this, so I'd ask the instructor before relying on either reading.\n\n**(3) Calculator at the midterm**\nThe syllabus doesn't answer this. The only relevant line is \"It is closed book, with one double-sided page of handwritten notes allowed.\" It doesn't mention calculators, either to allow or prohibit them. \"Closed book\" and the notes allowance don't clearly cover calculators, so check with the instructor."
     }
   ]
 }
