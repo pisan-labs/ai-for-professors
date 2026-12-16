@@ -1,0 +1,122 @@
+draw: 5
+pass: 4
+questions:
+  - id: m15-lanes
+    type: single
+    prompt: In the University of Sydney's two-lane approach, what is the open lane (Lane 2)?
+    options:
+      - Assessment for and as learning, where students will use AI, so its use is allowed and taught
+      - Assessment where AI is banned but not supervised
+      - Any assessment worth less than 10%
+      - Exams held online with proctoring software
+    answer: [0]
+    explanation: Sydney's framework says AI use "cannot be banned, restricted, or controlled in Open assessments."
+    section: two-lanes
+
+  - id: m15-traffic
+    type: single
+    prompt: Why does Sydney's FAQ reject scales or traffic lights for open-lane assessments?
+    options:
+      - Any unenforceable restriction damages assessment validity
+      - Traffic lights are too hard for students to read
+      - Scales are only for secure assessments
+      - Their accreditor bans them
+    answer: [0]
+    explanation: It's the same argument as module 14. A rule you can't check doesn't protect a grade.
+    section: two-lanes
+
+  - id: m15-program
+    type: single
+    prompt: According to Sydney's FAQ, where should formal oral exams and other secure assessments be placed?
+    options:
+      - Where a program needs to assure learning, which might not include large first-year units
+      - In every unit of study, every semester
+      - Only in the final semester of a degree
+      - Wherever a lecturer suspects AI use
+    answer: [0]
+    explanation: Security is planned across a program. Inside one course, a few secure moments you trust can play the same role.
+    section: two-lanes
+
+  - id: m15-secure-small
+    type: single
+    prompt: Which of these can count as a secure moment, in the module's sense?
+    options:
+      - Two minutes of questions, in the lab, about a student's own data
+      - A take-home essay with a signed honesty statement
+      - An online quiz with a time limit
+      - A reflection submitted with the student's chat log
+    answer: [0]
+    explanation: A secure moment can be short. It has to be something you see.
+    section: secure-doesnt-mean-exam-hall
+
+  - id: m15-coulombe
+    type: single
+    prompt: How did one psychology instructor run oral exams for 150 students?
+    options:
+      - 3-minute slots, one of five questions published on day one and drawn at random, shared with three TAs
+      - One-hour vivas over a full semester
+      - Written exams graded by AI
+      - Group orals with 20 students at a time
+    answer: [0]
+    explanation: The whole final took 8 hours of staff time. Short orals mean each question has to do more work.
+    section: oral-exams-at-scale
+
+  - id: m15-ucsd
+    type: single
+    prompt: How should you read the UC San Diego result that students who had an oral with the instructor raised their next midterm grade by 14%?
+    options:
+      - As encouraging, not settled, since it comes from a small trial in one class of 37
+      - As proof that orals raise grades by 14% in any course
+      - As evidence that TA-run orals don't work
+      - As a reason to drop written exams entirely
+    answer: [0]
+    explanation: One class, three small groups, and a conference paper. The design is worth borrowing; the number is not a promise.
+    section: oral-exams-at-scale
+
+  - id: m15-rubric
+    type: single
+    prompt: In the oral-exam example, how does the rubric treat a student who uses the correct jargon but can't explain it?
+    options:
+      - Caps the score at 2 out of 4
+      - Gives full marks for the right terms
+      - Gives zero
+      - Leaves it to each examiner
+    answer: [0]
+    explanation: Plain-language reasoning with no jargon can still earn a 4. That's what rewarding reasoning looks like.
+    section: oral-exams-at-scale
+
+  - id: m15-take-home
+    type: single
+    prompt: What does the module say about take-home exams?
+    options:
+      - They're in the open lane whether you call it that or not, so move them, open them, or split them
+      - They're secure if the time limit is short
+      - They're safe as long as students sign an honesty statement
+      - Detectors make them secure again
+    answer: [0]
+    explanation: The Reading study in module 13 used unsupervised exams, and 94% of the AI submissions went undetected.
+    section: take-home-exams-now
+
+  - id: m15-proctoring
+    type: single
+    prompt: What did the University of Louisville study of automated proctoring software find?
+    options:
+      - Students with darker skin tones and Black students were more likely to be flagged for review
+      - The software flagged all students equally
+      - The software caught every student who used AI
+      - Flags were more common for students with lighter skin tones
+    answer: [0]
+    explanation: Women with the darkest skin tones were far more likely than anyone else to be flagged.
+    section: proctoring-software
+
+  - id: m15-hurdle
+    type: single
+    prompt: In the two-lane example, 45% of the grade is secure and 55% is open. What's the problem, at a 50% pass mark?
+    options:
+      - A student can pass on open-lane marks alone, unless a secure assessment is a hurdle
+      - Nothing; 45% secure guarantees every passing student showed their own work
+      - The secure lane is too large to run
+      - Open-lane work can't be graded
+    answer: [0]
+    explanation: Full marks on the open 55% is a pass. A hurdle, a minimum score on a secure assessment, closes that gap.
+    section: sorting-your-course

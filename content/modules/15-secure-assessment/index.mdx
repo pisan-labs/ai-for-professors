@@ -1,0 +1,124 @@
+---
+number: 15
+title: Exams and secure assessment
+description: Decide which assessments you need to be sure of and which you open up to AI. The two-lane approach, oral exams at a scale that works, take-home exams now, rubrics that reward reasoning, and what proctoring software costs.
+minutes: 30
+version: "0.1"
+lastChecked: "not yet (draft)"
+objectives:
+  - Sort a course's assessments into a secure lane and an open lane, and say what each lane is for.
+  - Plan an oral exam that fits your class size, with question versions, probes and a rubric that rewards reasoning.
+  - Weigh take-home exams and remote proctoring honestly, including their privacy and equity costs.
+inYourCourse: Sort your course's assessments into the two lanes. For each, write which lane it's in, what you'd change to make it work there, and what you'd lose. Check that a student can't pass on open-lane marks alone.
+sources:
+  - title: A. Bridgeman and D. Liu, "Frequently asked questions about the two-lane approach to assessment in the age of AI", Teaching@Sydney, The University of Sydney (published 2 July 2024, updated 21 April 2026)
+    url: https://educational-innovation.sydney.edu.au/teaching@sydney/frequently-asked-questions-about-the-two-lane-approach-to-assessment-in-the-age-of-ai/
+    note: Secure (Lane 1) is assessment of learning, mainly at program level, secured and in person, with AI "May or may not be allowed by examiner"; Open (Lane 2) is assessment for and as learning, mainly at unit level, with AI use, as relevant, scaffolded and supported; Lane 1 examples include in-person interactive orals, viva voces, in-class assessments, tests and exams; no scale or traffic lights in lane 2, "Any unenforceable restriction damages assessment validity"; formal orals belong at program level and might not include large first-year units; Lane 1 assessments may naturally become hurdle tasks.
+  - title: A. Bridgeman, "The Sydney Assessment Framework", Teaching@Sydney, The University of Sydney (18 March 2025)
+    url: https://educational-innovation.sydney.edu.au/teaching@sydney/the-sydney-assessment-framework/
+    note: Says "The use of generative AI tools cannot be banned, restricted, or controlled in Open assessments." Published under Adam Bridgeman's name.
+  - title: R. Pemantle, "Making Assessment Meaningful and Fun, Using Oral Exams", University of Pennsylvania Almanac 71(28) (25 March 2025)
+    url: https://almanac.upenn.edu/articles/making-assessment-meaningful-and-fun-using-oral-exams
+    note: Advanced calculus, about 50 students; 15-minute slots; one easy and one hard problem, assigned at random from ten of each; a 0 to 4 rubric; "nearly a wash when there are 40 students, and is feasible even at 60 students".
+  - title: B. R. Coulombe, "Oral Exams in Large Online Classes", Noba blog (10 March 2021)
+    url: https://www.noba.to/blog/2021-03-10-oral-exams-in-large-online-classes
+    note: Upper-division developmental psychology, 150 students; one of five questions, all published in the syllabus on day one, drawn at random; 3-minute slots, notes allowed; the whole exam took 8 hours of instructional time, split with three TAs; run on Zoom.
+  - title: N. Delson, S. Baghdadchi, M. Ghazinejad, M. Lubarda, M. Minnes, A. Phan, C. Schurgers and H. Qi, "Can Oral Exams Increase Student Performance and Motivation?", ASEE Annual Conference and Exposition (2022)
+    url: https://doi.org/10.18260/1-2--41127
+    note: University of California, San Diego; 560 engineering students in six classes; in one class of 37, random assignment after the first midterm, the group with an instructor oral raised their second-midterm grade by 14%, the TA group by 3%, the no-oral group negligibly; 70% of 338 respondents agreed oral exams increased their motivation to learn.
+  - title: D. R. Yoder-Himes and others, "Racial, skin tone, and sex disparities in automated proctoring software", Frontiers in Education 7 (20 September 2022)
+    url: https://doi.org/10.3389/feduc.2022.881449
+    note: University of Louisville, about 357 students in four courses; students with darker skin tones and Black students were significantly more likely to be flagged for instructor review; women with the darkest skin tones far more likely than other groups.
+  - title: Ogletree v. Cleveland State University, No. 1:21-cv-00500, opinion and order (N.D. Ohio, 22 August 2022)
+    url: https://epic.org/wp-content/uploads/2022/08/ogletree-v-cleveland-state-university.pdf
+    note: A proctor asked a student to scan his bedroom before a remote test; the court granted the student summary judgment, holding the room scan an unreasonable search under the Fourth Amendment.
+  - title: A. Benne, "The Constitution and Online Exams, A New Fourth Amendment Take on Ogletree v. Cleveland State University", Penn State Law Review (12 May 2025)
+    url: https://www.pennstatelawreview.org/?p=7191
+    note: Says the district court's decision "was later vacated for procedural reasons, and the judiciary's future treatment of this important constitutional question is uncertain."
+---
+
+import TryIt from '../../../src/components/TryIt.astro';
+import CheckIt from '../../../src/components/CheckIt.astro';
+import Example from '../../../src/components/Example.astro';
+import oral from './examples/oral-exam.json';
+import lanes from './examples/two-lanes.json';
+
+Module 14 changed one assignment at a time. This one steps back to the whole course: which grades do you need to be sure of, and which can you open up?
+
+## Two lanes
+
+The University of Sydney sorts assessment into two lanes. Lane 1 is **secure**: in person and supervised, so you know who did the work. AI may or may not be allowed, at the examiner's call. Lane 2 is **open**: students will use AI, so you allow it and teach them to use it well. Sydney's framework is blunt about the second lane: "The use of generative AI tools cannot be banned, restricted, or controlled in Open assessments."
+
+Three things in Sydney's version are worth borrowing.
+
+- **Open is the majority.** Most assessment is for learning, done whenever and wherever students study.
+- **Security is planned across a program, not in every course.** Their FAQ says formal oral exams belong where a program needs to assure learning, which "might not, for example, include large, first year units of study."
+- **No traffic lights in the open lane.** "Any unenforceable restriction damages assessment validity." That goes further than module 11, and it's the same argument as module 14: rules you can't check don't protect a grade.
+
+You probably can't redesign your whole program. I think the idea still works inside one course: a few secure moments you trust, and everything else open and designed for it. Just remember that calling a task "open" doesn't make it a good open task. Module 14 is about that.
+
+## Secure doesn't mean exam hall
+
+Sydney's Lane 1 examples are in-person interactive orals, viva voces, in-class assessments and skill development, and tests and exams. Add the small ones from module 14: a lab sheet initialed before the group leaves, two minutes of questions about a student's own data, the live Q&A after a group presentation. A secure moment can be short. It has to be something you see.
+
+## Oral exams at scale
+
+"Not with my class size" is the usual objection. Three people who tried:
+
+- **About 50 students.** Robin Pemantle (Penn) gives 15-minute orals in advanced calculus: one easy and one hard problem, each assigned at random from ten, scored on a 0 to 4 scale. His estimate: "nearly a wash when there are 40 students, and is feasible even at 60."
+- **150 students.** Brianne Coulombe ran 3-minute orals in an upper-division psychology course. Students knew all five questions from day one and drew one at random; notes were allowed. With three TAs, the whole final took 8 hours of staff time.
+- **560 students.** Engineers at UC San Diego ran orals in six classes. In a small randomized trial in one class of 37, students who had an oral with the instructor raised their next midterm grade by 14%, those who had one with a TA by 3%. It's one class and a conference paper, so treat it as encouraging, not settled.
+
+The trade-off is design: short orals ask fewer questions, so each question has to do more work. Here is a take-home midterm turned into a 10-minute oral:
+
+<Example title="A take-home midterm, turned into an oral exam" transcript={oral}>
+<p>Three short statistics questions that AI answers perfectly, and a request for versions, probes and a rubric. Then the hard parts: four examiners, and students with accommodations.</p>
+<div slot="after">
+<p>The versions are the clever part: each tests a different angle (confounding, reverse causation, selection), so a memorized "there might be a confounder" doesn't cover them all. The rubric caps correct jargon without an explanation at 2 and lets plain-language reasoning earn a 4. That's a rubric that rewards reasoning.</p>
+<p>Check the logistics against your own numbers: 90 students at about 12 minutes each is roughly 18 hours of examining, four and a half hours each for four examiners. Coulombe's 3-minute format took 8 hours for 150. And the accommodations section starts in the right place: work through your disability services office, change the format and not the content, and keep it live.</p>
+</div>
+</Example>
+
+## Take-home exams now
+
+A take-home exam is in the open lane whether you call it that or not. The Reading study in module 13 used unsupervised exams, and 94% of the AI submissions went undetected. You have three honest options: move it into the room, keep it at home and treat it as open (allow AI and change what you grade), or split it. One split: release a case a week early, let students prepare with whatever they like, and ask unseen questions about it in the room.
+
+## Rubrics that reward reasoning
+
+This matters in both lanes. When AI makes a correct final answer cheap, the grade has to come from the reasoning: why this method, what would change the conclusion, what's wrong with an alternative. In an oral exam you hear it directly. In writing, ask for it: "explain why the other option fails" earns more than "pick the right option". I think partial credit for reasoning that recovers from a slip says more about a student than full marks for a pasted answer.
+
+## Proctoring software
+
+Remote proctoring promises a secure exam at home. The costs are real.
+
+- **Equity.** At the University of Louisville, Deborah Yoder-Himes and colleagues looked at about 357 students in four courses. Students with darker skin tones and Black students were significantly more likely to be flagged for review, and women with the darkest skin tones far more likely than anyone else.
+- **Privacy.** In 2022 a federal judge in Ohio held that Cleveland State's room scan of a student's bedroom before a remote test was an unreasonable search. A 2025 law review note says that ruling was later vacated on procedural grounds, so read it as a warning, not settled law.
+- **Coverage.** A lockdown browser controls the computer it runs on. It doesn't control the phone next to it. Colorado State recommends one against AI browsers (module 13), and that's a fair use: it closes one door.
+
+My view: remote proctoring buys less security than it looks like, at a cost in privacy and trust. If you need to be sure, a short in-person moment is usually cheaper.
+
+## Sorting your course
+
+The "In your course" step for this module, done for a marketing class:
+
+<Example title="Sorting a course's assessments into two lanes" transcript={lanes}>
+<p>Four assessments, all done at home. The question: which lane, what would change, and what would be lost.</p>
+<div slot="after">
+<p>A good sort, honest about the losses: weekly quizzes become practice, case analyses get local cases and graded critique of AI use, the group project is split so the live Q&A is secure, and the final moves into the room.</p>
+<p>One claim doesn't hold. It says 45% in the secure lane is "enough that no one passes without showing what they can do themselves." It isn't, by arithmetic: at a 50% pass mark, a student with full marks on the open 55% passes without the secure lane. If you need the secure lane to count, make it a hurdle, a minimum score students must reach. Sydney's FAQ says that in many cases it will be natural for Lane 1 assessments to become hurdle tasks. Check your institution allows them first.</p>
+</div>
+</Example>
+
+## Try it
+
+<TryIt title="Try it: sort your assessments" look="Whether the secure lane holds the things you most need to be sure of, and whether a student could pass on open-lane marks alone.">
+I want to sort my course's assessments into two lanes. Lane 1 is secure: done in person and supervised, so I can be confident who did the work, and AI is allowed only if I say so. Lane 2 is open: I assume students will use AI, so I allow it and teach them to use it well. My course: [course, level, class size]. Assessments: [each one, with its weight]. Which lane should each go in, what would I need to change, and what would I lose?
+</TryIt>
+
+<TryIt title="Try it: an oral version of one exam question" look="Versions that test different angles, probes that a memorized answer can't survive, and a rubric that scores reasoning.">
+Here is a question from my exam: [paste]. Turn it into a [3, 5 or 10]-minute oral exam question for [class size] students. Give me four versions that test different angles, follow-up probes that check understanding, and a 0 to 4 rubric that rewards reasoning over jargon.
+</TryIt>
+
+<CheckIt>
+Add up the weight in your secure lane. Could a student pass the course without it? If yes, decide whether that's acceptable, or make one secure assessment a hurdle.
+</CheckIt>
