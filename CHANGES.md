@@ -116,6 +116,10 @@
 2026-12-16 [code] e2e waits for the gallery's ?project= preselect instead of reading it at once (it failed against production at 4d9e5d1)
 2026-12-16 [doc] Privacy page, diff check of #15: the stored sign-in session holds the email address and name; the browser id and code time are kept when a code is asked for, signed in or not
 2026-12-16 [doc] Privacy page: the stored session holds the Google profile only with Google sign-in; when the code time and the browser id are removed
+2026-12-16 [code] HintWise footer (embedded byte for byte, its style hash in the CSP), favicon, and the platform's cookieless analytics (hw-events.js, live builds); copies pinned by sha256
+2026-12-16 [code] Header: the theme button and sign-in form one group on the right (no mid-row button on phones, two rows not three at 768 to 900 px); phone checks at 320, 375, 390 and 500 px, with page errors
+2026-12-16 [code] #20 review: About says the analytics script sets no cookie but Cloudflare may set its own; device type from the server; VITE_SUPABASE_* in the environment can't make a demo build live; demo builds ship no analytics script
+2026-12-16 [code] Hotfix: source notes with long addresses and code blocks no longer push pages sideways; all 41 pages 0 px over at 320 and 375
 2026-12-16 [code] Progress across devices: migration 0003 (module_progress, learners; own rows only; sync_progress merges, delete_progress; cascade on account deletion), the browser merges and sends changes when signed in; notes and capstone text stay in the browser
 2026-12-16 [code] Progress sync rework (review): newer change wins for ticks, capstone and certificate name; 100 rows a person; a second account on a shared browser gets its own copy; unchanged records not sent
 2026-12-16 [code] #21 diff-check minors: local delete forgets the synced account; a change during a sync is still sent; untimed ticks OR on both sides; certificate name box follows syncs

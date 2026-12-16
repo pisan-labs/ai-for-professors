@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { COURSE } from '../../data/curriculum';
+// A live build sends visit counts (layouts/Base.astro); a demo build sends nothing.
+const live = Boolean(import.meta.env.VITE_SUPABASE_URL);
 ---
 
 <Base title="About" description="Who made AI for Professors, what it stores about you, and how you may reuse it." current="about">
@@ -96,6 +98,23 @@ import { COURSE } from '../../data/curriculum';
       key, the key stays in this browser and goes only to Anthropic, with the prompt; HintWise sees neither. "Forget my key"
       removes it. Either way, Anthropic's own terms apply to what you send.
     </p>
+    <h3>Visit counts</h3>
+    {
+      live ? (
+        <p>
+          To see which pages are used, each page sends HintWise a short note: the page's path (never anything after a ? or
+          #), the site you came from on your first page, how long the page was in view, the site of a link you follow out,
+          and the first few errors on a page. HintWise's server works out from your browser's name whether you're on a phone,
+          a tablet or a computer. The script sets no cookie and stores nothing on your device; Cloudflare, which sits in
+          front of HintWise's server, may set its own security cookie for that server, for 30 minutes, when the note
+          arrives. HintWise counts visitors with a code made from a random value that changes every day, your network
+          address and your browser's name, so one day can't be linked to the next, and your network address isn't stored.
+          Nothing is sent if your browser asks sites not to track you (Global Privacy Control or Do Not Track).
+        </p>
+      ) : (
+        <p>This copy of the course was built without visit counts: its pages send nothing.</p>
+      )
+    }
     <p class="quiz-actions no-print">
       <button type="button" class="button secondary" id="export">Download my progress (JSON)</button>
       <button type="button" class="button secondary" id="reset">Delete my progress on this device</button>
