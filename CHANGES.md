@@ -71,3 +71,6 @@
 2026-12-16 [code] Review of #3: shares counted from an append-only log; reported or hidden links blocked from re-sharing; no self-votes; links without trailing slash; gateway row off; scanner-safe test keys; vitest 5
 2026-12-16 [code] Gallery: no self-reports; removal alone blocks no link (only hiding by 3 reports or an admin does); admins list and unblock links; 55 database checks
 2026-12-16 [code] run-example.mjs runs claude in a clean environment (fresh HOME, no session variables): child runs had been seeing the account email and a commit-attribution reminder
+2026-12-16 [doc] Source pass, modules 1 to 7: modules 1, 3 to 7 checked; module 2 stays draft (5 sources unreadable); fixed Deep Blue, LLaMA, constitution, custom GPTs, Free plan, GDPR wording
+2026-12-16 [doc] Source pass, modules 8 to 14: module 13 confirmed; 8 to 12 and 14 stay draft (unread: PNAS, WSU, NBER, APA, Styles, others); artifact sharing note, Bjork wording, Reading edit fixed
+2026-12-16 [doc] Source pass, modules 15 to 20: all sources opened; fixed report dates, share-link sign-in date, Liang quote, diagram scope, authors; lastChecked set to 16 December 2026
