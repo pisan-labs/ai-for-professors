@@ -1,0 +1,221 @@
+{
+  "duration_api_ms": 29626,
+  "stop_reason": "end_turn",
+  "session_id": "b08a9ab7-dd76-4af0-86da-ccb93044b9d8",
+  "total_cost_usd": 0.060444,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1332,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2489,
+    "output_tokens_details": {
+      "thinking_tokens": 1187
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1332,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2489,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1332,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1332
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 2489,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 1332,
+      "webSearchRequests": 0,
+      "costUSD": 0.060444,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1187,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 1332,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "# Photosynthesis Questions\n\n**1.** A tiny seed grows into a large tree over 50 years. If you cut down the tree and dried the wood completely, where did most of the remaining material come from?\n\nA. Minerals and nutrients pulled up from the soil\nB. Water absorbed through the roots\nC. A gas the tree took in from the air\nD. Sunlight that the tree turned into wood\n\n**Correct answer: C**\n\n- **A:** This reflects the belief that a plant's mass comes mainly from the soil, when soil minerals make up only a tiny fraction of a plant's dry weight.\n- **B:** This reflects the belief that water is the main building material, when most of a plant's water is not part of its dried body.\n- **D:** This reflects the belief that light is a substance that becomes part of the plant, when light supplies energy but no material.\n\n---\n\n**2.** A healthy potted plant is placed in a sealed, clear container and kept in complete darkness for two days. What happens to the amount of oxygen in the container?\n\nA. It goes down, because the plant uses oxygen to break down the food it has stored.\nB. It goes up, because plants always give off oxygen.\nC. It stays the same, because a plant does nothing without light.\nD. It goes up slowly, because the plant uses sunlight it stored earlier.\n\n**Correct answer: A**\n\n- **B:** This reflects the belief that plants only give off oxygen and never use it, when plants use oxygen around the clock just as animals do.\n- **C:** This reflects the belief that plants are inactive in the dark, when they keep living and using energy at all times.\n- **D:** This reflects the belief that light can be stored and used later, when plants store energy as food, not as light.\n\n---\n\n**3.** A garden store sells fertilizer labeled \"plant food.\" Which statement best describes what fertilizer does?\n\nA. It gives the plant energy directly, the way a meal gives you energy.\nB. It supplies minerals the plant needs to stay healthy, while the plant makes its own food from air, water and light.\nC. It is the plant's main food, which the plant absorbs through its roots.\nD. It can replace sunlight, so a well-fertilized plant can grow in the dark.\n\n**Correct answer: B**\n\n- **A:** This reflects the belief that plants get their energy from the soil, when their energy comes from sunlight.\n- **C:** This reflects the belief that plants eat food from the soil, when plants make their own food.\n- **D:** This reflects the belief that soil nutrients and light do the same job, when only light can power food-making.\n\n---\n\n**4.** You eat a bowl of rice and use the energy from it to walk to class. Where did that energy originally come from?\n\nA. Nutrients in the soil where the rice grew\nB. The water the rice plants absorbed\nC. The rice plant created the energy itself\nD. The sun\n\n**Correct answer: D**\n\n- **A:** This reflects the belief that soil is a source of energy for plants, when it supplies only small amounts of minerals.\n- **B:** This reflects the belief that water carries energy into the plant, when water is a raw material but not an energy source.\n- **C:** This reflects the belief that living things can create energy from nothing, when they can only capture and transform energy from somewhere else.\n\n---\n\n**5.** Why does a plant need light?\n\nA. Light provides the energy the plant uses to build sugar from air and water.\nB. Light is the plant's food, which it absorbs and eats.\nC. Light keeps the plant warm enough to grow.\nD. Light is needed only to keep the leaves green.\n\n**Correct answer: A**\n\n- **B:** This reflects the belief that light is food, when light is energy that the plant uses to make its food.\n- **C:** This reflects the belief that light matters to plants mainly as warmth, when plants kept warm in the dark still cannot make food.\n- **D:** This reflects the belief that a plant's green color is the purpose of light, when green color is a sign of the plant's food-making machinery, not the reason the plant needs light.",
+  "ttft_ms": 17791,
+  "type": "result",
+  "duration_ms": 29660,
+  "uuid": "98b32113-781b-46ed-9ae2-cb3e9e2f1c0f",
+  "ttft_stream_ms": 4226,
+  "time_to_request_ms": 32,
+  "time_to_request_phases_ms": {
+    "other": 2,
+    "system_prompt": 0,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_attachments": 1,
+    "input_hooks": 1,
+    "conversation_append": 0,
+    "transcript_persist": 7,
+    "tool_pool_refresh": 0,
+    "init_message": 2,
+    "init_frame_send": 1,
+    "engine_pickup": 0,
+    "loop_entry": 5,
+    "message_prep": 1,
+    "model_config_wait": 0,
+    "autocompact": 0,
+    "request_announcements": 3,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 6,
+    "message_normalization": 0,
+    "client_creation": 1,
+    "request_build": 1
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 0,
+  "time_to_request_cpu_ms": 42,
+  "time_to_request_major_faults": 0,
+  "process_rss_mib_turn_start": 117,
+  "process_anon_mib_turn_start": 31,
+  "process_rss_mib_result": 125,
+  "process_anon_mib_result": 29,
+  "process_peak_rss_mib": 130,
+  "process_cpu_ms_turn": 237,
+  "process_wall_ms_turn": 29660,
+  "tool_pool_build_count": 3,
+  "tool_pool_build_lapsed_count": 0,
+  "tool_pool_moved_at_lapse_count": 0,
+  "tool_pool_limit_ms": 30000,
+  "process_cpu_ms_streaming": 159,
+  "process_wall_ms_streaming": 25430,
+  "main_stream_count": 1,
+  "main_stream_event_count": 258,
+  "main_stream_chunk_count": 251,
+  "process_turn_states": {
+    "main_stream": {
+      "cpu_ms": 159,
+      "wall_ms": 25430,
+      "entries": 1
+    },
+    "first_event_wait": {
+      "cpu_ms": 31,
+      "wall_ms": 4193,
+      "entries": 1
+    },
+    "before_first_request": {
+      "cpu_ms": 42,
+      "wall_ms": 32,
+      "entries": 1
+    },
+    "after_last_request": {
+      "cpu_ms": 5,
+      "wall_ms": 5,
+      "entries": 1
+    }
+  },
+  "input_attachments_detail": {
+    "slowest_producer": "skill_listing",
+    "slowest_producer_ms": 1,
+    "cpu_ms": 2,
+    "major_faults": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 0,
+    "ambient_wait_ms": 0,
+    "render_ms": 0,
+    "producers": 46,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 5,
+    "placement_ms": 0,
+    "render_ms": 0,
+    "after_ms": 0,
+    "other_ms": 1,
+    "tools": 0,
+    "new_schemas": 0
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 0,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 8,
+    "wire_messages": 2
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 0,
+    "cache_break_record_ms": 0,
+    "plans_ms": 1,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 0,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 4226,
+  "time_to_request_from_spawn_ms": 2319005,
+  "warm_spare_claimed": false,
+  "flag_fetch_kick": "not_asked_warm",
+  "time_origin_ms": 1797409935893.0881,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "process_start_tuning": 0
+}

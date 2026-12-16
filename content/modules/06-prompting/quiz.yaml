@@ -1,0 +1,122 @@
+draw: 5
+pass: 4
+questions:
+  - id: m6-golden-rule
+    type: single
+    prompt: What test for a prompt does Anthropic's documentation suggest?
+    options:
+      - Show it to a colleague with little context; if they'd be confused, Claude probably will be too
+      - Count the words; good prompts are under twenty words
+      - Check that it starts with "You are a world-class expert"
+      - Run it ten times and keep the longest answer
+    answer: [0]
+    explanation: A good prompt is a good brief. If a new colleague couldn't act on it, Claude has to guess too.
+    section: brief-it-like-a-new-colleague
+
+  - id: m6-average
+    type: single
+    prompt: Why does a one-line prompt like "Write a quiz on photosynthesis" tend to give a generic result?
+    options:
+      - Claude has to guess everything about your course, so it guesses the average
+      - Claude doesn't know much about photosynthesis
+      - Short prompts are processed by a smaller model
+      - Claude deliberately keeps first answers simple
+    answer: [0]
+    explanation: Claude knows the subject but not your course or students. Without context, it produces an average quiz for an average course.
+    section: brief-it-like-a-new-colleague
+
+  - id: m6-ingredients
+    type: multiple
+    prompt: Which of these are among the module's five ingredients of a good prompt?
+    options:
+      - Context about your course and students
+      - Constraints such as length, format and what to avoid
+      - Examples of what good looks like
+      - Offering Claude a reward for a good answer
+    answer: [0, 1, 2]
+    explanation: The five are context, task, audience, examples and constraints. Rewards aren't on the list.
+    section: five-ingredients
+
+  - id: m6-role
+    type: single
+    prompt: What does the module say about giving Claude a role, such as "You are an experienced biology teacher"?
+    options:
+      - It can help, but it does less than a brief about your course and students
+      - It is the most important part of any prompt
+      - It makes Claude refuse to answer
+      - It has been shown never to make any difference
+    answer: [0]
+    explanation: Anthropic suggests roles can help. But a role adds little if Claude still doesn't know who your students are.
+    section: five-ingredients
+
+  - id: m6-examples
+    type: single
+    prompt: You want discussion questions in the style you already use. What works best?
+    options:
+      - Paste two or three of your own questions that differ from each other, and ask for more like them
+      - Describe your style in as many adjectives as you can
+      - Paste one question and ask for twenty more exactly like it
+      - Ask Claude to guess your style
+    answer: [0]
+    explanation: Showing beats describing. One example gets variations on that example; a few different ones get the pattern.
+    section: show-dont-describe-examples
+
+  - id: m6-ask-first
+    type: single
+    prompt: What does ending a request with "Ask me any questions before you start" usually do?
+    options:
+      - Claude asks about what your prompt left out, and the first draft gets closer to what you wanted
+      - Claude refuses to start until you upload a file
+      - Claude answers faster
+      - Nothing; Claude ignores it
+    answer: [0]
+    explanation: The questions are the parts of the brief you forgot. Answering them takes a minute and shows you what to include next time.
+    section: ask-me-questions-first
+
+  - id: m6-feedback
+    type: single
+    prompt: Claude's first draft of a quiz isn't right. Which follow-up is most useful?
+    options:
+      - "Question 3 is too easy, and the wrong options in question 4 are implausible."
+      - "Make it better."
+      - "Try again."
+      - "That's wrong."
+    answer: [0]
+    explanation: Specific feedback works on Claude the way it works on students. Vague feedback gets a vague revision.
+    section: the-first-answer-is-a-draft
+
+  - id: m6-critique
+    type: single
+    prompt: Which request uses Claude's strength at finding problems in a draft?
+    options:
+      - "What would a struggling student misunderstand in this assignment?"
+      - "Is this assignment good?"
+      - "Tell me this assignment is ready."
+      - "Rewrite this assignment however you like."
+    answer: [0]
+    explanation: Asking for a specific critique works better than asking for a verdict, and avoids inviting the agreement module 3 warned about.
+    section: the-first-answer-is-a-draft
+
+  - id: m6-chaining
+    type: single
+    prompt: You need a full syllabus. What does the module suggest?
+    options:
+      - Go step by step, starting with an outline you correct, then one section at a time
+      - Ask for the whole syllabus in one prompt and fix it afterwards
+      - Ask Claude to copy a syllabus from the web
+      - Avoid using Claude for anything that long
+    answer: [0]
+    explanation: Anthropic calls this chaining prompts. Each step is a cheap place to check; a wrong outline is easier to fix than a wrong twelve-page document.
+    section: big-jobs-in-small-steps
+
+  - id: m6-save
+    type: single
+    prompt: A prompt worked well. What should you do with it?
+    options:
+      - Save it, with a note on what it's for, or put it in a Project's instructions
+      - Nothing; Claude will remember it automatically
+      - Delete it, because prompts only work once
+      - Keep it secret from colleagues
+    answer: [0]
+    explanation: Prompts are worth writing carefully, saving and improving, like source code in plain English. A Project's instructions apply to every chat in that course.
+    section: save-what-works

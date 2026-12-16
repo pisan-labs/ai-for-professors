@@ -11,3 +11,4 @@
 2026-12-16 [code] Example renders a saved transcript; scripts/run-example.mjs runs one through the claude CLI; a test checks each transcript against the raw output
 2026-12-16 [decision] question 15 defaulted at 08:27Z to the recommendation: worked examples run through the claude CLI, labelled as such; undo by deleting a module's examples/ folder
 2026-12-16 [doc] four worked examples run and published (ELIZA, citation test, push back, own data); citation test checked against Crossref: all references real, two summaries checkable
+2026-12-16 [doc] module 6 (Prompting that works) drafted with a 10-question pool and three worked examples run through the claude CLI
