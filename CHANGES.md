@@ -99,3 +99,4 @@
 2026-12-16 [doc] Fact check, module 12: HEPI report, Bjork chapter, Bastani via PMC, Anthropic pages read; cut the unsupported four-hour course length, reworded the school-experience statistic; lastChecked set to 16 December 2026
 2026-12-16 [doc] Fact check, module 14: Watkins read; Corbin et al. and Sotiriadou et al. could not be read (403), so claims from them are unconfirmed and the module stays draft
 2026-12-16 [doc] Fact check, modules 10 and 14 (second pass): module 14 read in full via the authors' Figshare and Griffith copies, all claims hold, lastChecked set; module 10 Fleckenstein replaced by Russell et al. (arXiv), quiz m10-teachers rewritten, lastChecked set
+2026-12-16 [doc] Fact check fixes: m10 Jabarian-Imas read (BFI copy), Russell nonexperts and expert screening added; m14 Corbin not re-verified, draft; m12 HEPI quote; Fleckenstein OA but unread

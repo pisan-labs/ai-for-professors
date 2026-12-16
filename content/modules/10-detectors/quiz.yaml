@@ -106,7 +106,7 @@ questions:
       - Readers who had never used AI
       - Every reader did about equally well
     answer: [0]
-    explanation: The majority vote of five frequent AI users misclassified only 1 of 300 articles. That was five readers voting on short articles, so "this doesn't sound like them" is still a reason to talk with a student, not a finding.
+    explanation: The majority vote of five frequent AI users, screened for the job, misclassified only 1 of 300 articles. Readers who don't use AI for writing did about as well as chance, and were confident anyway. So "this doesn't sound like them" is a reason to talk with a student, not a finding.
     section: can-you-tell-by-reading
 
   - id: m10-instead
