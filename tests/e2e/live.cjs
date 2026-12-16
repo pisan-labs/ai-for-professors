@@ -197,12 +197,14 @@ const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); if 
   {
     const exp = Math.floor(Date.now() / 1000) + 3600;
     const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+    // What admin_learners() returns: the rows, newest course activity first, with the totals on every row.
+    const tot = { total_learners: 3, total_passed_one: 2, total_passed_all: 1, total_certificate: 1 };
     const rows = [
-      { user_id: 'u1', display_name: 'Bo from Biology', email: 'bo.example.with.a.long.address@example.edu', first_seen: '2026-12-16T08:00:00+00:00', last_seen: '2026-12-16T08:00:00+00:00', last_sign_in: null, core_passed: 0, other_passed: 0, capstone_done: false, cert_name: null },
-      { user_id: 'u2', display_name: 'Ann Example', email: 'ann@example.edu', first_seen: '2026-12-10T10:00:00+00:00', last_seen: '2026-12-13T12:00:00+00:00', last_sign_in: '2026-12-15T09:00:00+00:00', core_passed: 20, other_passed: 2, capstone_done: true, cert_name: 'Ann Q. Example' },
-      { user_id: 'u3', display_name: 'Cy', email: 'cy@example.edu', first_seen: '2026-12-09T10:00:00+00:00', last_seen: '2026-12-09T10:00:00+00:00', last_sign_in: null, core_passed: 3, other_passed: 0, capstone_done: false, cert_name: null },
+      { display_name: 'Bo from Biology', email: 'bo.example.with.a.long.address@example.edu', first_seen: '2026-12-16T08:00:00+00:00', last_seen: '2026-12-16T08:00:00+00:00', core_passed: 0, optional_passed: 0, capstone_done: false, cert_name: null, ...tot },
+      { display_name: 'Ann Example', email: 'ann@example.edu', first_seen: '2026-12-10T10:00:00+00:00', last_seen: '2026-12-13T12:00:00+00:00', core_passed: 20, optional_passed: 2, capstone_done: true, cert_name: 'Ann Q. Example', ...tot },
+      { display_name: 'Cy', email: 'cy@example.edu', first_seen: '2026-12-09T10:00:00+00:00', last_seen: '2026-12-09T10:00:00+00:00', core_passed: 3, optional_passed: 0, capstone_done: false, cert_name: null, ...tot },
     ];
-    const openAdmin = async (userId, isAdmin, width) => {
+    const openAdmin = async (userId, isAdmin, width, answer = rows) => {
       const ctx = await browser.newContext({ viewport: { width, height: 800 } });
       if (userId) {
         const user = { id: userId, aud: 'authenticated', role: 'authenticated', email: 'x@example.com', app_metadata: {}, user_metadata: {}, created_at: '2026-12-16T00:00:00Z' };
@@ -224,7 +226,7 @@ const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); if 
           if (rpc[1] === 'is_admin') return route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify(isAdmin) });
           if (rpc[1] === 'admin_learners') {
             if (!isAdmin) return route.fulfill({ status: 403, contentType: 'application/json', headers: cors, body: JSON.stringify({ code: '42501', message: 'admin-only' }) });
-            return route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify(rows) });
+            return route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify(answer) });
           }
           return route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify({ modules: {}, capstoneDone: false }) });
         }
@@ -254,14 +256,20 @@ const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); if 
     for (const width of [1280, 375]) {
       const { pg, ctx, errs, calls } = await openAdmin('00000000-0000-0000-0000-0000000000ad', true, width);
       const list = calls.find((c) => c.fn === 'admin_learners');
-      const core = list ? JSON.parse(list.body).p_core : [];
+      const args = list ? JSON.parse(list.body) : {};
+      const core = args.p_core ?? [];
+      const optional = args.p_optional ?? [];
       ok(core.length === 20 && core[0] === 'start-here' && !core.includes('practice-app'), `${width} px, admin: the list is asked for with the 20 core modules (${core.length})`);
+      ok(optional.length === 5 && optional.includes('practice-app') && !optional.some((m) => core.includes(m)), `${width} px, admin: and with the 5 Part 6 modules as the optional ones (${optional.join(', ')})`);
       ok(await pg.locator('#admin-view').isVisible(), `${width} px, admin: the table shows`);
-      ok((await pg.locator('#t-learners').textContent()) === '3' && (await pg.locator('#t-one').textContent()) === '2' && (await pg.locator('#t-all').textContent()) === '1', `${width} px, admin: totals 3 learners, 2 passed one, 1 completed all`);
+      const t = await Promise.all(['#t-learners', '#t-one', '#t-all', '#t-cert'].map((id) => pg.locator(id).textContent()));
+      ok(t.join(',') === '3,2,1,1', `${width} px, admin: totals from the function: 3 learners, 2 passed one, 1 passed all core, 1 met the certificate rule (${t.join(',')})`);
+      ok((await pg.locator('#t-cert').locator('..').textContent()).includes('and the capstone'), `${width} px, admin: the certificate total says it needs the capstone`);
+      ok((await pg.locator('#admin-status').textContent()) === '3 learners.', `${width} px, admin: the status counts the learners`);
       const first = await pg.locator('#admin-rows tr').first().locator('th, td').allTextContents();
       ok(first[0] === 'Bo from Biology' && first[4] === '0 of 20', `${width} px, admin: rows in the order given, newest first (${first.slice(0, 5).join(' | ')})`);
       const ann = await pg.locator('#admin-rows tr').nth(1).locator('th, td').allTextContents();
-      ok(ann[4] === '20 of 20 (+2)' && ann[5] === 'Done' && ann[6] === 'Ann Q. Example' && ann[3] === '15 Dec 2026', `${width} px, admin: passes with optional ones in brackets, capstone, certificate name, last sign-in as last seen (${ann.join(' | ')})`);
+      ok(ann[4] === '20 of 20 (+2)' && ann[5] === 'Done' && ann[6] === 'Ann Q. Example' && ann[3] === '13 Dec 2026', `${width} px, admin: passes with optional ones in brackets, capstone, certificate name, last seen in this course (${ann.join(' | ')})`);
       const over = await pg.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       ok(over <= 0, `${width} px, admin: no sideways page scroll (${over}px over)`);
       if (width === 375) {
@@ -269,6 +277,15 @@ const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); if 
         ok(box.scroll > box.client && box.focusable, `375 px, admin: the table scrolls inside its own box, which takes keyboard focus (${box.scroll} > ${box.client})`);
       }
       ok(errs.length === 0, `${width} px, admin: no page errors or CSP violations${errs.length ? ': ' + errs.join(' | ') : ''}`);
+      await ctx.close();
+    }
+    {
+      // A list cut short (the API's row cap or the function's limit): the totals still count everyone, and the page says so.
+      const capped = rows.map((r) => ({ ...r, total_learners: 1200, total_passed_one: 800, total_passed_all: 40, total_certificate: 12 }));
+      const { pg, ctx, errs } = await openAdmin('00000000-0000-0000-0000-0000000000ad', true, 1280, capped);
+      ok((await pg.locator('#t-learners').textContent()) === '1200', 'admin, list cut short: the total counts everyone, not the rows that arrived');
+      ok((await pg.locator('#admin-status').textContent()).includes('Showing the first 3'), `admin, list cut short: the page says it shows only the first rows (${await pg.locator('#admin-status').textContent()})`);
+      ok(errs.length === 0, `admin, list cut short: no page errors${errs.length ? ': ' + errs.join(' | ') : ''}`);
       await ctx.close();
     }
   }
