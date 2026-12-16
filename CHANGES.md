@@ -98,3 +98,4 @@
 2026-12-16 [doc] Fact check, module 8: read every source; cut the unreadable "Styles are moving to skills" claim (learning mode is no longer said to be a skill), softened the connectors and Canvas LTI wording, corrected the artifact-sharing note; lastChecked set.
 2026-12-16 [doc] Fact check, module 18: read the Dunlosky monograph, Funder and Ozer, and Steiss papers in full instead of abstracts; corrected Steiss sample (200 students, 198 essays scored, ChatGPT v.3.5 per the paper); quiz wording adjusted; lastChecked set.
 2026-12-16 [doc] Fact check, module 21: re-read all sources; softened Render "can't undo" and the connector-revoke attribution, cut "hard to change" for GitHub usernames, added Instructure's policy line on user-generated tokens; lastChecked set.
+2026-12-16 [doc] #22 review: module 8 says where learning mode was in August 2025 (Engadget) instead of claiming it moved, which rested on a removed page
