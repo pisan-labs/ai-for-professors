@@ -11,7 +11,8 @@ let failures = 0;
 const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); if (!cond) failures++; };
 
 async function axe(page, label) {
-  await page.addScriptTag({ content: axeSource });
+  // Evaluated through DevTools, which the page's Content-Security-Policy does not govern; a script tag would be blocked.
+  await page.evaluate(axeSource);
   const res = await page.evaluate(async () =>
     (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] })).violations
       .filter((v) => v.impact === 'serious' || v.impact === 'critical')
@@ -66,7 +67,16 @@ async function firstWrongIndex(labels, right, n) {
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  // On a deploy preview, Netlify injects its toolbar (an iframe from app.netlify.com and a styled div),
+  // which the site's Content-Security-Policy rightly blocks. Those messages are not the site's.
+  const preview = /deploy-preview-\d+--/.test(BASE);
+  const fromToolbar = (t) => preview && /app\.netlify\.com|Applying inline style violates/.test(t);
+  page.on('console', (m) => { if (m.type() === 'error' && !fromToolbar(m.text())) errors.push(m.text()); });
+
+  // Content-Security-Policy: Astro's meta tag with hashes, no 'unsafe-inline'.
+  await page.goto(BASE);
+  const csp = await page.locator('meta[http-equiv="content-security-policy"]').getAttribute('content');
+  ok(/default-src 'self'/.test(csp) && /script-src 'self' 'sha256-/.test(csp) && !/unsafe-inline/.test(csp), 'pages carry a hash-based Content-Security-Policy');
 
   // Certificate locked before any quiz is passed.
   await page.goto(BASE + 'certificate/');
@@ -156,7 +166,8 @@ async function firstWrongIndex(labels, right, n) {
 
   // Policy builder (module 11): choices become text, and nothing leaves the site.
   const offsite = [];
-  const watch = (r) => { if (!r.url().startsWith(BASE)) offsite.push(r.url()); };
+  // Netlify's deploy-preview toolbar loads from app.netlify.com on previews only; it is not the site's.
+  const watch = (r) => { if (!r.url().startsWith(BASE) && !r.url().startsWith('https://app.netlify.com/')) offsite.push(r.url()); };
   page.on('request', watch);
   await page.goto(BASE + 'modules/course-ai-policy/');
   const pb = page.locator('.policy-builder');

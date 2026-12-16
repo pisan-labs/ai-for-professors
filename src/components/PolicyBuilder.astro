@@ -9,7 +9,7 @@ const rows = [0, 1, 2, 3, 4];
 <section class="box policy-builder" aria-labelledby="pb-title">
   <h2 class="box-title" id="pb-title">Policy builder</h2>
   <p class="hint">Pick your options and copy the text into your syllabus. Nothing you type here leaves this page, and nothing is saved.</p>
-  <form class="pb-form" onsubmit="return false">
+  <form class="pb-form">
     <div class="pb-two">
       <label>Course name <input type="text" name="course" placeholder="this course" autocomplete="off" /></label>
       <label>Institution <input type="text" name="institution" placeholder="the university" autocomplete="off" /></label>
@@ -98,6 +98,7 @@ const rows = [0, 1, 2, 3, 4];
       });
     };
 
+    form.addEventListener('submit', (e) => e.preventDefault()); // Enter in a field must not reload the page (no inline handler: the CSP blocks those)
     form.addEventListener('input', render);
     form.addEventListener('change', render);
     render();

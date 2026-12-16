@@ -50,4 +50,6 @@
 2026-12-16 [decision] Owner confirmed the title Chief Education Officer, HintWise; module 19's Tagging Doctor disclosure now names it. Module 19's two marked readings and the lengths of modules 19 and 20 stay
 2026-12-16 [note] Repository transferred by the owner to pisan-labs/ai-for-professors and made public; PR #1 moved with it
 2026-12-16 [code] netlify.toml: an ignore command, so a push that changes none of the site's inputs (src, content, public, astro.config.mjs, tsconfig.json, package files, netlify.toml) builds nothing and spends no deploy credits.
+2026-12-16 [code] Security headers: a hash-based Content-Security-Policy meta tag from Astro on every page (own host only), and frame-ancestors, X-Frame-Options, nosniff, Referrer-Policy, HSTS and Permissions-Policy in netlify.toml
+2026-12-16 [code] CSP follow-up: the theme script is a file loaded first in body (after the policy, before paint); the build check fails on any inline script outside the policy or before it; e2e ignores Netlify's preview toolbar messages
 2026-12-16 [code] Review minors on #1: one line per CHANGES.md entry, course length about 9 hours (525 minutes), a malformed hash no longer throws in Tabs, transcript links only for http(s), mailto and in-page targets, e2e waits for page state instead of racing scripts
