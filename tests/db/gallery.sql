@@ -140,3 +140,9 @@ select pg_temp.expect(bool_and(c.relrowsecurity), 'RLS on every table') from pg_
 select pg_temp.expect(not bool_or(has_any_column_privilege('anon', c.oid, 'SELECT') or has_any_column_privilege('anon', c.oid, 'INSERT') or has_any_column_privilege('anon', c.oid, 'UPDATE') or has_table_privilege('anon', c.oid, 'DELETE')), 'anon has no table access') from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'app_ai_for_professors' and c.relkind = 'r';
 select pg_temp.expect(count(*) = 0, 'every security definer function fixes its search_path') from pg_proc p join pg_namespace n on n.oid = p.pronamespace
   where n.nspname = 'app_ai_for_professors' and p.prosecdef and not exists (select 1 from unnest(coalesce(p.proconfig, '{}'::text[])) cfg where cfg like 'search_path=%');
+
+-- 0002: the service role can use the schema and run the admin list's counts.
+select pg_temp.expect(has_schema_privilege('service_role', 'app_ai_for_professors', 'USAGE'), 'service_role has usage on the schema (0002)');
+set role service_role;
+select pg_temp.expect((select count(*) from app_ai_for_professors.admin_user_counts()) >= 1, 'service_role runs admin_user_counts()');
+reset role;

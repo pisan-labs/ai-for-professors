@@ -3,6 +3,8 @@
 
 export const RUNIT_MODEL = 'claude-haiku-5-5'; // the cheapest model that does the job (the owner, question 24)
 export const RUNIT_MAX_TOKENS = 1024;
+/** claude-haiku-5-5 would otherwise think first, and thinking counts toward RUNIT_MAX_TOKENS. */
+export const RUNIT_THINKING = { type: 'disabled' } as const;
 export const TOPIC_MAX = 100;
 export const RUNIT_SYSTEM =
   'You are Claude, talking with a college or university teacher who is trying a prompt from a course on AI in teaching. Answer the prompt directly and briefly.';
