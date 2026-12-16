@@ -24,8 +24,17 @@ const { title, ranOn, pending = false, transcript } = Astro.props;
 
 // Claude's answers are Markdown. Raw HTML in them is shown as text, never run.
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const md = new Marked({ gfm: true, breaks: false });
-md.use({ renderer: { html: ({ text }: { text: string }) => escape(text) } });
+const md = new Marked({ gfm: true, breaks: true }); // chat apps keep single line breaks
+md.use({
+  renderer: {
+    html: ({ text }: { text: string }) => escape(text),
+    // Headings in a reply sit two levels below the page's own, so the module's outline stays clean.
+    heading(this: any, { tokens, depth }: { tokens: any[]; depth: number }) {
+      const level = Math.min(depth + 2, 6);
+      return `<h${level}>${this.parser.parseInline(tokens)}</h${level}>\n`;
+    },
+  },
+});
 const render = (t: Turn) => (t.role === 'claude' ? md.parse(t.text, { async: false }) as string : `<p>${escape(t.text).replace(/\n/g, '<br>')}</p>`);
 ---
 
@@ -46,6 +55,7 @@ const render = (t: Turn) => (t.role === 'claude' ? md.parse(t.text, { async: fal
       <p class="to-run">Ran on {transcript.ranOn} with {transcript.how}. Your answer will be worded differently.</p>
     </details>
   )}
+  <slot name="after" />
   {pending && !transcript && (
     <p class="to-run">
       Transcript to come: this example will be run in Claude and pasted here verbatim, with the date and how it was run.

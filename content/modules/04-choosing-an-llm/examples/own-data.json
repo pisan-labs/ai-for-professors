@@ -1,0 +1,16 @@
+{
+  "title": "Ask about your own data",
+  "ranOn": "16 December 2026",
+  "how": "the claude command-line tool (2.1.348 (Claude Code)), not the claude.ai app; model claude-opus-5-5; no tools and no web search; a two-sentence system prompt in place of the app's",
+  "system": "You are Claude, an AI assistant made by Anthropic, talking with a user in a chat. In this conversation you have no tools: you cannot search the web, open links or run code. Today's date is 16 December 2026.",
+  "turns": [
+    {
+      "role": "you",
+      "text": "What happens to what I type here? Is it used to train future models, how long is it kept, and where exactly do I change that? I'm on the Free plan."
+    },
+    {
+      "role": "claude",
+      "text": "Here's how it works for consumer accounts (Free, Pro, and Max), as of my last information. I can't check live pages, so please confirm the current details in the links at the end.\n\n## Is it used for training?\n\n**It's your choice.** Anthropic asks consumer users whether their chats and coding sessions can be used to train and improve future Claude models.\n\n- **On:** New and resumed conversations may be used for training.\n- **Off:** Your conversations aren't used for training. The one exception is if you explicitly send feedback, such as a thumbs up or down, which can include the conversation it's attached to.\n- **Deleted conversations** aren't used for future training, even if the setting is on.\n- **Incognito chats** aren't used for training, regardless of the setting.\n\n## How long is it kept?\n\n- **Training off:** Conversations are generally deleted from Anthropic's backend within **30 days** after you delete them.\n- **Training on:** Data may be retained for up to **5 years**.\n- **Content flagged for policy violations** can be kept longer for safety and trust work, even with training off.\n\nDeleting a conversation removes it from your history right away. Backend deletion follows the timelines above.\n\n## Where to change it\n\n1. Open Claude (web or app).\n2. Click your **name or initials** → **Settings**.\n3. Go to **Privacy**.\n4. Find the **\"Help improve Claude\"** toggle and switch it on or off.\n\nThe change applies to new chats and chats you resume. Turning it off doesn't pull back data already used in a training run that has started or finished. The setting covers your whole account, including Claude Code if you're signed in with this account.\n\n## To confirm current details\n\n- Anthropic Privacy Policy: anthropic.com/legal/privacy\n- Anthropic Privacy Center: privacy.anthropic.com\n\nPolicies can change, and my information goes up to mid-2026, so check the current versions there."
+    }
+  ]
+}

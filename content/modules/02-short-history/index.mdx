@@ -37,6 +37,7 @@ sources:
 import TryIt from '../../../src/components/TryIt.astro';
 import CheckIt from '../../../src/components/CheckIt.astro';
 import Example from '../../../src/components/Example.astro';
+import eliza from './examples/eliza-then-claude.json';
 
 My PhD, at Northwestern in 1998, was in AI. The old-school kind: qualitative reasoning and diagrammatic problem-solving. I built a system that solved 150 problems from a university-level thermodynamics textbook, which at the time I thought was quite something. Ask it about anything other than thermodynamics and you got nothing.
 
@@ -122,8 +123,11 @@ I am worried that my students are using AI to write their essays.
 (After five turns, step out of character and answer my original worry as yourself, in about 150 words.)
 </TryIt>
 
-<Example title="ELIZA, then Claude" pending>
-<p>The transcript will show the five ELIZA-style turns, and then Claude's own answer to the same worry.</p>
+<Example title="ELIZA, then Claude" transcript={eliza}>
+<p>Five turns of ELIZA, played by Claude, and then Claude as itself. The professor's lines are mine, written for the example.</p>
+<div slot="after">
+<p>"Tell me more about your department" is a real DOCTOR move: the script grabbed a keyword and had a stock reply ready. The last answer is a different kind of thing. Notice how much more it feels like understanding, and then remember that both came from the same model. Its point about detectors is the subject of module 10.</p>
+</div>
 </Example>
 
 <TryIt title="Try it: what Claude can't know" look="Whether it states a training cutoff, how it hedges about recent events, and whether it offers to search the web.">

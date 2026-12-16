@@ -46,6 +46,7 @@ sources:
 import TryIt from '../../../src/components/TryIt.astro';
 import CheckIt from '../../../src/components/CheckIt.astro';
 import Example from '../../../src/components/Example.astro';
+import owndata from './examples/own-data.json';
 
 "Which one should I use?" is a reasonable first question and a slightly wrong one. For teaching, the assistants are more alike than different, and whatever one of them does better this term, another will probably match next term. The question that changes what you can safely do is a different one: **which account are you using?**
 
@@ -122,8 +123,11 @@ Use what your institution gives you. The habits are the point.
 What happens to what I type here? Is it used to train future models, how long is it kept, and where exactly do I change that? I'm on the [Free / Pro / my university's] plan.
 </TryIt>
 
-<Example title="Ask about your own data" pending>
-<p>The transcript will show Claude's answer on a personal plan, compared with what the privacy settings page actually says.</p>
+<Example title="Ask about your own data" transcript={owndata}>
+<p>The question from the Try it above, answered without web search.</p>
+<div slot="after">
+<p><strong>Against Anthropic's own pages</strong> (16 December 2026): the substance is right. The training setting is your choice, kept five years if on and 30 days if off, with exceptions for feedback and flagged chats; incognito and deleted chats aren't used; and the switch is under Settings, then Privacy. It also said its information stops at mid-2026 and told you to check, which is the right instinct. One link has moved: the privacy center is now at privacy.claude.com. This time, training data was enough. For a policy that changed last month, it wouldn't be.</p>
+</div>
 </Example>
 
 <TryIt title="Try it: plan a comparison" look="Whether the plan compares on your own tasks rather than on benchmarks, and whether it includes the free tier students would use.">

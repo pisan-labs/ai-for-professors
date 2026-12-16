@@ -9,3 +9,5 @@
 2026-12-16 [doc] module 5 (Setting up Claude) drafted with a 10-question pool; memory and web search wording follows the help center
 2026-12-16 [doc] fact check of modules 4-5: 3 stale (settings paths, a Microsoft source), 5 overstated (Pro, training exceptions, Gemini eligibility, network setting, FERPA wording); all fixed, sources added
 2026-12-16 [code] Example renders a saved transcript; scripts/run-example.mjs runs one through the claude CLI; a test checks each transcript against the raw output
+2026-12-16 [decision] question 15 defaulted at 08:27Z to the recommendation: worked examples run through the claude CLI, labelled as such; undo by deleting a module's examples/ folder
+2026-12-16 [doc] four worked examples run and published (ELIZA, citation test, push back, own data); citation test checked against Crossref: all references real, two summaries checkable
