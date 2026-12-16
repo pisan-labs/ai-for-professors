@@ -93,3 +93,4 @@
 2026-12-16 [code] HintWise footer (embedded byte for byte, its style hash in the CSP), favicon, and the platform's cookieless analytics (hw-events.js, live builds); copies pinned by sha256
 2026-12-16 [code] Header: the theme button and sign-in form one group on the right (no mid-row button on phones, two rows not three at 768 to 900 px); phone checks at 320, 375, 390 and 500 px, with page errors
 2026-12-16 [code] #20 review: About says the analytics script sets no cookie but Cloudflare may set its own; device type from the server; VITE_SUPABASE_* in the environment can't make a demo build live; demo builds ship no analytics script
+2026-12-16 [code] Pages read a __AFP_LIVE__ build constant, so a .env file can't make a demo build look live; .env ignored; demo About says its pages send no visit counts

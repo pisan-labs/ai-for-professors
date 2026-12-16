@@ -3,3 +3,4 @@ dist/
 .astro/
 .claude/worktrees/
 dist-live/
+.env
