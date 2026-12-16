@@ -55,3 +55,7 @@
 2026-12-16 [doc] Module 20 drafted by a subagent: policies (ICMJE, Springer Nature, NIH, NSF) quoted from their pages, critical summary of Scarfe et al. (found a real Table 1 inconsistency), fictional dataset analysis verified with scipy; quiz of 12
 2026-12-16 [doc] Module 20 fact-check fixes: Claude Science dates, sign on the adjusted difference, year-3 module count, reviewer-rule wording, opinions marked
 2026-12-16 [code] e2e: dropped the module 20 being-written check now that module 20 exists; the jump-to-module-20 check stays
+
+2026-12-16 [doc] Module 19 drafted by a subagent: ADA Title II dates as extended by the April 2026 interim final rule (26 April 2027 and 2028), HHS 504 extension, alt text, readable rewrite, accessible table; quiz
+2026-12-16 [doc] Module 19 fact-check fixes: handout and population readings tightened, detector study sourced, untested claims hedged, quiz option lengths evened
+2026-12-16 [note] All 20 modules drafted and fact-checked; modules 18 to 20 written in parallel by subagents in git worktrees, each fact-checked by a separate agent on another tier
