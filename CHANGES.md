@@ -17,7 +17,6 @@
 2026-12-16 [doc] module 8 (Working with your own materials) drafted with a 10-question pool and one worked example; Part 2 (modules 5 to 8) complete in draft
 2026-12-16 [doc] fact checks of modules 7 and 8: Penn's rule is for unlicensed tools, Bath says arguably, Colorado source replaced with APS 6012; module 8 photos, spreadsheets, Canvas LTI, artifacts sharing; all fixed
 2026-12-16 [doc] module 9 (How students actually use AI) drafted with a 10-question pool and one worked example
-
 2026-12-16 [doc] Module 9 fact check applied: CS share given both ways (38.6%/36.8%), Kestin as a crossover of two lessons, "crutch" quoted from Bastani, Gallup weekly not "most", floor marked as my guess.
 2026-12-16 [doc] Module 10 drafted: detectors (Liang, Turnitin, Vanderbilt, WSU, Waterloo, Perkins, Weber-Wulff, OpenAI, Jabarian-Imas, Fleckenstein, Adelphi); two examples; 10-question quiz.
 2026-12-16 [note] Perkins 2024: 17.4% is the mean drop in accuracy; accuracy after manipulation was 22.1%. Several secondary summaries misread it.
@@ -28,40 +27,27 @@
 2026-12-16 [doc] Module 12 drafted: desirable difficulties (Bjork), checking, disclosure, tutor prompt example (held the line), grade-the-AI activity example, student privacy, access gap (HEPI 2026), AI Fluency 4D; 10-question quiz.
 2026-12-16 [doc] Module 12 fact check applied: HEPI prior experience is "at school", equality challenge quoted, opinions marked, 4D glosses as paraphrase, income/test-scores example tightened, quiz explanations fixed.
 2026-12-16 [doc] Module 13 drafted: Scarfe 2024 (Reading, 94% undetected), CSU agentic browsers (Oct 2025), three-student method, reading results; examples econ (full marks) and lab reflection (Claude refused to invent data, but would polish made-up notes); 10-question quiz. E2E unwritten-module check moved to module 20.
-
 2026-12-16 [doc] Module 13 fact-check fixes: Atlas called partially agentic, Reading wording matched to the paper (unmodified, lower end), CSU date confirmed from page metadata, softer claims.
-
 2026-12-16 [doc] Module 14 drafted: discursive vs structural changes (Corbin, Dawson, Liu 2025), what works, a Claude redesign of the module 13 lab reflection, two trap tests, quiz of 10.
-
 2026-12-16 [doc] Module 14 fact-check fixes: verdict attributed carefully, one-run caveat on the fake-source trap, Watkins wording matched, opinions marked, two quiz items reworded.
-
 2026-12-16 [doc] Module 15 drafted: Sydney two-lane approach, oral exams at three scales, take-home exams, reasoning rubrics, proctoring costs; two Claude runs (oral exam, lane sort with a hurdle catch); quiz of 10.
-
 2026-12-16 [doc] Module 15 fact-check fixes: UCSD result marked not significant, Louisville and Pemantle wording matched, Ogletree vacatur source flagged as a student comment, Q&A credited to Sydney, Scarfe and CSU added to sources.
-
 2026-12-16 [code] Tabs and TabPanel components (WAI-ARIA tabs, arrow keys, choice remembered on this device, links open hidden panels; panels stack without JavaScript), with unit and e2e tests.
 2026-12-16 [doc] Module 16 drafted: four discipline lanes in tabs, one real Claude example each (hints, planted misreadings, silicon samples, cold calls), quiz of 10.
-
 2026-12-16 [doc] Module 16 fact-check fixes: Bastani comparison stated exactly, opinions marked, Argyle and Bisbee findings separated, Choi and Goh wording matched to the papers
-
 2026-12-16 [doc] Module 17 drafted: last year's syllabus updated (planted problems all caught, textbook year off by one), the calendar trap reported as it happened, analogies, artifact sharing; quiz of 12
 2026-12-16 [note] Course repo created as private pisanuw/ai-for-professors (pisan-labs refused repo creation); main is the first commit, all work on claude/intelligent-fermat-ww34ec, draft PR #1
-
 2026-12-16 [doc] Module 17 fact-check fixes: Claude credited only with what it said (no stated inference), textbook date hedged, sharing caveats for Free and sheets, opinions marked, quiz tightened
-
 2026-12-16 [doc] Module 18 drafted by a subagent: question bank (keys right, 2 of 18 distractor explanations wrong), feedback draft, three identical grading runs; quiz of 12
 2026-12-16 [doc] Module 18 fact-check fixes: delegation figures stated as nearly half, opinions marked, three quiz items tightened
-
 2026-12-16 [doc] Module 20 drafted by a subagent: policies (ICMJE, Springer Nature, NIH, NSF) quoted from their pages, critical summary of Scarfe et al. (found a real Table 1 inconsistency), fictional dataset analysis verified with scipy; quiz of 12
 2026-12-16 [doc] Module 20 fact-check fixes: Claude Science dates, sign on the adjusted difference, year-3 module count, reviewer-rule wording, opinions marked
 2026-12-16 [code] e2e: dropped the module 20 being-written check now that module 20 exists; the jump-to-module-20 check stays
-
 2026-12-16 [doc] Module 19 drafted by a subagent: ADA Title II dates as extended by the April 2026 interim final rule (26 April 2027 and 2028), HHS 504 extension, alt text, readable rewrite, accessible table; quiz
 2026-12-16 [doc] Module 19 fact-check fixes: handout and population readings tightened, detector study sourced, untested claims hedged, quiz option lengths evened
 2026-12-16 [note] All 20 modules drafted and fact-checked; modules 18 to 20 written in parallel by subagents in git worktrees, each fact-checked by a separate agent on another tier
-
 2026-12-16 [decision] Owner: the course has no relationship with Anthropic; stated in module 4 (why this course uses Claude) and on the About page
 2026-12-16 [decision] Owner confirmed the title Chief Education Officer, HintWise; module 19's Tagging Doctor disclosure now names it. Module 19's two marked readings and the lengths of modules 19 and 20 stay
-
 2026-12-16 [note] Repository transferred by the owner to pisan-labs/ai-for-professors and made public; PR #1 moved with it
 2026-12-16 [code] netlify.toml: an ignore command, so a push that changes none of the site's inputs (src, content, public, astro.config.mjs, tsconfig.json, package files, netlify.toml) builds nothing and spends no deploy credits.
+2026-12-16 [code] Review minors on #1: one line per CHANGES.md entry, course length about 9 hours (525 minutes), a malformed hash no longer throws in Tabs, transcript links only for http(s), mailto and in-page targets, e2e waits for page state instead of racing scripts
