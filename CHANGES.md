@@ -48,3 +48,6 @@
 2026-12-16 [note] Course repo created as private pisanuw/ai-for-professors (pisan-labs refused repo creation); main is the first commit, all work on claude/intelligent-fermat-ww34ec, draft PR #1
 
 2026-12-16 [doc] Module 17 fact-check fixes: Claude credited only with what it said (no stated inference), textbook date hedged, sharing caveats for Free and sheets, opinions marked, quiz tightened
+
+2026-12-16 [doc] Module 18 drafted by a subagent: question bank (keys right, 2 of 18 distractor explanations wrong), feedback draft, three identical grading runs; quiz of 12
+2026-12-16 [doc] Module 18 fact-check fixes: delegation figures stated as nearly half, opinions marked, three quiz items tightened
