@@ -46,8 +46,11 @@ const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); if 
 
   // Phones: the sign-in buttons and the email-code panel, at each step, stay on screen (an iPhone showed
   // the panel cut off on the left, 16 December 2026). The sign-in function is stubbed: no email is sent.
-  for (const width of [375, 390]) {
+  for (const width of [320, 375, 390, 500]) {
     const phone = await (await browser.newContext({ viewport: { width, height: 800 } })).newPage();
+    const phoneErrors = [];
+    phone.on('pageerror', (e) => phoneErrors.push(e.message));
+    phone.on('console', (m) => { if (m.type() === 'error') phoneErrors.push(m.text()); });
     await phone.route('https://auth.hintwise.org/**', async (route) => {
       const req = route.request();
       const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
@@ -81,6 +84,7 @@ const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); if 
     await phone.getByLabel('Sign-in code').waitFor({ state: 'visible' });
     await inside(panel, 'the code-entry panel');
     await inside(phone.getByLabel('Sign-in code'), 'the code field');
+    ok(phoneErrors.length === 0, `${width} px: no page errors or CSP violations${phoneErrors.length ? ': ' + phoneErrors.join(' | ') : ''}`);
     await phone.context().close();
   }
   await browser.close();

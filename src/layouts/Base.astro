@@ -52,11 +52,13 @@ const backend = import.meta.env.VITE_SUPABASE_URL ? 'live' : 'demo';
           <a href={`${base}certificate/`} aria-current={current === 'certificate' ? 'page' : undefined}>Certificate</a>
           <a href={`${base}about/`} aria-current={current === 'about' ? 'page' : undefined}>About</a>
         </nav>
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
-          <span aria-hidden="true" id="theme-icon">&#9790;</span>
-        </button>
-        <!-- Sign-in stays the last item: its panel (signin-styles.ts) is aligned to this box's right edge. -->
-        <div id="signin" class="signin no-print" role="region" aria-label="Account" hidden></div>
+        <!-- One group on the right, so the two never split the row. Sign-in stays last: its panel (signin-styles.ts) is aligned to this box's right edge. -->
+        <div class="header-actions">
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
+            <span aria-hidden="true" id="theme-icon">&#9790;</span>
+          </button>
+          <div id="signin" class="signin no-print" role="region" aria-label="Account" hidden></div>
+        </div>
       </div>
     </header>
     <main id="main" tabindex="-1">

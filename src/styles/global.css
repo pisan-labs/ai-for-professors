@@ -107,8 +107,10 @@ main { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
   padding: 0.75rem 1rem; max-width: var(--measure);
 }
 
+/* The theme button and the sign-in buttons, kept together at the right of the header. */
+.header-actions { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; flex: none; }
+
 @media (max-width: 640px) {
-  .theme-toggle { margin-left: auto; }
   .site-nav { order: 3; width: 100%; margin-left: 0; }
 }
 
