@@ -38,3 +38,6 @@
 2026-12-16 [doc] Module 15 drafted: Sydney two-lane approach, oral exams at three scales, take-home exams, reasoning rubrics, proctoring costs; two Claude runs (oral exam, lane sort with a hurdle catch); quiz of 10.
 
 2026-12-16 [doc] Module 15 fact-check fixes: UCSD result marked not significant, Louisville and Pemantle wording matched, Ogletree vacatur source flagged as a student comment, Q&A credited to Sydney, Scarfe and CSU added to sources.
+
+2026-12-16 [code] Tabs and TabPanel components (WAI-ARIA tabs, arrow keys, choice remembered on this device, links open hidden panels; panels stack without JavaScript), with unit and e2e tests.
+2026-12-16 [doc] Module 16 drafted: four discipline lanes in tabs, one real Claude example each (hints, planted misreadings, silicon samples, cold calls), quiz of 10.

@@ -1,0 +1,6 @@
+{
+  "title": "STEM: three hints, not the fix",
+  "turns": [
+    "A student in my intro programming course wrote this, and it fails the test count_vowels(\"apple\") == 2:\n\n```python\ndef count_vowels(word):\n    count = 0\n    for i in range(1, len(word)):\n        if word[i] in \"aeiou\":\n            count += 1\n    return count\n```\n\nWrite three hints I can release one at a time, from vague to specific. Don't give the fix in any of them."
+  ]
+}

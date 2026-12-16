@@ -1,0 +1,221 @@
+{
+  "duration_api_ms": 15689,
+  "stop_reason": "end_turn",
+  "session_id": "ea5644bf-88a6-4a1b-9579-d04df0f8ca90",
+  "total_cost_usd": 0.037136,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1361,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1312,
+    "output_tokens_details": {
+      "thinking_tokens": 607
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1361,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1312,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1361,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1361
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 1312,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 1361,
+      "webSearchRequests": 0,
+      "costUSD": 0.037136,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 607,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 1361,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "## Close Reading (for students)\n\nDickinson opens with a striking reversal: the speaker, too busy to pause for death, finds that Death \"kindly stopped\" for her. The adverb \"kindly\" transforms a figure of terror into a courteous gentleman caller, and the capitalized \"Death\" makes him a person rather than an event. This politeness is the poem's central irony: the most final encounter of a life is framed as a social visit.\n\nThe carriage ride deepens this intimacy. Dickinson stresses that the carriage holds \"just Ourselves,\" so the speaker and Death ride entirely alone, a private courtship with no witnesses or companions. That isolation makes the journey feel both romantic and unsettling.\n\nThe second stanza slows the pace to match its subject. \"We slowly drove – He knew no haste\" uses a heavy caesura, the dash, to enact the unhurried motion of the carriage. The speaker responds to Death's patience by setting aside her \"labor,\" the duties that kept her from stopping. Tellingly, she holds on to her leisure. She is willing to give up work for Death's \"Civility,\" but she keeps her private pleasures. Her surrender is therefore partial, a quiet act of resistance within an apparently gracious exchange.\n\n---\n\n## Answer Key (for the instructor)\n\n**Misreading 1: The speaker and Death ride \"entirely alone.\"**\nThe reading quotes \"just Ourselves\" but stops before the next line. The carriage holds \"just Ourselves – / And Immortality.\" There is a third passenger, and this matters to the poem's meaning. Students should notice that a dash and a line break are not the end of a sentence.\n\n**Misreading 2: The speaker gives up her labor but \"holds on to her leisure.\"**\nThe text says the opposite: \"And I had put away / My labor and my leisure too.\" She puts away both, so her surrender is total, not partial. The \"quiet act of resistance\" argument built on this misreading collapses with it.\n\nThe rest of the reading is sound. \"Kindly,\" the personification of Death, the caesura in line 5, and the courtship framing are all defensible. This means students can't simply reject every claim and have to check each one against the lines.",
+  "ttft_ms": 7951,
+  "type": "result",
+  "duration_ms": 15720,
+  "uuid": "925b0d2d-6741-465d-a887-8a8759fad759",
+  "ttft_stream_ms": 1390,
+  "time_to_request_ms": 30,
+  "time_to_request_phases_ms": {
+    "other": 2,
+    "system_prompt": 0,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_attachments": 2,
+    "input_hooks": 3,
+    "conversation_append": 0,
+    "transcript_persist": 5,
+    "tool_pool_refresh": 0,
+    "init_message": 2,
+    "init_frame_send": 1,
+    "engine_pickup": 0,
+    "loop_entry": 2,
+    "message_prep": 0,
+    "model_config_wait": 1,
+    "autocompact": 0,
+    "request_announcements": 5,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 2,
+    "message_normalization": 1,
+    "client_creation": 2,
+    "request_build": 1
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 0,
+  "time_to_request_cpu_ms": 36,
+  "time_to_request_major_faults": 2,
+  "process_rss_mib_turn_start": 117,
+  "process_anon_mib_turn_start": 31,
+  "process_rss_mib_result": 127,
+  "process_anon_mib_result": 29,
+  "process_peak_rss_mib": 128,
+  "process_cpu_ms_turn": 166,
+  "process_wall_ms_turn": 15720,
+  "tool_pool_build_count": 3,
+  "tool_pool_build_lapsed_count": 0,
+  "tool_pool_moved_at_lapse_count": 0,
+  "tool_pool_limit_ms": 30000,
+  "process_cpu_ms_streaming": 88,
+  "process_wall_ms_streaming": 14325,
+  "main_stream_count": 1,
+  "main_stream_event_count": 170,
+  "main_stream_chunk_count": 164,
+  "process_turn_states": {
+    "main_stream": {
+      "cpu_ms": 88,
+      "wall_ms": 14325,
+      "entries": 1
+    },
+    "first_event_wait": {
+      "cpu_ms": 35,
+      "wall_ms": 1359,
+      "entries": 1
+    },
+    "before_first_request": {
+      "cpu_ms": 36,
+      "wall_ms": 30,
+      "entries": 1
+    },
+    "after_last_request": {
+      "cpu_ms": 7,
+      "wall_ms": 6,
+      "entries": 1
+    }
+  },
+  "input_attachments_detail": {
+    "slowest_producer": "skill_listing",
+    "slowest_producer_ms": 1,
+    "cpu_ms": 2,
+    "major_faults": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 0,
+    "ambient_wait_ms": 1,
+    "render_ms": 0,
+    "producers": 46,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 2,
+    "placement_ms": 0,
+    "render_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "tools": 0,
+    "new_schemas": 0
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 0,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 1,
+    "messages": 8,
+    "wire_messages": 2
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 0,
+    "cache_break_record_ms": 1,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 0,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 1390,
+  "time_to_request_from_spawn_ms": 6195236,
+  "warm_spare_claimed": false,
+  "flag_fetch_kick": "not_asked_warm",
+  "time_origin_ms": 1797413812042.97,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "process_start_tuning": 0
+}

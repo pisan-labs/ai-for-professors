@@ -1,0 +1,149 @@
+---
+number: 16
+title: Playbooks by discipline
+description: The same three moves in every field, open practice, a few moments you can see, and grading the judgment, worked through for STEM, the humanities, the social sciences, and professional and arts programs.
+minutes: 30
+version: "0.1"
+lastChecked: "not yet (draft)"
+objectives:
+  - Recognize the pattern every discipline's playbook shares, which is open practice, a few secure moments and grading the judgment.
+  - Adapt ideas from your own discipline's lane to an assessment you teach.
+  - Borrow one idea from another discipline's lane and say what it would change.
+inYourCourse: One idea from another discipline's lane that would work in yours. Write how you'd adapt it and which assessment it would change.
+sources:
+  - title: H. Bastani and others, "Generative AI without guardrails can harm learning, Evidence from high school mathematics", PNAS 122 (2025)
+    url: https://doi.org/10.1073/pnas.2422633122
+    note: About a thousand students; unrestricted access raised practice performance, then exam performance without AI fell 17%; a tutor with safeguards largely removed the harm.
+  - title: Yusuf Pisan, Claude for STEM Professors, version of 21 August 2026
+    url: https://github.com/pisanuw/claude-for-stem-professors
+    note: Project 2 is a practice-problem app for your subject, auto-graded, which students use before exams.
+  - title: J. Prather and others, "The Widening Gap, The Benefits and Harms of Generative AI for Novice Programmers", ICER 2024, Melbourne (August 2024)
+    url: https://doi.org/10.1145/3632620.3671116
+    note: 21 lab sessions with novice programmers using AI tools; 20 of 21 completed the problem; students who struggled found AI could compound metacognitive difficulties, and "finished with an illusion of competence". Preprint at arXiv 2405.17739.
+  - title: N. Kosmyna and others, "Your Brain on ChatGPT, Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task" (arXiv 2506.08872, June 2025, revised December 2025)
+    url: https://arxiv.org/abs/2506.08872
+    note: Preprint; 54 participants in three groups (LLM, search engine, no tools); self-reported ownership of essays lowest in the LLM group; "LLM users also struggled to accurately quote their own work."
+  - title: L. P. Argyle and others, "Out of One, Many, Using Language Models to Simulate Human Samples", Political Analysis 31, 337 to 351 (published 21 February 2023)
+    url: https://doi.org/10.1017/pan.2023.2
+    note: GPT-3 conditioned on thousands of real respondents' backstories produced "silicon samples" whose response distributions tracked human subgroups; the authors call this "algorithmic fidelity".
+  - title: J. H. Bisbee and others, "Synthetic Replacements for Human Survey Data? The Perils of Large Language Models", Political Analysis 32, 401 to 416 (2024)
+    url: https://doi.org/10.1017/pan.2024.5
+    note: ChatGPT personas' average feeling-thermometer scores matched the ANES closely, but there was "less variation in responses than in the real surveys", regression coefficients often differed, results shifted with minor prompt wording, and the same prompt gave different results over three months.
+  - title: J. H. Choi, K. Hickman, A. Monahan and D. Schwarcz, "ChatGPT Goes to Law School", Journal of Legal Education 71, 387 (2022)
+    url: https://scholarship.law.umn.edu/faculty_articles/1044
+    note: ChatGPT answered the final exams of four University of Minnesota Law School courses, blindly graded with the real exams; across 95 multiple-choice and 12 essay questions it "performed on average at the level of a C+ student, achieving a low but passing grade in all four courses".
+  - title: E. Goh and others, "Large Language Model Influence on Diagnostic Reasoning, A Randomized Clinical Trial", JAMA Network Open 7(10), e2440969 (2024)
+    url: https://doi.org/10.1001/jamanetworkopen.2024.40969
+    note: 50 physicians; median diagnostic reasoning score 76% with LLM access plus conventional resources, 74% with conventional resources only, a difference that was not significant (P = .60); the LLM alone scored 16 percentage points higher than the conventional-resources group.
+---
+
+import TryIt from '../../../src/components/TryIt.astro';
+import CheckIt from '../../../src/components/CheckIt.astro';
+import Example from '../../../src/components/Example.astro';
+import Tabs from '../../../src/components/Tabs.astro';
+import TabPanel from '../../../src/components/TabPanel.astro';
+import codeHints from './examples/code-hints.json';
+import closeReading from './examples/close-reading.json';
+import silicon from './examples/silicon-sample.json';
+import businessCase from './examples/business-case.json';
+
+## The pattern
+
+The same three moves show up in every field. Let practice be open, because students will use AI on it anyway (module 15's open lane). Find a few moments you can see (the secure lane). And grade the judgment, not just the product: what's wrong with this, why this and not that, what would you do next.
+
+What those moves look like depends on the discipline. Pick your lane below; the page remembers your choice on this device. Then read one other lane. Some of the best ideas travel.
+
+<Tabs label="Disciplines" remember="discipline">
+<TabPanel label="STEM" id="stem">
+
+## STEM
+
+**Problem sets.** In a study of about a thousand high school math students, unrestricted AI access raised practice scores, then exam scores without AI fell 17%. A tutor with safeguards, giving hints rather than answers, largely removed the harm (module 9). So keep problem sets as practice, low stakes, and give students a tool that hints instead of answering. The STEM guide from module 1 builds a practice-problem app for exactly this.
+
+**Code.** James Prather and colleagues watched novice programmers work with AI tools. Twenty of 21 finished the problem, but the students who struggled often "finished with an illusion of competence". Finished code isn't evidence of understanding. A code walkthrough is: ask a student to explain their code, then change it on the spot ("now make it handle an empty string"). Module 15 has the oral-exam version.
+
+**Labs.** Module 14 redesigned a lab reflection: a timestamped prediction, a data sheet the TA initials, and a short reflection written in the lab.
+
+<Example title="STEM: three hints, not the fix" transcript={codeHints}>
+<p>A student's function fails a test. The instructor wants hints to release one at a time.</p>
+<div slot="after">
+<p>A good ladder: the first hint points at evidence (print the letters and compare), the second at where to look (where the loop begins), the third names the idea (zero indexing) without writing the fix. Notice what none of them covers: the function also misses capital vowels, and the test doesn't check "Apple". The hints fix the failing test, not the function. Ask for one more hint about the case the test doesn't catch.</p>
+</div>
+</Example>
+
+</TabPanel>
+<TabPanel label="Humanities" id="humanities">
+
+## Humanities
+
+**Essays.** In a preprint from 2025, Nataliya Kosmyna and colleagues had 54 people write essays with an AI assistant, a search engine or no tools. The AI group felt the least ownership of their essays, and "struggled to accurately quote their own work." It's a small study and not yet peer-reviewed, but it matches what an essay is for. So talk with students about their own essays: a five-minute conference, a thesis paragraph drafted in class, a revision that has to answer your comments.
+
+**Close reading.** Give students a confident AI reading with mistakes in it, and grade how well they catch them using the text. It's module 12's grade-the-AI activity, in your discipline's terms.
+
+**Languages.** My suggestion: conversation practice with AI belongs in the open lane, where it's cheap and patient. Speaking that counts toward a grade happens live, with you.
+
+<Example title="Humanities: a close reading with planted misreadings" transcript={closeReading}>
+<p>Two stanzas of a poem in the public domain, and a request for a reading with two errors a careful student could catch.</p>
+<div slot="after">
+<p>Both misreadings can be caught from the lines alone: the carriage holds "just Ourselves" and Immortality, and the speaker puts away her labor and her leisure. The key also says which claims are sound, so students can't just reject everything. Check any answer key before you use it; this one is right.</p>
+</div>
+</Example>
+
+</TabPanel>
+<TabPanel label="Social sciences" id="social-sciences">
+
+## Social sciences
+
+**Methods.** Can a language model stand in for survey respondents? Lisa Argyle and colleagues (2023) gave GPT-3 thousands of real respondents' backstories and found its "silicon samples" tracked how human subgroups answered. James Bisbee and colleagues (2024) tested ChatGPT personas and found the averages close to a real national survey, but with "less variation in responses than in the real surveys", regression results that often differed, and answers that shifted with small changes in wording and over three months. That pair is a ready-made methods discussion: is a simulated respondent data?
+
+**Data.** Use data AI hasn't seen: your own, local data, or data students collect. Let AI help with the code, and assess the interpretation in a short conversation. That's my suggestion, combining module 14's local context with module 15's secure moments.
+
+**Policy memos.** Address a real person, such as a named council member, with local numbers. Then ask for a three-minute presentation and one question from you.
+
+<Example title="Social sciences: can AI stand in for survey respondents?" transcript={silicon}>
+<p>A student asks Claude to simulate 100 survey respondents for a class project.</p>
+<div slot="after">
+<p>Claude declined for the right reason first: handing in simulated responses as real survey data would be fabrication. It offered real help instead, including a clearly labeled fake dataset for setting up the analysis. Its second reason goes further than the research, though. It says simulated results "wouldn't tell you anything real". Both studies found averages that tracked real surveys; Bisbee's problem is the missing variation and the unreliable regressions. That gap is a good question for a methods class.</p>
+</div>
+</Example>
+
+</TabPanel>
+<TabPanel label="Professional and arts" id="professional-and-arts">
+
+## Professional and arts
+
+**Law.** In an early test, Jonathan Choi and colleagues had ChatGPT answer the final exams of four University of Minnesota Law School courses, graded blind alongside the real ones. It averaged a C+, a low but passing grade in all four. That was an early version; run your own exam through module 13.
+
+**Clinical reasoning.** Ethan Goh and colleagues randomized 50 physicians to use a language model alongside their usual resources, or their usual resources alone. Diagnostic reasoning scores barely differed (76% against 74%, not significant), while the model on its own scored 16 points higher than the group without it. Access isn't skill. Teach how to work with the tool, and keep assessing reasoning out loud, at the bedside or in an observed exam.
+
+**Business cases.** The written analysis is open. The live case discussion, with cold calls, is the secure moment, and probably where the grade should sit.
+
+**Studio critique.** Crits are already live and built on process. Ask for the sketches and iterations, and keep the crit in the room. Whether AI imagery is allowed is a call for your discipline; say so in your policy (module 11).
+
+<Example title="Professional: the written case and the cold call" transcript={businessCase}>
+<p>A short strategy case. First the written analysis, then the questions a written analysis doesn't prepare a student for.</p>
+<div slot="after">
+<p>The analysis is solid and generic: targeted price cuts, a loyalty relaunch, selective store investment, pilots first. That's exactly what makes the written version weak evidence. The cold-call questions are the useful half: live arithmetic, the competitor's response, which customers to give up. Grade the discussion.</p>
+</div>
+</Example>
+
+</TabPanel>
+</Tabs>
+
+## Borrow from another lane
+
+Some fixes travel well. The planted-error reading works for a proof, a regression with a wrong interpretation, or a contract clause. The cold call works after a lab report. The hint ladder works for an essay draft. I think the best idea for your course may be in a lane you'd normally skip.
+
+## Try it
+
+<TryIt title="Try it: borrow from another discipline" look="Ideas that keep your learning goal, and at least one secure moment you could actually run.">
+I teach [course and level] in [your discipline]. Here is an assignment: [paste it]. How would a colleague in [another discipline] handle the same problem? Give me two ideas from their field, adapted to my course, and say what each would cost me in time.
+</TryIt>
+
+<TryIt title="Try it: planted errors for your subject" look="Errors a careful student can catch from the material itself, and an answer key you've checked.">
+Write a confident [type of student work, such as a proof, a data interpretation or a case brief] in [subject] that contains two errors a careful student could catch from [the text, the data or the lecture]. Then, separately, list the errors for me with the evidence that shows they're wrong.
+</TryIt>
+
+<CheckIt>
+Pick one assessment and name its open part, its secure moment and the judgment you grade. If one of the three is missing, that's where to start.
+</CheckIt>

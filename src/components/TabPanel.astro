@@ -1,0 +1,12 @@
+---
+// One panel of a <Tabs> group. Without JavaScript, panels simply stack.
+interface Props {
+  label: string; // the tab's text
+  id: string; // stable id, used to remember the reader's choice
+}
+const { label, id } = Astro.props;
+---
+
+<section class="tab-panel" id={`panel-${id}`} data-tab-id={id} data-label={label}>
+  <slot />
+</section>

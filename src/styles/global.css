@@ -234,3 +234,12 @@ input.text { font: inherit; padding: 0.5rem 0.6rem; border: 1px solid var(--bord
   main { padding: 0; }
   .certificate { margin: 0 auto; border-color: #8a3b12; }
 }
+
+/* Tabs (discipline playbooks). Without JavaScript the panels stack. */
+.tab-list { display: flex; flex-wrap: wrap; gap: 0.25rem; border-bottom: 2px solid var(--border); margin: 1.5rem 0 0; }
+.tab { font: inherit; padding: 0.55rem 0.9rem; border: 1px solid var(--border); border-bottom: none; border-radius: 8px 8px 0 0; background: var(--surface-2); color: var(--text); cursor: pointer; margin-bottom: -2px; }
+.tab[aria-selected='true'] { background: var(--surface); border-color: var(--accent); border-bottom: 2px solid var(--surface); font-weight: 700; color: var(--accent); }
+.tab:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.tab-panel[role='tabpanel'] { border: 1px solid var(--border); border-top: none; border-radius: 0 0 8px 8px; padding: 0.25rem 1rem 1rem; background: var(--surface); }
+.tab-panel[role='tabpanel']:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media print { .tab-panel[hidden] { display: block !important; } }

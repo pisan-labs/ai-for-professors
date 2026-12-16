@@ -167,6 +167,32 @@ async function firstWrongIndex(labels, right, n) {
   ok(offsite.length === 0, `policy builder sends nothing off the site${offsite.length ? ': ' + offsite.join(' ') : ''}`);
   page.off('request', watch);
 
+  // Discipline tabs: one panel at a time, arrow keys move, the choice is
+  // remembered, and a link to a heading in a hidden panel opens it.
+  await page.evaluate(() => localStorage.removeItem('afp-tab-discipline'));
+  await page.goto(BASE + 'modules/discipline-playbooks/');
+  const tabNames = await page.locator('[role="tab"]').allTextContents();
+  ok(tabNames.join('|') === 'STEM|Humanities|Social sciences|Professional and arts', `four discipline tabs: ${tabNames.join(', ')}`);
+  const visible = () => page.evaluate(() => [...document.querySelectorAll('.tab-panel')].filter((p) => !p.hidden).map((p) => p.dataset.tabId).join(','));
+  ok((await visible()) === 'stem', 'STEM shows first, alone');
+  await page.getByRole('tab', { name: 'Humanities' }).click();
+  ok((await visible()) === 'humanities', 'clicking Humanities shows only its panel');
+  await page.keyboard.press('ArrowRight');
+  const focused = await page.evaluate(() => document.activeElement?.textContent);
+  ok((await visible()) === 'social-sciences' && focused === 'Social sciences', 'ArrowRight moves to the next tab and focuses it');
+  await page.reload();
+  ok((await visible()) === 'social-sciences', 'the chosen tab is remembered after a reload');
+  await page.evaluate(() => {
+    const a = document.createElement('a');
+    a.href = '#professional-and-arts';
+    a.id = 'test-link';
+    a.textContent = 'jump';
+    document.querySelector('main').prepend(a);
+  });
+  await page.click('#test-link');
+  ok((await visible()) === 'professional-and-arts', 'a link to a heading in a hidden panel opens that panel');
+  await page.evaluate(() => localStorage.removeItem('afp-tab-discipline'));
+
   // Every written module: axe in light and dark, and no sideways scroll at 375 px.
   const written = fs.readdirSync(path.join(__dirname, '../../content/modules'))
     .filter((d) => /^\d\d-/.test(d) && d !== '01-start-here')
