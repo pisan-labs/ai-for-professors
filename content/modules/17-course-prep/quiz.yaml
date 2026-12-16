@@ -3,7 +3,7 @@ pass: 4
 questions:
   - id: m17-report
     type: single
-    prompt: In Anthropic's analysis of about 74,000 educator conversations on Claude.ai (May and June 2025), what was the most common task?
+    prompt: In Anthropic's analysis of about 74,000 educator conversations on Claude.ai (late May and early June 2025), what was the most common task?
     options:
       - Developing curricula, at 57%
       - Grading student work, at 57%

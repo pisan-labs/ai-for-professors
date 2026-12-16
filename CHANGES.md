@@ -68,6 +68,10 @@
 2026-12-16 [code] #3 on main: the CSP allows api.anthropic.com (Run it here with your own key); once live, auth.hintwise.org, Turnstile, the sign-in panel's style by hash and style attributes for Google's G
 2026-12-16 [code] netlify.toml: ai-for-professors.netlify.app redirects (301) to ai-for-professors.hintwise.org
 2026-12-16 [decision] Question 29 defaulted to the recommendation: examples run through the claude command-line tool record date, tool version, model and system prompt in place of a plan; CLAUDE.md says so. Undo: revert this line and re-run the examples in claude.ai
+2026-12-16 [doc] Source pass, modules 1 to 7: modules 1, 3 to 7 checked; module 2 stays draft (5 sources unreadable); fixed Deep Blue, LLaMA, constitution, custom GPTs, Free plan, GDPR wording
+2026-12-16 [doc] Source pass, modules 8 to 14: module 13 confirmed; 8 to 12 and 14 stay draft (unread: PNAS, WSU, NBER, APA, Styles, others); artifact sharing note, Bjork wording, Reading edit fixed
+2026-12-16 [doc] Source pass, modules 15 to 20: all sources opened; fixed report dates, share-link sign-in date, Liang quote, diagram scope, authors; lastChecked set to 16 December 2026
 2026-12-16 [code] Review of #3: shares counted from an append-only log; reported or hidden links blocked from re-sharing; no self-votes; links without trailing slash; gateway row off; scanner-safe test keys; vitest 5
 2026-12-16 [code] Gallery: no self-reports; removal alone blocks no link (only hiding by 3 reports or an admin does); admins list and unblock links; 55 database checks
 2026-12-16 [code] Run it here sends thinking: disabled (thinking would count toward 1024 tokens); 0002 grants the service role usage on the schema for the admin list's counts
+2026-12-16 [doc] Module 18 back to draft: three of its claims were checked against abstracts only, and the rule is to read each source

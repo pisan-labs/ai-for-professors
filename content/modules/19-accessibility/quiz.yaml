@@ -70,7 +70,7 @@ questions:
       - A list of every colour used, so readers can match the legend
       - Nothing at all, because charts count as decoration under WCAG
     answer: [0]
-    explanation: W3C calls charts, diagrams and maps complex images and asks for a two-part text alternative.
+    explanation: W3C calls charts, maps and diagrams that the page text depends on complex images, and asks for a two-part text alternative.
     section: alt-text
 
   - id: m19-captions

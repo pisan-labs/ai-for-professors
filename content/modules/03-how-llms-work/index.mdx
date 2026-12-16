@@ -4,7 +4,7 @@ title: How LLMs work, and why they get things wrong
 description: Tokens, training, context and cutoffs, hallucinations and sycophancy. Just enough about how a large language model works to judge what it tells you.
 minutes: 30
 version: "0.1"
-lastChecked: "not yet (draft)"
+lastChecked: "16 December 2026"
 objectives:
   - Explain tokens, training and the context window in plain words.
   - Recognize hallucinations and sycophancy, and say why they happen.
@@ -59,7 +59,7 @@ Each next token is picked with a bit of randomness. Ask the same question twice 
 
 **Step two: learn to be an assistant.** A model fresh from step one continues text; it doesn't answer questions. People then write examples of good answers and rank the model's attempts, and the model is trained on those judgments. This is **reinforcement learning from human feedback**. It matters a lot: in a 2022 study, people preferred the answers of a small model trained this way to those of a model more than a hundred times its size that wasn't.
 
-**Step three, for Claude: a written set of principles.** Anthropic has described training Claude against a written set of principles, a "constitution", including a method in which the model critiques and revises its own answers using them. That's part of why Claude declines some requests, and why it tends to explain itself when it does.
+**Step three, for Claude: a written set of principles.** Anthropic has described training Claude against a written set of principles, a "constitution", including a method in which the model critiques and revises its own answers using them. That's part of why Claude declines some requests, and why it tends to say plainly when it isn't helping.
 
 Step two has a side effect we come back to below. People like answers that agree with them.
 
@@ -89,7 +89,7 @@ What helps:
 
 ## Sycophancy: it agrees with you
 
-**Sycophancy** is the model telling you what you want to hear. Push back on a correct answer and it may apologize and change it. Say you wrote the draft, or that you really like it, and the feedback gets kinder. A 2023 study by researchers mostly at Anthropic found this behavior in five AI assistants of the time, Claude among them, and suggested that step two of training is part of the cause: people tend to rate agreeable answers higher.
+**Sycophancy** is the model telling you what you want to hear. Push back on a correct answer and it may apologize and change it. Say you wrote the draft, or that you really like it, and the feedback gets kinder. A 2023 study by researchers at Anthropic found this behavior in five AI assistants of the time, Claude among them, and suggested that step two of training is part of the cause: people tend to rate agreeable answers higher.
 
 Your students meet this every day. "Is my essay good?" usually gets a yes with some gentle suggestions. You meet it too, for example when you ask whether your new rubric is fair.
 
