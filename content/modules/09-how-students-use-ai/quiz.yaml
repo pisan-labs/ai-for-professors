@@ -34,7 +34,7 @@ questions:
       - Students use AI only when their school allows it
       - Most students use AI only for entertainment
     answer: [0]
-    explanation: 57% used it at least weekly, about one in five daily. About half also said their school discourages or prohibits AI use.
+    explanation: 57% used it at least weekly, about one in five daily. More than half also said their school discourages (42%) or prohibits (11%) AI use.
     section: the-numbers
 
   - id: m9-direct
@@ -53,12 +53,12 @@ questions:
     type: single
     prompt: Why does the module caution against reading Anthropic's usage data as every student's picture?
     options:
-      - Computer science made up well over a third of conversations, far more than its share of students
+      - Computer science made up well over a third of conversations, against only 5.4% of US bachelor's degrees
       - The data came from only one university
       - The conversations were all from high school students
       - Anthropic didn't remove personal details
     answer: [0]
-    explanation: Claude's users skew toward coding, so this is one tool's picture.
+    explanation: Computer science was 38.6% of conversations in the report's body, so this is one tool's picture.
     section: what-they-use-it-for
 
   - id: m9-bastani
@@ -77,7 +77,7 @@ questions:
     type: single
     prompt: In the Harvard physics trial, what was different about the AI tutor that helped students learn more?
     options:
-      - The course's instructors designed it to guide students step by step rather than hand over answers
+      - The study's authors built it to guide students step by step rather than hand over answers
       - It gave students the answers faster than the class did
       - It replaced the instructors entirely
       - It was used only during exams
@@ -99,7 +99,7 @@ questions:
 
   - id: m9-gap
     type: single
-    prompt: About half of US students say their school discourages or prohibits AI, yet more than half use it weekly. How does the module read that?
+    prompt: More than half of US students say their school discourages or prohibits AI, yet 57% use it weekly. How does the module read that?
     options:
       - Rules that don't match the tools mostly stop students telling you what they do
       - Students are simply dishonest

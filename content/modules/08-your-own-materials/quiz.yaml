@@ -106,7 +106,7 @@ questions:
       - It only answers questions about learning theory
       - It grades your answers and reports them to your instructor
     answer: [0]
-    explanation: It started in Claude for Education and is now a skill anyone can add. Try it as a student before recommending it.
+    explanation: It started in Claude for Education and was later opened to everyone. Try it as a student before recommending it.
     section: learning-mode
 
   - id: m8-artifacts
