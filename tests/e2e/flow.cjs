@@ -27,6 +27,7 @@ async function shot(page, name) {
 /** Answer the current quiz attempt, getting `wrong` questions wrong on purpose. */
 async function takeQuiz(page, wrong) {
   await page.getByRole('button', { name: /Start the quiz|Try again/ }).click();
+  ok(!(await page.locator('.quiz button.start').isVisible()), 'start button is hidden while a quiz is under way');
   const data = JSON.parse(await page.locator('.quiz-data').textContent());
   for (let i = 0; i < data.draw; i++) {
     const prompt = await page.locator('.quiz legend').evaluate((l) => l.lastChild.textContent);
@@ -60,6 +61,10 @@ async function firstWrongIndex(labels, right, n) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+
+  // Certificate locked before any quiz is passed.
+  await page.goto(BASE + 'certificate/');
+  ok(await page.locator('#show-preview').isDisabled(), 'certificate preview locked before module 1 is passed');
 
   // Home: map of 20, nothing started.
   await page.goto(BASE);
@@ -112,6 +117,7 @@ async function firstWrongIndex(labels, right, n) {
 
   // Certificate preview unlocked by module 1.
   await page.goto(BASE + 'certificate/');
+  ok(!(await page.locator('#certificate').isVisible()) && !(await page.locator('#print').isVisible()), 'certificate and print button hidden until the preview is asked for');
   ok(await page.locator('#show-preview').isEnabled(), 'certificate preview unlocked after module 1');
   await page.locator('#cert-name').fill('Ada Lovelace');
   await page.locator('#show-preview').click();
