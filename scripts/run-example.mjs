@@ -13,7 +13,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { dirname, basename, join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { CANARY_PROMPT, promptTokens, tokenLimit } from './example-bounds.mjs';
+import { CANARY_PROMPT, canaryLimit, promptTokens, turnLimit } from './example-bounds.mjs';
 
 const specPath = process.argv[2];
 if (!specPath || !specPath.endsWith('.spec.json')) {
@@ -78,9 +78,8 @@ try {
   // this shows it before anything is saved as an example.
   const canary = ask([...baseArgs, CANARY_PROMPT]);
   const canaryTokens = promptTokens(canary.usage);
-  const canaryLimit = tokenLimit(SYSTEM, [CANARY_PROMPT], 0);
-  if (canaryTokens > canaryLimit) {
-    throw new Error(`not clean: the bare run read ${canaryTokens} prompt tokens (limit ${canaryLimit}); something besides the system prompt reached the model`);
+  if (canaryTokens > canaryLimit(SYSTEM)) {
+    throw new Error(`not clean: the bare run read ${canaryTokens} prompt tokens (limit ${canaryLimit(SYSTEM)}); something besides the system prompt reached the model`);
   }
   writeFileSync(join(dir, 'raw', `${name}-canary.json`), JSON.stringify(canary, null, 2) + '\n');
 
@@ -91,7 +90,7 @@ try {
   for (const [i, message] of spec.turns.entries()) {
     const raw = ask([...baseArgs, ...(session ? ['--resume', session] : []), message]);
     const used = promptTokens(raw.usage);
-    const limit = tokenLimit(SYSTEM, spec.turns.slice(0, i + 1), earlierOutput);
+    const limit = turnLimit(canaryTokens, spec.turns.slice(0, i + 1), earlierOutput);
     if (used > limit) throw new Error(`not clean: turn ${i + 1} read ${used} prompt tokens (limit ${limit})`);
     writeFileSync(join(dir, 'raw', `${name}-${i + 1}.json`), JSON.stringify(raw, null, 2) + '\n');
     session = raw.session_id;

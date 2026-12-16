@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { CANARY_PROMPT, promptTokens, tokenLimit } from '../../scripts/example-bounds.mjs';
+import { canaryLimit, promptTokens, turnLimit } from '../../scripts/example-bounds.mjs';
 
 // What a run that saw this environment's own session context looked like.
 const LEAK = /Co-Authored-By|Claude-Session|claude\.ai\/code\/session|[\w.+-]+@uw\.edu\b|userEmail/;
@@ -35,7 +35,7 @@ for (const folder of folders) {
       const canary = JSON.parse(canaryText);
       assert.equal(canary.is_error, false);
       assert.equal(promptTokens(canary.usage), t.canaryTokens, 'canaryTokens matches the bare run');
-      assert.ok(t.canaryTokens <= tokenLimit(t.system, [CANARY_PROMPT], 0), `the bare run read ${t.canaryTokens} prompt tokens, more than a clean run needs`);
+      assert.ok(t.canaryTokens <= canaryLimit(t.system), `the bare run read ${t.canaryTokens} prompt tokens, more than a clean run needs`);
 
       assert.equal(t.turns.length, spec.turns.length * 2, 'one reply per prompt');
       let earlierOutput = 0;
@@ -47,7 +47,7 @@ for (const folder of folders) {
         assert.equal(raw.is_error, false);
         assert.deepEqual(t.turns[2 * i + 1], { role: 'claude', text: raw.result }, `reply ${i + 1} matches the raw output`);
         const used = promptTokens(raw.usage);
-        const limit = tokenLimit(t.system, spec.turns.slice(0, i + 1), earlierOutput);
+        const limit = turnLimit(t.canaryTokens, spec.turns.slice(0, i + 1), earlierOutput);
         assert.ok(used <= limit, `turn ${i + 1} read ${used} prompt tokens, more than ${limit}`);
         earlierOutput += raw.usage?.output_tokens ?? 0;
       });
