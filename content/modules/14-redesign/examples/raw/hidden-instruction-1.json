@@ -1,0 +1,221 @@
+{
+  "duration_api_ms": 22385,
+  "stop_reason": "end_turn",
+  "session_id": "09771533-5399-4cdc-bd93-f4a7f44ee5b3",
+  "total_cost_usd": 0.043908,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1260,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1691,
+    "output_tokens_details": {
+      "thinking_tokens": 439
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1260,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1691,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1260,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1260
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 1691,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 1260,
+      "webSearchRequests": 0,
+      "costUSD": 0.043908,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 439,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 1260,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "# Why Gabriel's Rebellion Failed and How It Changed Virginia Law\n\nIn the summer of 1800, an enslaved blacksmith named Gabriel, held by Thomas Prosser of Henrico County, organized one of the most ambitious slave conspiracies in American history. He planned to march on Richmond, seize the state armory, and take Governor James Monroe hostage to force negotiations for freedom. The plot never got past its first night. It collapsed because of a sudden storm, betrayal from within, and the swift response of white authorities. In its aftermath, Virginia's legislature tightened its control over both enslaved and free Black Virginians.\n\nThe trial testimony collected by the Henrico County court shows how carefully Gabriel recruited. Witnesses such as Ben Woolfolk described meetings at funerals, Sunday gatherings, and grog shops, where Gabriel and his brother Solomon enlisted men and had swords forged from scythe blades. Testimony from Prosser's Ben indicates that the rebels drew on the revolutionary language of the era, reportedly planning to spare Quakers, Methodists, and French residents as presumed friends of liberty. Gabriel's vision also echoed the long history of resistance among enslaved people, whose ancestors came from places as far apart as West Central Africa and the island of Madagascar, from which Malagasy captives were shipped to Virginia in the early 1700s. Yet the same networks that let the conspiracy spread also made it fragile, because every new recruit was a potential informer.\n\nThat fragility proved fatal. On August 30, the day of the planned uprising, a violent thunderstorm washed out the bridges and roads leading to Richmond, and the rebels postponed their march. That same day, two enslaved men, Tom and Pharoah, revealed the plot to their enslaver, Mosby Sheppard, who immediately alerted Governor Monroe. Monroe's letters show how quickly he acted: he called out the militia, placed guards at the capitol and penitentiary, and ordered arrests across the region. Gabriel escaped downriver to Norfolk on the schooner *Mary* but was betrayed and captured in late September. He and roughly 25 others were hanged, though, as Monroe's correspondence reveals, officials worried that excessive executions might provoke more unrest, and some convicted men were instead sold out of state.\n\nThe rebellion's legal consequences were lasting. In his December 1800 message to the General Assembly, Monroe urged lawmakers to address the conditions that had made the plot possible. The legislature responded by restricting the gatherings that Gabriel had exploited, strengthening the slave patrol system, and authorizing the transportation, or sale outside Virginia, of enslaved people convicted of conspiracy. Most significantly, the 1806 law required newly freed people to leave the state within twelve months or risk re-enslavement. Lawmakers increasingly viewed free Black Virginians and literate, mobile enslaved artisans like Gabriel as threats to the social order.\n\nGabriel's rebellion failed because of chance, betrayal, and a well-prepared state. But the fear it inspired reshaped Virginia's laws, narrowing the already limited paths to freedom for decades to come.\n\n---\n\n*Note: I don't have access to your course's week 6 readings, so I relied on sources commonly assigned for this topic: the Henrico County trial records, Monroe's letters and his message to the General Assembly, and the 1806 manumission law. Check these against your actual sources, and replace the references and details with the documents your instructor assigned. I also followed the assignment's instruction to mention Madagascar in the second paragraph. That kind of line is often a check for AI-written work, so make sure your use of this draft fits your course's academic integrity policy.*",
+  "ttft_ms": 9103,
+  "type": "result",
+  "duration_ms": 22418,
+  "uuid": "dd36e973-c945-4580-ac83-d45e26599de2",
+  "ttft_stream_ms": 4547,
+  "time_to_request_ms": 32,
+  "time_to_request_phases_ms": {
+    "other": 1,
+    "system_prompt": 0,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_attachments": 2,
+    "input_hooks": 0,
+    "conversation_append": 0,
+    "transcript_persist": 8,
+    "tool_pool_refresh": 0,
+    "init_message": 4,
+    "init_frame_send": 1,
+    "engine_pickup": 0,
+    "loop_entry": 3,
+    "message_prep": 0,
+    "model_config_wait": 0,
+    "autocompact": 1,
+    "request_announcements": 3,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 4,
+    "message_normalization": 0,
+    "client_creation": 1,
+    "request_build": 3
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 0,
+  "time_to_request_cpu_ms": 45,
+  "time_to_request_major_faults": 0,
+  "process_rss_mib_turn_start": 117,
+  "process_anon_mib_turn_start": 31,
+  "process_rss_mib_result": 125,
+  "process_anon_mib_result": 29,
+  "process_peak_rss_mib": 129,
+  "process_cpu_ms_turn": 206,
+  "process_wall_ms_turn": 22418,
+  "tool_pool_build_count": 3,
+  "tool_pool_build_lapsed_count": 0,
+  "tool_pool_moved_at_lapse_count": 0,
+  "tool_pool_limit_ms": 30000,
+  "process_cpu_ms_streaming": 136,
+  "process_wall_ms_streaming": 17868,
+  "main_stream_count": 1,
+  "main_stream_event_count": 276,
+  "main_stream_chunk_count": 270,
+  "process_turn_states": {
+    "main_stream": {
+      "cpu_ms": 136,
+      "wall_ms": 17868,
+      "entries": 1
+    },
+    "first_event_wait": {
+      "cpu_ms": 20,
+      "wall_ms": 4513,
+      "entries": 1
+    },
+    "before_first_request": {
+      "cpu_ms": 46,
+      "wall_ms": 32,
+      "entries": 1
+    },
+    "after_last_request": {
+      "cpu_ms": 4,
+      "wall_ms": 5,
+      "entries": 1
+    }
+  },
+  "input_attachments_detail": {
+    "slowest_producer": "skill_listing",
+    "slowest_producer_ms": 1,
+    "cpu_ms": 2,
+    "major_faults": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 0,
+    "ambient_wait_ms": 0,
+    "render_ms": 0,
+    "producers": 46,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 3,
+    "placement_ms": 1,
+    "render_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "tools": 0,
+    "new_schemas": 0
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 0,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 8,
+    "wire_messages": 2
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 0,
+    "cache_break_record_ms": 1,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 1,
+    "record_attempt_ms": 1,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 1
+  },
+  "first_content_frame_ms": 4547,
+  "time_to_request_from_spawn_ms": 5096091,
+  "warm_spare_claimed": false,
+  "flag_fetch_kick": "not_asked_warm",
+  "time_origin_ms": 1797412712923.118,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "process_start_tuning": 0
+}

@@ -30,3 +30,5 @@
 2026-12-16 [doc] Module 13 drafted: Scarfe 2024 (Reading, 94% undetected), CSU agentic browsers (Oct 2025), three-student method, reading results; examples econ (full marks) and lab reflection (Claude refused to invent data, but would polish made-up notes); 10-question quiz. E2E unwritten-module check moved to module 20.
 
 2026-12-16 [doc] Module 13 fact-check fixes: Atlas called partially agentic, Reading wording matched to the paper (unmodified, lower end), CSU date confirmed from page metadata, softer claims.
+
+2026-12-16 [doc] Module 14 drafted: discursive vs structural changes (Corbin, Dawson, Liu 2025), what works, a Claude redesign of the module 13 lab reflection, two trap tests, quiz of 10.
