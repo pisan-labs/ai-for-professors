@@ -75,6 +75,8 @@
 2026-12-16 [code] Gallery: no self-reports; removal alone blocks no link (only hiding by 3 reports or an admin does); admins list and unblock links; 55 database checks
 2026-12-16 [code] Run it here sends thinking: disabled (thinking would count toward 1024 tokens); 0002 grants the service role usage on the schema for the admin list's counts
 2026-12-16 [doc] Module 18 back to draft: three of its claims were checked against abstracts only, and the rule is to read each source
+
 2026-12-16 [code] backend.json live: true (PManager: migrations, schema, check and gateway caps applied); html carries data-backend, and the e2e flow tests either a live or a demo build
 2026-12-16 [doc] Privacy page says what signing in stores (email, display name; Turnstile on the email-code path) and where Delete my account is; Run it here gives its caps (20 a day, 60 a week)
 2026-12-16 [code] Gallery loads its list once per page load, not three times; live e2e checks fail when the list does not load
+2026-12-16 [doc] Privacy page, review of #15: what the device keeps once signed in, the Google profile, the email-code log (30 days, keyed hashes) and mail service, and what Delete my account does and does not reach

@@ -144,6 +144,7 @@ const tags = [
       // The first answer (the stored session, or none) loads the list; after that, only a change of
       // person does. Supabase reports the same session twice on load, which used to load it three times.
       let lastUser: string | null | undefined;
+      let prefill = '';
       session.watchUser((user) => {
         const id = user?.id ?? null;
         if (id === lastUser) return;
@@ -152,7 +153,9 @@ const tags = [
         form.hidden = !signedIn;
         $('signin-needed').hidden = signedIn;
         const name = $<HTMLInputElement>('f-name');
-        if (user && !name.value) name.value = session.suggestedName(user);
+        // Prefill the Google name on sign-in; on sign-out, take back a prefill the person didn't change.
+        if (user && !name.value) name.value = prefill = session.suggestedName(user);
+        if (!user && name.value === prefill) name.value = prefill = '';
         void refresh();
       });
     } else {
