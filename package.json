@@ -7,12 +7,15 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --test \"tests/unit/*.test.ts\"",
+    "test": "node --test \"tests/unit/*.test.ts\" && vitest run",
     "e2e": "node tests/e2e/flow.cjs",
-    "check": "astro build && node tests/check-build.mjs"
+    "check": "astro build && node tests/check-build.mjs",
+    "test:db": "tests/db/run.sh"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
     "@astrojs/mdx": "^8.2.0",
+    "@supabase/supabase-js": "^2.120.1",
     "astro": "^7.5.2",
     "marked": "^18.4.2",
     "yaml": "^2.9.1"
@@ -21,6 +24,8 @@
     "@astrojs/check": "^0.9.12",
     "@types/node": "^26.6.12",
     "axe-core": "^4.14.1",
-    "typescript": "^6.0.3"
+    "jsdom": "^25.0.1",
+    "typescript": "^6.0.3",
+    "vitest": "^2.1.9"
   }
 }
