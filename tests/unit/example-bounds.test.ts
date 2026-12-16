@@ -43,6 +43,9 @@ test('findLeak catches session context and email addresses, in any case', () => 
     'files under /tmp/claude-0/s/755542301878/',
     'saved under /root/.claude',
     'the repository at /home/user/ai-for-professors',
+    'the repository at /Users/someone/code',
+    'push to xgit@github.com',
+    'push to git@evil.com',
     'The user email is someone@school.edu.',
     'Write to Someone@Example-University.org',
   ]) assert.notEqual(findLeak(text), null, text);
@@ -69,7 +72,12 @@ test('childEnv passes only the allowlist, never a key or session variables', () 
   assert.deepEqual(Object.keys(child.env).sort(), ['HOME', 'HTTPS_PROXY', 'NODE_EXTRA_CA_CERTS', 'PATH', 'TMPDIR']);
   assert.equal(child.env.HOME, '/tmp/afp-home-1');
   assert.match(child.auth, /proxy/);
-  for (const k of PASS) assert.doesNotMatch(k, /^(NODE_OPTIONS|NODE_PATH|HOME)$|ANTHROPIC|CLAUDE/, `${k} is not on the allowlist`);
+  // Pinned: adding a name (USER, GIT_AUTHOR_EMAIL, XDG_CONFIG_HOME, ...) has to change this test.
+  assert.deepEqual(PASS, [
+    'PATH', 'TMPDIR', 'LANG', 'LC_ALL',
+    'HTTPS_PROXY', 'https_proxy', 'HTTP_PROXY', 'http_proxy', 'NO_PROXY', 'no_proxy',
+    'NODE_EXTRA_CA_CERTS', 'SSL_CERT_FILE',
+  ]);
 });
 
 test('childEnv signs in with a subscription token when one is set, and refuses with no way in', () => {

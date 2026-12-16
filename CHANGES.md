@@ -95,3 +95,4 @@
 2026-12-16 [decision] Question 32 defaulted to the recommendation: worked examples stay on claude-sonnet-5-5, the claude tool's default with an empty home folder; to undo, add a model to each spec and re-run
 2026-12-16 [decision] Question 33 defaulted to the recommendation: module 21's Canvas Try it says to try a sandbox course first; to undo, remove the last clause of its look text
 2026-12-16 [code] Review of #14: env builder (childEnv) is a tested pure function; leak scan ignores case and catches home paths; closing canary bounded by the opening one and required for later runs; Draft badge explained on the home page
+2026-12-16 [code] Diff check of #14: failed runs scanned before anything is printed; PASS pinned; macOS home paths; module 21 credits Claude on Metadata, with GitHub's example quoted
