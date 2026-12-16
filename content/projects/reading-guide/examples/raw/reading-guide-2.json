@@ -1,0 +1,221 @@
+{
+  "duration_api_ms": 65535,
+  "stop_reason": "end_turn",
+  "session_id": "616a86d8-0fbd-4606-9cc5-9390a90ad950",
+  "total_cost_usd": 0.0930059,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 965,
+    "cache_read_input_tokens": 2386,
+    "output_tokens": 7803,
+    "output_tokens_details": {
+      "thinking_tokens": 4989
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 965,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 7803,
+        "cache_read_input_tokens": 2386,
+        "cache_creation_input_tokens": 965,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 965
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 8533,
+      "thinkingTokens": 5233,
+      "cacheReadInputTokens": 3919,
+      "cacheCreationInputTokens": 1818,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 1818,
+      "webSearchRequests": 0,
+      "costUSD": 0.0930059,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "# Reading Guide: Darwin, \"Struggle for Existence\" (*Origin of Species*, 1859, ch. III, opening)\n\n**Notation:** ¶1 and ¶2 are the first and second paragraphs. \"s.\" means sentence, so ¶1 s.3 is the third sentence of the first paragraph. Estimated time is about 20 minutes: 3 before, 12 while reading, 5 after.\n\n---\n\n## STUDENT VERSION\n\n### Before you read (about 3 min)\n\n1. In one sentence, what does \"struggle\" mean to you? Does it require fighting? Keep your answer, because you'll revisit it afterward.\n2. A plant makes 1,000 seeds a year, and every seed grows into a plant that does the same. How many seeds are produced in year 1, year 2, and year 3?\n\n### While you read (about 12 min)\n\n1. **¶1, s.1.** Darwin says he uses \"struggle for existence\" in a \"large and metaphorical sense.\" What two things does he say the term includes? Which does he call more important?\n2. **¶1, s.2–4.** Darwin gives three examples: the two canines, the plant at the desert's edge, and the plant with a thousand seeds. For each, say what is struggling and against what, and which wording he treats as most accurate (\"truly,\" \"more properly,\" \"more truly\").\n3. **¶1, s.5–7.** Darwin describes the mistletoe's relationships with three kinds of organisms. Name them. For each, how literally does he say \"struggle\" applies?\n4. **¶2, s.1–3.** Put Darwin's argument in three steps, from \"organic beings tend to increase\" to \"there must in every case be a struggle.\" Then list the three kinds of struggle he names in s.3.\n5. **¶2, s.4.** Darwin says his argument is \"the doctrine of Malthus\" applied to all plants and animals. What two things does he say are missing for plants and animals that humans have? *(Malthus is explained in the note below.)*\n6. **¶2, s.5 (and s.2).** Some species are increasing in numbers right now. Why doesn't that contradict Darwin's argument?\n\n> **Note on Malthus (outside the passage):** Thomas Malthus was an English writer who argued around 1800 that human populations tend to grow faster than their food supply, so that famine, disease, or deliberate limits on family size must eventually hold them in check.\n\n### After you read (about 5 min)\n\n1. Reread your answer to Before-reading #1. Revise it using Darwin's definition. Which of his examples fits your original idea least well?\n2. *(Uses our course material on variation.)* Darwin says more individuals are born than can survive. We've seen that individuals within a population differ from one another. Predict: do you think all individuals have the same chance of being among the survivors? Why or why not? The passage doesn't answer this, so we'll test your prediction in class.\n3. *(Uses our course material on heredity.)* Darwin calls \"success in leaving progeny\" more important than the life of the individual. Using the idea that offspring resemble their parents, explain why that might matter.\n\n### Key terms (as Darwin uses them)\n\n- **Struggle for existence:** a broad, metaphorical term covering competition, dependence of one living thing on another, and success in leaving offspring.\n- **Progeny:** offspring.\n- **Dearth:** scarcity, here of food.\n- **Disseminated:** spread around (the mistletoe's seeds, by birds).\n- **Organic beings:** living things.\n- **Geometrical increase:** growth by repeated multiplication, which quickly produces enormous numbers.\n- **Doctrine of Malthus:** the idea that populations grow faster than their food supply. *(Outside the passage; see the note.)*\n- **Prudential restraint (from marriage):** deliberately holding back from marrying, so as to have fewer children.\n- **Manifold:** many-fold, multiplied many times over.\n\n---\n\n## INSTRUCTOR KEY\n\n### Before reading\n\n1. **Answers vary.** Most students will say fighting or hardship. Their definitions set up After #1. No outside knowledge needed.\n2. **1,000, then 1,000,000, then 1,000,000,000.** Each generation multiplies by 1,000. This is arithmetic only, and it primes \"geometrical increase.\"\n\n### While reading\n\n1. **¶1, s.1.** It includes (a) \"dependence of one being on another\" and (b) \"success in leaving progeny,\" not only the life of the individual. Darwin says (b) is \"more important.\"\n2. **¶1, s.2–4.**\n   - *Canines:* two animals struggle with each other over food in a \"dearth,\" and Darwin says \"truly.\"\n   - *Desert plant:* it is said to struggle against drought, but \"more properly\" it is dependent on moisture.\n   - *Thousand seeds:* about one in a thousand reaches maturity on average. The plant struggles \"more truly\" with plants of its own and other kinds already covering the ground.\n\n   The pattern is that competition between organisms for limited resources is the truest sense. The desert example is more like dependence. *Optional discussion point:* in ¶2 s.3 he lists \"physical conditions of life\" as a kind of struggle anyway. That fits ¶1 s.8, where he says the senses \"pass into each other.\"\n3. **¶1, s.5–7.**\n   - *Host trees:* \"only in a far-fetched sense,\" though too many mistletoes make the tree \"languish and die.\"\n   - *Other mistletoe seedlings on the same branch:* \"more truly.\"\n   - *Other fruit-bearing plants, competing for birds:* \"metaphorically.\" The mistletoe also depends on birds to spread its seeds.\n\n   Note that \"these parasites\" is the passage's own word. The passage doesn't say why he calls the host relationship \"far-fetched.\" A reasonable inference is that the harm to the host is not a contest between equals, but that is the student's reading, not Darwin's statement.\n4. **¶2, s.1–3.**\n   - Step 1: organisms tend to increase at a high, geometrical rate.\n   - Step 2: if none died, numbers would become \"so inordinately great that no country could support\" them, so every being \"must suffer destruction\" at some point.\n   - Step 3: so more are produced than can survive, and there must be a struggle.\n   - Three kinds: with another individual of the same species, with individuals of other species, and with the physical conditions of life.\n5. **¶2, s.4.** \"Artificial increase of food\" and \"prudential restraint from marriage.\" Both are human ways of escaping population limits, and plants and animals have neither. **Flag:** from the passage alone students can say this much. What Malthus actually argued requires the outside note.\n6. **¶2, s.5 (and s.2).** Some species can increase for a while, but \"all cannot do so, for the world would not hold them.\" Darwin's claim is about all species together and over time, not about each species at every moment.\n\n### After reading\n\n1. Answers vary, but a good revision includes dependence and leaving offspring, not only fighting. The mistletoe-on-a-host and desert-plant examples fit most students' original idea least well.\n2. **Goes beyond the passage.** The passage never mentions variation or which individuals survive. A strong answer predicts that survivors may not be a random sample, because individuals differ. Treat this as a hypothesis to develop in the natural selection class, and don't let students claim Darwin says it here.\n3. **Goes beyond the passage.** Darwin asserts that leaving progeny matters most but doesn't explain why in this excerpt. Expected answer: traits reach later generations only through offspring, so an individual that survives but leaves none contributes nothing to future generations.\n\n### Assumptions I made\n\n- I used 2 before, 6 during, and 3 after (11 questions), which fits about 20 minutes and keeps the during-reading section as the bulk.\n- I kept Darwin's spelling (\"missletoe\") only in quotations. Elsewhere I wrote \"mistletoe.\"\n- The glosses for \"geometrical increase\" and \"prudential restraint\" go slightly beyond the passage's own wording. I kept them short, and the Malthus entry is flagged as outside knowledge.\n- I dropped \"languish\" and \"parasite\" from the key terms to stay under ten. Context carries \"languish,\" but \"parasite\" may need a quick verbal gloss.\n- I said nothing in the student version about the passage's silence on natural selection, since After #2 is meant as a prediction for class. The key notes it so you can steer discussion.",
+  "ttft_ms": 38575,
+  "type": "result",
+  "duration_ms": 58096,
+  "uuid": "c316505d-138b-4c93-9e2b-a9e257069725",
+  "ttft_stream_ms": 821,
+  "time_to_request_ms": 37,
+  "time_to_request_phases_ms": {
+    "other": 1,
+    "system_prompt": 1,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_attachments": 1,
+    "input_hooks": 1,
+    "conversation_append": 0,
+    "transcript_persist": 0,
+    "tool_pool_refresh": 1,
+    "init_message": 2,
+    "init_frame_send": 1,
+    "engine_pickup": 0,
+    "loop_entry": 3,
+    "message_prep": 0,
+    "model_config_wait": 18,
+    "autocompact": 1,
+    "request_announcements": 1,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 0,
+    "message_normalization": 2,
+    "client_creation": 1,
+    "request_build": 2
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 0,
+  "time_to_request_cpu_ms": 46,
+  "time_to_request_major_faults": 0,
+  "process_rss_mib_turn_start": 122,
+  "process_anon_mib_turn_start": 33,
+  "process_rss_mib_result": 128,
+  "process_anon_mib_result": 30,
+  "process_peak_rss_mib": 131,
+  "process_cpu_ms_turn": 268,
+  "process_wall_ms_turn": 58096,
+  "tool_pool_build_count": 4,
+  "tool_pool_build_lapsed_count": 1,
+  "tool_pool_moved_at_lapse_count": 0,
+  "tool_pool_limit_ms": 30000,
+  "process_cpu_ms_streaming": 195,
+  "process_wall_ms_streaming": 57269,
+  "main_stream_count": 1,
+  "main_stream_event_count": 588,
+  "main_stream_chunk_count": 581,
+  "process_turn_states": {
+    "main_stream": {
+      "cpu_ms": 195,
+      "wall_ms": 57269,
+      "entries": 1
+    },
+    "first_event_wait": {
+      "cpu_ms": 20,
+      "wall_ms": 784,
+      "entries": 1
+    },
+    "before_first_request": {
+      "cpu_ms": 47,
+      "wall_ms": 37,
+      "entries": 1
+    },
+    "after_last_request": {
+      "cpu_ms": 6,
+      "wall_ms": 6,
+      "entries": 1
+    }
+  },
+  "input_attachments_detail": {
+    "slowest_producer": "deferred_tools_delta",
+    "slowest_producer_ms": 0,
+    "cpu_ms": 1,
+    "major_faults": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 0,
+    "ambient_wait_ms": 0,
+    "render_ms": 0,
+    "producers": 46,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 0,
+    "placement_ms": 0,
+    "render_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "tools": 0,
+    "new_schemas": 0
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 2,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 12,
+    "wire_messages": 4
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 0,
+    "cache_break_record_ms": 1,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 1,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 821,
+  "time_to_request_from_spawn_ms": 1002650,
+  "warm_spare_claimed": false,
+  "flag_fetch_kick": "not_asked_warm",
+  "time_origin_ms": 1797422876906.6755,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "process_start_tuning": 0
+}
