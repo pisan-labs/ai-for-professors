@@ -41,3 +41,5 @@
 
 2026-12-16 [code] Tabs and TabPanel components (WAI-ARIA tabs, arrow keys, choice remembered on this device, links open hidden panels; panels stack without JavaScript), with unit and e2e tests.
 2026-12-16 [doc] Module 16 drafted: four discipline lanes in tabs, one real Claude example each (hints, planted misreadings, silicon samples, cold calls), quiz of 10.
+
+2026-12-16 [doc] Module 16 fact-check fixes: Bastani comparison stated exactly, opinions marked, Argyle and Bisbee findings separated, Choi and Goh wording matched to the papers

@@ -17,7 +17,7 @@ questions:
     type: single
     prompt: In the high school math study, what happened to students with unrestricted AI access?
     options:
-      - Practice scores rose, then exam scores without AI fell 17%
+      - Practice scores rose, but on the exam without AI they scored 17% lower than students who never had it
       - Both practice and exam scores rose
       - Practice scores fell, but exam scores rose
       - Nothing changed
@@ -118,5 +118,5 @@ questions:
       - In the formatting of the analysis
       - In a detector score for the written analysis
     answer: [0]
-    explanation: The written analysis was solid and generic, which is what makes it weak evidence. The cold calls aren't.
+    explanation: The written analysis was solid and generic, so it says little about what a student can do. The cold calls say more.
     section: professional-and-arts
