@@ -117,7 +117,7 @@ Then try what the guide suggests: paste in your own question bank ("replace the 
 
 Practice with no records is the default. But "question 7 is missed by 80 percent of attempts" is useful to know before the exam, and you can collect it without knowing who anyone is. Adding a database changes the privacy story, so do it on purpose. Anonymous counts per question carry almost no risk. Named results per student are a different thing, and a conversation with your privacy office first.
 
-My guide uses Supabase, a hosted Postgres database with a free plan. Two things from it matter here:
+My guide uses Supabase, a hosted Postgres database with a free plan. Three things matter here:
 
 - **It has two kinds of key.** The **publishable** key is made to sit in a web page where anyone can read it. The **secret** key bypasses every access rule and stays on a server. If the secret one ever lands in a page, a repository or a chat, replace it at once. My guide calls them the anon and service_role keys; Supabase now calls those the legacy versions and is retiring them in early 2027.
 - **Row Level Security is what protects the data.** The publishable key can do only what the table's rules allow. Until you turn the rules on and write a policy, anyone who opens your quiz can read and change every row. A table made in Supabase's Table Editor gets them switched on; a table made with SQL, which is what Claude gives you, doesn't, so the SQL has to do it.

@@ -94,7 +94,7 @@ Module 21 has the token steps. Three things about the API worth knowing:
 
 ## Build the dashboard
 
-Step 2 of the guide turns that into a small web app on Render: your courses, assignments with due dates and submission counts, a grade distribution per assignment, and a button that drafts an announcement of upcoming deadlines. The Canvas token goes into Render's environment variables, never into the code.
+Step 2 of the guide turns that into a small web app on Render: your courses, assignments with due dates and submission counts, a grade distribution per assignment, and a button that drafts an announcement of upcoming deadlines. The Canvas token goes into Render's environment variables, never into the code. My prompt at the end of this module changes one thing from my guide: it deploys without the Canvas token and sets it only after the sign-in works, so the public address has nothing to show in between.
 
 Render's free plan, as of December 2026: a free web service is public, with its own address anyone can open (private services are a separate, paid type). It goes to sleep after 15 minutes without visitors and takes about a minute to wake. Anything it writes to its own disk is lost when it restarts or sleeps. And it can't send email over the usual mail ports, which matters for step 4.
 
@@ -145,7 +145,7 @@ My Canvas base URL is https://YOURSCHOOL.instructure.com and here is my Canvas t
 Read-only: list my active courses with IDs, and for course COURSE_ID list the assignments with due dates and how many submissions each has.
 </TryIt>
 
-<TryIt title="Try it: build and deploy the dashboard" look="Its questions first. Then a private repository with no token in any file, environment variables set in Render, and a dashboard that shows no student names. It's public until step 3, so do step 3 straight away.">
+<TryIt title="Try it: build and deploy the dashboard" look="Its questions first. Then a private repository with no token in any file, environment variables set in Render, and a dashboard that shows no student names. It's public until step 3, so the Canvas token stays out until the lock works.">
 Now build the dashboard. Here is my GitHub token: PASTE_GITHUB_TOKEN
 
 Create a private GitHub repo called canvas-dashboard under my account. Build a small Python (Flask) web app that reads two environment variables, CANVAS_TOKEN and CANVAS_BASE_URL, and shows: my course list; per course, assignments with due dates and submission counts; per assignment, a simple grade distribution chart; and a button that drafts an announcement summarizing upcoming deadlines (draft only, nothing is posted to Canvas).
@@ -154,7 +154,7 @@ Leave authentication out for now, I will add Google login next. Do not add a pas
 
 Never write any token or password into the code or the repo.
 
-Then use the Render connector to create a free web service from the repo, set the environment variables (ask me for the values one at a time), deploy, and give me the URL.
+Then use the Render connector to create a free web service from the repo and deploy it. Set CANVAS_BASE_URL, but not CANVAS_TOKEN yet: the address is public until I add the sign-in, so until the token is set the app should start and show only "Canvas token not set yet". Give me the URL.
 
 Ask me any questions before you start.
 </TryIt>
@@ -172,7 +172,7 @@ Rules:
 - Add a sign-out route that clears the session.
 - Generate a random FLASK_SECRET_KEY for me to paste into Render. It must not be in the code.
 
-Then redeploy to Render, set the new environment variables, and remind me which redirect URI to add in the Google console.
+Then redeploy to Render, set the new environment variables, and remind me which redirect URI to add in the Google console. Once I've checked that a second Google account is refused, ask me for the CANVAS_TOKEN value and set it.
 
 Ask me any questions before you start.
 </TryIt>

@@ -118,46 +118,36 @@ One more thing my guide skipped: a weekly email that lists students is student d
 
 ## Claude Code
 
-Everything so far in Part 6 ran in the claude.ai chat. Claude Code is Claude in a terminal on your own computer: it reads and edits the files in a folder, runs programs, and uses git directly. It's worth it when a project outgrows the chat window, or you want the files on your own disk. Every worked example in this course ran through it, with its tools switched off, so the examples show only what Claude wrote. With its tools on, it builds, runs and fixes things itself.
+Everything so far in Part 6 is written for the claude.ai chat. Claude Code is Claude in a terminal on your own computer: it reads and edits the files in a folder, runs programs, and uses git directly. It's worth it when a project outgrows the chat window, or you want the files on your own disk. Every worked example in this course ran through it, with its tools switched off, so the examples show only what Claude wrote. With its tools on, it builds, runs and fixes things itself.
 
 **Plans.** It needs a paid plan: Pro, Max, Ultra, Team or Enterprise, or a Console account. The free plan doesn't include it. There's no API key to look after on a subscription.
 
 **Install.** In Terminal on a Mac or Linux:
 
-```bash
-curl -fsSL https://claude.ai/install.sh | bash
-```
+<pre tabindex="0" aria-label="Install command for a Mac or Linux"><code>{`curl -fsSL https://claude.ai/install.sh | bash`}</code></pre>
 
 In PowerShell on Windows:
 
-```powershell
-irm https://claude.ai/install.ps1 | iex
-```
+<pre tabindex="0" aria-label="Install command for Windows PowerShell"><code>{`irm https://claude.ai/install.ps1 | iex`}</code></pre>
 
 Homebrew users can run `brew install --cask claude-code`, but that copy doesn't update itself. If you'd rather not use a terminal at all, the Claude desktop app runs Claude Code too.
 
 **First session.** Make a folder, go into it, and start it:
 
-```bash
-mkdir my-first-project && cd my-first-project
-claude
-```
+<pre tabindex="0" aria-label="Commands to start a first session"><code>{`mkdir my-first-project && cd my-first-project
+claude`}</code></pre>
 
 The first time, it opens a browser window for you to sign in with your Claude account. Then you talk to it in English, as in the chat: "Build the practice quiz from module 23 in this folder."
 
 **How often it asks.** My guide said it asks before changing files or running commands. That has changed. A new terminal or VS Code session now starts in **auto** mode, where a classifier reviews each action instead of asking you. If you want it to ask, as I'd suggest until it has earned your trust, choose **Manual** mode; to make that the default, put this in `~/.claude/settings.json`:
 
-```json
-{ "permissions": { "defaultMode": "default" } }
-```
+<pre tabindex="0" aria-label="Setting that starts every session in Manual mode"><code>{`{ "permissions": { "defaultMode": "default" } }`}</code></pre>
 
 Either way, read what it proposes when it does ask.
 
 **Connectors.** Claude Code adds them from the command line. For Netlify:
 
-```bash
-claude mcp add --transport http netlify https://mcp.netlify.com/mcp
-```
+<pre tabindex="0" aria-label="Command to add the Netlify connector"><code>{`claude mcp add --transport http netlify https://mcp.netlify.com/mcp`}</code></pre>
 
 Then type `/mcp` inside a session and sign in to Netlify in the browser. Render now suggests its plugin instead: `/plugin install render@claude-plugins-official`. Tokens, such as GitHub's, follow module 21's rules here too: never in a file.
 

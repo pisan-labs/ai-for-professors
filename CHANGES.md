@@ -126,3 +126,4 @@
 2026-12-16 [doc] Privacy wording after #21: sign-in also syncs progress; the certificate name is sent; clearing site data leaves the account's copy; notes never in the account
 2026-12-16 [doc] Module 23 (practice-problem app, draft): three real runs, all 20 quiz answers checked by hand, the quiz clicked through in a browser, Claude's Supabase SQL probed on Postgres
 2026-12-16 [doc] Modules 24 (Canvas assistant) and 25 (scheduled jobs, Claude Code), drafts: real runs, counts checked by script, Claude's sign-in lock and keep-alive tested; sources checked against today's docs
+2026-12-16 [code] #27 review: leak check treats JSON escapes as spaces instead of skipping addresses before "("; an allowed address glued to another @ is caught; /home/runner/ exemption removed
