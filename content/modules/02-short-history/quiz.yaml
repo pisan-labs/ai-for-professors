@@ -18,24 +18,24 @@ questions:
     prompt: Which three ingredients had to come together for chat assistants to arrive when they did?
     options:
       - The transformer, a design that learns from text at scale
-      - Decades of text on the web to learn from
-      - Enough computing power, much of it on graphics chips
+      - Large amounts of unlabeled text to learn from
+      - Enough computing power, in the form of graphics chips (GPUs)
       - Thousands of if-then rules written by experts
     answer: [0, 1, 2]
-    explanation: The transformer, the data and the compute arrived together, plus training on human feedback. Hand-written rules were the expert-system approach of the 1980s.
+    explanation: The transformer, the data and the compute arrived together, plus training on human feedback. Hand-written rules were the expert-system approach.
     section: why-now
 
   - id: m2-expert-systems
     type: single
     prompt: What was the main weakness of the expert systems of the 1970s and 1980s?
     options:
-      - They broke outside their narrow domain, and every rule had to be written and maintained by hand
+      - They covered only a narrow domain, and every rule had to come from an expert and be coded by hand
       - They needed far more data than existed at the time
       - They could only run on graphics cards
       - They were too creative to be trusted
     answer: [0]
-    explanation: Expert systems such as MYCIN and XCON worked inside their domain and failed at its edges, and the rules were costly to keep up.
-    section: the-1970s-and-1980s-rules-and-two-winters
+    explanation: Expert systems such as MYCIN and XCON captured an expert's knowledge as rules. They worked inside a narrow domain, and every rule had to come from an expert and be coded by hand.
+    section: the-1970s-and-1980s-rules-and-a-reckoning
 
   - id: m2-turing
     type: single
@@ -46,20 +46,20 @@ questions:
       - A test of solving mathematical proofs
       - An exam set by university professors
     answer: [0]
-    explanation: Turing found "Can machines think?" too vague and proposed a test based on conversation instead.
+    explanation: Turing called "Can machines think?" "too meaningless to deserve discussion" and proposed the imitation game, a test based on typed conversation, instead.
     section: 1950-a-question-about-thinking
 
-  - id: m2-winter
+  - id: m2-lighthill
     type: single
-    prompt: What is an "AI winter"?
+    prompt: What general cause of AI's disappointments did James Lighthill single out in his 1972 survey for the UK Science Research Council?
     options:
-      - A period when funding and interest collapsed after promises outran results
-      - The months of the year when AI systems are retrained
-      - A time when computers were too cold to run reliably
-      - The period just before ChatGPT's release
+      - Failure to recognise the implications of the "combinatorial explosion"
+      - A shortage of graphics cards
+      - Too little text on the web to learn from
+      - Chess programs that were too strong
     answer: [0]
-    explanation: The module describes two, roughly the mid-1970s and the late 1980s; historians date them a little differently. Hype cycles in AI are not new.
-    section: the-1970s-and-1980s-rules-and-two-winters
+    explanation: Lighthill wrote that workers had entered the field around 1950 and 1960 with high hopes that were very far from realised in 1972, and he singled out the combinatorial explosion as a general cause. Hype cycles in AI are not new.
+    section: the-1970s-and-1980s-rules-and-a-reckoning
 
   - id: m2-transformer
     type: single
@@ -68,9 +68,9 @@ questions:
       - It introduced the transformer, the design behind today's large language models
       - It described the first chatbot
       - It reported the first computer to beat a chess champion
-      - It started the first AI winter
+      - It described the first expert system
     answer: [0]
-    explanation: The transformer is the T in ChatGPT. Labs then trained larger and larger transformers to predict the next word.
+    explanation: OpenAI's first GPT, in 2018, was built on the transformer. It was a language model trained on unlabeled text and then fine-tuned for tasks.
     section: 2017-the-transformer
 
   - id: m2-chatgpt

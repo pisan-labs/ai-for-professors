@@ -87,14 +87,14 @@ questions:
 
   - id: m11-author
     type: single
-    prompt: What do the 2025 APA and MLA guidelines say about listing an AI tool as an author?
+    prompt: What do the APA and MLA guidelines say about listing an AI tool as an author?
     options:
       - Neither treats the AI tool as an author; APA lists the company that made the tool in the author position
       - Both list the AI tool as the first author
       - APA lists the student and the AI as co-authors
       - Neither says anything about authorship
     answer: [0]
-    explanation: APA's reason is that "AI itself cannot be an author." MLA puts the tool in the container element.
+    explanation: MLA says "We do not recommend treating the AI tool as an author" and puts the tool in the container element. APA's format lists the company that made the tool in the author position.
     section: ask-for-disclosure-not-confession
 
   - id: m11-why
