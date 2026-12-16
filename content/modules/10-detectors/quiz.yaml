@@ -1,0 +1,122 @@
+draw: 5
+pass: 4
+questions:
+  - id: m10-score
+    type: single
+    prompt: What does an AI detector's score actually tell you?
+    options:
+      - How much the text resembles the AI writing the tool was trained on
+      - Whether the student broke your course policy
+      - Which AI tool the student used
+      - How much of the work the student wrote themselves
+    answer: [0]
+    explanation: It's a guess about the text. It says nothing about who wrote it, how, or whether that use was allowed.
+    section: how-detectors-work
+
+  - id: m10-predictable
+    type: single
+    prompt: Why can a detector that measures how predictable a text is flag a human writer?
+    options:
+      - Plenty of people write predictably, for example in a second language or following a template
+      - Human writing is always less predictable than AI writing
+      - Detectors only look at spelling
+      - Predictable text always comes from AI
+    answer: [0]
+    explanation: AI text tends to be predictable, but so is some human writing. The tool can't tell which is which.
+    section: how-detectors-work
+
+  - id: m10-arithmetic
+    type: single
+    prompt: Two hundred students in your course hand in honest work. A detector has a 1% false positive rate. What should you expect?
+    options:
+      - About two honest students flagged, with scores that look like those of students who did use AI
+      - No one flagged, because 1% rounds down to zero
+      - About twenty honest students flagged
+      - Only students who used AI flagged
+    answer: [0]
+    explanation: 1% of 200 is two. The detector can't tell you which flagged students are the innocent ones.
+    section: the-arithmetic-of-false-positives
+
+  - id: m10-wsu
+    type: single
+    prompt: What did Washington State University's February 2026 memo report?
+    options:
+      - A third of its AI-related hearing board cases ended "not responsible" because the detector's report was the only evidence
+      - Turnitin's detector had caught every case of AI misuse
+      - It would require every instructor to use a detector
+      - It had found no false positives in Fall 2024
+    answer: [0]
+    explanation: Between 2023 and 2025, 33% of those cases ended that way. WSU doesn't allow any detector to be the sole support for a misconduct case.
+    section: what-universities-are-doing
+
+  - id: m10-toefl
+    type: single
+    prompt: In the 2023 Stanford study, how did seven detectors do on essays written for the TOEFL exam by non-native English speakers?
+    options:
+      - They labeled more than half of these human-written essays as AI, an average false positive rate of 61%
+      - They were close to perfect, as on the US eighth-grade essays
+      - They flagged about 1%, matching vendor claims
+      - They refused to score essays by non-native speakers
+    answer: [0]
+    explanation: Writing in a second language often means simpler, more predictable text, which looks like AI to these tools.
+    section: who-gets-flagged
+
+  - id: m10-polish
+    type: single
+    prompt: In the same study, what happened when ChatGPT improved the word choices in the TOEFL essays?
+    options:
+      - The detectors flagged far fewer of them
+      - The detectors flagged all of them
+      - Nothing changed
+      - The essays could no longer be scored
+    answer: [0]
+    explanation: The tools went easier on the AI-polished versions than on the students' own writing.
+    section: who-gets-flagged
+
+  - id: m10-fool
+    type: single
+    prompt: In Perkins and colleagues' 2024 study, what happened to detector accuracy on AI text after simple tricks such as adding spelling errors?
+    options:
+      - It fell from an average of 39.5% to about 22%
+      - It rose to nearly 100%
+      - It stayed the same
+      - It fell to 0% for every tool
+    answer: [0]
+    explanation: Accuracy was low to begin with and dropped further. On human-written samples the tools were right only 67% of the time.
+    section: easy-to-fool
+
+  - id: m10-better
+    type: multiple
+    prompt: A 2025 study found that some commercial detectors kept false positives under 1%. Which reasons does the module give for still not treating a score as a finding? Select all that apply.
+    options:
+      - It's an arms race, so this year's result may not hold next year
+      - A low rate on a researcher's test set isn't a guarantee for your student's essay
+      - A detector can't separate uses your policy allows, like grammar help, from uses it doesn't
+      - Commercial detectors are banned by law in most countries
+    answer: [0, 1, 2]
+    explanation: The study itself warns of an arms race, and all three tools lost accuracy on short passages. The last option is not true.
+    section: the-better-tools
+
+  - id: m10-teachers
+    type: single
+    prompt: In Fleckenstein and colleagues' experiments, how well did teachers spot essays written by ChatGPT among student essays?
+    options:
+      - They couldn't reliably tell them apart, and both trainee and experienced teachers were overconfident
+      - Experienced teachers spotted nearly all of them
+      - Trainee teachers did better than experienced ones
+      - They did better than any software detector
+    answer: [0]
+    explanation: Experienced teachers did a little better, but "this doesn't sound like them" is a reason to talk with a student, not a finding.
+    section: can-you-tell-by-reading
+
+  - id: m10-instead
+    type: multiple
+    prompt: Which of these does the module recommend instead of relying on a detector? Select all that apply.
+    options:
+      - Make clear what AI use is allowed in each assignment, and how to disclose it
+      - Ask for process evidence such as outlines, drafts and version history
+      - Talk with the student about their work
+      - Run the essay through two detectors and average the scores
+    answer: [0, 1, 2]
+    explanation: Two unreliable scores don't make a reliable one. If concerns remain, follow your institution's process with your notes.
+    section: what-to-do-instead

@@ -19,3 +19,5 @@
 2026-12-16 [doc] module 9 (How students actually use AI) drafted with a 10-question pool and one worked example
 
 2026-12-16 [doc] Module 9 fact check applied: CS share given both ways (38.6%/36.8%), Kestin as a crossover of two lessons, "crutch" quoted from Bastani, Gallup weekly not "most", floor marked as my guess.
+2026-12-16 [doc] Module 10 drafted: detectors (Liang, Turnitin, Vanderbilt, WSU, Waterloo, Perkins, Weber-Wulff, OpenAI, Jabarian-Imas, Fleckenstein, Adelphi); two examples; 10-question quiz.
+2026-12-16 [note] Perkins 2024: 17.4% is the mean drop in accuracy; accuracy after manipulation was 22.1%. Several secondary summaries misread it.
