@@ -9,7 +9,7 @@ psql -q -d postgres -c "create database $db" >/dev/null
 trap 'psql -q -d postgres -c "drop database if exists $db" >/dev/null' EXIT
 run() { psql -q -v ON_ERROR_STOP=1 -d "$db" "$@"; }
 run -f tests/db/stubs.sql
-run -f supabase/migrations/0001_gallery.sql
-run -f supabase/migrations/0001_gallery.sql
+for m in supabase/migrations/*.sql; do run -f "$m"; done
+for m in supabase/migrations/*.sql; do run -f "$m"; done
 run -f tests/db/gallery.sql 2>&1 | sed -n 's/^psql:.*NOTICE:  //p; s/^NOTICE:  //p; /ERROR/p'
 echo "database checks passed"

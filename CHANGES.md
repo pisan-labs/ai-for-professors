@@ -70,3 +70,4 @@
 2026-12-16 [decision] Question 29 defaulted to the recommendation: examples run through the claude command-line tool record date, tool version, model and system prompt in place of a plan; CLAUDE.md says so. Undo: revert this line and re-run the examples in claude.ai
 2026-12-16 [code] Review of #3: shares counted from an append-only log; reported or hidden links blocked from re-sharing; no self-votes; links without trailing slash; gateway row off; scanner-safe test keys; vitest 5
 2026-12-16 [code] Gallery: no self-reports; removal alone blocks no link (only hiding by 3 reports or an admin does); admins list and unblock links; 55 database checks
+2026-12-16 [code] Run it here sends thinking: disabled (thinking would count toward 1024 tokens); 0002 grants the service role usage on the schema for the admin list's counts
