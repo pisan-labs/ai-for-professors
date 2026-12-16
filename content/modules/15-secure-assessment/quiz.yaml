@@ -63,14 +63,14 @@ questions:
 
   - id: m15-ucsd
     type: single
-    prompt: How should you read the UC San Diego result that students who had an oral with the instructor raised their next midterm grade by 14%?
+    prompt: How should you read the UC San Diego result that the average on the next midterm rose 14% for students who'd had an oral with the instructor?
     options:
-      - As encouraging, not settled, since it comes from a small trial in one class of 37
+      - As encouraging, not settled, since it comes from a small trial in one class and wasn't statistically significant
       - As proof that orals raise grades by 14% in any course
       - As evidence that TA-run orals don't work
       - As a reason to drop written exams entirely
     answer: [0]
-    explanation: One class, three small groups, and a conference paper. The design is worth borrowing; the number is not a promise.
+    explanation: One class of 34 analysed students, three small groups, p about .13, and a conference paper. The design is worth borrowing; the number is not a promise.
     section: oral-exams-at-scale
 
   - id: m15-rubric
@@ -106,7 +106,7 @@ questions:
       - The software caught every student who used AI
       - Flags were more common for students with lighter skin tones
     answer: [0]
-    explanation: Women with the darkest skin tones were far more likely than anyone else to be flagged.
+    explanation: Women with the darkest skin tones were far more likely than darker-skinned men or lighter-skinned men and women to be flagged. It's one product at one university.
     section: proctoring-software
 
   - id: m15-hurdle
