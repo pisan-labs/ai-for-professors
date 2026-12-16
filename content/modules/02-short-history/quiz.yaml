@@ -15,7 +15,7 @@ questions:
 
   - id: m2-ingredients
     type: multiple
-    prompt: Which ingredients had to come together for chat assistants to arrive when they did?
+    prompt: Which three ingredients had to come together for chat assistants to arrive when they did?
     options:
       - The transformer, a design that learns from text at scale
       - Decades of text on the web to learn from
@@ -58,7 +58,7 @@ questions:
       - A time when computers were too cold to run reliably
       - The period just before ChatGPT's release
     answer: [0]
-    explanation: There were two, in the mid-1970s and the late 1980s. Hype cycles in AI are not new.
+    explanation: The module describes two, roughly the mid-1970s and the late 1980s; historians date them a little differently. Hype cycles in AI are not new.
     section: the-1970s-and-1980s-rules-and-two-winters
 
   - id: m2-transformer

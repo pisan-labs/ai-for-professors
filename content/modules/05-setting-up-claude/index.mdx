@@ -1,0 +1,112 @@
+---
+number: 5
+title: Setting up Claude
+description: An account, free or paid, the four settings worth five minutes, and a Project that knows your course.
+minutes: 25
+version: "0.1"
+lastChecked: "not yet (draft)"
+objectives:
+  - Create a Claude account and choose between the free and paid plans.
+  - Set the privacy, memory, preferences and capability settings on purpose.
+  - Set up a Project with your course materials and instructions.
+inYourCourse: List the three to five documents you would put in a Project for one course (syllabus, schedule, a rubric, your AI policy). Mark any that contain student information; those stay out.
+sources:
+  - title: Anthropic, Claude plans and pricing (claude.com/pricing), checked 16 December 2026
+    url: https://claude.com/pricing
+    note: Free includes web search, memory and up to five Projects; Pro is $20 a month ($17 billed yearly).
+  - title: Anthropic Help Center, "What are projects?"
+    url: https://support.claude.com/en/articles/9517075-what-are-projects
+    note: Projects are available on every plan; free accounts can create up to five; paid plans scale project knowledge to large amounts of content.
+  - title: Anthropic Privacy Center, "How do I change my model improvement privacy settings?"
+    url: https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings
+    note: Settings, then Privacy; incognito chats are not used for model improvement.
+  - title: Anthropic, "Updates to our consumer terms" (28 August 2025)
+    url: https://www.anthropic.com/news/updates-to-our-consumer-terms
+  - title: Anthropic Help Center, "Use Claude's chat search and memory to build on previous context"
+    url: https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context
+    note: Memory is on by default for Free, Pro, Max and Ultra.
+  - title: Anthropic Help Center, "Enable and use web search"
+    url: https://support.claude.com/en/articles/10684626-enable-and-use-web-search
+    note: In the new Claude experience there is no toggle; Claude searches when it helps and cites its sources.
+  - title: PCWorld, "5 Claude privacy settings you should check right now"
+    url: https://www.pcworld.com/article/3224710/5-claude-privacy-settings-you-should-check-right-now.html
+    note: Secondary source on the memory settings and where to view and edit memories.
+  - title: Y. Pisan, Claude for STEM Professors, Part 1 (version of 21 August 2026)
+    url: https://github.com/pisanuw/claude-for-stem-professors
+    note: Network egress lives at the bottom of Settings, Capabilities, in a browser; the phone app doesn't show it.
+  - title: Anthropic, Claude for higher education
+    url: https://claude.com/solutions/education
+---
+
+import TryIt from '../../../src/components/TryIt.astro';
+import CheckIt from '../../../src/components/CheckIt.astro';
+import Example from '../../../src/components/Example.astro';
+
+Setup takes about fifteen minutes, and most of it is reading settings pages. Do it once, with a coffee, and every later module is easier. Menus move from time to time; if a setting isn't where I say it is, search the Claude help center for its name.
+
+If your institution has Claude for Education, skip to the last section first: some of this is already done for you.
+
+## Create an account
+
+1. Go to [claude.ai](https://claude.ai).
+2. Sign in with Google, or with an email address and the code Claude sends you.
+3. That's it. You're on the Free plan.
+
+Use your personal email for a personal account. If you use your university email for a personal plan, it's still a personal plan, with the consumer terms from module 4. Signing in with your university address doesn't make it an institutional account; only your institution's contract does.
+
+## Free or paid?
+
+Free is a real working tier, not a demo. On 16 December 2026, it included chat, file uploads, web search, memory, and up to five Projects. What you get by paying is mostly capacity: Pro ($20 a month, or $17 billed yearly) gives you several times the usage, the largest models, and Claude Code.
+
+My suggestion: start on Free and upgrade the first time the limit stops you mid-thought. For a semester's course preparation, you'll know within a couple of weeks. Check [claude.com/pricing](https://claude.com/pricing) for the current details, because they change.
+
+## Four settings worth five minutes
+
+All four live under **Settings**, reached from your name or initials in the corner.
+
+**1. Privacy: the model improvement setting.** Under **Privacy**, one switch decides whether your chats may be used to train future models. On a personal plan, it's your choice (module 4 has the details: kept five years if on, 30 days if off). Whatever you choose, choose it on purpose. Incognito chats, started from the chat window, are never used for training, which is handy for a one-off question you'd rather not keep.
+
+**2. Memory.** Claude can remember things across chats: your courses, your preferences, the project you mentioned last week. On personal plans it's on by default. Under **Memory** you can view, edit and delete what it remembers, or turn it off. It's useful, and it's worth knowing it's there. If you use one account for teaching and for personal things, memory will mix them. Have a look at what it has remembered after a week or two. It's a little like reading your own file.
+
+**3. Your preferences.** There's a box for what Claude should know about you in every chat. A few sentences go a long way: what you teach, who your students are, and how you like answers. Mine says, among other things, that I prefer short answers and no em dashes. The first Try it below helps you write yours.
+
+**4. Capabilities.** Under **Capabilities**, check that file creation is on. (Web search may have no switch at all: in the current apps, Claude searches when it judges a search will help, and shows its sources.) If you'll do any data work (a spreadsheet of grades, a CSV from a survey), also look for the network setting at the very bottom of the page, which lets Claude's code install the libraries it needs. That one is only shown in a web browser, not in the phone app, and it carries a security warning worth reading. My STEM guide has more on it.
+
+## A Project for your course
+
+A **Project** is a folder that remembers. You put in your course documents and some standing instructions, and every chat you start inside the Project begins with them. No more pasting the syllabus for the fifth time.
+
+1. Click **Projects**, then create a new one. Name it after the course: "STAT 220, Winter 2027".
+2. Add your documents to the Project's knowledge: the syllabus, the schedule, one or two rubrics, your AI policy if you have one.
+3. Add instructions. Two or three sentences: who the students are, the level, the tone. For example: "This is a first-year statistics course for non-majors. Assume no calculus. When you draft anything for students, keep it under a page and use plain language."
+4. Start a chat inside the Project and ask something only your syllabus could answer.
+
+Free accounts can have up to five Projects. On paid plans, a Project can hold a lot more material.
+
+What stays out: anything with student names, grades, IDs or work. Even on an institutional account, check your institution's rules first. Module 7 covers this properly.
+
+## Where to use it
+
+The browser at claude.ai works everywhere. There are also desktop apps for Mac and Windows, and phone apps. The phone app is good for voice: you can talk through a lecture outline on a walk and tidy it up later. Your chats and Projects are the same on all of them.
+
+## If your institution has Claude for Education
+
+You sign in through your university, the institution's contract covers your data rather than the consumer terms, and someone in IT has made the settings decisions for you. You may also see **learning mode**, which works more like a tutor: it asks questions to help you find the answer rather than handing it over. It's worth trying for yourself before recommending it to students.
+
+## Try it
+
+<TryIt title="Try it: write your preferences" look="Whether the questions are about how you teach, not just what. Edit the paragraph before you paste it: it should sound like you.">
+Interview me with five short questions, one at a time, about what I teach, who my students are, and how I like answers. Then write a paragraph of under 100 words that I can paste into the personal preferences box in my Claude settings.
+</TryIt>
+
+<Example title="Writing the preferences paragraph" pending>
+<p>The transcript will show the five questions, my answers, and the paragraph, before and after my edits.</p>
+</Example>
+
+<TryIt title="Try it: test your Project" look="Whether the answer is right, whether the quote is really in your syllabus, and what Claude says when you ask about something the syllabus doesn't cover.">
+(Inside your course Project.) When is the first exam, what does it cover, and what is the late policy for homework? Quote the lines of the syllabus you used. Then tell me one question a student might ask that the syllabus doesn't answer.
+</TryIt>
+
+<CheckIt>
+Open Settings, then Privacy, and read what the model improvement setting says right now. Then open your memory and read what Claude has stored about you, if anything. Did either surprise you?
+</CheckIt>

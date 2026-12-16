@@ -1,0 +1,122 @@
+draw: 5
+pass: 4
+questions:
+  - id: m5-university-email
+    type: single
+    prompt: You sign up for a personal Claude plan with your university email address. Which terms apply?
+    options:
+      - The consumer terms; only your institution's contract makes it an institutional account
+      - Your university's contract, because of the email address
+      - No terms at all, until you pay
+      - Whichever terms you choose at sign-up
+    answer: [0]
+    explanation: The email address doesn't change the kind of account. A personal plan follows the consumer terms from module 4.
+    section: create-an-account
+
+  - id: m5-free-or-paid
+    type: single
+    prompt: What does the module suggest about choosing between Free and Pro?
+    options:
+      - Start on Free and upgrade the first time the limit stops you mid-thought
+      - Buy Pro first, because Free is only a demo
+      - Stay on Free, because Pro adds nothing for teaching
+      - Choose whichever plan your students use
+    answer: [0]
+    explanation: Free includes chat, files, web search, memory and Projects. Paying mostly buys capacity, the largest models and Claude Code.
+    section: free-or-paid
+
+  - id: m5-privacy
+    type: single
+    prompt: On a personal plan, where do you decide whether your chats may be used to train future models?
+    options:
+      - In Settings, under Privacy, with the model improvement setting
+      - In each Project's instructions
+      - Nowhere; personal plans are always used for training
+      - By emailing Anthropic support
+    answer: [0]
+    explanation: It's one switch under Privacy, and the module's advice is to set it on purpose. Incognito chats are never used for training.
+    section: four-settings-worth-five-minutes
+
+  - id: m5-memory
+    type: multiple
+    prompt: Which of these are true of Claude's memory on a personal plan?
+    options:
+      - It's on by default
+      - You can view, edit and delete what it remembers
+      - You can turn it off
+      - It only works inside Projects
+    answer: [0, 1, 2]
+    explanation: Memory works across chats, not only in Projects. If one account mixes teaching and personal use, memory mixes them too.
+    section: four-settings-worth-five-minutes
+
+  - id: m5-preferences
+    type: single
+    prompt: What belongs in the personal preferences box in Settings?
+    options:
+      - A few sentences on what you teach, who your students are and how you like answers
+      - Your students' names, so Claude can personalize feedback
+      - Your passwords for Canvas and email
+      - Nothing; it's only for developers
+    answer: [0]
+    explanation: A short paragraph about you and your teaching shapes every chat. Student information and passwords never go there.
+    section: four-settings-worth-five-minutes
+
+  - id: m5-project-what
+    type: single
+    prompt: What is a Claude Project?
+    options:
+      - A folder of documents and standing instructions that every chat inside it starts with
+      - A shared drive your students can edit
+      - A paid add-on for writing code
+      - A single long chat that never ends
+    answer: [0]
+    explanation: Put in the syllabus, schedule, rubrics and a few instructions, and you stop re-explaining your course in every chat.
+    section: a-project-for-your-course
+
+  - id: m5-project-out
+    type: single
+    prompt: Which of these should stay out of your course Project?
+    options:
+      - A spreadsheet of student names and grades
+      - The syllabus
+      - A rubric for the final paper
+      - Your course AI policy
+    answer: [0]
+    explanation: Anything with student names, grades, IDs or work stays out. Even on an institutional account, check your institution's rules first (module 7).
+    section: a-project-for-your-course
+
+  - id: m5-free-projects
+    type: single
+    prompt: How many Projects can a free account have, according to Anthropic's help center?
+    options:
+      - Up to five
+      - One
+      - None; Projects need a paid plan
+      - Unlimited
+    answer: [0]
+    explanation: Free accounts can create up to five Projects. On paid plans, a Project can hold much more material.
+    section: a-project-for-your-course
+
+  - id: m5-sources
+    type: single
+    prompt: Claude answers a question about something recent and shows no sources. What does the module suggest?
+    options:
+      - Assume it didn't search, and treat the answer as a guess until you check
+      - Trust it, because web search is always on
+      - Trust it, because it would have refused if it didn't know
+      - Turn off memory and ask again
+    answer: [0]
+    explanation: In the current apps Claude searches when it judges a search will help, and shows the pages it used. No sources usually means no search.
+    section: four-settings-worth-five-minutes
+
+  - id: m5-learning-mode
+    type: single
+    prompt: What does learning mode in Claude for Education do?
+    options:
+      - Works more like a tutor, asking questions to help you find the answer
+      - Blocks students from asking about homework
+      - Grades student work automatically
+      - Writes answers faster with fewer checks
+    answer: [0]
+    explanation: Anthropic describes it as working like a good tutor. Try it yourself before recommending it to students.
+    section: if-your-institution-has-claude-for-education

@@ -14,10 +14,23 @@ sources:
   - title: A. M. Turing, "Computing Machinery and Intelligence", Mind 59 (1950)
   - title: J. McCarthy, M. Minsky, N. Rochester and C. Shannon, "A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence" (1955)
   - title: J. Weizenbaum, "ELIZA", Communications of the ACM 9 (1966), and Computer Power and Human Reason (1976)
-  - title: J. Lighthill, "Artificial Intelligence, A General Survey" (1973), for the UK Science Research Council
+  - title: B. Buchanan and E. Shortliffe, Rule-Based Expert Systems, The MYCIN Experiments of the Stanford Heuristic Programming Project (1984)
+  - title: J. McDermott, "R1, A Rule-Based Configurer of Computer Systems", Artificial Intelligence 19 (1982), the system DEC later called XCON
+  - title: J. Lighthill, "Artificial Intelligence, A General Survey" (dated 1972, published 1973), for the UK Science Research Council
+    url: https://www.aiai.ed.ac.uk/events/lighthill1973/lighthill.pdf
+  - title: J. Hendler, "Avoiding Another AI Winter", IEEE Intelligent Systems 23 (2008)
+    note: On the collapse of the specialized AI hardware market in the late 1980s.
+  - title: IBM, "Deep Blue" (IBM history)
+    url: https://www.ibm.com/history/deep-blue
   - title: A. Krizhevsky, I. Sutskever and G. Hinton, "ImageNet Classification with Deep Convolutional Neural Networks" (2012)
   - title: A. Vaswani and others, "Attention Is All You Need" (2017)
-  - title: OpenAI, "Introducing ChatGPT" (30 November 2022), and Reuters on ChatGPT's user numbers (February 2023)
+    url: https://arxiv.org/abs/1706.03762
+  - title: A. Radford and others, "Improving Language Understanding by Generative Pre-Training" (OpenAI, 2018), the first GPT
+  - title: OpenAI, "Introducing ChatGPT" (30 November 2022)
+    url: https://openai.com/index/chatgpt/
+  - title: Reuters, "ChatGPT sets record for fastest-growing user base" (2 February 2023), reporting a UBS analyst estimate
+  - title: Meta, "Introducing LLaMA" (24 February 2023)
+    url: https://ai.meta.com/blog/large-language-model-llama-meta-ai/
   - title: Anthropic, "Introducing Claude" (March 2023) and "Introducing the Model Context Protocol" (November 2024)
 ---
 
@@ -45,7 +58,7 @@ It took a bit longer than a summer.
 
 At MIT, Joseph Weizenbaum wrote ELIZA, a program that matched patterns in what you typed and reflected them back. Its best-known script, DOCTOR, played a therapist who mostly turned your statements into questions. "I am worried about my exams." "Why are you worried about your exams?"
 
-There was no understanding in it at all. People confided in it anyway. Weizenbaum later wrote that his own secretary, who knew perfectly well how it worked, asked him to leave the room so she could talk to it in private. It bothered him enough that he spent much of the rest of his career warning about it.
+There was no understanding in it at all. People confided in it anyway. Weizenbaum later wrote that his own secretary, who had watched him build it and knew it was a machine, asked him to leave the room so she could talk to it in private. It bothered him enough that he spent much of the rest of his career warning about it.
 
 **The ELIZA effect** is our habit of reading understanding into fluent text. It is the most useful idea in this module, because it didn't go away. Today's assistants are vastly more capable than ELIZA, and the effect is correspondingly stronger. When a student says "it understood my essay", or when you find yourself thanking Claude, that's the effect at work. It isn't stupid. It's how people read language. It just isn't evidence.
 
@@ -55,7 +68,7 @@ If intelligence is reasoning, the thinking went, write down the rules. **Expert 
 
 They worked inside their narrow domain and broke at its edges. Every rule had to be written and maintained by hand, and the world kept producing cases nobody had written a rule for. (My thermodynamics system lived in this tradition. It was very good at its 150 problems.)
 
-Twice, promises outran results and the funding dried up: in the mid-1970s, helped along by a critical 1973 report for the UK government by James Lighthill, and again in the late 1980s, when the market for specialized AI hardware collapsed. These were the **AI winters**. It's worth knowing they happened. Hype cycles in this field are not new.
+Twice, promises outran results and the funding dried up: in the mid-1970s, helped along by a critical report by James Lighthill for the UK Science Research Council, published in 1973, and again in the late 1980s, when the market for specialized AI hardware collapsed. These were the **AI winters**. It's worth knowing they happened. Hype cycles in this field are not new.
 
 ## 1997: chess
 
@@ -69,21 +82,21 @@ In 2012 a deep neural network from Geoffrey Hinton's group at the University of 
 
 ## 2017: the transformer
 
-In 2017 a group of researchers at Google published "Attention Is All You Need", which introduced the **transformer**, a design for neural networks that handles long sequences of text well and trains efficiently on lots of hardware at once. It's the T in ChatGPT.
+In 2017 a group of researchers, most of them at Google, published "Attention Is All You Need", which introduced the **transformer**, a design for neural networks that handles long sequences of text well and trains efficiently on lots of hardware at once. It's the T in ChatGPT.
 
 Through the following years, labs trained larger and larger transformers on more and more text, with one deceptively simple job: predict the next word. Abilities showed up along the way that nobody had programmed directly: translation, summarizing, writing code. Researchers still argue about how sudden and how surprising those abilities really were. Module 3 looks at how prediction becomes something that answers questions.
 
 ## November 2022: ChatGPT
 
-OpenAI released ChatGPT on 30 November 2022. A text predictor, further trained with human feedback to behave like a helpful assistant, behind a chat box anyone could use for free. It reportedly reached 100 million users within about two months, which made it the fastest-growing consumer application anyone had seen at the time.
+OpenAI released ChatGPT on 30 November 2022. A text predictor, further trained with human feedback to behave like a helpful assistant, behind a chat box anyone could use for free. An analyst estimate reported by Reuters put it at 100 million monthly users within about two months, which would make it the fastest-growing consumer application anyone had seen at the time.
 
 If you taught in January 2023, you remember the rest: a term's worth of essay prompts that suddenly had a five-second answer.
 
 ## 2023 to now: Claude and the rest
 
-Anthropic, a company founded in 2021 by former OpenAI researchers, released Claude in March 2023. Google, Microsoft and others followed with their own assistants, and companies such as Meta released "open-weight" models that anyone can download and run on their own hardware. Module 4 sorts these out.
+Anthropic released Claude in March 2023. Google, Microsoft and others followed with their own assistants, and companies such as Meta released "open-weight" models that anyone can download and run on their own hardware. Module 4 sorts these out.
 
-Since 2024 the assistants have changed faster than any syllabus can keep up with. They can take extra time to reason before answering. They read images and long documents, search the web, and run code to check their own arithmetic. And they increasingly act as **agents**: given a goal, they plan steps, use tools and work through a task on their own. Claude Code, for example, writes, runs and fixes software in a folder on your computer. A standard called the Model Context Protocol, released by Anthropic in late 2024, connects assistants to other services, which is how Claude can talk to Canvas or Google Drive.
+Since 2024 the assistants have changed faster than any syllabus can keep up with. They can take extra time to reason before answering. They read images and long documents, search the web, and run code to check their own arithmetic. And they increasingly act as **agents**: given a goal, they plan steps, use tools and work through a task on their own. Claude Code, for example, writes, runs and fixes software in a folder on your computer. A standard called the Model Context Protocol, released by Anthropic in late 2024, connects assistants to other services, which is how Claude connects to Google Drive, GitHub and other services.
 
 ## Why now?
 

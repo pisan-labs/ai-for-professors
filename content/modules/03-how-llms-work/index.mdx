@@ -12,11 +12,11 @@ objectives:
 inYourCourse: Pick one assignment and write down what a fluent but wrong answer to it would look like. Would your rubric catch it? Would you?
 sources:
   - title: Anthropic, Glossary, entry "Tokens" (Claude documentation)
-    url: https://docs.anthropic.com/en/docs/glossary
-    note: About 3.5 English characters per token; varies by language.
+    url: https://platform.claude.com/docs/en/about-claude/glossary
+    note: About 3.5 English characters per token on earlier models; the newest models use a tokenizer that produces about 30 percent more tokens for the same text.
   - title: Anthropic, "Context windows" (Claude documentation)
-    url: https://docs.anthropic.com/en/docs/build-with-claude/context-windows
-    note: Up to 1M tokens depending on the model; the window holds the conversation and the reply.
+    url: https://platform.claude.com/docs/en/build-with-claude/context-windows
+    note: Up to 1M tokens depending on the model, for requests through the API; the window holds the conversation and the reply.
   - title: A. Vaswani and others, "Attention Is All You Need" (2017)
     url: https://arxiv.org/abs/1706.03762
   - title: L. Ouyang and others, "Training language models to follow instructions with human feedback" (2022)
@@ -24,6 +24,11 @@ sources:
     note: A 1.3B-parameter model trained on human feedback was preferred to the 175B GPT-3.
   - title: Y. Bai and others, "Constitutional AI, Harmlessness from AI Feedback" (2022)
     url: https://arxiv.org/abs/2212.08073
+  - title: Anthropic, Claude's constitution
+    url: https://www.anthropic.com/constitution
+  - title: Anthropic Help Center, chat search and memory; enable and use web search
+    url: https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context
+    note: Memory is on by default on personal plans; in the current apps Claude searches the web when it helps and cites its sources (article 10684626).
   - title: M. Sharma and others, "Towards Understanding Sycophancy in Language Models" (2023)
     url: https://arxiv.org/abs/2310.13548
     note: Five assistants, Claude among them, showed sycophancy on four tasks.
@@ -41,7 +46,7 @@ You don't need to know how a car engine works to drive. You do need to know that
 
 An LLM does one thing: given some text, it predicts what comes next. It writes a reply one small piece at a time, each piece chosen because it is likely to follow everything before it.
 
-Those pieces are **tokens**: whole words, parts of words, punctuation. Anthropic's documentation puts a Claude token at about 3.5 English characters, a bit less than a word, and the ratio changes with the language. Tokens are why Claude's limits and prices are counted in tokens rather than words or pages. They are also why a model can write a sonnet and then miscount the letters in a word: it never saw the letters, it saw the tokens.
+Those pieces are **tokens**: whole words, parts of words, punctuation. Anthropic's documentation put a Claude token at about 3.5 English characters, a bit less than a word; the newest models cut text into smaller pieces still, and the ratio changes with the language. The context window and the prices for developers are measured in tokens, not words or pages. They are also why a model can write a sonnet and then miscount the letters in a word: it never saw the letters, it saw the tokens.
 
 Each next token is picked with a bit of randomness. Ask the same question twice and you get two different answers, both fluent. That's a feature when you want ten exam questions. It's worth knowing when a student shows you "what Claude said" and yours says something else.
 
@@ -51,19 +56,19 @@ Each next token is picked with a bit of randomness. Ask the same question twice 
 
 **Step two: learn to be an assistant.** A model fresh from step one continues text; it doesn't answer questions. People then write examples of good answers and rank the model's attempts, and the model is trained on those judgments. This is **reinforcement learning from human feedback**. It matters a lot: in a 2022 study, people preferred the answers of a small model trained this way to those of a model more than a hundred times its size that wasn't.
 
-**Step three, for Claude: a written set of principles.** Anthropic also trains Claude against a written list of principles, a "constitution", and has the model critique and revise its own answers using them. That's part of why Claude declines some requests, and why it tends to explain itself when it does.
+**Step three, for Claude: a written set of principles.** Anthropic has described training Claude against a written set of principles, a "constitution", including a method in which the model critiques and revises its own answers using them. That's part of why Claude declines some requests, and why it tends to explain itself when it does.
 
 Step two has a side effect we come back to below. People like answers that agree with them.
 
 ## Context: what it can see right now
 
-Everything Claude can use in a conversation sits in its **context window**: your messages, its replies, and any files you added. Anthropic's documentation lists windows of up to a million tokens, depending on the model. That's several long books.
+Everything Claude can use in a conversation sits in its **context window**: your messages, its replies, and any files you added. Anthropic's developer documentation lists windows of up to a million tokens, depending on the model. That's several long books. In the Claude apps, very long conversations may be managed for you behind the scenes.
 
-Two things follow. First, Claude doesn't remember you between conversations, unless you use a feature built for that, such as a Project with your files, or memory turned on in settings. Each new chat starts from what's in front of it. Second, a long conversation that wanders is harder for the model to use well. When a chat gets long and starts to drift, start a fresh one with a short summary. It's cheap and it usually helps.
+Two things follow. First, a new chat doesn't contain the last one. What carries over is what a feature carries: a Project's files and instructions, and memory, which is on by default on personal plans and keeps short notes about you between chats (module 5 shows where to see and switch it off). Second, a long conversation that wanders is harder for the model to use well. When a chat gets long and starts to drift, start a fresh one with a short summary. It's cheap and it usually helps.
 
 ## Cutoffs: what it can't know
 
-Training stops at a date, the **training cutoff**. Anything after that, the model doesn't know unless it searches the web during your conversation. Claude can search when web search is turned on, and it then shows the pages it used. Without a search, a confident answer about last month's policy change is a guess.
+Training stops at a date, the **training cutoff**. Anything after that, the model doesn't know unless it searches the web during your conversation. Claude searches when it judges a search will help, and then shows the pages it used. If an answer comes with no sources, assume it didn't search, and a confident answer about last month's policy change is a guess.
 
 For a professor, this matters most for anything that moves: your university's AI policy, a new edition of a textbook, a journal's rules on AI use, and the AI products themselves. This course included.
 
@@ -81,7 +86,7 @@ What helps:
 
 ## Sycophancy: it agrees with you
 
-**Sycophancy** is the model telling you what you want to hear. Push back on a correct answer and it may apologize and change it. Share your draft with obvious pride and the feedback gets kinder. A 2023 study by researchers at Anthropic found this behavior in five AI assistants, Claude among them, and traced part of it to step two of training: people tend to rate agreeable answers higher.
+**Sycophancy** is the model telling you what you want to hear. Push back on a correct answer and it may apologize and change it. Say you wrote the draft, or that you really like it, and the feedback gets kinder. A 2023 study by researchers mostly at Anthropic found this behavior in five AI assistants of the time, Claude among them, and suggested that step two of training is part of the cause: people tend to rate agreeable answers higher.
 
 Your students meet this every day. "Is my essay good?" usually gets a yes with some gentle suggestions. You meet it too, for example when you ask whether your new rubric is fair.
 
@@ -122,5 +127,5 @@ Give me five peer-reviewed articles on [a narrow topic in your field], with auth
 </Example>
 
 <CheckIt>
-Pick two claims from this module (the 3.5 characters per token, and the 2022 result about small and large models) and find them in the sources listed below. If this page overstates either one, you've just learned the lesson of the module.
+Pick two claims from this module (the characters per token, and the 2022 result about small and large models) and find them in the sources listed below. If this page overstates either one, you've just learned the lesson of the module.
 </CheckIt>

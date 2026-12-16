@@ -19,10 +19,10 @@ questions:
     options:
       - It works with tokens, pieces of words, rather than individual letters
       - It was never trained on spelling
-      - Counting needs web search, which was turned off
+      - Counting needs a web search, and it didn't search
       - Its context window is too small for one word
     answer: [0]
-    explanation: The model sees text as tokens, about 3.5 English characters each for Claude, so the letters inside a token are not directly in view.
+    explanation: The model sees text as tokens, a few characters each, so the letters inside a token are not directly in view.
     section: a-very-good-guesser-of-the-next-word
 
   - id: m3-two-answers
@@ -54,7 +54,7 @@ questions:
     prompt: Which of these are true of Claude's context window?
     options:
       - It holds your messages, Claude's replies and any files you added
-      - Without a feature such as a Project or memory, a new chat starts without the last one
+      - A new chat doesn't contain the last one, though a Project or memory can carry some things over
       - It holds everything Claude has ever been told by any user
       - A long, wandering conversation can be harder for the model to use well
     answer: [0, 1, 3]
@@ -63,12 +63,12 @@ questions:
 
   - id: m3-cutoff
     type: single
-    prompt: You ask Claude, with web search off, about a policy change your university made last month. What should you expect?
+    prompt: You ask Claude about a policy change your university made last month, and its answer shows no sources. What should you assume?
     options:
-      - A possibly confident answer that is really a guess, since the change is after its training cutoff
-      - An error message saying the information is unavailable
-      - An accurate answer, because universities publish policies online
-      - A refusal, because policies are private
+      - It probably didn't search, so a confident answer is really a guess about something after its training cutoff
+      - The answer is accurate, because universities publish policies online
+      - The answer is accurate, because it sounds confident
+      - It must have read the policy, because it named your university
     answer: [0]
     explanation: Training stops at a cutoff date. Without a search, the model can only produce what a plausible answer looks like.
     section: cutoffs-what-it-cant-know
@@ -103,10 +103,10 @@ questions:
     options:
       - Not saying which answer you are hoping for
       - Asking for the strongest objection to the rubric
-      - Telling Claude how much work went into the rubric
+      - Telling Claude you wrote the rubric and really like it
       - Asking which answer it would defend, if it changes its mind when you push back
     answer: [0, 1, 3]
-    explanation: Revealing your hopes, or your effort, invites agreement. Asking for objections and for a defended answer works against it.
+    explanation: Revealing your hopes, or that the work is yours and you like it, invites agreement. Asking for objections and for a defended answer works against it.
     section: sycophancy-it-agrees-with-you
 
   - id: m3-fluency
