@@ -11,9 +11,9 @@
 //   account's (my_progress()), the notes stay, and the page says so.
 // - "Delete my progress everywhere" voids any sync still on its way back, so an
 //   old answer cannot restore what was just deleted.
-import { load, mergeProgress, onSave, replaceWithAccount, save, toSyncRecord, type Progress, type SyncRecord } from './progress.ts';
+import { OWNER_KEY, load, mergeProgress, onSave, replaceWithAccount, save, toSyncRecord, type Progress, type SyncRecord } from './progress.ts';
 
-export const OWNER_KEY = 'afp:progress-owner:v1';
+export { OWNER_KEY };
 
 export type RpcClient = {
   rpc(fn: string, args?: Record<string, unknown>): PromiseLike<{ data: unknown; error: { message: string } | null }>;
@@ -69,14 +69,15 @@ export function createProgressSync(client: RpcClient, opts: SyncOptions = {}): P
   let applying = false;
 
   const state = (s: SyncState) => opts.onState?.(s);
-  const apply = (p: Progress) => {
+  /** Saves a copy from the database. `confirmed` says whether the database now holds everything in it. */
+  const apply = (p: Progress, confirmed: boolean) => {
     applying = true;
     try {
       save(p);
     } finally {
       applying = false;
     }
-    lastSent = JSON.stringify(toSyncRecord(p));
+    lastSent = confirmed ? JSON.stringify(toSyncRecord(p)) : null;
     state('on'); // before onApplied, so a page that redraws can say where progress is kept
     opts.onApplied?.(p);
   };
@@ -92,7 +93,7 @@ export function createProgressSync(client: RpcClient, opts: SyncOptions = {}): P
       if (gen !== generation || userId !== id) return null;
       const replaced = replaceWithAccount(load(), data as Partial<SyncRecord>);
       setOwner(id);
-      apply(replaced);
+      apply(replaced, true);
       opts.notify?.(SWITCHED_MESSAGE);
       return replaced;
     }
@@ -102,9 +103,16 @@ export function createProgressSync(client: RpcClient, opts: SyncOptions = {}): P
     if (error) throw new Error(error.message);
     if (gen !== generation || userId !== id) return null;
     setOwner(id);
-    // Merge into what the browser holds now, which may have changed while the request was out.
-    const merged = mergeProgress(load(), data as Partial<SyncRecord>);
-    apply(merged);
+    // Merge into what the browser holds now, which may have changed while the request was out. A change made
+    // meanwhile was not sent: leave it unconfirmed and send it shortly.
+    const now = load();
+    const changedMeanwhile = JSON.stringify(toSyncRecord(now)) !== record;
+    const merged = mergeProgress(now, data as Partial<SyncRecord>);
+    apply(merged, !changedMeanwhile);
+    if (changedMeanwhile) {
+      clearTimeout(timer);
+      timer = setTimeout(run, delay);
+    }
     return merged;
   }
 

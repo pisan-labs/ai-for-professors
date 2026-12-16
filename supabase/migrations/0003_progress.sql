@@ -85,14 +85,18 @@ language sql stable set search_path = '' as $$
   left join app_ai_for_professors.learners l on l.user_id = auth.uid()
 $$;
 
--- A time from the browser: null, or a finite timestamp; anything else is refused.
+-- A time from the browser: null, or a finite ISO 8601 timestamp; anything else ('now', 'epoch', 'infinity') is
+-- refused. Stable, not immutable: reading a time without a zone depends on the session's time zone.
 create or replace function app_ai_for_professors.progress_time(v text) returns timestamptz
-language plpgsql immutable set search_path = '' as $$
+language plpgsql stable set search_path = '' as $$
 declare
   t timestamptz;
 begin
   if v is null then
     return null;
+  end if;
+  if v !~ '^\d{4}-\d\d-\d\d[T ]\d\d:\d\d' then
+    raise exception 'bad_progress' using errcode = '22023';
   end if;
   t := v::timestamptz;
   if not isfinite(t) then
@@ -147,7 +151,7 @@ begin
       attempts = greatest(m.attempts, excluded.attempts),
       best = greatest(m.best, excluded.best),
       passed_at = least(m.passed_at, excluded.passed_at),
-      action_done = case when excluded.action_done_at > coalesce(m.action_done_at, '-infinity') then excluded.action_done else m.action_done end,
+      action_done = case when excluded.action_done_at > coalesce(m.action_done_at, '-infinity') then excluded.action_done when excluded.action_done_at is null and m.action_done_at is null then m.action_done or excluded.action_done else m.action_done end,
       action_done_at = greatest(m.action_done_at, excluded.action_done_at),
       updated_at = now()
     where (m.first_visit, m.last_visit, m.attempts, m.best, m.passed_at, m.action_done, m.action_done_at) is distinct from (
@@ -156,7 +160,7 @@ begin
       greatest(m.attempts, excluded.attempts),
       greatest(m.best, excluded.best),
       least(m.passed_at, excluded.passed_at),
-      case when excluded.action_done_at > coalesce(m.action_done_at, '-infinity') then excluded.action_done else m.action_done end,
+      case when excluded.action_done_at > coalesce(m.action_done_at, '-infinity') then excluded.action_done when excluded.action_done_at is null and m.action_done_at is null then m.action_done or excluded.action_done else m.action_done end,
       greatest(m.action_done_at, excluded.action_done_at));
   end loop;
 
@@ -178,22 +182,22 @@ begin
       coalesce((p->>'capstoneDone')::boolean, false),
       cap_at)
     on conflict (user_id) do update set
-      cert_name = case when excluded.cert_name_at > coalesce(l.cert_name_at, '-infinity') then excluded.cert_name else l.cert_name end,
+      cert_name = case when excluded.cert_name_at > coalesce(l.cert_name_at, '-infinity') then excluded.cert_name when excluded.cert_name_at is null and l.cert_name_at is null then coalesce(excluded.cert_name, l.cert_name) else l.cert_name end,
       cert_name_at = greatest(l.cert_name_at, excluded.cert_name_at),
-      capstone_done = case when excluded.capstone_done_at > coalesce(l.capstone_done_at, '-infinity') then excluded.capstone_done else l.capstone_done end,
+      capstone_done = case when excluded.capstone_done_at > coalesce(l.capstone_done_at, '-infinity') then excluded.capstone_done when excluded.capstone_done_at is null and l.capstone_done_at is null then l.capstone_done or excluded.capstone_done else l.capstone_done end,
       capstone_done_at = greatest(l.capstone_done_at, excluded.capstone_done_at),
       updated_at = now()
     where (l.cert_name, l.cert_name_at, l.capstone_done, l.capstone_done_at) is distinct from (
-      case when excluded.cert_name_at > coalesce(l.cert_name_at, '-infinity') then excluded.cert_name else l.cert_name end,
+      case when excluded.cert_name_at > coalesce(l.cert_name_at, '-infinity') then excluded.cert_name when excluded.cert_name_at is null and l.cert_name_at is null then coalesce(excluded.cert_name, l.cert_name) else l.cert_name end,
       greatest(l.cert_name_at, excluded.cert_name_at),
-      case when excluded.capstone_done_at > coalesce(l.capstone_done_at, '-infinity') then excluded.capstone_done else l.capstone_done end,
+      case when excluded.capstone_done_at > coalesce(l.capstone_done_at, '-infinity') then excluded.capstone_done when excluded.capstone_done_at is null and l.capstone_done_at is null then l.capstone_done or excluded.capstone_done else l.capstone_done end,
       greatest(l.capstone_done_at, excluded.capstone_done_at));
   end if;
 
   return app_ai_for_professors.my_progress();
 end;
 $$;
-comment on function app_ai_for_professors.sync_progress(jsonb) is 'Merges the browser''s progress into the signed-in person''s rows (best score, earliest pass, earliest first visit, latest last visit, larger attempts; ticks and the certificate name by the newer change) and returns the merged record. At most 100 module rows per person (security definer, search_path empty).';
+comment on function app_ai_for_professors.sync_progress(jsonb) is 'Merges the browser''s progress into the signed-in person''s rows (best score, earliest pass, earliest first visit, latest last visit, larger attempts; ticks and the certificate name by the newer change; with no time on either side, a tick stays and the incoming name wins) and returns the merged record. At most 100 module rows per person (security definer, search_path empty).';
 
 create or replace function app_ai_for_professors.delete_progress() returns void
 language plpgsql volatile security definer set search_path = '' as $$

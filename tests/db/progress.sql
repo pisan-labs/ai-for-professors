@@ -81,11 +81,19 @@ set role authenticated;
 select app_ai_for_professors.sync_progress($${"modules": {"what-ai-is": {"best": 0.5, "attempts": 1}}}$$::jsonb);
 select pg_temp.expect((select updated_at = '2026-01-01T00:00:00Z' from app_ai_for_professors.module_progress where module = 'what-ai-is'), 'a sync that changes nothing leaves the row alone');
 
+-- Neither side has a time (ticks saved before ticks had times): a tick stays, as in the browser's merge.
+select app_ai_for_professors.sync_progress($${"modules": {"prompting": {"actionDone": true}}}$$::jsonb);
+select pg_temp.expect((select action_done and action_done_at is null from app_ai_for_professors.module_progress where module = 'prompting'), 'an untimed tick reaches a row that has no time either');
+select app_ai_for_professors.sync_progress($${"modules": {"prompting": {"actionDone": false}}}$$::jsonb);
+select pg_temp.expect((select action_done from app_ai_for_professors.module_progress where module = 'prompting'), 'and an untimed untick does not clear it');
+
 -- Bad input is refused, and nothing half-written stays.
 select pg_temp.expect_error($$select app_ai_for_professors.sync_progress('[]')$$, 'bad_progress', 'progress must be an object');
 select pg_temp.expect_error($$select app_ai_for_professors.sync_progress('{"modules": {"Bad Slug": {}}}')$$, 'bad_progress', 'module names are slugs');
 select pg_temp.expect_error($$select app_ai_for_professors.sync_progress('{"modules": {"what-ai-is": {"best": 2}}}')$$, 'new row for relation "module_progress" violates check constraint "module_progress_best_check"', 'a score above 1 is refused');
 select pg_temp.expect_error($$select app_ai_for_professors.sync_progress('{"modules": {"what-ai-is": {"lastVisit": "infinity"}}}')$$, 'bad_progress', 'an infinite time is refused');
+select pg_temp.expect_error($$select app_ai_for_professors.sync_progress('{"modules": {"what-ai-is": {"lastVisit": "now"}}}')$$, 'bad_progress', 'a word for a time (now) is refused');
+select pg_temp.expect_error($$select app_ai_for_professors.sync_progress('{"modules": {}, "capstoneDoneAt": "epoch"}')$$, 'bad_progress', 'a word for a time (epoch) is refused');
 select pg_temp.expect_error($$select app_ai_for_professors.sync_progress('{"modules": {}, "certName": "Bad\u0007Name", "certNameAt": "2026-12-15T00:00:00Z"}')$$, 'new row for relation "learners" violates check constraint "learners_cert_name_check"', 'control characters in the certificate name are refused');
 select pg_temp.expect_error($$select app_ai_for_professors.sync_progress(jsonb_build_object('modules', (select jsonb_object_agg('m' || g, '{}'::jsonb) from generate_series(1, 101) g)))$$, 'bad_progress', 'at most 100 modules in one call');
 select pg_temp.expect((select count(*) from app_ai_for_professors.module_progress) = 3, 'a refused sync changes nothing');
@@ -106,6 +114,9 @@ select pg_temp.expect((select count(*) from app_ai_for_professors.learners) = 0,
 select pg_temp.expect(app_ai_for_professors.my_progress() = '{"modules": {}, "capstoneDone": false}'::jsonb, 'my_progress shows a stranger nothing of E''s');
 select pg_temp.expect_error($$update app_ai_for_professors.module_progress set best = 0$$, 'permission denied for table module_progress', 'no direct writes');
 select app_ai_for_professors.sync_progress('{"modules": {"what-ai-is": {"best": 0.2}}}');
+select app_ai_for_professors.sync_progress('{"modules": {}, "certName": "Fran"}');
+select app_ai_for_professors.sync_progress('{"modules": {}, "certName": "Fran B. Example"}');
+select pg_temp.expect((select cert_name = 'Fran B. Example' from app_ai_for_professors.learners), 'with no time on either side, the incoming certificate name wins, as in the browser''s merge');
 select app_ai_for_professors.delete_progress();
 select pg_temp.expect((select count(*) from app_ai_for_professors.module_progress) = 0, 'delete_progress removes the person''s own rows');
 reset role;

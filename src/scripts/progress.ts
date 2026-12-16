@@ -4,6 +4,8 @@
 // that reads and writes the browser's copy.
 
 export const STORAGE_KEY = 'afp:progress:v1';
+/** Which account this browser's copy last synced with (progress-sync-core.ts). */
+export const OWNER_KEY = 'afp:progress-owner:v1';
 
 export type ModuleState = 'not-started' | 'in-progress' | 'passed';
 
@@ -107,7 +109,8 @@ const MODULE_FIELDS = ['firstVisit', 'lastVisit', 'attempts', 'best', 'passedAt'
 /** A certificate name as the database accepts it: no control characters, at most 80 characters. */
 export function cleanCertName(name: string): string {
   // eslint-disable-next-line no-control-regex
-  return name.replace(/[\u0000-\u001f\u007f-\u009f]/g, '').trim().slice(0, 80).trim();
+  const chars = Array.from(name.replace(/[\u0000-\u001f\u007f-\u009f]/g, '').trim()); // by code point, so no pair is split
+  return chars.slice(0, 80).join('').trim();
 }
 
 export function toSyncRecord(p: Progress): SyncRecord {
@@ -294,6 +297,7 @@ export function passedCount(p: Progress, slugs: string[]): number {
 export function clearAll(): void {
   try {
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(OWNER_KEY); // nothing left to belong to anyone: the next sign-in merges
   } catch {
     /* nothing stored */
   }

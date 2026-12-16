@@ -7,6 +7,7 @@ import { beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   STORAGE_KEY,
+  clearAll,
   cleanCertName,
   emptyProgress,
   load,
@@ -84,6 +85,11 @@ test('a certificate name loses control characters and stops at 80 characters', (
   assert.equal(toSyncRecord({ ...emptyProgress(), certName: 'A\u0000B', certNameAt: '2026-12-12T00:00:00.000Z' }).certName, 'AB');
   setCertName('Bad\u0007Name', '2026-12-12T00:00:00.000Z');
   assert.equal(load().certName, 'BadName');
+});
+
+test('a certificate name is cut by character, never through an emoji', () => {
+  const name = 'x'.repeat(79) + '\u{1F393}' + 'y';
+  assert.equal(cleanCertName(name), 'x'.repeat(79) + '\u{1F393}');
 });
 
 test('setting the same certificate name again keeps its time', () => {
@@ -283,5 +289,39 @@ test('signing out stops sending; a failed sync is reported, not thrown', async (
   setActionDone('what-ai-is', true);
   await tick();
   assert.deepEqual(states, ['error', 'off']);
+  sync.stop();
+});
+
+test('"Delete my progress on this device" also forgets the account it synced with', async () => {
+  saveLocal(local());
+  store.set(OWNER_KEY, 'user-a');
+  clearAll();
+  assert.equal(store.get(OWNER_KEY), undefined);
+  // So the next person to sign in merges, with no notice blaming another account.
+  const db = fakeClient();
+  const notes: string[] = [];
+  const sync = createProgressSync(db.client, { delayMs: 1, notify: (m) => notes.push(m) });
+  await sync.setUser('user-b');
+  assert.deepEqual(db.calls.map((c) => c.fn), ['sync_progress']);
+  assert.deepEqual(notes, []);
+  sync.stop();
+});
+
+test('a change made while a sync is out is sent afterwards, not marked as sent', async () => {
+  saveLocal(local());
+  const db = fakeClient((_fn, args) => (args as { p: unknown }).p);
+  const sync = createProgressSync(db.client, { delayMs: 40 }); // longer than the request, the case the review found
+  const release = db.holdNext();
+  const first = sync.setUser('user-a');
+  await tick();
+  setActionDone('short-history', false, '2026-12-14T00:00:00.000Z'); // the untick happens while the request is out
+  release();
+  await first;
+  assert.equal(db.calls.length, 1, 'nothing else went out while the first request was out');
+  await new Promise((r) => setTimeout(r, 120));
+  assert.equal(db.calls.length, 2, 'a second sync went out after the answer');
+  const last = db.calls.at(-1)!.args as { p: { modules: Record<string, { actionDone?: boolean; actionDoneAt?: string }> } };
+  const sent = last.p.modules['short-history'];
+  assert.ok(sent.actionDone !== true && sent.actionDoneAt === '2026-12-14T00:00:00.000Z', 'and it carried the untick, with its time');
   sync.stop();
 });

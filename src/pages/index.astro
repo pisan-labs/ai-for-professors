@@ -84,12 +84,17 @@ const base = import.meta.env.BASE_URL;
     const visited = MODULES.filter((m) => p.modules[m.slug]).length;
     document.getElementById('meter-fill')!.style.width = `${(passed / slugs.length) * 100}%`;
     const text = document.getElementById('progress-text')!;
-    if (visited > 0) {
+    const cont = document.getElementById('continue') as HTMLAnchorElement;
+    if (visited === 0) {
+      // Also after a sync replaced this browser's copy with an account that has none.
+      text.textContent = "You haven't started yet. Start anywhere: every module stands on its own.";
+      cont.href = `${import.meta.env.BASE_URL}modules/${MODULES[0].slug}/`;
+      cont.textContent = 'Start with module 1';
+    } else {
       const where = document.documentElement.dataset.progressSync === 'on' ? 'on this device and in your HintWise account' : 'on this device';
       text.textContent = `${passed} of ${slugs.length} certificate quizzes passed. Your progress is saved ${where}.`;
       const last = MODULES.find((m) => m.slug === p.last);
       if (last) {
-        const cont = document.getElementById('continue') as HTMLAnchorElement;
         cont.href = `${import.meta.env.BASE_URL}modules/${last.slug}/`;
         cont.textContent = `Continue: module ${last.number}`;
       }
