@@ -29,12 +29,12 @@ questions:
     type: single
     prompt: You teach at a private college. What does the module say about the rules?
     options:
-      - Title II doesn't reach a private college, but HHS's Section 504 rule may if the college receives HHS funding, so ask your accessibility office
-      - Title II applies to private colleges exactly as it does to public ones
-      - No accessibility rule can apply to a private college
-      - Private colleges must meet WCAG 2.2 AAA by April 2026
+      - Title II doesn't cover it, but an HHS rule may if it gets HHS funding
+      - Title II covers it exactly as it covers a public university
+      - No accessibility rule of any kind can apply to a private college
+      - It must meet WCAG 2.2 AAA under Title II by April 2026
     answer: [0]
-    explanation: Title II covers state and local governments. HHS has a parallel Section 504 rule with the same standard for recipients of HHS funding, now due 11 May 2027 for those with 15 or more employees.
+    explanation: Title II covers state and local governments. HHS has a parallel Section 504 rule with the same standard for recipients of HHS funding, now due 11 May 2027 for those with 15 or more employees. Ask your accessibility office whether it applies.
     section: the-rule-and-its-dates
 
   - id: m19-headings
@@ -65,10 +65,10 @@ questions:
     type: single
     prompt: What does W3C ask for when the image is a chart?
     options:
-      - A short description that identifies it, and a long description that gives the essential information in text
-      - The chart's title, with nothing else
-      - A list of the colours used in the chart
-      - Nothing, because charts count as decoration
+      - A short description, plus a long one with the essential information
+      - The chart's title, repeated as the alt text and nothing else
+      - A list of every colour used, so readers can match the legend
+      - Nothing at all, because charts count as decoration under WCAG
     answer: [0]
     explanation: W3C calls charts, diagrams and maps complex images and asks for a two-part text alternative.
     section: alt-text
@@ -77,12 +77,12 @@ questions:
     type: single
     prompt: What does W3C say about automatically generated captions?
     options:
-      - They don't meet accessibility requirements unless confirmed to be fully accurate, but they're a starting point
-      - They meet WCAG as they are, because they're synchronized
-      - They're banned, so captions must be typed from scratch
-      - They're only needed for live video
+      - They don't meet requirements unless confirmed to be fully accurate
+      - They meet WCAG as they are, because they're synchronized with the video
+      - They're banned, so every caption has to be typed from scratch
+      - They're only needed for live video, never for recordings
     answer: [0]
-    explanation: W3C's example turned "4 to 5 minutes" into "45 minutes". Edit automatic captions against the audio.
+    explanation: W3C's example turned "4 to 5 minutes" into "45 minutes". My view is that they're still a useful starting point, as long as you edit them against the audio.
     section: captions-and-transcripts
 
   - id: m19-reading
@@ -125,10 +125,10 @@ questions:
     type: single
     prompt: What does CAST's Universal Design for Learning say about presenting an idea in text alone?
     options:
-      - It can impose barriers, particularly for learners with text- or language-related disabilities or who communicate in other languages
-      - Text is the most accessible format for every learner
-      - It's a problem only in primary and secondary schools
-      - Every idea must be presented as a video instead
+      - It can impose barriers, especially for some disabilities and languages
+      - Text is the most accessible format for every learner, so add nothing
+      - It's a concern only in primary and secondary schools, not in college
+      - Every idea must be presented as a video instead of text
     answer: [0]
     explanation: UDL 3.0 (July 2024) suggests a second format for key concepts, such as a diagram, table or video, with the links between them made clear.
     section: one-idea-several-ways
