@@ -1,0 +1,221 @@
+{
+  "duration_api_ms": 38893,
+  "stop_reason": "end_turn",
+  "session_id": "7056d2d7-28ab-4351-bae3-f44770072ca1",
+  "total_cost_usd": 0.08639599999999999,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1506,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 3717,
+    "output_tokens_details": {
+      "thinking_tokens": 2380
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1506,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 3717,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1506,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1506
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 3717,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 1506,
+      "webSearchRequests": 0,
+      "costUSD": 0.08639599999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2380,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 1506,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "# Did the weekly quizzes improve final exam scores?\n\n**Short answer: no evidence that they did.** Section A finished about 5.7 points higher, but it also *started* 5.7 points higher on the pretest. Both sections gained exactly the same amount on average.\n\nThere are two data problems that affect everything else, so they come first.\n\n## Data issues to fix first\n\n1. **A06's final is 8.** With a pretest of 66, this is almost certainly a typo, probably for 80-something. One value like this changes the results completely: it pulls Section A's mean down about 7 points and triples its SD. I show results both ways, but the version without A06 is the one to trust. Better still, check what the value should be.\n2. **B06's final is missing.** I dropped B06, so Section B has n = 9.\n\n## Descriptive statistics (final exam)\n\n| | n | Mean | SD |\n|---|---|---|---|\n| Section A, A06 = 8 kept | 10 | 74.90 | 24.85 |\n| **Section A, A06 excluded** | **9** | **82.33** | **8.54** |\n| Section B, B06 missing | 9 | 76.67 | 8.31 |\n\n## t-test on final scores (independent samples, two-tailed)\n\n**A06 excluded (recommended):**\n- Difference (A − B) = **5.67 points**, 95% CI [−2.75, 14.09]\n- t(16) = **1.43**, p ≈ **0.17**. Welch's version gives essentially the same result, because the SDs and ns are nearly equal.\n- Cohen's d = **0.67**; Hedges' g = **0.64**, a medium-to-large effect size.\n\n**A06 kept as 8:**\n- Difference = −1.77; Welch t(≈11.2) = −0.21, p ≈ 0.84; d ≈ −0.09.\n- This result is distorted by the outlier and shouldn't be interpreted.\n\nThe comparison of finals alone isn't statistically significant. The confidence interval is wide, running from a small negative effect to a large positive one.\n\n## The baseline check\n\n| | Pretest mean | Final mean | Mean gain (final − pretest) | SD of gain |\n|---|---|---|---|---|\n| A (n = 9) | 67.00 | 82.33 | **15.33** | 1.00 |\n| B (n = 9) | 61.33 | 76.67 | **15.33** | 1.80 |\n\nSection A started 5.67 points ahead and finished 5.67 points ahead. The mean gains are **identical**, so a t-test on gain scores gives t = 0, p = 1, d = 0. An ANCOVA with pretest as a covariate would give a similar answer here, since every student gained roughly 15 points regardless of starting score. This adjusted comparison is the right one to report: the difference in finals is fully explained by where the sections started.\n\n## What you can conclude\n\n- In this dataset, Section A scored higher on the final, but by the same amount it was already ahead on the pretest.\n- After accounting for baseline, there is **no difference** between sections. The data give no support for the claim that weekly quizzes improved scores.\n\n## What you can't conclude\n\n- **That quizzes have no effect.** With about 9 per group, the study has low power. Failing to find an effect isn't the same as showing there is none.\n- **Anything causal, in either direction.** Students weren't randomly assigned to quizzes; whole sections were. Section is confounded with anything else that differed between them: instructor, time of day, who chose to enroll, peer effects. Strictly speaking, you have one \"unit\" per condition.\n- **Anything about the real world.** As you said, the data are invented. The near-constant gains (SD of about 1 point in Section A) would be very unusual in real data.\n\n## Practical takeaway for the write-up\n\nReport the pretest-adjusted comparison, either gain scores or ANCOVA, as the main result. Note the A06 correction and the B06 exclusion. Describe the design as a quasi-experimental comparison of two intact sections, not as a test of whether quizzes cause better scores.",
+  "ttft_ms": 25502,
+  "type": "result",
+  "duration_ms": 38922,
+  "uuid": "17c6a60d-5740-47de-b618-c72e020b77e1",
+  "ttft_stream_ms": 4269,
+  "time_to_request_ms": 25,
+  "time_to_request_phases_ms": {
+    "other": 1,
+    "system_prompt": 0,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_attachments": 1,
+    "input_hooks": 1,
+    "conversation_append": 0,
+    "transcript_persist": 5,
+    "tool_pool_refresh": 0,
+    "init_message": 2,
+    "init_frame_send": 1,
+    "engine_pickup": 0,
+    "loop_entry": 5,
+    "message_prep": 0,
+    "model_config_wait": 0,
+    "autocompact": 0,
+    "request_announcements": 3,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 3,
+    "message_normalization": 0,
+    "client_creation": 1,
+    "request_build": 1
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 0,
+  "time_to_request_cpu_ms": 36,
+  "time_to_request_major_faults": 0,
+  "process_rss_mib_turn_start": 117,
+  "process_anon_mib_turn_start": 31,
+  "process_rss_mib_result": 127,
+  "process_anon_mib_result": 30,
+  "process_peak_rss_mib": 128,
+  "process_cpu_ms_turn": 206,
+  "process_wall_ms_turn": 38922,
+  "tool_pool_build_count": 4,
+  "tool_pool_build_lapsed_count": 1,
+  "tool_pool_moved_at_lapse_count": 0,
+  "tool_pool_limit_ms": 30000,
+  "process_cpu_ms_streaming": 145,
+  "process_wall_ms_streaming": 34648,
+  "main_stream_count": 1,
+  "main_stream_event_count": 295,
+  "main_stream_chunk_count": 288,
+  "process_turn_states": {
+    "main_stream": {
+      "cpu_ms": 145,
+      "wall_ms": 34648,
+      "entries": 1
+    },
+    "first_event_wait": {
+      "cpu_ms": 19,
+      "wall_ms": 4243,
+      "entries": 1
+    },
+    "before_first_request": {
+      "cpu_ms": 36,
+      "wall_ms": 25,
+      "entries": 1
+    },
+    "after_last_request": {
+      "cpu_ms": 6,
+      "wall_ms": 6,
+      "entries": 1
+    }
+  },
+  "input_attachments_detail": {
+    "slowest_producer": "skill_listing",
+    "slowest_producer_ms": 1,
+    "cpu_ms": 2,
+    "major_faults": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 0,
+    "ambient_wait_ms": 0,
+    "render_ms": 0,
+    "producers": 46,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 3,
+    "placement_ms": 0,
+    "render_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "tools": 0,
+    "new_schemas": 0
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 0,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 8,
+    "wire_messages": 2
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 0,
+    "cache_break_record_ms": 0,
+    "plans_ms": 1,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 0,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 4269,
+  "time_to_request_from_spawn_ms": 7778101,
+  "warm_spare_claimed": false,
+  "flag_fetch_kick": "not_asked_warm",
+  "time_origin_ms": 1797415394972.669,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "process_start_tuning": 0
+}
