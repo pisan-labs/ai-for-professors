@@ -1,0 +1,57 @@
+---
+title: Exit tickets from the day's plan
+description: Three exit-ticket questions for the last minutes of class, written from your plan for the day, and a ten-minute way to read the answers.
+minutes: 15
+order: 3
+lastChecked: "not yet (draft)"
+youGet: Three exit-ticket questions for one class, one on the main idea, one that surfaces a misconception and one on what's still unclear, plus a plan for reading 30 answers and what to do next class.
+relatedModules: [17, 18, 12]
+sources:
+  - title: Brown University, Sheridan Center for Teaching and Learning, "Entrance and Exit Tickets"
+    url: https://sheridan.brown.edu/resources/course-design/feedback-student-learning/entrance-and-exit-tickets
+    note: Read 16 December 2026. Exit tickets "collect feedback on students' understanding at the end of a class"; sample prompts include "What was the muddiest point in today's class?"; they give "a high return of information for the amount of time invested"; "The responses should not be part of formal assessment."
+  - title: Yusuf Pisan, Claude for STEM Professors, version of 21 August 2026
+    url: https://github.com/pisanuw/claude-for-stem-professors
+    note: Every starter prompt ends with "Ask me any questions before you start."
+---
+
+import tickets from './examples/exit-tickets.json';
+
+Five minutes before the end of class, I ask students to write down what they took away. Brown's teaching center calls exit tickets "a high return of information for the amount of time invested", and I agree. The hard part isn't collecting them. It's writing questions that tell you something, and then reading 30 answers before the next class instead of next month.
+
+"Any questions?" tells you nothing. A question that shows you a misconception if a student has one tells you what to do on Monday. So this project asks Claude for three questions, one for each job, and then for a plan for reading the answers.
+
+## The starter prompt
+
+<TryIt title="Try it: three exit tickets from your plan" look="Its questions first. Then whether each ticket checks what you taught, a misconception question with a clear right answer, and a reading plan you'd actually follow.">
+Here is my plan for tomorrow's class. Write three exit-ticket questions for the last five minutes: one that checks whether students got the main idea, one that shows me a misconception if they have it, and one that asks what's still unclear. They should take under three minutes to answer on paper or in a Canvas survey. Then tell me how to read 30 answers in about ten minutes, and what I'd do next class depending on what I see.
+
+Ask me any questions before you start.
+
+[Paste your plan for the class: goal, activities, timing.]
+</TryIt>
+
+## What came back
+
+My plan is for FICT 150, Writing About Places, a first-year writing course I made up: a 50-minute class on telling a thesis from a topic. I answered Claude's questions in a second turn, including the two misconceptions I see most.
+
+<Example title="Exit tickets for a class on thesis statements (a fictional writing course)" transcript={tickets}>
+<p>The starter prompt with the plan for one class, then my answers: an anonymous Canvas survey, the three sentences from the opening vote, my two misconceptions, completion credit, and ten minutes next class.</p>
+<div slot="after">
+<p>Its questions were the right ones, especially "what are the three library sentences?". It needed them to write a misconception question, and then it didn't reuse them. It wrote four new sentences about the campus bus stop, so the ticket tests whether students can apply the idea rather than remember the vote. That's what I'd want, and I hadn't thought of it.</p>
+<p>The misconception question maps each wrong answer to a misconception: (a) is "a thesis is a strong opinion", (b) is "a thesis announces the topic", and (d), a plain fact, is one I hadn't named. The reading plan is concrete: tally the multiple choice first, read only the wrong answers' reasons, sort the main-idea answers into three piles. The thresholds work for 30 students: one student is about 3%.</p>
+<p>Two things to check. It said it wasn't sure how an anonymous Canvas survey and completion credit work together, and suggested a test submission. Good. That depends on your Canvas, and I'd test it too. And its last option, for fewer than five confused students, is to post a worked example and offer office hours. Fine, but the answers are anonymous, so you can't tell which five. Announce it to everyone.</p>
+<p>Brown's page says exit tickets shouldn't be part of formal assessment. Completion credit is about as informal as credit gets, and I think that's fine.</p>
+</div>
+</Example>
+
+<CheckIt>
+Answer the tickets yourself as a student who half-understood the class. Check that the misconception question has one defensible answer and that each wrong option is a mistake your students really make. Keep the tickets anonymous or ungraded if you want honest answers. Student answers are student data: if you want Claude's help reading them, check module 7 first, or summarize them yourself and give Claude the summary.
+</CheckIt>
+
+## Then try
+
+- "Write the 10-minute re-teach for the case where most students chose (b), with a new example."
+- "Make tomorrow's entrance ticket: one question that checks whether the re-teach worked."
+- "Write exit tickets for the rest of the week from these plans." Then keep the ones that told you something.
+- Keep a list of the misconceptions that keep turning up. Next term, they go in the lesson plan, not the exit ticket.

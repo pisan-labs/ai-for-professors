@@ -1,0 +1,221 @@
+{
+  "duration_api_ms": 11272,
+  "stop_reason": "end_turn",
+  "session_id": "6fd3b0d9-b2e0-4ca1-b5d4-3495fd07fe0c",
+  "total_cost_usd": 0.0158434,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 853,
+    "cache_read_input_tokens": 974,
+    "output_tokens": 1233,
+    "output_tokens_details": {
+      "thinking_tokens": 680
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 853,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1233,
+        "cache_read_input_tokens": 974,
+        "cache_creation_input_tokens": 853,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 853
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 1233,
+      "cacheReadInputTokens": 974,
+      "cacheCreationInputTokens": 853,
+      "webSearchRequests": 0,
+      "costUSD": 0.0158434,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 680,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 853,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "A few questions first, since the answers change the wording of the tickets and the next-class plan.\n\n1. **What are the three library sentences, and which one is the thesis?** The misconception question works best if it uses your actual sentences, or a parallel set. It also helps to know how the two non-theses fail. For example, one might be a plain fact, one a topic, and one an opinion that's too vague to argue.\n2. **Paper or Canvas?** Paper (an index card) is faster at the end of class. Canvas is faster to sort afterward, especially if you can see answers in one scroll or export them. Which do you prefer, or do you want both versions?\n3. **Named or anonymous, and graded or not?** Named answers let you follow up with individual students. Anonymous ones tend to get more honest \"I'm still confused\" responses. Is credit for completion fine?\n4. **Which misconceptions do you expect?** Common ones in week 3 are \"a thesis is just my opinion,\" \"arguable means controversial,\" \"a thesis is a longer topic sentence,\" and \"a thesis has to be a big, bold claim.\" Tell me if you've seen others, and I'll aim the misconception question at them.\n5. **How much time will you have at the start of next class for a response?** Is it 5 minutes, 10, or none because chapter 4 takes over? That determines how detailed I make the follow-up plan.\n\nIf you'd rather skip these, I'll assume the following:\n- Paper index cards, with the same questions pasted into a Canvas survey.\n- Named responses, graded for completion.\n- Three invented library sentences (one topic, one fact, one arguable claim).\n- About 10 minutes at the start of next class.\n- The common misconceptions listed above.",
+  "ttft_ms": 6579,
+  "type": "result",
+  "duration_ms": 11339,
+  "uuid": "b311ecb3-45a9-4326-906b-97f179651d65",
+  "ttft_stream_ms": 477,
+  "time_to_request_ms": 66,
+  "time_to_request_phases_ms": {
+    "other": 2,
+    "system_prompt": 0,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_attachments": 4,
+    "input_hooks": 1,
+    "conversation_append": 0,
+    "transcript_persist": 2,
+    "tool_pool_refresh": 2,
+    "init_message": 4,
+    "init_frame_send": 1,
+    "engine_pickup": 2,
+    "loop_entry": 13,
+    "message_prep": 0,
+    "model_config_wait": 24,
+    "autocompact": 1,
+    "request_announcements": 5,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 0,
+    "message_normalization": 1,
+    "client_creation": 1,
+    "request_build": 2
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 16,
+  "time_to_request_cpu_ms": 63,
+  "time_to_request_major_faults": 0,
+  "process_rss_mib_turn_start": 133,
+  "process_anon_mib_turn_start": 32,
+  "process_rss_mib_result": 142,
+  "process_anon_mib_result": 28,
+  "process_peak_rss_mib": 144,
+  "process_cpu_ms_turn": 175,
+  "process_wall_ms_turn": 11339,
+  "tool_pool_build_count": 3,
+  "tool_pool_build_lapsed_count": 0,
+  "tool_pool_moved_at_lapse_count": 0,
+  "tool_pool_limit_ms": 30000,
+  "process_cpu_ms_streaming": 93,
+  "process_wall_ms_streaming": 10858,
+  "main_stream_count": 1,
+  "main_stream_event_count": 150,
+  "main_stream_chunk_count": 143,
+  "process_turn_states": {
+    "main_stream": {
+      "cpu_ms": 93,
+      "wall_ms": 10858,
+      "entries": 1
+    },
+    "first_event_wait": {
+      "cpu_ms": 15,
+      "wall_ms": 410,
+      "entries": 1
+    },
+    "before_first_request": {
+      "cpu_ms": 62,
+      "wall_ms": 66,
+      "entries": 1
+    },
+    "after_last_request": {
+      "cpu_ms": 5,
+      "wall_ms": 5,
+      "entries": 1
+    }
+  },
+  "input_attachments_detail": {
+    "slowest_producer": "deferred_tools_delta",
+    "slowest_producer_ms": 1,
+    "cpu_ms": 2,
+    "major_faults": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 1,
+    "ambient_wait_ms": 1,
+    "render_ms": 0,
+    "producers": 46,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 0,
+    "placement_ms": 0,
+    "render_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "tools": 0,
+    "new_schemas": 0
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 0,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 1,
+    "messages": 8,
+    "wire_messages": 2
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 1,
+    "cache_break_record_ms": 0,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 1,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 477,
+  "time_to_request_from_spawn_ms": 548925,
+  "warm_spare_claimed": false,
+  "flag_fetch_kick": "not_asked_warm",
+  "time_origin_ms": 1797420321648.169,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "process_start_tuning": 0
+}
