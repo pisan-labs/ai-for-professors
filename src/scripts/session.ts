@@ -1,7 +1,8 @@
 // Sign-in for the course, from the HintWise platform template (src/lib/platform).
 // Off until the backend is live (src/lib/backend.json): then the header shows
 // the template's "Sign in with Google" and "Email code", and pages can ask who
-// is signed in. Progress and notes stay in the browser either way.
+// is signed in. Notes and the capstone text stay in the browser either way;
+// progress also goes to a signed-in learner's account (progress-sync.ts).
 import type { User } from '@supabase/supabase-js';
 import { hasSupabase, getSupabase } from '../lib/platform/supabase';
 import { mountSignIn, onAuth } from '../lib/platform/auth';

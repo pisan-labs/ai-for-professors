@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Applies the migration twice to a scratch database and runs tests/db/gallery.sql.
+# Applies the migrations twice to a scratch database and runs tests/db/gallery.sql and progress.sql.
 # Needs a local PostgreSQL you can throw away; nothing real is touched.
 #   PGHOST=/path/to/socket PGPORT=54329 PGUSER=postgres tests/db/run.sh
 set -euo pipefail
@@ -12,4 +12,5 @@ run -f tests/db/stubs.sql
 for m in supabase/migrations/*.sql; do run -f "$m"; done
 for m in supabase/migrations/*.sql; do run -f "$m"; done
 run -f tests/db/gallery.sql 2>&1 | sed -n 's/^psql:.*NOTICE:  //p; s/^NOTICE:  //p; /ERROR/p'
+run -f tests/db/progress.sql 2>&1 | sed -n 's/^psql:.*NOTICE:  //p; s/^NOTICE:  //p; /ERROR/p'
 echo "database checks passed"

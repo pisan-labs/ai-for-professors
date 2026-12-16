@@ -72,6 +72,7 @@ const base = import.meta.env.BASE_URL;
   const done = document.getElementById('capstone-done') as HTMLInputElement;
   const status = document.getElementById('capstone-status')!;
   done.checked = p.capstoneDone === true;
+  document.addEventListener('afp:progress', () => (done.checked = load().capstoneDone === true)); // after a signed-in sync
   done.addEventListener('change', () => {
     setCapstoneDone(done.checked);
     status.textContent = done.checked ? 'Marked done.' : 'Marked not done.';

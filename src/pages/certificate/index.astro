@@ -28,7 +28,7 @@ const base = import.meta.env.BASE_URL;
 
     <div class="no-print">
       <label class="field" for="cert-name">Your name, as it should appear</label>
-      <input class="text" id="cert-name" autocomplete="name" />
+      <input class="text" id="cert-name" autocomplete="name" maxlength="80" />
       <p class="quiz-actions">
         <button type="button" class="button" id="show-preview" disabled>Show the preview</button>
         <button type="button" class="button secondary" id="print" hidden>Print or save as PDF</button>
@@ -56,26 +56,32 @@ const base = import.meta.env.BASE_URL;
   import { load, passedCount, setCertName, stateOf } from '../../scripts/progress';
   import { CORE_MODULES as MODULES } from '../../data/curriculum';
 
-  const p = load();
   const slugs = MODULES.map((m) => m.slug);
-  const passed = passedCount(p, slugs);
-  const quizzes = document.getElementById('req-quizzes')!;
-  quizzes.querySelector('span')!.textContent = String(passed);
-  if (passed === slugs.length) quizzes.classList.add('done');
-  if (p.capstoneDone) document.getElementById('req-capstone')!.classList.add('done');
-
   const nameInput = document.getElementById('cert-name') as HTMLInputElement;
   const showBtn = document.getElementById('show-preview') as HTMLButtonElement;
   const printBtn = document.getElementById('print') as HTMLButtonElement;
   const hint = document.getElementById('preview-hint')!;
   const cert = document.getElementById('certificate')!;
-  nameInput.value = p.certName ?? '';
 
-  const unlocked = stateOf(p, MODULES[0].slug) === 'passed';
-  if (unlocked) {
-    showBtn.disabled = false;
-    hint.textContent = 'Enter your name, then show the preview.';
-  }
+  // The name box follows the saved name (a sync can bring a newer one, or another account's) until the person types.
+  let editing = false;
+  nameInput.addEventListener('input', () => (editing = true));
+  // Again after a signed-in sync brings progress from another device.
+  const requirements = () => {
+    const p = load();
+    const passed = passedCount(p, slugs);
+    const quizzes = document.getElementById('req-quizzes')!;
+    quizzes.querySelector('span')!.textContent = String(passed);
+    quizzes.classList.toggle('done', passed === slugs.length);
+    document.getElementById('req-capstone')!.classList.toggle('done', p.capstoneDone === true);
+    if (!editing) nameInput.value = p.certName ?? '';
+    if (stateOf(p, MODULES[0].slug) === 'passed' && showBtn.disabled) {
+      showBtn.disabled = false;
+      hint.textContent = 'Enter your name, then show the preview.';
+    }
+  };
+  requirements();
+  document.addEventListener('afp:progress', requirements);
 
   const draw = () => {
     const name = nameInput.value.trim() || 'Your name';
@@ -87,7 +93,10 @@ const base = import.meta.env.BASE_URL;
     });
   };
 
-  nameInput.addEventListener('change', () => setCertName(nameInput.value.trim()));
+  nameInput.addEventListener('change', () => {
+    setCertName(nameInput.value.trim());
+    editing = false;
+  });
   showBtn.addEventListener('click', () => {
     setCertName(nameInput.value.trim());
     draw();

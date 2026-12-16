@@ -65,6 +65,7 @@ const data = JSON.stringify({ slug, draw, pass, questions });
       }
     };
     showBest();
+    document.addEventListener('afp:progress', showBest); // a signed-in sync can bring a better score from another device
 
     let questions: DrawnQuestion[] = [];
     let index = 0;
@@ -155,7 +156,9 @@ const data = JSON.stringify({ slug, draw, pass, questions });
       result.append(
         el('strong', {}, `${correct} of ${questions.length}. `),
         passed
-          ? 'Passed. Your progress is saved on this device.'
+          ? document.documentElement.dataset.progressSync === 'on'
+            ? 'Passed. Your progress is saved on this device and in your HintWise account.'
+            : 'Passed. Your progress is saved on this device.'
           : `Not yet: ${data.pass} are needed. Have another go; you get new questions each time.`,
       );
       body.append(result);

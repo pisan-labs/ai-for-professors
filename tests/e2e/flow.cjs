@@ -268,7 +268,9 @@ async function firstWrongIndex(labels, right, n) {
   } else {
     await page.evaluate(() => localStorage.setItem('afp:theme', 'light'));
     await page.goto(BASE + 'gallery/');
-    await page.waitForFunction(() => !/Loading/i.test(document.querySelector('#list-status')?.textContent ?? '') || document.querySelector('.gallery-item'));
+    // The list status names a count or says nothing is shared; an error from the database would say something else.
+    const loaded = await page.waitForFunction(() => /shared items?\.|Nothing shared/.test(document.querySelector('#list-status')?.textContent ?? ''), null, { timeout: 15000 }).then(() => true, () => false);
+    ok(loaded, `the gallery list loads from the shared database (status: ${await page.locator('#list-status').textContent()})`);
     ok(!(await page.locator('#demo-note').isVisible()), 'no demo note on a live build');
     ok(await page.locator('#signin-needed').isVisible() && !(await page.locator('#share-form').isVisible()), 'signed out: no share form, a note to sign in');
     ok((await page.locator('#signin').textContent()).includes('Sign in'), 'the header shows the sign-in buttons');
@@ -279,9 +281,30 @@ async function firstWrongIndex(labels, right, n) {
   }
   await page.evaluate(() => localStorage.setItem('afp:theme', 'dark'));
   await page.goto(BASE + 'gallery/?project=other');
-  ok((await page.locator('#f-tag').inputValue()) === 'other', '?project= preselects what the item goes with');
+  // The page script sets it once it runs; on a slow live page that can be after the load event.
+  const preselected = await page.waitForFunction(() => document.querySelector('#f-tag')?.value === 'other', null, { timeout: 10000 }).then(() => true, () => false);
+  ok(preselected, `?project= preselects what the item goes with (${await page.locator('#f-tag').inputValue()})`);
   await axe(page, 'gallery (dark)');
   await page.evaluate(() => { localStorage.setItem('afp:theme', 'light'); localStorage.removeItem('afp:gallery-demo:v1'); });
+
+  // The HintWise footer (claude-built-apps scripts/site-footer.mjs), once per page, styled (its CSP hash works),
+  // with "More apps" going to hintwise.org; on a live build, the platform's analytics tag.
+  await page.goto(BASE);
+  ok((await page.locator('site-footer[data-site-footer]').count()) === 1, 'the HintWise footer is on the page once');
+  ok((await page.locator('site-footer a', { hasText: 'hintwise.org' }).last().getAttribute('href')) === 'https://hintwise.org/', '"More apps" links to hintwise.org');
+  ok((await page.locator('site-footer aside').evaluate((el) => getComputedStyle(el).textAlign)) === 'center', 'the footer\'s own style applies (the CSP allows its hash)');
+  const tag = page.locator('script[src$="hw-events.js"]');
+  if (live) ok((await tag.count()) === 1 && (await tag.getAttribute('data-app')) === 'ai-for-professors', 'live: the analytics script is tagged for this course');
+  else ok((await tag.count()) === 0, 'demo: no analytics');
+  const script = await page.request.get(BASE + 'hw-events.js');
+  if (live) ok(script.ok(), 'live: the analytics script is served');
+  else ok(script.status() === 404, 'demo: the analytics script is not shipped');
+  await page.goto(BASE + 'about/');
+  const visits = await page.locator('h3:has-text("Visit counts") + p').textContent();
+  if (live) ok(visits.includes('sets no cookie') && visits.includes('Cloudflare'), "live: About says the script sets no cookie and Cloudflare may set its own");
+  else ok(visits.includes('built without visit counts'), 'demo: About says nothing is sent');
+  await page.goto(BASE);
+  ok((await page.locator('link[rel="icon"]').count()) === 1, 'the HintWise favicon is set');
 
   // Projects index.
   await page.goto(BASE + 'projects/');
