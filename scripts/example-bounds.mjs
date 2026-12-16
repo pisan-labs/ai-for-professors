@@ -56,7 +56,11 @@ export function turnLimit(canaryTokens, promptsSoFar, earlierOutputTokens) {
 // attribution reminder, the session link, the system-reminder wrapper, the
 // session's scratchpad or a home folder (Linux or macOS), the account block, or anyone's email
 // address. Case does not matter.
-const LEAK = /Co-Authored-By|Claude-Session|claude\.ai\/code\/session|system-reminder|userEmail|scratchpad|\/root\b|\/home\/[\w.-]+\/|\/Users\/[\w.-]+\/|\/tmp\/claude-\d+\//i;
+const LEAK = /Co-Authored-By|Claude-Session|claude\.ai\/code\/session|system-reminder|userEmail|scratchpad|\/root\b|\/home\/[\w.-]+\/|\/tmp\/claude-\d+\//i;
+// A macOS home folder anywhere in a path, in any case, except inside a web
+// address, so https://api.github.com/users/<name>/ is not one. The scan reads raw
+// JSON, where a newline before the path is the two characters \n (review of #25).
+const MAC_HOME = /(?<!https?:\/\/[^\s"'<>\\]*)\/Users\/[\w.-]+\//i;
 // An email address needs a top-level domain of letters, so a package version
 // (react@18.3.1) is not one.
 const EMAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b/g;
@@ -68,8 +72,8 @@ const ALLOWED_EMAIL = /@users\.noreply\.github\.com$|^git@(github|gitlab)\.com$|
 
 /** The first piece of leaked session context in text, or null. */
 export function findLeak(text) {
-  const m = LEAK.exec(text);
-  if (m) return m[0];
+  const m = LEAK.exec(text) ?? MAC_HOME.exec(text);
+  if (m) return m[0].trim();
   // A JSON-escaped newline or tab before a Python decorator ("...\\n@app.route(") would otherwise
   // read as part of an address, so escapes count as spaces here.
   const plain = text.replace(/\\[nrt]/g, ' ');

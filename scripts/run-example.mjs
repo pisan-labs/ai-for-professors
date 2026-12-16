@@ -44,17 +44,19 @@ if (!child) {
 }
 const { env, auth } = child;
 
-function ask(args) {
-  // stdin closed: otherwise the tool waits a few seconds for piped input.
-  // Its own messages (stderr) go to this terminal only; nothing of them is saved.
-  // A failed run (non-zero exit, timeout) throws with its stdout attached, and
-  // Node would print that unscanned; it is scanned here and never passed on.
+// Every call of the tool goes through here. A failed call (non-zero exit,
+// timeout, tool missing) throws with its stdout attached, which Node would
+// print unscanned; it is scanned here and never passed on. Its own messages
+// (stderr) go to this terminal only; nothing of them is saved. stdin is closed,
+// or the tool waits a few seconds for piped input.
+function runClaude(args, timeout = 10 * 60 * 1000) {
   let out;
   try {
-    out = execFileSync('claude', args, { cwd, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 32 * 1024 * 1024, timeout: 10 * 60 * 1000 });
+    out = execFileSync('claude', args, { cwd, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 32 * 1024 * 1024, timeout });
   } catch (err) {
+    if (err?.code === 'ENOENT') throw new Error('the claude tool was not found on PATH');
     const partial = String(err?.stdout ?? '');
-    const why = err?.signal ? `stopped by ${err.signal}` : `exit ${err?.status ?? err?.code ?? 'unknown'}`;
+    const why = err?.signal ? `stopped by ${err.signal}` : `exit ${err?.status ?? 'unknown'}`;
     const shown = !partial ? '' : findLeak(partial) ? '; its output held session context and is not shown' : `: ${partial.slice(0, 500)}`;
     throw new Error(`the claude tool failed (${why})${shown}`);
   }
@@ -64,6 +66,11 @@ function ask(args) {
     const kind = hit.includes('@') ? `an email address ending in .${hit.split('.').pop()}` : 'a session marker or a home folder path';
     throw new Error(`not clean: the output contains ${kind}; nothing was saved`);
   }
+  return out;
+}
+
+function ask(args) {
+  const out = runClaude(args);
   const raw = JSON.parse(out);
   if (raw.is_error || typeof raw.result !== 'string') throw new Error(`run failed: ${out.slice(0, 500)}`);
   return raw;
@@ -72,7 +79,7 @@ const baseArgs = ['-p', '--safe-mode', '--tools', '', '--strict-mcp-config', '--
 if (spec.model) baseArgs.push('--model', spec.model);
 
 try {
-  const version = execFileSync('claude', ['--version'], { encoding: 'utf8', env }).trim();
+  const version = runClaude(['--version'], 60 * 1000).trim(); // scanned too: it goes into the transcript
 
   // A bare run first. If the environment still leaks context into the prompt,
   // this shows it before anything is saved as an example.

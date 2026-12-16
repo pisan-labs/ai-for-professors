@@ -130,3 +130,5 @@
 2026-12-16 [doc] Module 23 (practice-problem app, draft): three real runs, all 20 quiz answers checked by hand, the quiz clicked through in a browser, Claude's Supabase SQL probed on Postgres
 2026-12-16 [doc] Modules 24 (Canvas assistant) and 25 (scheduled jobs, Claude Code), drafts: real runs, counts checked by script, Claude's sign-in lock and keep-alive tested; sources checked against today's docs
 2026-12-16 [code] #27 review: leak check treats JSON escapes as spaces instead of skipping addresses before "("; an allowed address glued to another @ is caught; /home/runner/ exemption removed
+2026-12-16 [code] run-example.mjs: claude --version goes through the same scanned runner; a missing tool says so; macOS home paths matched case-sensitively; anchor tests
+2026-12-16 [code] #25 review: the macOS home-folder check matches anywhere in a path except inside a web address, so a JSON-escaped newline before /Users/ is caught again
