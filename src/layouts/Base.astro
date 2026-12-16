@@ -26,19 +26,10 @@ const base = import.meta.env.BASE_URL;
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta name="color-scheme" content="light dark" />
-    <script is:inline>
-      // Before paint: follow the stored choice, else the device setting.
-      (function () {
-        var t = null;
-        try { t = localStorage.getItem('afp:theme'); } catch (e) {}
-        if (t !== 'light' && t !== 'dark') {
-          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        document.documentElement.setAttribute('data-theme', t);
-      })();
-    </script>
   </head>
   <body>
+    <!-- First in body, so it runs before anything is drawn and after the Content-Security-Policy meta tag Astro puts in head. -->
+    <script is:inline src={`${base}theme.js`}></script>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="inner">

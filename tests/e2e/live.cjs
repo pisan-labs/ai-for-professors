@@ -13,6 +13,7 @@ const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); if 
   const page = await (await browser.newContext()).newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); }); // CSP violations land here
   const db = [];
   await page.route('https://auth.hintwise.org/**', async (route) => {
     const req = route.request();
@@ -41,7 +42,7 @@ const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); if 
   await page.goto(BASE + 'modules/how-llms-work/');
   ok(await page.locator('[data-runit] input[value="gateway"]').isEnabled(), 'the HintWise key can be chosen once the backend is live');
   ok(db.some((d) => d.includes('/rest/v1/rpc/gallery')), `the database was reached only through the stub (${[...new Set(db)].join(', ')})`);
-  ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
+  ok(errors.length === 0, `no page errors or CSP violations${errors.length ? ': ' + errors.join(' | ') : ''}`);
   await browser.close();
   console.log(failures ? `${failures} failed` : 'all passed');
   process.exit(failures ? 1 : 0);

@@ -11,7 +11,8 @@ let failures = 0;
 const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); if (!cond) failures++; };
 
 async function axe(page, label) {
-  await page.addScriptTag({ content: axeSource });
+  // Evaluated through DevTools, which the page's Content-Security-Policy does not govern; a script tag would be blocked.
+  await page.evaluate(axeSource);
   const res = await page.evaluate(async () =>
     (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] })).violations
       .filter((v) => v.impact === 'serious' || v.impact === 'critical')
@@ -24,10 +25,16 @@ async function shot(page, name) {
   await page.screenshot({ path: path.join(SHOTS, name), fullPage: true });
 }
 
+/** True once the locator is hidden, waiting up to 5 s: the page's scripts may still be loading on a slow network. */
+async function hiddenSoon(locator) {
+  try { await locator.waitFor({ state: 'hidden', timeout: 5000 }); return true; } catch { return false; }
+}
+
 /** Answer the current quiz attempt, getting `wrong` questions wrong on purpose. */
 async function takeQuiz(page, wrong) {
+  await page.waitForLoadState('networkidle'); // the quiz's script must have bound its buttons
   await page.getByRole('button', { name: /Start the quiz|Try again/ }).click();
-  ok(!(await page.locator('.quiz button.start').isVisible()), 'start button is hidden while a quiz is under way');
+  ok(await hiddenSoon(page.locator('.quiz button.start')), 'start button is hidden while a quiz is under way');
   const data = JSON.parse(await page.locator('.quiz-data').textContent());
   for (let i = 0; i < data.draw; i++) {
     const prompt = await page.locator('.quiz legend').evaluate((l) => l.lastChild.textContent);
@@ -60,7 +67,16 @@ async function firstWrongIndex(labels, right, n) {
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  // On a deploy preview, Netlify injects its toolbar (an iframe from app.netlify.com and a styled div),
+  // which the site's Content-Security-Policy rightly blocks. Those messages are not the site's.
+  const preview = /deploy-preview-\d+--/.test(BASE);
+  const fromToolbar = (t) => preview && /app\.netlify\.com|Applying inline style violates/.test(t);
+  page.on('console', (m) => { if (m.type() === 'error' && !fromToolbar(m.text())) errors.push(m.text()); });
+
+  // Content-Security-Policy: Astro's meta tag with hashes, no 'unsafe-inline'.
+  await page.goto(BASE);
+  const csp = await page.locator('meta[http-equiv="content-security-policy"]').getAttribute('content');
+  ok(/default-src 'self'/.test(csp) && /script-src 'self' 'sha256-/.test(csp) && !/unsafe-inline/.test(csp), 'pages carry a hash-based Content-Security-Policy');
 
   // Certificate locked before any quiz is passed.
   await page.goto(BASE + 'certificate/');
@@ -115,8 +131,8 @@ async function firstWrongIndex(labels, right, n) {
   ok((await page.locator('.feedback').count()) >= 1, 'Enter on Check answer shows feedback');
 
   // Certificate preview unlocked by module 1.
-  await page.goto(BASE + 'certificate/');
-  ok(!(await page.locator('#certificate').isVisible()) && !(await page.locator('#print').isVisible()), 'certificate and print button hidden until the preview is asked for');
+  await page.goto(BASE + 'certificate/', { waitUntil: 'networkidle' });
+  ok((await hiddenSoon(page.locator('#certificate'))) && (await hiddenSoon(page.locator('#print'))), 'certificate and print button hidden until the preview is asked for');
   ok(await page.locator('#show-preview').isEnabled(), 'certificate preview unlocked after module 1');
   await page.locator('#cert-name').fill('Ada Lovelace');
   await page.locator('#show-preview').click();
@@ -150,7 +166,8 @@ async function firstWrongIndex(labels, right, n) {
 
   // Policy builder (module 11): choices become text, and nothing leaves the site.
   const offsite = [];
-  const watch = (r) => { if (!r.url().startsWith(BASE)) offsite.push(r.url()); };
+  // Netlify's deploy-preview toolbar loads from app.netlify.com on previews only; it is not the site's.
+  const watch = (r) => { if (!r.url().startsWith(BASE) && !r.url().startsWith('https://app.netlify.com/')) offsite.push(r.url()); };
   page.on('request', watch);
   await page.goto(BASE + 'modules/course-ai-policy/');
   const pb = page.locator('.policy-builder');
