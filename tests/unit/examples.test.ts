@@ -19,6 +19,8 @@ for (const folder of folders) {
       const t = JSON.parse(readFileSync(join(dir, file), 'utf8'));
       const spec = JSON.parse(readFileSync(join(dir, `${name}.spec.json`), 'utf8'));
       assert.ok(t.ranOn && t.how && t.title, 'ranOn, how and title are recorded');
+      // A run that saw this environment's own session context (scripts/run-example.mjs, "A clean environment").
+      assert.doesNotMatch(JSON.stringify(t), /Co-Authored-By|Claude-Session|claude\.ai\/code\/session/, 'no session context leaked into the transcript');
       assert.equal(t.turns.length, spec.turns.length * 2, 'one reply per prompt');
       spec.turns.forEach((prompt: string, i: number) => {
         assert.deepEqual(t.turns[2 * i], { role: 'you', text: prompt }, `prompt ${i + 1} matches the spec`);

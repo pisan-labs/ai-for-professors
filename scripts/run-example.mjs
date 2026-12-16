@@ -31,7 +31,17 @@ const SYSTEM =
 
 // An empty folder, so no project files or instructions are picked up.
 const cwd = mkdtempSync(join(tmpdir(), 'afp-example-'));
-const version = execFileSync('claude', ['--version'], { encoding: 'utf8' }).trim();
+
+// A clean environment. Inside a Claude Code session the tool otherwise hands the
+// child run that session's context: the signed-in person's email (from the
+// account saved under HOME) and a reminder about commit attribution. Found on
+// 16 December 2026; those runs answered with that context in view. A fresh,
+// empty HOME and no session variables leave only the system prompt below and
+// the tool's own short note about its environment.
+const SESSION_VARS = ['CLAUDE_CODE_REMOTE_SESSION_ID', 'CLAUDE_CODE_REMOTE', 'CLAUDE_CODE_SESSION_ID', 'CLAUDE_CODE_CHILD_SESSION', 'CLAUDE_CODE_USER_EMAIL', 'CLAUDE_CODE_SESSION_OWNER'];
+const env = { ...process.env, HOME: mkdtempSync(join(tmpdir(), 'afp-home-')) };
+for (const k of SESSION_VARS) delete env[k];
+const version = execFileSync('claude', ['--version'], { encoding: 'utf8', env }).trim();
 
 const turns = [];
 const models = new Set();
@@ -41,7 +51,7 @@ for (const [i, message] of spec.turns.entries()) {
   if (spec.model) args.push('--model', spec.model);
   if (session) args.push('--resume', session);
   args.push(message);
-  const out = execFileSync('claude', args, { cwd, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, timeout: 10 * 60 * 1000 });
+  const out = execFileSync('claude', args, { cwd, env, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, timeout: 10 * 60 * 1000 });
   const raw = JSON.parse(out);
   if (raw.is_error || typeof raw.result !== 'string') throw new Error(`turn ${i + 1} failed: ${out.slice(0, 500)}`);
   writeFileSync(join(dir, 'raw', `${name}-${i + 1}.json`), JSON.stringify(raw, null, 2) + '\n');
@@ -54,7 +64,8 @@ for (const [i, message] of spec.turns.entries()) {
 const transcript = {
   title: spec.title,
   ranOn: today,
-  how: `the claude command-line tool (${version}), not the claude.ai app; model ${[...models].join(', ') || 'unknown'}; no tools and no web search; a two-sentence system prompt in place of the app's`,
+  how: `the claude command-line tool (${version}), not the claude.ai app; model ${[...models].join(', ') || 'unknown'}; no tools and no web search; a clean environment with a two-sentence system prompt in place of the app's`,
+  clean: true,
   system: SYSTEM,
   turns,
 };
