@@ -1,0 +1,146 @@
+draw: 5
+pass: 4
+questions:
+  - id: m18-practice-testing
+    type: single
+    prompt: In Dunlosky and colleagues' 2013 review of ten study techniques, which two received a high utility rating?
+    options:
+      - Practice testing and distributed practice
+      - Rereading and highlighting
+      - Summarization and the keyword mnemonic
+      - Highlighting and imagery use for text learning
+    answer: [0]
+    explanation: Practice testing and distributed practice were rated high utility. Rereading and highlighting, which most students report using, were rated low; the authors suggest practice testing instead of rereading.
+    section: why-practice-is-worth-it
+
+  - id: m18-augmentation
+    type: single
+    prompt: In Anthropic's analysis of educator conversations, how did educators mostly use Claude for the category that includes creating practice problems?
+    options:
+      - Mostly working with Claude (77.4% augmentation), not handing it the job
+      - Mostly handing Claude the whole job (77.4% automation)
+      - They never used Claude for practice problems
+      - Only to grade the practice problems afterwards
+    answer: [0]
+    explanation: The category that includes creating educational materials and practice problems was 77.4% augmentation. Grading went the other way.
+    section: why-practice-is-worth-it
+
+  - id: m18-keys
+    type: single
+    prompt: In the question-bank example, what did checking all six keys and all 18 explanations of wrong options find?
+    options:
+      - All six keys were right, but two explanations needed fixing
+      - Two of the six keys were wrong
+      - Everything was right, so checking was unnecessary
+      - Half the explanations contradicted the keys
+    answer: [0]
+    explanation: The keys held up. The errors were in two explanations, which are what a student reads right after getting a question wrong.
+    section: question-banks-and-why-you-check-every-key
+
+  - id: m18-reversed
+    type: single
+    prompt: Claude said that reading p = 0.20 as an 80% chance that the two methods are equally effective was the same reversed conditional as in its first question. Why is that wrong?
+    options:
+      - Reversing the conditional would read p = 0.20 as a 20% chance the methods are equally effective
+      - A p-value of 0.20 is statistically significant at the 0.05 level
+      - That option was actually the correct answer
+      - The reversed conditional applies only to confidence intervals
+    answer: [0]
+    explanation: The reversed conditional treats p as the probability that the null hypothesis is true. The option reads 1 minus p that way instead, a different mistake. The option is still wrong, so the key stands, but the explanation would confuse a careful student.
+    section: question-banks-and-why-you-check-every-key
+
+  - id: m18-store-nothing
+    type: single
+    prompt: The STEM guide's practice-problem app has no accounts and no server. What does that keep simple?
+    options:
+      - The privacy story, because no student data is collected
+      - Grading, because the scores go straight into the gradebook
+      - Proctoring, because students can't use AI on it
+      - Attendance, because it records who opened it
+    answer: [0]
+    explanation: It stores nothing about the user. Named per-student results would be a different thing entirely (module 7).
+    section: a-practice-quiz-students-can-open
+
+  - id: m18-before-link
+    type: single
+    prompt: You've asked Claude to turn your checked questions into a practice quiz artifact. What should you do before sharing the link?
+    options:
+      - Click through every question and check that your keys and explanations came through unchanged
+      - Nothing, because the questions were already checked
+      - Ask Claude to confirm that its quiz is correct
+      - Share it and fix whatever students report
+    answer: [0]
+    explanation: The STEM guide puts it plainly, "Read the questions before you share the link." Checked questions can still change on the way into the quiz.
+    section: a-practice-quiz-students-can-open
+
+  - id: m18-worked-solution
+    type: single
+    prompt: How should you check a worked solution Claude wrote?
+    options:
+      - Work the problem yourself, and check any numerical answer by hand or with code you trust
+      - Accept it if every step reads clearly
+      - Ask Claude whether its solution is right
+      - Check only the final answer against the textbook's
+    answer: [0]
+    explanation: A solution can read well and still drop a sign partway through. Asking Claude to grade its own work isn't an independent check.
+    section: worked-solutions
+
+  - id: m18-rubric-test
+    type: single
+    prompt: Claude has drafted a rubric for your assignment. What's a good way to test it before students see it?
+    options:
+      - Score sample answers at different levels with it, and see whether the criteria separate them
+      - Ask Claude whether the rubric is fair
+      - Use it this term and revise it next year
+      - Add more criteria until it feels complete
+    answer: [0]
+    explanation: If a weak answer scores well, the rubric is rewarding the wrong thing. Module 7 shows how to get sample answers at three levels.
+    section: drafting-a-rubric
+
+  - id: m18-steiss
+    type: single
+    prompt: Steiss and colleagues (2024) compared feedback from trained human raters and from ChatGPT on 200 secondary-school essays. What did they find?
+    options:
+      - The humans did better on every measure except being criteria-based
+      - ChatGPT did better on every measure
+      - There was no difference on any measure
+      - ChatGPT did better on accuracy and tone, the humans on nothing
+    answer: [0]
+    explanation: Trained raters gave clearer, more accurate and better-prioritized feedback with a more supportive tone. The authors still see a use for AI feedback on early drafts, or where a trained educator isn't available.
+    section: feedback-drafts-against-your-rubric
+
+  - id: m18-feedback-fix
+    type: single
+    prompt: In the feedback example, what is one change worth making before the feedback goes to the student?
+    options:
+      - Cut the list of limitations Claude supplied and ask the student to find two
+      - Add a score out of 10
+      - Remove the comments on causal claims
+      - Double the length so it covers more
+    answer: [0]
+    explanation: Handing over three limitations does the student's thinking for them. The comments on causal claims are the most important part, and the score is yours to give.
+    section: feedback-drafts-against-your-rubric
+
+  - id: m18-grade-runs
+    type: single
+    prompt: Claude graded the same paragraph with the same rubric and prompt three times. What happened, and what does it show?
+    options:
+      - The same score each time, 2 out of 10, which shows consistency on one easy paragraph, not in general
+      - Three different scores, which proves Claude can't grade
+      - A higher score each time
+      - It refused to grade without more context
+    answer: [0]
+    explanation: The scores were identical, so there was no inconsistency to report. Three runs on one clear-cut paragraph is a small test, and the scores came with no reasons you could check or explain.
+    section: grading-stays-yours
+
+  - id: m18-faculty-view
+    type: single
+    prompt: In Anthropic's report, how did the surveyed Northeastern faculty rate AI for grading?
+    options:
+      - As the task AI was least effective at, even though 48.9% of grading conversations were automation-heavy
+      - As the task AI was most effective at
+      - As a task they had never tried with AI
+      - As the task they most wanted fully automated
+    answer: [0]
+    explanation: Grading was the second most automation-heavy task in Anthropic's data, and the one surveyed faculty thought AI did worst.
+    section: grading-stays-yours

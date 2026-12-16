@@ -1,0 +1,147 @@
+---
+number: 18
+title: Practice materials and feedback
+description: Question banks with explanations you check, a practice quiz as an artifact, worked solutions, rubric drafts, and feedback drafts against your rubric. Grading stays yours.
+minutes: 25
+version: "0.1"
+lastChecked: "not yet (draft)"
+objectives:
+  - Write practice questions with Claude, and check every key and every explanation before students see them.
+  - Turn checked questions into a practice quiz students can open, and draft worked solutions and rubrics with Claude.
+  - Draft feedback on de-identified work against your rubric, and keep the grading yourself.
+inYourCourse: Make one practice material for your course with Claude, a question set, a practice quiz or a worked solution, and check every key and every explanation yourself. Note what you fixed. This is part 3 of your capstone.
+sources:
+  - title: J. Dunlosky, K. A. Rawson, E. J. Marsh, M. J. Nathan and D. T. Willingham, "Improving Students' Learning With Effective Learning Techniques", Psychological Science in the Public Interest 14(1) 4 to 58 (2013)
+    url: https://doi.org/10.1177/1529100612453266
+    note: Abstract (read via Crossref) reviews 10 learning techniques; "Practice testing and distributed practice received high utility assessments"; rereading and highlighting are among the five rated low utility; "Most students report rereading and highlighting, yet these techniques do not consistently boost students' performance, so other techniques should be used in their place (e.g., practice testing instead of rereading)." The Association for Psychological Science's page on the monograph (psychologicalscience.org, pspi/learning-techniques) describes distributed practice as "spreading study sessions out over time".
+  - title: Anthropic, "Anthropic Education Report, How educators use Claude" (27 August 2025)
+    url: https://www.anthropic.com/research/anthropic-education-report-how-educators-use-claude
+    note: About 74,000 anonymized educator conversations on Claude.ai from May and June 2025, plus survey and qualitative research with 22 Northeastern University faculty who are early adopters of AI. University teaching and classroom instruction, "which includes creating educational materials and practice problems (77.4% augmentation)"; "48.9% of grading-related conversations being identified as automation-heavy", automation meaning the AI "directly performs the task"; grading "represents only 7% of the Claude.ai conversations we studied" but "emerged as the second most automation-heavy task", after managing finances (65.0%); "surveyed professors thought this was the single task that AI was least effective at"; educators build "HTML-based quizzes with automatic feedback systems" with Artifacts; a Northeastern professor, "students are not paying tuition for the LLM's time, they're paying for my time."
+  - title: S. Greenland, S. J. Senn, K. J. Rothman, J. B. Carlin, C. Poole, S. N. Goodman and D. G. Altman, "Statistical tests, P values, confidence intervals, and power, a guide to misinterpretations", European Journal of Epidemiology 31(4) 337 to 350 (2016)
+    url: https://doi.org/10.1007/s10654-016-0149-3
+    note: Read in full via Europe PMC (PMC4877414). Lists as misinterpretations that the P value is the probability that the test hypothesis is true, or "the probability that chance alone produced the observed association" ("a common variation of the first fallacy"); that a nonsignificant result means the test hypothesis "is true or should be accepted"; that statistical significance means "a scientifically or substantively important relation has been detected"; and that a specific 95% interval "has a 95 % chance of containing the true effect size". Repeated 95% intervals "will contain (i.e., include or cover) the true effect size" 95% of the time on average, and the effect sizes whose tests give P > 0.05 make up the 95% confidence interval.
+  - title: American Statistical Association, press release on the ASA Statement on Statistical Significance and P-Values (7 March 2016)
+    url: https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf
+    note: Lists the statement's six principles, including "P-values do not measure the probability that the studied hypothesis is true, or the probability that the data were produced by random chance alone" and "A p-value, or statistical significance, does not measure the size of an effect or the importance of a result." The statement itself is R. L. Wasserstein and N. A. Lazar, The American Statistician 70(2) 129 to 133 (2016), DOI 10.1080/00031305.2016.1154108 (metadata checked on Crossref; the journal's page refused automated access).
+  - title: NIST/SEMATECH e-Handbook of Statistical Methods, section 1.3.5.2, "Confidence Limits for the Mean"
+    url: https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm
+    note: Read 16 December 2026. The limits are the sample mean plus or minus a t percentile (which, from its definition, grows with the confidence level) times s divided by the square root of N; "As N increases, the interval gets narrower"; "The larger the sample standard deviation, the larger the confidence interval"; "a 95 % confidence interval does not mean that there is a 95 % probability that the interval contains the true mean", but "in the long run about 95 % of these intervals would contain the true mean"; in its example, "If the confidence interval contains 5, then H0 cannot be rejected."
+  - title: Yusuf Pisan, Claude for STEM Professors, version of 21 August 2026
+    url: https://github.com/pisanuw/claude-for-stem-professors
+    note: Project 2, a practice-problem app, asks for "10 multiple-choice questions with 4 options each", right or wrong after each answer "plus a 2-3 sentence explanation", a running score, a "try again" that reshuffles question order, and "Store nothing about the user"; then deploys to Netlify. "No accounts, no server, no student data collected." Suggests pasting your own question bank, or building the quiz from an old exam instead of inventing new problems; anonymous aggregates "carry almost none of the risk; named per-student results are a different thing entirely"; "Read the questions before you share the link. Claude writes plausible questions. You still need to check."
+  - title: J. Steiss, T. Tate, S. Graham, J. Cruz, M. Hebert, J. Wang, Y. Moon, W. Tseng, M. Warschauer and C. B. Olson, "Comparing the quality of human and ChatGPT feedback of students' writing", Learning and Instruction 91, 101894 (June 2024)
+    url: https://doi.org/10.1016/j.learninstruc.2024.101894
+    note: Abstract (read via OpenAlex) compares 200 pieces of human and 200 pieces of ChatGPT formative feedback on the same secondary student essays, scored on being criteria-based, clear directions for improvement, accuracy, prioritizing essential features and supportive tone; "Human raters were better at providing high-quality feedback to students in all categories other than criteria-based"; generative AI "may still be useful in some contexts, particularly in formative early drafts or instances where a well-trained educator is unavailable." The preprint on OSF (osf.io/ty3em, version of 5 September 2023) says the study used "ChatGPT (v.3.5)".
+  - title: D. C. Funder and D. J. Ozer, "Evaluating Effect Size in Psychological Research, Sense and Nonsense", Advances in Methods and Practices in Psychological Science 2(2) 156 to 168 (2019)
+    url: https://doi.org/10.1177/2515245919847202
+    note: Abstract (read via Crossref; the publisher's PDF refused automated access). The most common mistakes in describing effect sizes include "using arbitrary standards" and "squaring effect-size rs", which the authors call misleading; "an effect-size r of .30 indicates a large effect"; "A very large effect size (r = .40 or greater) in the context of psychological research is likely to be a gross overestimate that will rarely be found in a large sample or in a replication."
+---
+
+import TryIt from '../../../src/components/TryIt.astro';
+import CheckIt from '../../../src/components/CheckIt.astro';
+import Example from '../../../src/components/Example.astro';
+import bank from './examples/question-bank.json';
+import feedback from './examples/feedback-draft.json';
+import gradeA from './examples/grade-run-a.json';
+
+Students learn by practising, and practice needs material: questions, worked solutions, feedback on drafts. It's slow to write, and Claude can draft most of it. It's also where a wrong answer key does quiet damage. One line holds all the way through this module: Claude drafts, you check, and the grade is yours.
+
+## Why practice is worth it
+
+In 2013, John Dunlosky and four colleagues reviewed ten study techniques. Two got their top rating, high utility: practice testing, and distributed practice (spreading study sessions out over time). Rereading and highlighting, which most students report using, were rated low. The authors' advice is "practice testing instead of rereading".
+
+So practice questions are worth having, lots of them, spread across the term. The limit has always been writing them. Good questions with good explanations take hours.
+
+Educators already do this with Claude, and mostly as a collaboration. In Anthropic's analysis of about 74,000 educator conversations (module 17 has the details), the category that includes creating practice problems was 77.4% augmentation: the educator working with Claude, not handing it the job. Grading went the other way. More on that at the end.
+
+## Question banks, and why you check every key
+
+Module 6 showed what a brief adds to a quiz request: wrong answers built from real misconceptions, with a note on each. Those notes are the part you'd otherwise write yourself. They're also the part nobody checks.
+
+So I asked for six questions on p-values and confidence intervals, a topic with a well-documented list of misconceptions, and checked everything.
+
+<Example title="Six practice questions, with the misconceptions behind the wrong answers" transcript={bank}>
+<p>A three-sentence prompt for a first-year statistics course.</p>
+<div slot="after">
+<p>I checked all six keys and all 18 explanations of wrong options against Greenland and colleagues' guide to misinterpretations of P values and confidence intervals, and the NIST handbook's page on confidence limits, with the ASA's six principles on p-values as a cross-check.</p>
+<p>All six keys are right. Sixteen of the 18 explanations hold up, and several are good enough to use as they are. The "happened by chance alone" trap in question 1 is the one the ASA names in its second principle, and Greenland and colleagues explain it the same way Claude does. The teaching note on why "a 95% probability" is shaky matches NIST's.</p>
+<p>Two need fixing. In question 3, option C reads p = 0.20 as an 80% chance that the methods are equally effective, and Claude calls this "the same reversed conditional as in Question 1". It isn't. Reverse the conditional and p = 0.20 becomes a 20% chance that the methods are equally effective. In question 1, Claude read 1 − p as the probability of the alternative; here it reads 1 − p as the probability of the null, and calls them the same mistake. The option is still wrong, so the key stands. But the explanation would confuse exactly the student who reads it carefully.</p>
+<p>In question 4, the explanation for option C rests on "This was observational data", and the question never says so. One word fixes it: "An observational study of 50,000 people".</p>
+<p>That's the lesson. The keys were right, and the errors were in the explanations, which are what a student reads right after getting a question wrong. Check both. And, as module 6 says, check the misconceptions against the mistakes your own students make.</p>
+</div>
+</Example>
+
+## A practice quiz students can open
+
+Checked questions do more in front of students. In my STEM guide, Project 2 builds a practice-problem app: ten multiple-choice questions, right or wrong after each answer with a short explanation, a running score, and a "try again" that reshuffles the order. No accounts, no server, no student data collected. The guide deploys it to Netlify. You don't need to. Ask Claude to build it as an artifact in the chat, and share it by link; module 17 covers sharing, including which plans allow it. Anthropic's report found educators doing exactly this, building "HTML-based quizzes with automatic feedback systems".
+
+Three suggestions.
+
+- **Give it your checked questions.** The guide suggests pasting in your own question bank, or building the quiz from an old exam, instead of letting Claude invent new problems. Otherwise you're checking a second set.
+- **Keep it storing nothing.** If you add tracking later, the guide is blunt about the trade: anonymous counts of which questions get missed carry almost none of the risk; named per-student results are a different thing entirely (module 7).
+- **Read it before you share it.** The guide's own last line on this project: "Read the questions before you share the link. Claude writes plausible questions. You still need to check." Click through every question, wrong answers included, and make sure your keys and explanations survived the trip from your list to the quiz. Try it on a phone and with the keyboard alone (module 19).
+
+A practice quiz sits in the open lane (module 15). Module 13 showed AI browsers answering Canvas quizzes, and nothing stops a student pasting this one into a chatbot. I think that's fine. It's practice, and a student who outsources it is only skipping their own.
+
+## Worked solutions
+
+Worked solutions are the other half of practice: students check their work against them. Ask Claude for a solution in your notation, at your students' level, with a reason for each step. Then ask for the most common wrong solution and the line where it goes wrong. I think that's often the more useful handout.
+
+Then work the problem yourself. A solution can read beautifully and still drop a sign in line 4 (module 3 calls this fluent and wrong). For anything numerical, check the final answer independently, by hand or with code you trust, not by asking Claude whether it's right.
+
+## Drafting a rubric
+
+A rubric is your own material (module 7), so there's no privacy question in drafting one with Claude. Give it the assignment, the learning goals and the points, and ask for criteria a grader can observe, with what full, partial and no credit look like for each.
+
+The rubric in this module's examples has three criteria: interpretation using the study's own numbers, limitations specific to the study, and claims that match the design. I wrote it for this module, along with the student paragraph below.
+
+Then test the draft before students see it. Module 7 shows how to get sample answers at three levels. Score them with the rubric and see whether the criteria separate them; if a weak answer scores well, the rubric is rewarding the wrong thing. Module 15 has more on rubrics that reward reasoning.
+
+## Feedback drafts, against your rubric
+
+Privacy first. Student work is student data, and module 7 covers what that means: whether your institution allows it at all, in which tool, how carefully to de-identify it, and whether to ask the student. If the answer is no, everything below still works with sample answers you wrote yourself.
+
+How good is AI feedback? One careful comparison is Steiss and colleagues (2024). They took 200 secondary-school essays, each with formative feedback from trained human raters and from ChatGPT (version 3.5, according to their preprint), and scored both. The humans did better on every measure except one, being criteria-based: clearer directions, more accurate, better at putting the essentials first, more supportive. The authors still think AI feedback may be useful "in formative early drafts or instances where a well-trained educator is unavailable". That was an older model and younger students, so I wouldn't lean on the details. I'd take two things from it: give Claude your rubric, and read what comes back for accuracy and priorities.
+
+<Example title="Feedback on one student's work, against my rubric" transcript={feedback}>
+<p>A Discussion section from a lab report in a research methods course. I wrote the paragraph for this module; no student wrote it.</p>
+<div slot="after">
+<p>It did what I asked: the rubric's three criteria in order, what works first, no score, and 196 words. It also set priorities, one of the measures where Steiss and colleagues found humans ahead. "This is the most important revision" sits on Claims, which is where I'd put it. The arithmetic is right, too: .41 squared is .168.</p>
+<p>Three things I'd change before a student sees it. First, the framing of r. "A moderate positive correlation" and "about 17% of the variation" are common readings, but they aren't settled. Funder and Ozer argue that squaring r is misleading, and that in psychology an r of .30 is already a large effect; by their benchmarks .41 is very large, and effects that size are "likely to be a gross overestimate". Which view your course teaches is your call, and Claude picked one without saying there was a choice. Second, it does the student's thinking: the Limitations paragraph hands over three more limitations. I'd cut the list and ask the student to find two. Third, a small slip: it says the eight-hour advice fails "since you didn't test any specific amount of sleep". The study did measure how much students slept. The problem is the one under Claims: a correlation can't show that more sleep would raise anyone's score, at eight hours or any other number.</p>
+<p>None of that is a reason not to use it. It's a reason to read it, the way you'd read a new TA's comments before they go back.</p>
+</div>
+</Example>
+
+## Grading stays yours
+
+Grading is where Anthropic's report found educators handing over the job. Of the grading-related conversations, 48.9% were automation-heavy, Claude doing the task rather than helping with it. Grading was only 7% of the conversations, but it was the second most automation-heavy task in the study, after managing finances. And the 22 Northeastern faculty Anthropic surveyed rated grading as the task AI was least effective at. One of them put it this way: "students are not paying tuition for the LLM's time, they're paying for my time."
+
+Module 3 says each next piece of a reply is picked with a bit of randomness, so the same question asked twice gets two different answers. So I gave Claude the same paragraph and rubric three times, with the same prompt, and asked for scores only.
+
+<Example title="The same work, graded by Claude (run 1 of 3)" transcript={gradeA}>
+<p>The same paragraph and rubric, in a fresh conversation, with a request for the scores and nothing else.</p>
+<div slot="after">
+<p>All three runs gave the same answer: Interpretation 1 out of 4, Limitations 1 out of 3, Claims 0 out of 3, total 2 out of 10. If the scores had differed, this would be a section about consistency. They didn't, so it isn't. Three runs on one paragraph is a small test, and this paragraph is easy to score: "proves" and "causes" from a correlation, one generic limitation, none of the study's numbers. Borderline work is where graders disagree, and I didn't test that.</p>
+<p>The scores are defensible against the rubric. They still aren't a grade I could give. There are no reasons, because I asked for none, so there's nothing to check and nothing to tell the student. Ask for reasons and you have a feedback draft, which is the previous section: something you read, correct and sign.</p>
+</div>
+</Example>
+
+So here's where I land. Claude can draft nearly everything students practise with: questions, quizzes, solutions, rubrics, feedback. All of it gets checked, and none of it is a grade. A grade is a judgment about one student's work, and you have to be able to explain it to them. That stays with you. Your institution may have its own rules on top (module 7).
+
+## Try it
+
+<TryIt title="Try it: a question bank with misconceptions" look="Every key, worked yourself. Every explanation of a wrong option, checked against a source you trust and against the mistakes your students actually make.">
+I teach [course] to [who your students are]. Write [number] multiple-choice questions on [topic]. For each, give four options, the correct answer, and for each wrong option, the misconception that makes it tempting. Mark any question where you're unsure of the key.
+</TryIt>
+
+<TryIt title="Try it: a practice quiz as an artifact" look="Your keys and explanations, unchanged. Then whether it works on a phone and with the keyboard alone, and that it stores nothing.">
+Build a practice quiz as an artifact for [topic], for [who your students are], using exactly these questions, keys and explanations: [paste your checked questions]. After each answer, show right or wrong and the explanation. Keep a running score, and end with a summary screen and a "try again" button that reshuffles the questions. Make it work on phones, and store nothing about the user. Ask me any questions before you start.
+</TryIt>
+
+<TryIt title="Try it: feedback against your rubric" look="Every claim checked against the work and the rubric, nothing that does the student's thinking for them, and nothing you wouldn't sign.">
+Here is my rubric: [criteria and points]. Here is a [type of assignment] from my [course], with every name and identifying detail removed: [paste]. Draft feedback for the student, organized by rubric criterion, under 200 words. Start with what works. Where the student should find something themselves, ask a question instead of giving the answer. Don't give a score.
+</TryIt>
+
+<CheckIt>
+Before students see anything Claude helped make, work every key yourself, read every explanation as a confused student would, and check every number. Before feedback goes back, check it against the work and your rubric. The grade is yours.
+</CheckIt>

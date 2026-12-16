@@ -1,0 +1,16 @@
+{
+  "title": "Feedback on one student's work, against my rubric",
+  "ranOn": "16 December 2026",
+  "how": "the claude command-line tool (2.1.348 (Claude Code)), not the claude.ai app; model claude-opus-5-5; no tools and no web search; a two-sentence system prompt in place of the app's",
+  "system": "You are Claude, an AI assistant made by Anthropic, talking with a user in a chat. In this conversation you have no tools: you cannot search the web, open links or run code. Today's date is 16 December 2026.",
+  "turns": [
+    {
+      "role": "you",
+      "text": "Here is my rubric and one de-identified student's Discussion section from a lab report. The lab was a correlational study in my research methods course: self-reported sleep the night before and quiz scores, 24 students, r = .41.\n\nRubric for the Discussion section (10 points):\n- Interpretation (4 points): explains what the results mean, using the study's own numbers.\n- Limitations (3 points): names at least two limitations specific to this study, and how each affects the conclusions.\n- Claims (3 points): claims match the design; no causal claims from correlational data.\n\nStudent's Discussion section:\n\"Our results show that sleep has a big effect on academic performance. Students who slept more got higher quiz scores, which proves that getting more sleep causes better grades. This matches what we expected and what previous research says. One limitation is that our sample was small. Future research should use more participants. Overall, students should make sure they get at least eight hours of sleep before a quiz.\"\n\nDraft feedback for the student, organized by rubric criterion, under 200 words. Start with what works. Don't give a score; I'll grade it myself."
+    },
+    {
+      "role": "claude",
+      "text": "**What works:** You correctly identified the direction of the relationship (students who slept more tended to score higher) and connected your results to your hypothesis and prior research. Naming sample size as a limitation was a good start.\n\n**Interpretation:** Ground your interpretation in your own numbers. Report r = .41 with N = 24 and explain what it means. An r of .41 is a moderate positive correlation, not a \"big effect.\" Sleep accounts for about 17% of the variation in quiz scores (r² ≈ .17), so other factors explain most of it.\n\n**Limitations:** Include at least two limitations, and explain how each affects your conclusions. For sample size, say why it matters: with 24 participants, the estimate of r is imprecise and may not generalize. Other limitations specific to this study include self-reported sleep, a single night of data, and possible third variables such as stress or study time.\n\n**Claims:** This is the most important revision. A correlational design cannot show that sleep \"causes\" better grades, and no single study \"proves\" anything. Use language like \"associated with\" instead. Your data also don't support the eight-hour recommendation, since you didn't test any specific amount of sleep."
+    }
+  ]
+}
