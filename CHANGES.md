@@ -59,3 +59,4 @@
 2026-12-16 [doc] Source pass, modules 1 to 7: modules 1, 3 to 7 checked; module 2 stays draft (5 sources unreadable); fixed Deep Blue, LLaMA, constitution, custom GPTs, Free plan, GDPR wording
 2026-12-16 [doc] Source pass, modules 8 to 14: module 13 confirmed; 8 to 12 and 14 stay draft (unread: PNAS, WSU, NBER, APA, Styles, others); artifact sharing note, Bjork wording, Reading edit fixed
 2026-12-16 [doc] Source pass, modules 15 to 20: all sources opened; fixed report dates, share-link sign-in date, Liang quote, diagram scope, authors; lastChecked set to 16 December 2026
+2026-12-16 [doc] Module 18 back to draft: three of its claims were checked against abstracts only, and the rule is to read each source
