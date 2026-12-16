@@ -110,3 +110,9 @@
 2026-12-16 [doc] Fact check, module 9: read HEPI, Gallup, Anthropic report and the two studies (PNAS via PMC12232635, Kestin via PMC); fixed Gallup (57%, 42% discourage plus 11% prohibit), Anthropic (higher-education emails, 5.4% of degrees, collaborative), Kestin (tutor built by the authors); lastChecked set
 2026-12-16 [doc] Fact check, module 11: read the arXiv full text of the AI Assessment Scale, MLA, Missouri and the PMC copy of Bastani; APA blog unreadable, so cut its quote, date and example and cite a library guide for the format; fixed Level 2 and 5 wording; lastChecked set
 2026-12-16 [doc] Review of #24: module 2 reads R1 Revisited in full, attributes the secretary detail and Lighthill quote; module 9 reads the HEPI report; module 11 cites the APA Style post itself
+2026-12-16 [doc] Privacy page says what signing in stores (email, display name; Turnstile on the email-code path) and where Delete my account is; Run it here gives its caps (20 a day, 60 a week)
+2026-12-16 [code] Gallery loads its list once per page load, not three times; live e2e checks fail when the list does not load
+2026-12-16 [doc] Privacy page, review of #15: what the device keeps once signed in, the Google profile, the email-code log (30 days, keyed hashes) and mail service, and what Delete my account does and does not reach
+2026-12-16 [code] e2e waits for the gallery's ?project= preselect instead of reading it at once (it failed against production at 4d9e5d1)
+2026-12-16 [doc] Privacy page, diff check of #15: the stored sign-in session holds the email address and name; the browser id and code time are kept when a code is asked for, signed in or not
+2026-12-16 [doc] Privacy page: the stored session holds the Google profile only with Google sign-in; when the code time and the browser id are removed
