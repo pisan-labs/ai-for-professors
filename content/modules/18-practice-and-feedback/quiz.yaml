@@ -22,7 +22,7 @@ questions:
       - They never used Claude for practice problems
       - Only to grade the practice problems afterwards
     answer: [0]
-    explanation: The category that includes creating educational materials and practice problems was 77.4% augmentation. Grading went the other way.
+    explanation: The category that includes creating educational materials and practice problems was 77.4% augmentation. Grading was more automated, with 48.9% of grading-related conversations automation-heavy.
     section: why-practice-is-worth-it
 
   - id: m18-keys
@@ -46,12 +46,12 @@ questions:
       - That option was actually the correct answer
       - The reversed conditional applies only to confidence intervals
     answer: [0]
-    explanation: The reversed conditional treats p as the probability that the null hypothesis is true. The option reads 1 minus p that way instead, a different mistake. The option is still wrong, so the key stands, but the explanation would confuse a careful student.
+    explanation: The reversed conditional treats p as the probability that the null hypothesis is true. The option instead treats 1 minus p as the probability the null is true, a different mistake. The option is still wrong, so the key stands, but the explanation would confuse a careful student.
     section: question-banks-and-why-you-check-every-key
 
   - id: m18-store-nothing
     type: single
-    prompt: The STEM guide's practice-problem app has no accounts and no server. What does that keep simple?
+    prompt: The STEM guide's practice-problem app has no accounts and no server. Besides the engineering, what does that keep simple?
     options:
       - The privacy story, because no student data is collected
       - Grading, because the scores go straight into the gradebook
@@ -80,7 +80,7 @@ questions:
       - Work the problem yourself, and check any numerical answer by hand or with code you trust
       - Accept it if every step reads clearly
       - Ask Claude whether its solution is right
-      - Check only the final answer against the textbook's
+      - Skim the steps and accept it if nothing looks odd
     answer: [0]
     explanation: A solution can read well and still drop a sign partway through. Asking Claude to grade its own work isn't an independent check.
     section: worked-solutions
@@ -111,7 +111,7 @@ questions:
 
   - id: m18-feedback-fix
     type: single
-    prompt: In the feedback example, what is one change worth making before the feedback goes to the student?
+    prompt: In the feedback example, which change does the module suggest making before the feedback goes to the student?
     options:
       - Cut the list of limitations Claude supplied and ask the student to find two
       - Add a score out of 10
