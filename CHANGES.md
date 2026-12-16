@@ -62,3 +62,5 @@
 
 2026-12-16 [decision] Owner: the course has no relationship with Anthropic; stated in module 4 (why this course uses Claude) and on the About page
 2026-12-16 [decision] Owner confirmed the title Chief Education Officer, HintWise; module 19's Tagging Doctor disclosure now names it. Module 19's two marked readings and the lengths of modules 19 and 20 stay
+
+2026-12-16 [note] Repository transferred by the owner to pisan-labs/ai-for-professors and made public; PR #1 moved with it
