@@ -56,14 +56,16 @@ export function turnLimit(canaryTokens, promptsSoFar, earlierOutputTokens) {
 // attribution reminder, the session link, the system-reminder wrapper, the
 // session's scratchpad or a home folder (Linux or macOS), the account block, or anyone's email
 // address. Case does not matter.
-const LEAK = /Co-Authored-By|Claude-Session|claude\.ai\/code\/session|system-reminder|userEmail|scratchpad|\/root\b|\/home\/[\w.-]+\/|\/tmp\/claude-\d+\//i;
-// A macOS home folder anywhere in a path, in any case, except inside a web
-// address, so https://api.github.com/users/<name>/ is not one. The scan reads raw
-// JSON, where a newline before the path is the two characters \n (review of #25).
-const MAC_HOME = /(?<!https?:\/\/[^\s"'<>\\]*)\/Users\/[\w.-]+\//i;
+const LEAK = /Co-Authored-By|Claude-Session|claude\.ai\/code\/session|system-reminder|userEmail|scratchpad|\/root\b|\/tmp\/claude-\d+\//i;
+// A home folder, Linux (/home/<name>) or macOS (/Users/<name>), anywhere in a path, in
+// any case, with or without a slash after the name, except inside a web address, so
+// https://api.github.com/users/<name> is not one. The scan reads raw JSON, where a
+// newline before the path is the two characters \n (review of #25) and a slash may be
+// written \/ (findLeak undoes that first).
+const HOME = /(?<!https?:\/\/[^\s"'<>\\]*)\/(?:home|Users)\/[\w.-]+/i;
 // An email address needs a top-level domain of letters, so a package version
-// (react@18.3.1) is not one.
-const EMAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b/g;
+// (react@18.3.1) is not one. A digit straight after it still ends it (a@school.edu2).
+const EMAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}(?![A-Za-z])/g;
 // Addresses that appear in clean answers: GitHub's no-reply and SSH remotes
 // (git@github.com:owner/repo.git), and example.com, .org and .net (reserved for
 // examples, RFC 2606) plus example.edu (not reserved, but a common stand-in), and
@@ -72,11 +74,12 @@ const ALLOWED_EMAIL = /@users\.noreply\.github\.com$|^git@(github|gitlab)\.com$|
 
 /** The first piece of leaked session context in text, or null. */
 export function findLeak(text) {
-  const m = LEAK.exec(text) ?? MAC_HOME.exec(text);
+  const raw = text.replace(/\\\//g, '/'); // JSON may write a slash as \/
+  const m = LEAK.exec(raw) ?? HOME.exec(raw);
   if (m) return m[0].trim();
   // A JSON-escaped newline or tab before a Python decorator ("...\\n@app.route(") would otherwise
   // read as part of an address, so escapes count as spaces here.
-  const plain = text.replace(/\\[nrt]/g, ' ');
+  const plain = raw.replace(/\\[nrt]/g, ' ');
   for (const m of plain.matchAll(EMAIL)) {
     const e = m[0];
     const end = m.index + e.length;
