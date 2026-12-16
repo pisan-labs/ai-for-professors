@@ -6,7 +6,7 @@ import TryIt from '../../components/TryIt.astro';
 import CheckIt from '../../components/CheckIt.astro';
 import Example from '../../components/Example.astro';
 import { getCollection, render } from 'astro:content';
-import { MODULES, PARTS, neighbours, type ModuleInfo } from '../../data/curriculum';
+import { MODULES, CORE_MODULES, PARTS, neighbours, type ModuleInfo } from '../../data/curriculum';
 
 export async function getStaticPaths() {
   return MODULES.map((m) => ({ params: { slug: m.slug }, props: { info: m } }));
@@ -29,7 +29,10 @@ const components = { TryIt, CheckIt, Example };
 <Base title={`${info.number}. ${info.title}`} description={entry?.data.description ?? info.summary} current="modules">
   <article data-module={info.slug} data-written={entry ? 'yes' : 'no'}>
     <header class="module-header">
-      <p class="kicker">Part {part.number}, {part.title} · Module {info.number} of {MODULES.length}</p>
+      <p class="kicker">
+        Part {part.number}, {part.title} · Module {info.number}
+        {info.optional ? ', not needed for the certificate' : ` of ${CORE_MODULES.length}`}
+      </p>
       <h1>{info.title}</h1>
       {
         entry && (
@@ -78,7 +81,7 @@ const components = { TryIt, CheckIt, Example };
         <div class="prose">
           <p class="lede">{info.summary}</p>
           <p class="notice">
-            This module is being written. Its quiz counts toward the certificate once it is published. Meanwhile, jump to
+            {info.optional ? 'This optional module is being written.' : 'This module is being written. Its quiz counts toward the certificate once it is published.'} Meanwhile, jump to
             any module that is ready from the <a href={`${base}#map`}>module map</a>.
           </p>
         </div>

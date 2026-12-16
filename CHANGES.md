@@ -50,9 +50,23 @@
 2026-12-16 [decision] Owner confirmed the title Chief Education Officer, HintWise; module 19's Tagging Doctor disclosure now names it. Module 19's two marked readings and the lengths of modules 19 and 20 stay
 2026-12-16 [note] Repository transferred by the owner to pisan-labs/ai-for-professors and made public; PR #1 moved with it
 2026-12-16 [code] netlify.toml: an ignore command, so a push that changes none of the site's inputs (src, content, public, astro.config.mjs, tsconfig.json, package files, netlify.toml) builds nothing and spends no deploy credits.
+2026-12-16 [doc] Module 22 (Build a course website) drafted: artifact route and GitHub plus Netlify route, quiz of 10, two worked examples run for real on a fictional course (FICT 210); sharing facts read from Anthropic's help pages 16 December 2026
+2026-12-16 [doc] Small project 1 (Syllabus scavenger hunt) drafted, with a worked example run for real on the fictional FICT 210 syllabus
+2026-12-16 [doc] Small project 2 (Flip cards from your lecture notes) drafted, with a worked example run for real on fictional chemistry notes (FICT 105)
+2026-12-16 [doc] Small project 3 (Exit tickets from the day's plan) drafted, with a worked example run for real on a fictional writing class (FICT 150)
+2026-12-16 [decision] Owner, "19-26 yes": optional Part 6 (modules 21 to 25) and small projects outside the certificate; a public gallery of claude.ai artifact links with names, thumbs up and reports; Claude in the page on the cheapest model
+2026-12-16 [code] Curriculum: Part 6, Build it (optional), modules 21 to 25; certificate and home meter count the 20 core modules only; small projects collection and pages
+2026-12-16 [code] Platform sign-in and model-call modules copied from claude-built-apps platform/templates/app with their tests (vitest); sign-in stays off until src/lib/backend.json says live
+2026-12-16 [code] Gallery: migration 0001_gallery.sql (not applied; reads only through gallery(), writes through functions, 5 shares a day, hidden at 3 reports, admin restore or delete) with 34 database checks on a scratch PostgreSQL
+2026-12-16 [code] Gallery page with a demo store in the browser until the backend is live; Run it here box (own key now, HintWise key once live) in module 3; e2e for both, and a live-wiring e2e with the database stubbed
+2026-12-16 [doc] About page: the gallery shows the name you type publicly; how to remove an item or ask for a takedown; what Run it here sends where
+2026-12-16 [doc] Fact check of module 22, three small projects, About and Gallery text: Yale source split into the 2001 and 2016 books, legacy Publish wording by plan, gateway and account-deletion text matched to platform.md, lastChecked set where every source was read (flashcards stays draft: Dunlosky full text blocked)
 2026-12-16 [code] Security headers: a hash-based Content-Security-Policy meta tag from Astro on every page (own host only), and frame-ancestors, X-Frame-Options, nosniff, Referrer-Policy, HSTS and Permissions-Policy in netlify.toml
 2026-12-16 [code] CSP follow-up: the theme script is a file loaded first in body (after the policy, before paint); the build check fails on any inline script outside the policy or before it; e2e ignores Netlify's preview toolbar messages
 2026-12-16 [code] Review minors on #1: one line per CHANGES.md entry, course length about 9 hours (525 minutes), a malformed hash no longer throws in Tabs, transcript links only for http(s), mailto and in-page targets, e2e waits for page state instead of racing scripts
 2026-12-16 [code] Review nits on #5: the Tabs click handler decodes safely too; Example.astro uses the tested linkRenderer from safe-href.ts; the quiz and certificate set a ready flag that the e2e waits for
+2026-12-16 [code] #3 on main: the CSP allows api.anthropic.com (Run it here with your own key); once live, auth.hintwise.org, Turnstile, the sign-in panel's style by hash and style attributes for Google's G
 2026-12-16 [code] netlify.toml: ai-for-professors.netlify.app redirects (301) to ai-for-professors.hintwise.org
 2026-12-16 [decision] Question 29 defaulted to the recommendation: examples run through the claude command-line tool record date, tool version, model and system prompt in place of a plan; CLAUDE.md says so. Undo: revert this line and re-run the examples in claude.ai
+2026-12-16 [code] Review of #3: shares counted from an append-only log; reported or hidden links blocked from re-sharing; no self-votes; links without trailing slash; gateway row off; scanner-safe test keys; vitest 5
+2026-12-16 [code] Gallery: no self-reports; removal alone blocks no link (only hiding by 3 reports or an admin does); admins list and unblock links; 55 database checks

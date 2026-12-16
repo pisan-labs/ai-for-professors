@@ -1,0 +1,221 @@
+{
+  "duration_api_ms": 83137,
+  "stop_reason": "end_turn",
+  "session_id": "8da280c8-8ca0-43f4-bfec-0923e477d833",
+  "total_cost_usd": 0.1293761,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 1385,
+    "cache_read_input_tokens": 2087,
+    "output_tokens": 10806,
+    "output_tokens_details": {
+      "thinking_tokens": 4584
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1385,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 10806,
+        "cache_read_input_tokens": 2087,
+        "cache_creation_input_tokens": 1385,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1385
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 12008,
+      "thinkingTokens": 5121,
+      "cacheReadInputTokens": 3321,
+      "cacheCreationInputTokens": 2238,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 2238,
+      "webSearchRequests": 0,
+      "costUSD": 0.1293761,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here's the file. I had no way to run code here, so I haven't tested it in a browser. Please open it once on your phone before sharing.\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>FICT 210 Syllabus Scavenger Hunt</title>\n<style>\n  :root {\n    --bg: #f1f7ee;\n    --card: #ffffff;\n    --ink: #1d2b20;\n    --muted: #4d5f50;\n    --green: #2f6b3a;\n    --green-light: #dcebd6;\n    --border: #b9cdb3;\n    --good-bg: #e2f3df;\n    --good-ink: #1b5227;\n    --bad-bg: #fbeee0;\n    --bad-ink: #7a3d00;\n  }\n  * { box-sizing: border-box; }\n  body {\n    margin: 0;\n    background: var(--bg);\n    color: var(--ink);\n    font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n    font-size: 18px;\n    line-height: 1.45;\n  }\n  main { max-width: 640px; margin: 0 auto; padding: 16px; }\n  h1 { font-size: 1.4rem; margin: 8px 0 4px; color: var(--green); }\n  .sub { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; }\n  .status {\n    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px;\n    font-size: 0.95rem; color: var(--muted); margin-bottom: 6px;\n  }\n  .bar { height: 8px; background: var(--green-light); border-radius: 4px; overflow: hidden; margin-bottom: 14px; }\n  .bar > div { height: 100%; background: var(--green); width: 0; transition: width 0.3s; }\n  .card {\n    background: var(--card); border: 1px solid var(--border);\n    border-radius: 12px; padding: 18px;\n  }\n  .qnum { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 4px; }\n  .question { font-size: 1.15rem; font-weight: 600; margin: 0 0 14px; }\n  .options { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }\n  button {\n    font: inherit; cursor: pointer; border-radius: 10px;\n    min-height: 48px; padding: 10px 14px;\n  }\n  .opt {\n    width: 100%; text-align: left; background: #fff; color: var(--ink);\n    border: 2px solid var(--border);\n  }\n  .opt:hover:not(:disabled) { border-color: var(--green); background: #f7fbf5; }\n  .opt:focus-visible, .btn:focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; }\n  .opt.wrong { background: var(--bad-bg); border-color: #c9812f; color: var(--bad-ink); }\n  .opt.right { background: var(--good-bg); border-color: var(--green); color: var(--good-ink); font-weight: 600; }\n  .opt:disabled { cursor: default; }\n  .opt.wrong:disabled { opacity: 0.85; }\n  .feedback { margin-top: 14px; padding: 12px 14px; border-radius: 10px; }\n  .feedback:focus { outline: none; }\n  .feedback.good { background: var(--good-bg); color: var(--good-ink); }\n  .feedback.bad { background: var(--bad-bg); color: var(--bad-ink); }\n  .feedback p { margin: 0 0 6px; }\n  .feedback p:last-child { margin-bottom: 0; }\n  .look { font-weight: 600; }\n  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }\n  .btn { border: 2px solid var(--green); background: var(--green); color: #fff; font-weight: 600; }\n  .btn.secondary { background: #fff; color: var(--green); }\n  .hidden { display: none; }\n  .final h2 { margin-top: 0; color: var(--green); }\n  .privacy { font-size: 0.85rem; color: var(--muted); margin-top: 16px; text-align: center; }\n</style>\n</head>\n<body>\n<main>\n  <h1>FICT 210 Syllabus Scavenger Hunt</h1>\n  <p class=\"sub\">Introduction to Lichen Ecology. Keep the syllabus open in another tab and hunt for each answer.</p>\n\n  <div class=\"status\" aria-live=\"polite\">\n    <span id=\"progressText\"></span>\n    <span id=\"scoreText\"></span>\n  </div>\n  <div class=\"bar\" aria-hidden=\"true\"><div id=\"barFill\"></div></div>\n\n  <section class=\"card\" id=\"quiz\">\n    <p class=\"qnum\" id=\"qnum\"></p>\n    <p class=\"question\" id=\"qtext\"></p>\n    <ul class=\"options\" id=\"options\"></ul>\n    <div class=\"feedback hidden\" id=\"feedback\" tabindex=\"-1\" aria-live=\"polite\"></div>\n    <div class=\"actions\">\n      <button class=\"btn secondary hidden\" id=\"showBtn\" type=\"button\">Show me the answer</button>\n      <button class=\"btn hidden\" id=\"nextBtn\" type=\"button\">Next question</button>\n    </div>\n  </section>\n\n  <section class=\"card final hidden\" id=\"final\">\n    <h2>Hunt complete</h2>\n    <p id=\"finalScore\"></p>\n    <p id=\"finalNote\"></p>\n    <div class=\"actions\">\n      <button class=\"btn\" id=\"restartBtn\" type=\"button\">Start over</button>\n    </div>\n  </section>\n\n  <p class=\"privacy\">Nothing you do here is saved or sent anywhere. Refresh the page and it starts fresh.</p>\n</main>\n\n<script>\n(function () {\n  var ASK = \"It's not in the syllabus. I'd need to ask Dr. Example.\";\n  var ASK_HOW = \"Ask Dr. Example in class, at office hours (Thursdays 11 am to noon, Room 104), or through Canvas. You'll get a reply within one working day.\";\n\n  // correct = index of correct option. askMe = true when the right answer is \"not in the syllabus\".\n  var QUESTIONS = [\n    {\n      q: \"When and where are Dr. Example's office hours?\",\n      options: [\n        \"Mondays 10:30 to 11:50 am, Ecology Hall 210\",\n        \"Thursdays 11 am to noon, Room 104, Ecology Hall\",\n        \"Wednesdays right after class, Ecology Hall 210\",\n        \"By appointment only\"\n      ],\n      correct: 1,\n      section: \"the instructor and office hours line near the top\",\n      note: \"Ecology Hall 210 is where class meets. Office hours are Thursdays 11 am to noon in Room 104.\"\n    },\n    {\n      q: \"Which graded item is due on the Wednesday of week 9, and how much is it worth?\",\n      options: [\n        \"Final presentation, 20%\",\n        \"Field notebook, 30%\",\n        \"Identification project, 30%\",\n        \"Second quiz, 20%\"\n      ],\n      correct: 2,\n      section: \"the Grading section\",\n      note: \"The identification project is worth 30% and is due Wednesday of week 9. The quizzes are weeks 4 and 8, and the final presentation is the last class.\"\n    },\n    {\n      q: \"Your identification project is handed in two days late. How much is taken off?\",\n      options: [\n        \"10%\",\n        \"20%\",\n        \"30%\",\n        \"It is not accepted\"\n      ],\n      correct: 1,\n      section: \"the Late work section\",\n      note: \"It's 10% off per day, so two days late is 20% off. After three days, work is not accepted.\"\n    },\n    {\n      q: \"Which use of AI does the syllabus allow?\",\n      options: [\n        \"Using AI to draft your final presentation, as long as you cite it\",\n        \"Using AI to identify a lichen from a photo and skipping the key, since AI is accurate\",\n        \"Using AI to help identify a lichen from a photo, saying so in your notebook, and confirming with the key\",\n        \"No AI use of any kind\"\n      ],\n      correct: 2,\n      section: \"the AI use section\",\n      note: \"AI may help identify a lichen from a photo, but you say so in your field notebook and confirm the identification with the key. No AI for the final presentation.\"\n    },\n    {\n      q: \"It's pouring rain on the day of a field walk. What does the syllabus say?\",\n      options: [\n        \"The walk is cancelled\",\n        \"The walk moves indoors automatically\",\n        \"The walk happens rain or shine, so bring clothes for rain\",\n        \"The walk is rescheduled to the next Wednesday\"\n      ],\n      correct: 2,\n      section: \"the field walks section (what you need for field walks)\",\n      note: \"Walks happen rain or shine. Bring a 10x hand lens, a notebook, and clothes for rain. The indoor alternative is for accessibility needs, so you'd ask Dr. Example about it.\"\n    },\n    {\n      q: \"On which two dates is there no class?\",\n      options: [\n        \"January 18 and February 15\",\n        \"January 20 and February 17\",\n        \"February 15 and March 10\",\n        \"January 18 and March 10\"\n      ],\n      correct: 0,\n      section: \"the No classes line at the end\",\n      note: \"No classes on January 18 (MLK Day) and February 15 (Presidents' Day). March 10 is the last class, with final presentations.\"\n    },\n    {\n      q: \"Where do students meet for field walks?\",\n      options: [\n        \"Outside Ecology Hall\",\n        \"In Room 104 before class\",\n        \"At the library reserve desk\"\n      ],\n      correct: 3, askMe: true,\n      section: \"the field walks and Accessibility sections\",\n      note: \"The syllabus says what to bring and that walks happen rain or shine, but not where they meet.\"\n    },\n    {\n      q: \"How long does the identification project need to be?\",\n      options: [\n        \"2 pages\",\n        \"5 pages\",\n        \"10 pages\"\n      ],\n      correct: 3, askMe: true,\n      section: \"the Grading and Late work sections\",\n      note: \"The syllabus gives the project's weight (30%) and due date (Wednesday of week 9), but not its length or format.\"\n    }\n  ];\n\n  // Add the \"not in the syllabus\" option to every question, always last.\n  QUESTIONS.forEach(function (item) {\n    item.options.push(ASK);\n    if (!item.askMe) { /* correct index stays the same */ }\n  });\n\n  var idx = 0, score = 0, answered = 0, firstTry = true, resolved = false;\n\n  var $ = function (id) { return document.getElementById(id); };\n  var elQnum = $(\"qnum\"), elQtext = $(\"qtext\"), elOpts = $(\"options\"),\n      elFb = $(\"feedback\"), elNext = $(\"nextBtn\"), elShow = $(\"showBtn\"),\n      elQuiz = $(\"quiz\"), elFinal = $(\"final\");\n\n  function updateStatus() {\n    $(\"progressText\").textContent = \"Question \" + Math.min(idx + 1, QUESTIONS.length) + \" of \" + QUESTIONS.length;\n    $(\"scoreText\").textContent = \"First-try correct: \" + score + \" of \" + answered + \" answered\";\n    $(\"barFill\").style.width = (idx / QUESTIONS.length * 100) + \"%\";\n  }\n\n  function renderQuestion() {\n    var item = QUESTIONS[idx];\n    firstTry = true; resolved = false;\n    elQnum.textContent = \"Question \" + (idx + 1);\n    elQtext.textContent = item.q;\n    elOpts.innerHTML = \"\";\n    item.options.forEach(function (text, i) {\n      var li = document.createElement(\"li\");\n      var b = document.createElement(\"button\");\n      b.type = \"button\"; b.className = \"opt\"; b.textContent = text;\n      b.addEventListener(\"click\", function () { choose(i, b); });\n      li.appendChild(b); elOpts.appendChild(li);\n    });\n    elFb.className = \"feedback hidden\"; elFb.innerHTML = \"\";\n    elNext.classList.add(\"hidden\"); elShow.classList.add(\"hidden\");\n    elNext.textContent = idx === QUESTIONS.length - 1 ? \"See results\" : \"Next question\";\n    updateStatus();\n  }\n\n  function para(text, cls) {\n    var p = document.createElement(\"p\");\n    if (cls) p.className = cls;\n    p.textContent = text;\n    return p;\n  }\n\n  function showFeedback(kind, lines) {\n    elFb.className = \"feedback \" + kind;\n    elFb.innerHTML = \"\";\n    lines.forEach(function (l) { elFb.appendChild(para(l.text, l.cls)); });\n    elFb.focus();\n  }\n\n  function finishQuestion() {\n    resolved = true;\n    answered += 1;\n    if (firstTry) score += 1;\n    Array.prototype.forEach.call(elOpts.querySelectorAll(\"button\"), function (b) { b.disabled = true; });\n    elShow.classList.add(\"hidden\");\n    elNext.classList.remove(\"hidden\");\n    updateStatus();\n  }\n\n  function markRight(btn) {\n    var item = QUESTIONS[idx];\n    elOpts.children[item.correct].firstChild.classList.add(\"right\");\n  }\n\n  function choose(i, btn) {\n    if (resolved) return;\n    var item = QUESTIONS[idx];\n\n    if (i === item.correct) {\n      btn.classList.add(\"right\");\n      var lines = [{ text: \"Right!\" + (firstTry ? \"\" : \" You found it.\") }];\n      if (item.askMe) {\n        lines.push({ text: \"The syllabus doesn't say. \" + ASK_HOW });\n      }\n      lines.push({ text: item.note });\n      if (!item.askMe) lines.push({ text: \"Look at: \" + item.section + \".\", cls: \"look\" });\n      showFeedback(\"good\", lines);\n      finishQuestion();\n      return;\n    }\n\n    // wrong answer\n    firstTry = false;\n    btn.classList.add(\"wrong\");\n    btn.disabled = true;\n    var wrongLines;\n    if (item.askMe) {\n      wrongLines = [\n        { text: \"Not quite. The syllabus doesn't actually say this.\" },\n        { text: \"Look at: \" + item.section + \" and see what is and isn't there.\", cls: \"look\" },\n        { text: \"Then try again.\" }\n      ];\n    } else if (i === item.options.length - 1) {\n      wrongLines = [\n        { text: \"Not quite. This one is in the syllabus.\" },\n        { text: \"Look at: \" + item.section + \".\", cls: \"look\" },\n        { text: \"Then try again.\" }\n      ];\n    } else {\n      wrongLines = [\n        { text: \"Not quite.\" },\n        { text: \"Look at: \" + item.section + \".\", cls: \"look\" },\n        { text: \"Then try again.\" }\n      ];\n    }\n    showFeedback(\"bad\", wrongLines);\n    elShow.classList.remove(\"hidden\");\n  }\n\n  elShow.addEventListener(\"click\", function () {\n    if (resolved) return;\n    var item = QUESTIONS[idx];\n    markRight();\n    var lines = [{ text: \"The answer: \" + item.options[item.correct] }];\n    if (item.askMe) lines.push({ text: ASK_HOW });\n    lines.push({ text: item.note });\n    if (!item.askMe) lines.push({ text: \"Look at: \" + item.section + \".\", cls: \"look\" });\n    showFeedback(\"good\", lines);\n    finishQuestion();\n  });\n\n  elNext.addEventListener(\"click\", function () {\n    idx += 1;\n    if (idx >= QUESTIONS.length) { showFinal(); } else { renderQuestion(); window.scrollTo(0, 0); }\n  });\n\n  function showFinal() {\n    elQuiz.classList.add(\"hidden\");\n    elFinal.classList.remove(\"hidden\");\n    $(\"barFill\").style.width = \"100%\";\n    $(\"progressText\").textContent = \"Done\";\n    $(\"finalScore\").textContent = \"You got \" + score + \" of \" + QUESTIONS.length + \" right on the first try.\";\n    $(\"finalNote\").textContent = score === QUESTIONS.length\n      ? \"A perfect hunt. You know your way around the syllabus.\"\n      : \"Whatever your score, you now know where things are in the syllabus. For anything it doesn't cover, just ask.\";\n    window.scrollTo(0, 0);\n  }\n\n  $(\"restartBtn\").addEventListener(\"click\", function () {\n    idx = 0; score = 0; answered = 0;\n    elFinal.classList.add(\"hidden\");\n    elQuiz.classList.remove(\"hidden\");\n    renderQuestion();\n    window.scrollTo(0, 0);\n  });\n\n  renderQuestion();\n})();\n</script>\n</body>\n</html>\n```\n\n**What I assumed or decided**\n\n- **\"Not in the syllabus\" option on every question.** It's always the last choice. On six questions it's a wrong answer, and the feedback says the answer is in the syllabus and points to the section. On two questions it's the right answer.\n- **The two \"ask me\" topics.** Question 7 asks where field walks meet, and question 8 asks how long the identification project must be. Neither is in the syllabus. When students get these right, the page tells them how to reach you (class, Thursday office hours, or Canvas, with a reply within one working day).\n- **The January 4 start date.** I didn't use it, because students can only find answers that are in the syllabus. If you count weeks from January 4, the quizzes fall on January 27 and February 24, and the project is due March 3. Adding those dates to the syllabus would make a good extra question, and you could drop the quiz dates in as a ninth.\n- **Scoring.** Only first-try correct answers count toward the running score. After a wrong answer, a student can retry or tap \"Show me the answer.\" The score lives only in the page's memory, so refreshing resets it.\n- **Privacy.** The page uses no cookies, localStorage, network requests, or external fonts or libraries. It also doesn't ask for or display any student information.\n- **Where the answers point.** The syllabus has no section headings, so I refer to its parts by topic, such as \"the Grading section\" or \"the Late work section.\" If your published version has headings, make sure they match these names.",
+  "ttft_ms": 37756,
+  "type": "result",
+  "duration_ms": 72283,
+  "uuid": "786be778-46b3-4093-8a59-e28493b09c1d",
+  "ttft_stream_ms": 543,
+  "time_to_request_ms": 42,
+  "time_to_request_phases_ms": {
+    "other": 2,
+    "system_prompt": 3,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_attachments": 1,
+    "input_hooks": 1,
+    "conversation_append": 0,
+    "transcript_persist": 1,
+    "tool_pool_refresh": 0,
+    "init_message": 2,
+    "init_frame_send": 1,
+    "engine_pickup": 0,
+    "loop_entry": 4,
+    "message_prep": 0,
+    "model_config_wait": 20,
+    "autocompact": 1,
+    "request_announcements": 1,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 0,
+    "message_normalization": 2,
+    "client_creation": 1,
+    "request_build": 1
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 0,
+  "time_to_request_cpu_ms": 45,
+  "time_to_request_major_faults": 0,
+  "process_rss_mib_turn_start": 137,
+  "process_anon_mib_turn_start": 32,
+  "process_rss_mib_result": 147,
+  "process_anon_mib_result": 30,
+  "process_peak_rss_mib": 148,
+  "process_cpu_ms_turn": 475,
+  "process_wall_ms_turn": 72283,
+  "tool_pool_build_count": 5,
+  "tool_pool_build_lapsed_count": 2,
+  "tool_pool_moved_at_lapse_count": 0,
+  "tool_pool_limit_ms": 30000,
+  "process_cpu_ms_streaming": 404,
+  "process_wall_ms_streaming": 71735,
+  "main_stream_count": 1,
+  "main_stream_event_count": 1010,
+  "main_stream_chunk_count": 1004,
+  "process_turn_states": {
+    "main_stream": {
+      "cpu_ms": 404,
+      "wall_ms": 71735,
+      "entries": 1
+    },
+    "first_event_wait": {
+      "cpu_ms": 20,
+      "wall_ms": 501,
+      "entries": 1
+    },
+    "before_first_request": {
+      "cpu_ms": 46,
+      "wall_ms": 42,
+      "entries": 1
+    },
+    "after_last_request": {
+      "cpu_ms": 5,
+      "wall_ms": 5,
+      "entries": 1
+    }
+  },
+  "input_attachments_detail": {
+    "slowest_producer": "deferred_tools_delta",
+    "slowest_producer_ms": 0,
+    "cpu_ms": 2,
+    "major_faults": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 0,
+    "ambient_wait_ms": 0,
+    "render_ms": 0,
+    "producers": 46,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 0,
+    "placement_ms": 0,
+    "render_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "tools": 0,
+    "new_schemas": 0
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 2,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 12,
+    "wire_messages": 4
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 0,
+    "cache_break_record_ms": 1,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 0,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 543,
+  "time_to_request_from_spawn_ms": 560541,
+  "warm_spare_claimed": false,
+  "flag_fetch_kick": "not_asked_warm",
+  "time_origin_ms": 1797420333261.361,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "process_start_tuning": 0
+}

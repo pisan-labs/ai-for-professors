@@ -6,9 +6,12 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-const root = 'content/modules';
-for (const folder of readdirSync(root).filter((f) => /^\d\d-/.test(f))) {
-  const dir = join(root, folder, 'examples');
+const folders = [
+  ...readdirSync('content/modules').filter((f) => /^\d\d-/.test(f)).map((f) => join('content/modules', f)),
+  ...(existsSync('content/projects') ? readdirSync('content/projects').map((f) => join('content/projects', f)) : []),
+];
+for (const folder of folders) {
+  const dir = join(folder, 'examples');
   if (!existsSync(dir)) continue;
   for (const file of readdirSync(dir).filter((f) => f.endsWith('.json') && !f.endsWith('.spec.json'))) {
     const name = file.replace(/\.json$/, '');

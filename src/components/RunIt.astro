@@ -1,0 +1,176 @@
+---
+// "Run it here": the learner runs a fixed prompt, with their own topic filled
+// in, against Claude without leaving the page. Two ways, both from the
+// HintWise platform (src/lib/platform/llm.ts):
+//   - the HintWise key through the LLM gateway, signed in, within the
+//     course's caps (off until the backend is live, src/lib/backend.json);
+//   - the learner's own Anthropic key, kept in this browser and sent only to
+//     api.anthropic.com.
+// The prompt stays fixed apart from the topic, so the box is not a free chat
+// on the owner's key. Nothing typed here is stored by the course.
+import { RUNIT_MAX_TOKENS, TOPIC_MAX } from '../scripts/runit-core';
+
+interface Props {
+  title?: string;
+  template: string; // the prompt, with {topic} where the learner's topic goes
+  topicLabel?: string;
+  topicExample?: string;
+  times?: number; // how many separate runs, e.g. 3 to show the answers differ
+  look?: string;
+}
+const { title = 'Run it here', template, topicLabel = 'A topic you teach', topicExample = 'supply and demand', times = 1, look } = Astro.props;
+const id = `runit-${Math.random().toString(36).slice(2, 8)}`;
+const modelName = 'Claude Haiku 5.5';
+---
+
+<section class="box runit no-print" aria-labelledby={`${id}-title`} data-runit data-template={template} data-times={times}>
+  <p class="box-title" id={`${id}-title`}>{title}</p>
+  <p class="runit-template"><span class="visually-hidden">Prompt: </span>{template.replaceAll('{topic}', '[your topic]')}</p>
+  <label for={`${id}-topic`}>{topicLabel}</label>
+  <input id={`${id}-topic`} class="runit-topic" maxlength={TOPIC_MAX} placeholder={`for example, ${topicExample}`} />
+
+  <fieldset class="runit-mode">
+    <legend>Which key</legend>
+    <label class="check">
+      <input type="radio" name={`${id}-mode`} value="gateway" />
+      <span>The HintWise key: free for signed-in learners, a few runs a day. <span class="runit-gateway-note"></span></span>
+    </label>
+    <label class="check">
+      <input type="radio" name={`${id}-mode`} value="byok" />
+      <span>My own Anthropic API key. It stays in this browser and goes only to Anthropic; you pay Anthropic for what you use.</span>
+    </label>
+    <div class="runit-key" hidden>
+      <label for={`${id}-key`}>Your Anthropic API key</label>
+      <input id={`${id}-key`} type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" />
+      <button type="button" class="button secondary runit-forget">Forget my key</button>
+    </div>
+  </fieldset>
+
+  <button type="button" class="button runit-go">{times > 1 ? `Run it ${times} times` : 'Run it'}</button>
+  <p class="runit-status" role="status" aria-live="polite"></p>
+  <ol class="runit-out"></ol>
+  {look && <p><strong>What to look for:</strong> {look}</p>}
+  <p class="runit-note">
+    Runs on {modelName} through the Claude API, with a one-sentence system prompt, at most {RUNIT_MAX_TOKENS} tokens a reply. The claude.ai app may
+    use another model and has its own instructions, so its answers will be worded differently. Nothing you type here is saved by the course.
+  </p>
+</section>
+
+<script>
+  import { RUNIT_MODEL, RUNIT_MAX_TOKENS, RUNIT_SYSTEM, fillPrompt, topicProblem, capMessage, runError, looksLikeKey } from '../scripts/runit-core';
+
+  const live = Boolean(import.meta.env.VITE_SUPABASE_URL);
+  const MODE_KEY = 'hintwise.llmMode';
+  const BYOK_KEY = 'hintwise.anthropicKey';
+  const store = (() => {
+    try {
+      localStorage.getItem(MODE_KEY);
+      return localStorage;
+    } catch {
+      return null;
+    }
+  })();
+
+  for (const box of document.querySelectorAll<HTMLElement>('[data-runit]')) {
+    if (box.dataset.bound) continue;
+    box.dataset.bound = '1';
+    const q = <T extends Element>(sel: string) => box.querySelector(sel) as T;
+    const radios = [...box.querySelectorAll<HTMLInputElement>('.runit-mode input[type=radio]')];
+    const gatewayRadio = radios.find((r) => r.value === 'gateway')!;
+    const byokRadio = radios.find((r) => r.value === 'byok')!;
+    const keyRow = q<HTMLElement>('.runit-key');
+    const keyInput = q<HTMLInputElement>('.runit-key input');
+    const status = q<HTMLElement>('.runit-status');
+    const out = q<HTMLOListElement>('.runit-out');
+    const go = q<HTMLButtonElement>('.runit-go');
+    const times = Number(box.dataset.times) || 1;
+
+    if (!live) {
+      gatewayRadio.disabled = true;
+      q<HTMLElement>('.runit-gateway-note').textContent = '(Opens when sign-in launches.)';
+    }
+    const saved = store?.getItem(MODE_KEY);
+    const mode = saved === 'byok' || !live ? 'byok' : 'gateway';
+    (mode === 'byok' ? byokRadio : gatewayRadio).checked = true;
+    keyInput.value = store?.getItem(BYOK_KEY) ?? '';
+    const sync = () => {
+      keyRow.hidden = !byokRadio.checked;
+    };
+    sync();
+    for (const r of radios) r.addEventListener('change', () => (store?.setItem(MODE_KEY, r.value), sync()));
+    q<HTMLButtonElement>('.runit-forget').addEventListener('click', () => {
+      keyInput.value = '';
+      store?.removeItem(BYOK_KEY);
+      status.textContent = 'Your key is removed from this browser.';
+    });
+
+    go.addEventListener('click', async () => {
+      const topic = q<HTMLInputElement>('.runit-topic').value;
+      const problem = topicProblem(topic);
+      if (problem) {
+        status.textContent = problem;
+        q<HTMLInputElement>('.runit-topic').focus();
+        return;
+      }
+      const useByok = byokRadio.checked;
+      if (useByok) {
+        if (!looksLikeKey(keyInput.value)) {
+          status.textContent = 'Paste an Anthropic API key first. It starts with sk-ant-.';
+          keyInput.focus();
+          return;
+        }
+        store?.setItem(BYOK_KEY, keyInput.value.trim());
+      }
+      const key = keyInput.value.trim();
+      const prompt = fillPrompt(box.dataset.template!, topic);
+      go.disabled = true;
+      out.replaceChildren();
+      status.textContent = times > 1 ? `Asking Claude ${times} times, separately…` : 'Asking Claude…';
+      try {
+        const llm = await import('../lib/platform/llm');
+        // With localStorage blocked, the key lives in memory for this call only.
+        const callStorage = store ?? llm.memoryStorage();
+        if (useByok && !store) llm.setByokKey(key, callStorage);
+        const ask = () =>
+          llm.ask(
+            { system: RUNIT_SYSTEM, model: RUNIT_MODEL, max_tokens: RUNIT_MAX_TOKENS, messages: [{ role: 'user', content: prompt }] },
+            { mode: useByok ? 'byok' : 'gateway', storage: callStorage },
+          );
+        // One at a time, so a cap stops the rest instead of failing them all.
+        for (let i = 0; i < times; i++) {
+          const reply = await ask();
+          const li = document.createElement('li');
+          const h = document.createElement('p');
+          h.className = 'who';
+          h.textContent = times > 1 ? `Answer ${i + 1} of ${times}` : 'Claude';
+          const body = document.createElement('div');
+          body.className = 'said';
+          body.textContent = llm.isRefusal(reply) ? '(Claude declined this request.)' : llm.textOf(reply) || '(An empty reply.)';
+          li.append(h, body);
+          out.append(li);
+          status.textContent = i + 1 < times ? `Answer ${i + 1} is in. Asking again…` : times > 1 ? `All ${times} answers are in. Compare them.` : 'The answer is in.';
+        }
+      } catch (err) {
+        const e = err as { name?: string; scope?: string; resetsAt?: string };
+        status.textContent = e?.name === 'CapReached' ? capMessage(e.scope ?? '', e.resetsAt ?? '') : runError(err);
+      } finally {
+        go.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .runit label { display: block; margin-top: 0.6rem; font-weight: 600; }
+  .runit label.check { font-weight: 400; display: flex; gap: 0.5rem; align-items: flex-start; }
+  .runit input:not([type='radio']) { width: 100%; max-width: 32rem; padding: 0.45rem; font: inherit; }
+  .runit fieldset { border: 0; padding: 0; margin: 0.8rem 0; }
+  .runit legend { font-weight: 600; }
+  .runit-template { font-family: ui-monospace, monospace; background: var(--surface-2); padding: 0.6rem 0.75rem; border-radius: var(--radius); white-space: pre-wrap; }
+  .runit-forget { margin-top: 0.5rem; }
+  .runit-out { padding-left: 0; list-style: none; }
+  .runit-out li { border-top: 1px solid var(--border); padding-top: 0.5rem; margin-top: 0.5rem; }
+  .runit-out .who { font-weight: 600; margin: 0; }
+  .runit-out .said { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .runit-note { color: var(--muted); font-size: 0.9rem; }
+</style>

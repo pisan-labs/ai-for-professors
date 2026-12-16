@@ -82,9 +82,9 @@ async function firstWrongIndex(labels, right, n) {
   await page.goto(BASE + 'certificate/');
   ok(await page.locator('#show-preview').isDisabled(), 'certificate preview locked before module 1 is passed');
 
-  // Home: map of 20, nothing started.
+  // Home: map of 25 (20 core, 5 optional), nothing started.
   await page.goto(BASE);
-  ok((await page.locator('.tile').count()) === 20, 'home shows 20 module tiles');
+  ok((await page.locator('.tile').count()) === 25, 'home shows 25 module tiles');
   ok((await page.locator('#progress-text').textContent()).includes("haven't started"), 'home says nothing started yet');
   await axe(page, 'home (light)');
   await shot(page, '01-home.png');
@@ -114,7 +114,7 @@ async function firstWrongIndex(labels, right, n) {
   // Home reflects progress and offers to continue.
   await page.goto(BASE);
   ok((await page.locator('[data-badge="start-here"]').textContent()) === 'Quiz passed', 'map shows module 1 passed');
-  ok((await page.locator('#progress-text').textContent()).startsWith('1 of 20'), 'home counts 1 of 20');
+  ok((await page.locator('#progress-text').textContent()).startsWith('1 of 20 certificate'), 'home counts 1 of 20 certificate quizzes');
   ok((await page.locator('#continue').textContent()).includes('module 1'), 'continue points at the last module');
 
   // Keyboard-only quiz attempt on module 2.
@@ -222,6 +222,103 @@ async function firstWrongIndex(labels, right, n) {
     await pp.goto(BASE + `modules/${slug}/`);
     const over = await pp.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(over <= 0, `375 px, no sideways scroll: /modules/${slug}/ (${over}px over)`);
+  }
+
+
+  // Gallery (demo mode until the backend is live): share, validation, thumbs up, report, remove.
+  await page.evaluate(() => { localStorage.removeItem('afp:gallery-demo:v1'); localStorage.setItem('afp:theme', 'light'); });
+  await page.goto(BASE + 'gallery/');
+  ok(await page.locator('#demo-note').isVisible(), 'gallery says it is a demo while the backend is off');
+  ok((await page.locator('#list-status').textContent()).includes('Nothing shared'), 'empty gallery says so');
+  await page.locator('#f-url').fill('https://example.com/not-claude');
+  await page.getByRole('button', { name: 'Share', exact: true }).click();
+  ok((await page.locator('#e-url').textContent()).includes('claude.ai'), 'a non-Claude link is refused with a reason');
+  ok((await page.locator('#e-consent').textContent()).length > 0, 'sharing needs both boxes ticked');
+  await page.locator('#f-url').fill('https://claude.ai/public/artifacts/0f3c2a9e-1b2c-4d5e-8f90-123456789abc?ref=x');
+  await page.locator('#f-title').fill('Cell biology flashcards');
+  await page.locator('#f-description').fill('Twenty cards for week 2.');
+  await page.locator('#f-name').fill('Test Teacher');
+  await page.locator('#f-public').check();
+  await page.locator('#f-own').check();
+  await page.getByRole('button', { name: 'Share', exact: true }).click();
+  await page.waitForSelector('.gallery-item');
+  ok((await page.locator('.gallery-item .by').first().textContent()).includes('Shared by Test Teacher'), 'the shared item shows the name typed');
+  ok((await page.locator('.gallery-item a').first().getAttribute('href')) === 'https://claude.ai/public/artifacts/0f3c2a9e-1b2c-4d5e-8f90-123456789abc', 'the link is stored without its query string');
+  const vote = page.locator('.gallery-item .vote').first();
+  await vote.click();
+  await page.waitForFunction(() => document.querySelector('.gallery-item .vote')?.getAttribute('aria-pressed') === 'true');
+  ok((await page.locator('.gallery-item .vote').first().textContent()).includes('1 thumb up'), 'thumbs up counts one');
+  await page.locator('.gallery-item .vote').first().click();
+  await page.waitForFunction(() => document.querySelector('.gallery-item .vote')?.getAttribute('aria-pressed') === 'false');
+  ok((await page.locator('.gallery-item .vote').first().textContent()).includes('0 thumbs up'), 'a second click takes the thumbs up back');
+  await axe(page, 'gallery (light)');
+  await shot(page, '06-gallery.png');
+  page.once('dialog', (d) => d.accept());
+  await page.locator('.gallery-item .remove').first().click();
+  await page.waitForFunction(() => document.querySelectorAll('.gallery-item').length === 0);
+  ok(true, 'the person removes their own item');
+  await page.evaluate(() => localStorage.setItem('afp:theme', 'dark'));
+  await page.goto(BASE + 'gallery/?project=other');
+  ok((await page.locator('#f-tag').inputValue()) === 'other', '?project= preselects what the item goes with');
+  await axe(page, 'gallery (dark)');
+  await page.evaluate(() => { localStorage.setItem('afp:theme', 'light'); localStorage.removeItem('afp:gallery-demo:v1'); });
+
+  // Projects index.
+  await page.goto(BASE + 'projects/');
+  ok((await page.locator('h1').textContent()) === 'Small projects', 'projects page loads');
+  await axe(page, 'projects index');
+
+  // A fake key, built at runtime so no key-shaped text sits in the repository (Netlify's secret scanner).
+  const FAKE_KEY = ['sk', 'ant', 'test'].join('-') + '-' + 'x'.repeat(24);
+  // Run it here (module 3), with the learner's own key. Anthropic's API is stubbed: no real call.
+  const anthropicCalls = [];
+  await page.route('https://api.anthropic.com/**', async (route) => {
+    const req = route.request();
+    const hh = await req.allHeaders();
+    anthropicCalls.push({ key: hh['x-api-key'] || (hh.authorization || '').replace(/^Bearer /, ''), body: JSON.parse(req.postData() || '{}') });
+    await route.fulfill({
+      status: 200, contentType: 'application/json',
+      headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' },
+      body: JSON.stringify({ id: 'msg_test', type: 'message', role: 'assistant', model: 'claude-haiku-5-5', stop_reason: 'end_turn', stop_sequence: null,
+        content: [{ type: 'text', text: `Stub answer ${anthropicCalls.length}` }], usage: { input_tokens: 1, output_tokens: 1 } }),
+    });
+  });
+  await page.goto(BASE + 'modules/how-llms-work/');
+  const runit = page.locator('[data-runit]').first();
+  ok(await runit.locator('input[value="gateway"]').isDisabled(), 'the HintWise key is off until sign-in launches');
+  ok(await runit.locator('input[value="byok"]').isChecked(), 'own key is chosen when the HintWise key is off');
+  await runit.locator('.runit-go').click();
+  ok((await runit.locator('.runit-status').textContent()).includes('topic'), 'asks for a topic first');
+  await runit.locator('.runit-topic').fill('opportunity cost');
+  await runit.locator('.runit-go').click();
+  ok((await runit.locator('.runit-status').textContent()).includes('sk-ant-'), 'asks for a key first');
+  await runit.locator('.runit-key input').fill(FAKE_KEY);
+  await runit.locator('.runit-go').click();
+  await page.waitForFunction(() => document.querySelectorAll('.runit-out li').length === 3, null, { timeout: 15000 });
+  ok(anthropicCalls.length === 3, `three separate calls to Anthropic (${anthropicCalls.length})`);
+  ok(anthropicCalls.every((c) => c.key === FAKE_KEY), `the key goes to Anthropic in its header (${JSON.stringify(anthropicCalls.map((c) => c.key))})`);
+  ok(anthropicCalls[0].body.model === 'claude-haiku-5-5' && anthropicCalls[0].body.messages[0].content.includes('main idea of opportunity cost'), 'the fixed prompt carries the topic, on the cheapest model');
+  ok((await runit.locator('.runit-out').textContent()).includes('Stub answer 3'), 'all three answers are shown');
+  await axe(page, 'module 3 with Run it here answers');
+  await runit.locator('.runit-forget').click();
+  ok((await page.evaluate(() => localStorage.getItem('hintwise.anthropicKey'))) === null, 'Forget my key removes it from the browser');
+  await page.unroute('https://api.anthropic.com/**');
+
+  for (const slug of fs.readdirSync(path.join(__dirname, '../../content/projects'))) {
+    for (const theme of ['light', 'dark']) {
+      await page.evaluate((t) => localStorage.setItem('afp:theme', t), theme);
+      await page.goto(BASE + `projects/${slug}/`);
+      await axe(page, `project ${slug} (${theme})`);
+    }
+    await pp.goto(BASE + `projects/${slug}/`);
+    const over = await pp.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    ok(over <= 0, `375 px, no sideways scroll: /projects/${slug}/ (${over}px over)`);
+  }
+  await page.evaluate(() => localStorage.setItem('afp:theme', 'light'));
+  for (const p of ['gallery/', 'projects/', 'modules/how-llms-work/', 'about/']) {
+    await pp.goto(BASE + p);
+    const over = await pp.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    ok(over <= 0, `375 px, no sideways scroll: /${p} (${over}px over)`);
   }
 
   ok(errors.length === 0, `no console errors${errors.length ? ': ' + errors.join(' | ') : ''}`);

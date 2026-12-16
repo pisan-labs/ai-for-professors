@@ -35,6 +35,11 @@ const base = import.meta.env.BASE_URL;
           <h2 id={`part-${part.number}`}>
             Part {part.number}. {part.title}
           </h2>
+          {part.optional && (
+            <p class="part-note">
+              For teachers who want to build and host their own course tools. These modules are not needed for the certificate. Shorter builds are in the <a href={`${base}projects/`}>small projects</a>.
+            </p>
+          )}
           <ol class="tiles" start={MODULES.filter((m) => m.part === part.number)[0].number}>
             {MODULES.filter((m) => m.part === part.number).map((m) => (
               <li class="tile">
@@ -63,7 +68,7 @@ const base = import.meta.env.BASE_URL;
 
 <script>
   import { load, stateOf, passedCount, storageAvailable } from '../scripts/progress';
-  import { MODULES } from '../data/curriculum';
+  import { MODULES, CORE_MODULES } from '../data/curriculum';
 
   const labels = { 'not-started': 'Not started', 'in-progress': 'In progress', passed: 'Quiz passed' } as const;
 
@@ -74,13 +79,13 @@ const base = import.meta.env.BASE_URL;
       badge.dataset.state = s;
       badge.textContent = labels[s];
     }
-    const slugs = MODULES.map((m) => m.slug);
+    const slugs = CORE_MODULES.map((m) => m.slug);
     const passed = passedCount(p, slugs);
-    const visited = slugs.filter((s) => p.modules[s]).length;
+    const visited = MODULES.filter((m) => p.modules[m.slug]).length;
     document.getElementById('meter-fill')!.style.width = `${(passed / slugs.length) * 100}%`;
     const text = document.getElementById('progress-text')!;
     if (visited > 0) {
-      text.textContent = `${passed} of ${slugs.length} quizzes passed. Your progress is saved on this device.`;
+      text.textContent = `${passed} of ${slugs.length} certificate quizzes passed. Your progress is saved on this device.`;
       const last = MODULES.find((m) => m.slug === p.last);
       if (last) {
         const cont = document.getElementById('continue') as HTMLAnchorElement;

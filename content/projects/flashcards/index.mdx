@@ -1,0 +1,66 @@
+---
+title: Flip cards from your lecture notes
+description: Turn one lecture's notes into a deck of flip cards students can review on a phone, built as an artifact and shared by link.
+minutes: 20
+order: 2
+lastChecked: "not yet (draft)"
+youGet: A deck of flip cards for one lecture, with a shuffle button and keyboard controls, made only from your notes and storing nothing about the student.
+relatedModules: [18, 8, 19]
+sources:
+  - title: J. Dunlosky, K. A. Rawson, E. J. Marsh, M. J. Nathan and D. T. Willingham, "Improving Students' Learning With Effective Learning Techniques", Psychological Science in the Public Interest 14(1) 4 to 58 (2013)
+    url: https://doi.org/10.1177/1529100612453266
+    note: Practice testing and distributed practice received high utility ratings; rereading and highlighting were rated low. The authors suggest "practice testing instead of rereading". Not yet verified, because the publisher blocked the full text on 16 December 2026, so only the citation (authors, journal, volume 14, issue 1, pages 4 to 58, 2013) was confirmed, through Crossref.
+  - title: OpenStax, Chemistry 2e, section 14.2, "pH and pOH"
+    url: https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh
+    note: Read 16 December 2026. pH = -log[H3O+]; neutral water is pH 7 at 25 °C. Figure 14.2 places household ammonia just below pH 12, coffee just above 5, lime juice about 2, gastric juice about 1.5.
+  - title: OpenStax, Chemistry 2e, section 14.3, "Relative Strengths of Acids and Bases"
+    url: https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases
+    note: Read 16 December 2026. Lists six strong acids, HClO4, HCl, HBr, HI, HNO3 and H2SO4; in a practice problem, 0.10 M acetic acid is 1.3% ionized.
+  - title: MedlinePlus, "Blood gases"
+    url: https://medlineplus.gov/ency/article/003855.htm
+    note: Read 16 December 2026. Gives normal arterial blood pH at sea level as 7.38 to 7.42.
+  - title: Anthropic Help Center, "Share artifacts"
+    url: https://support.claude.com/en/articles/9547008-share-artifacts
+    note: Read 16 December 2026. On Free, link sharing is for docs, slides and sheets, from an account at least 30 days old.
+---
+
+import cards from './examples/flashcards.json';
+
+Students like flashcards, and the research likes them too, for once. Dunlosky and colleagues' 2013 review rated practice testing one of the two most useful study techniques, and rereading one of the least. A flip card is a tiny practice test: you see the question, you try to answer, you flip.
+
+Writing cards is tedious, and it's the kind of tedious Claude is good at. The one instruction that matters: use only what's in my notes. You want cards for your lecture, in your terms, not a chemistry textbook's version of it.
+
+## The starter prompt
+
+<TryIt title="Try it: flip cards from one lecture" look="Its questions first. Then every card against your notes, word for word where it matters, and the deck on a phone and with the keyboard.">
+Here are my lecture notes. Turn them into a set of flip cards as an interactive artifact my students can use to review: a term or question on the front, the answer on the back, click or tap to flip, next and previous buttons, and a shuffle button. Use only what's in my notes; don't add facts that aren't there. Make it work on phones and with the keyboard, and store nothing about the student.
+
+Ask me any questions before you start.
+
+[Paste the notes for one lecture.]
+</TryIt>
+
+## What came back
+
+I wrote notes for one lecture on acids and bases in FICT 105, Everyday Chemistry. The course is fictional; the chemistry is meant to be real. I answered Claude's questions in a second turn.
+
+<Example title="Flip cards for acids and bases (a fictional chemistry course)" transcript={cards}>
+<p>The starter prompt with my notes for one lecture, then my answers to its questions.</p>
+<div slot="after">
+<p>27 cards, and I checked each one against my notes. It kept to them. Where my notes gave a fact, it wrote a short question for the front and used my sentence for the back. It kept "about" on every approximate value. The two common mistakes became true-or-false cards, which is the best idea in the deck. It even said what it changed: the ø in Brønsted and a degree sign in 25 °C.</p>
+<p>Then a surprise. The deck is purple and gold, and the reply says "(UW purple and gold)". I never asked for that. In its first turn it asked about colours, offering UW purple as an example. My answers were numbered for a different run's questions, so my answer 7, "Yes, those keys", meant the keyboard shortcuts. Its question 7 was the colours. It took my yes as a yes to UW. My fault, and a useful lesson: answer by topic, not by number.</p>
+<p>Now the part Claude couldn't check, because I told it not to. "Use only my notes" means my mistakes go straight onto the cards. My notes say household ammonia is about pH 11; OpenStax's chart puts it just under 12. My notes say blood is 7.35 to 7.45; MedlinePlus gives 7.38 to 7.42 for arterial blood. Neither is wrong enough to matter in an intro course, but a student will quote the card in an exam. Check your notes before you check the cards.</p>
+<p>It also said it couldn't run the code, so it hadn't tested the deck. Flip, shuffle and tab through it yourself before you share it.</p>
+</div>
+</Example>
+
+<CheckIt>
+Read every card against your notes, then your notes against a source you trust. Flip through the whole deck on a phone, and once with the keyboard only (module 19). Check that it stores nothing about the student. On the Free plan, link sharing covers docs, slides and sheets, so check the Share menu before you promise students a link (module 22).
+</CheckIt>
+
+## Then try
+
+- "Add five cards that ask students to apply an idea to a new example, not just recall it. Mark them so I can check them."
+- "Make a second deck from next week's notes, and a third that mixes both." Mixing old cards in is the spaced practice the research recommends.
+- "Turn the true-or-false cards into a short practice quiz with explanations." Module 18 has what to check.
+- Ask students which cards they keep getting wrong. That's your next lecture's first five minutes.
