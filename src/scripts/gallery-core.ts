@@ -25,13 +25,15 @@ export interface ShareInput {
 }
 
 /**
- * The same pattern as the database's check on shared_items.url. The form a
- * claude.ai share gives today, confirmed from the owner's own link on
+ * The form a claude.ai share gives, confirmed from the owner's own link on
  * 16 December 2026 (question 27): https://claude.ai/public/artifacts/<uuid>,
  * sometimes with #no_universal_links at the end, which normalizeLink drops.
- * The other two forms were accepted before any real link was seen.
+ * Only that form is accepted (question 34, the owner's default): a link
+ * others can't open never reaches the public list. The database's check on
+ * shared_items.url is wider (it also allows /artifact/ and /code/artifact/,
+ * guessed before any real link was seen); this page is the narrower gate.
  */
-export const LINK_PATTERN = /^https:\/\/claude\.ai\/(public\/artifacts|artifact|code\/artifact)\/[A-Za-z0-9-]{8,64}$/;
+export const LINK_PATTERN = /^https:\/\/claude\.ai\/public\/artifacts\/[A-Za-z0-9-]{8,64}$/;
 export const SHARES_PER_DAY = 5;
 export const REPORTS_TO_HIDE = 3;
 
@@ -59,7 +61,7 @@ export function validateShare(input: ShareInput): Partial<Record<keyof ShareInpu
   if (title.length < 3 || title.length > 80 || hasControl(title)) errors.title = 'Give a title of 3 to 80 characters.';
   if (input.description.trim().length > 200 || hasControl(input.description)) errors.description = 'Keep the description to 200 characters.';
   if (!LINK_PATTERN.test(normalizeLink(input.url))) {
-    errors.url = 'Paste the link of a published Claude artifact. It starts with https://claude.ai/';
+    errors.url = 'Paste the link of a published Claude artifact. It starts with https://claude.ai/public/artifacts/';
   }
   if (!/^[a-z0-9-]{1,40}$/.test(input.tag)) errors.tag = 'Choose what it goes with.';
   if (!input.consent) errors.consent = 'Tick both boxes to share.';
@@ -81,7 +83,7 @@ export function errorMessage(err: unknown): string {
   if (raw.includes('not-found')) return 'That item is no longer in the gallery.';
   if (raw.includes('link-blocked')) return 'That link was hidden after reports and cannot be shared again. Write to builder@hintwise.org if you think that is a mistake.';
   if (raw.includes('own-item')) return 'You cannot give a thumbs up to your own item.';
-  if (raw.includes('url_check')) return 'Paste the link of a published Claude artifact. It starts with https://claude.ai/';
+  if (raw.includes('url_check')) return 'Paste the link of a published Claude artifact. It starts with https://claude.ai/public/artifacts/';
   if (/fetch|network/i.test(raw)) return 'The gallery could not be reached. Check your connection and try again.';
   return 'Something went wrong. Try again in a minute.';
 }

@@ -90,3 +90,4 @@
 2026-12-16 [code] Gallery filter fits 375 px with ten project names (the select shrinks inside a flex label)
 2026-12-16 [code] backend.json live: true (PManager: migrations, schema, check and gateway caps applied); html carries data-backend, and the e2e flow tests either a live or a demo build
 2026-12-16 [decision] Question 27 answered by the owner: a claude.ai share link is https://claude.ai/public/artifacts/<uuid>, sometimes ending #no_universal_links; the gallery already accepts it (test added)
+2026-12-16 [decision] Question 34 defaulted to the recommendation: the gallery page accepts only https://claude.ai/public/artifacts/<id> links (the database check stays wider); to undo, add the /artifact/ and /code/artifact/ forms back to LINK_PATTERN
