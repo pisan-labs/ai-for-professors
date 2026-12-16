@@ -1,0 +1,221 @@
+{
+  "duration_api_ms": 21494,
+  "stop_reason": "end_turn",
+  "session_id": "49d99c91-c467-480d-8cfa-cf2d19e0737f",
+  "total_cost_usd": 0.059968,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1550,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2378,
+    "output_tokens_details": {
+      "thinking_tokens": 1198
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1550,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2378,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1550,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1550
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 2378,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 1550,
+      "webSearchRequests": 0,
+      "costUSD": 0.059968,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1198,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 1550,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "## Rewritten paragraph\n\n**What a p-value means**\n\nA p-value is a probability. To calculate it, we assume two things:\n\n1. the null hypothesis is true, and\n2. all the assumptions of our statistical model are true.\n\nIf both of these are true, the p-value is the probability of getting a test statistic that is **as extreme as the one we actually observed, or more extreme**.\n\nSo the p-value is a statement about the **data**, assuming the null hypothesis is true. It is **not** a statement about the **hypothesis**, given the data. This means:\n\n- The p-value is **not** the probability that the null hypothesis is true.\n- The p-value is **not** the probability that the result happened by chance alone.\n\n**When a result is not statistically significant**\n\nIf the size of the effect stays the same, larger samples usually give smaller p-values. Therefore, a study with a small sample can give a large p-value even when a real effect exists. For this reason, if a result does not reach the usual cutoff of α = 0.05, do **not** treat this as evidence that the null hypothesis is true. If the null hypothesis is actually false and we fail to reject it, we have made a **Type II error**.\n\n**When a result is statistically significant**\n\nA statistically significant result, by itself, tells us **nothing** about how large the effect is or whether the effect is important in practice. To judge these things, look at the **estimated effect size** and its **confidence interval**.\n\n## Technical claims and where they appear\n\n| # | Claim in the original | Where it appears in the rewrite |\n|---|---|---|\n| 1 | The p-value is a probability. | \"What a p-value means,\" sentence 1 |\n| 2 | It is computed assuming the null hypothesis holds. | Numbered item 1 |\n| 3 | It is computed assuming all of the model's assumptions hold. | Numbered item 2 |\n| 4 | It is the probability of a test statistic at least as extreme as the one observed. | Sentence after the numbered list (\"as extreme... or more extreme\") |\n| 5 | It is a statement about the data given the null, not about the hypothesis given the data. | \"So the p-value is a statement about the data...\" |\n| 6 | It is not the probability that the null hypothesis is true. | First bullet |\n| 7 | It is not the probability that the result was produced by chance alone. | Second bullet |\n| 8 | With the effect held fixed, larger samples typically give smaller p-values. | \"When a result is not statistically significant,\" sentence 1 (\"usually\" = \"typically\") |\n| 9 | α = 0.05 is the conventional threshold. | Same section (\"the usual cutoff of α = 0.05\") |\n| 10 | Failing to reach α = 0.05 is not evidence that the null is true, and this follows from claim 8. | Same section (\"For this reason... do not treat this as evidence...\") |\n| 11 | Failing to reject a false null hypothesis is a Type II error. | Last sentence of that section |\n| 12 | Statistical significance by itself says nothing about the size of the effect. | \"When a result is statistically significant,\" sentence 1 |\n| 13 | Statistical significance by itself says nothing about the practical importance of the effect. | Same sentence |\n| 14 | Size and importance must be judged from the estimated effect size and its confidence interval. | Last sentence |\n\n**Note on one addition:** The sentence \"a study with a small sample can give a large p-value even when a real effect exists\" is not in the original. I added it to make the \"since... therefore\" reasoning explicit for first-year readers. It follows from claim 8, but delete it if you want the rewrite to contain only the original claims.",
+  "ttft_ms": 12711,
+  "type": "result",
+  "duration_ms": 21527,
+  "uuid": "5387839f-4944-4b11-8765-aacd83842804",
+  "ttft_stream_ms": 2378,
+  "time_to_request_ms": 32,
+  "time_to_request_phases_ms": {
+    "other": 1,
+    "system_prompt": 0,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_attachments": 5,
+    "input_hooks": 1,
+    "conversation_append": 0,
+    "transcript_persist": 7,
+    "tool_pool_refresh": 0,
+    "init_message": 1,
+    "init_frame_send": 1,
+    "engine_pickup": 0,
+    "loop_entry": 3,
+    "message_prep": 0,
+    "model_config_wait": 0,
+    "autocompact": 1,
+    "request_announcements": 4,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 2,
+    "message_normalization": 1,
+    "client_creation": 2,
+    "request_build": 2
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 0,
+  "time_to_request_cpu_ms": 36,
+  "time_to_request_major_faults": 0,
+  "process_rss_mib_turn_start": 118,
+  "process_anon_mib_turn_start": 31,
+  "process_rss_mib_result": 128,
+  "process_anon_mib_result": 29,
+  "process_peak_rss_mib": 129,
+  "process_cpu_ms_turn": 184,
+  "process_wall_ms_turn": 21527,
+  "tool_pool_build_count": 3,
+  "tool_pool_build_lapsed_count": 0,
+  "tool_pool_moved_at_lapse_count": 0,
+  "tool_pool_limit_ms": 30000,
+  "process_cpu_ms_streaming": 107,
+  "process_wall_ms_streaming": 19144,
+  "main_stream_count": 1,
+  "main_stream_event_count": 193,
+  "main_stream_chunk_count": 187,
+  "process_turn_states": {
+    "main_stream": {
+      "cpu_ms": 107,
+      "wall_ms": 19144,
+      "entries": 1
+    },
+    "first_event_wait": {
+      "cpu_ms": 36,
+      "wall_ms": 2346,
+      "entries": 1
+    },
+    "before_first_request": {
+      "cpu_ms": 36,
+      "wall_ms": 32,
+      "entries": 1
+    },
+    "after_last_request": {
+      "cpu_ms": 5,
+      "wall_ms": 5,
+      "entries": 1
+    }
+  },
+  "input_attachments_detail": {
+    "slowest_producer": "skill_listing",
+    "slowest_producer_ms": 1,
+    "cpu_ms": 8,
+    "major_faults": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 0,
+    "ambient_wait_ms": 3,
+    "render_ms": 0,
+    "producers": 46,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 2,
+    "placement_ms": 0,
+    "render_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "tools": 0,
+    "new_schemas": 0
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 0,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 1,
+    "messages": 8,
+    "wire_messages": 2
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 0,
+    "cache_break_record_ms": 1,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 0,
+    "record_attempt_ms": 0,
+    "other_ms": 1,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 2378,
+  "time_to_request_from_spawn_ms": 8257658,
+  "warm_spare_claimed": false,
+  "flag_fetch_kick": "not_asked_warm",
+  "time_origin_ms": 1797415874488.1516,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "process_start_tuning": 0
+}

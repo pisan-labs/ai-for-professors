@@ -1,0 +1,6 @@
+{
+  "title": "Alt text for a line chart, described in text",
+  "turns": [
+    "I'm making slides for a faculty workshop on accessibility, and I need alt text for a chart. The chat I'm using takes text only, so here is what the chart shows instead of the image.\n\nTitle: Two common accessibility errors on the top million home pages, 2019 to 2026\nType: line chart. The x-axis is the year, 2019 to 2026. The y-axis is the percentage of home pages with the error, from 0% to 100%.\nRed solid line, labelled \"Low contrast text\": 2019 85.3%, 2020 86.3%, 2021 86.4%, 2022 83.9%, 2023 83.6%, 2024 81%, 2025 79.1%, 2026 83.9%.\nBlue dashed line, labelled \"Missing alt text\": 2019 68%, 2020 66%, 2021 60.6%, 2022 55.4%, 2023 58.2%, 2024 54.5%, 2025 55.5%, 2026 53.1%.\nA note under the chart: Data from the WebAIM Million reports, 2019 to 2026.\n\nWrite short alt text for the slide, and a longer description I can put below the slide or in the notes."
+  ]
+}

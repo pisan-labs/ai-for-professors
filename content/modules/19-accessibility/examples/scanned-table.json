@@ -1,0 +1,16 @@
+{
+  "title": "A table from a scanned handout, made accessible",
+  "ranOn": "16 December 2026",
+  "how": "the claude command-line tool (2.1.348 (Claude Code)), not the claude.ai app; model claude-opus-5-5; no tools and no web search; a two-sentence system prompt in place of the app's",
+  "system": "You are Claude, an AI assistant made by Anthropic, talking with a user in a chat. In this conversation you have no tools: you cannot search the web, open links or run code. Today's date is 16 December 2026.",
+  "turns": [
+    {
+      "role": "you",
+      "text": "I copied this table out of a scanned PDF of an old lab handout, and the text came out messy. Turn it into an accessible HTML table with a caption and proper header cells. Flag anything you had to guess.\n\nTable 3.  Enzyme activ ity at five temperatures\n(pmol/min; three trials)\nTemp   Trial   Trial   Trial   Mean\n(°C)    1       2       3\n2O    1.2    1.4    1.3    1.30\n30    2.l    2.3    2.2    2.20\n40    3.8    3.6    3.9    3.71\n5O    2.9    3.1    2.7    2.90\n60    O.4    0.6    0.5    0.50"
+    },
+    {
+      "role": "claude",
+      "text": "```html\n<table>\n  <caption>\n    Table 3. Enzyme activity at five temperatures\n    (pmol/min; three trials)\n  </caption>\n  <thead>\n    <tr>\n      <th scope=\"col\">Temperature (°C)</th>\n      <th scope=\"col\">Trial 1</th>\n      <th scope=\"col\">Trial 2</th>\n      <th scope=\"col\">Trial 3</th>\n      <th scope=\"col\">Mean</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th scope=\"row\">20</th>\n      <td>1.2</td>\n      <td>1.4</td>\n      <td>1.3</td>\n      <td>1.30</td>\n    </tr>\n    <tr>\n      <th scope=\"row\">30</th>\n      <td>2.1</td>\n      <td>2.3</td>\n      <td>2.2</td>\n      <td>2.20</td>\n    </tr>\n    <tr>\n      <th scope=\"row\">40</th>\n      <td>3.8</td>\n      <td>3.6</td>\n      <td>3.9</td>\n      <td>3.71</td>\n    </tr>\n    <tr>\n      <th scope=\"row\">50</th>\n      <td>2.9</td>\n      <td>3.1</td>\n      <td>2.7</td>\n      <td>2.90</td>\n    </tr>\n    <tr>\n      <th scope=\"row\">60</th>\n      <td>0.4</td>\n      <td>0.6</td>\n      <td>0.5</td>\n      <td>0.50</td>\n    </tr>\n  </tbody>\n</table>\n```\n\n**Structure choices**\n- The units and trial count are in the `<caption>`, so screen readers announce them with the table.\n- Each temperature is a row header (`<th scope=\"row\">`), so a cell reads as, for example, \"40, Trial 2, 3.6.\"\n- I merged the two-line header (\"Temp\" / \"(°C)\", \"Trial\" / \"1\") into single header cells.\n\n**Scanning errors I corrected (high confidence)**\n- \"activ ity\" became \"activity.\"\n- The letter O was read as zero in \"2O\", \"5O\" and \"O.4\". I changed these to 20, 50 and 0.4.\n- The letter l was read as one in \"2.l\". I changed it to 2.1.\n\n**Please check against the original: the 40 °C mean**\nThe trials (3.8, 3.6, 3.9) average to **3.77**, but the scan says **3.71**. I left 3.71 as printed because I can't tell which number is wrong. The two likely explanations are:\n- The scanner misread 3.77 as 3.71. This seems most likely, since 7 and 1 are easy to confuse.\n- One of the trial values was misread.\n\nAll the other means match their trials exactly."
+    }
+  ]
+}

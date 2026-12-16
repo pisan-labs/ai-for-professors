@@ -1,0 +1,257 @@
+---
+number: 19
+title: Accessible and inclusive materials
+description: What the ADA Title II rule asks of public colleges and when, how screen readers use your materials, and how to draft alt text, readable handouts, tagged PDFs and accessible tables with AI, then check them.
+minutes: 25
+version: "0.1"
+lastChecked: "not yet (draft)"
+objectives:
+  - Explain what the ADA Title II rule asks of public colleges and universities, and its compliance dates as of December 2026.
+  - Draft alt text, readable rewrites and accessible tables with Claude, and check each one against the original.
+  - Check a course document for the common accessibility mistakes, including with a screen reader.
+inYourCourse: Fix one document from your course, a handout, a slide deck or your syllabus. Check its headings, images, tables, colour and reading level, then listen to it with a screen reader. Note what you fixed, and what Claude got wrong.
+sources:
+  - title: US Department of Justice, ADA.gov, "Fact Sheet, New Rule on the Accessibility of Web Content and Mobile Apps Provided by State and Local Governments"
+    url: https://www.ada.gov/resources/2024-03-08-web-rule/
+    note: Read 16 December 2026. "Title II applies to all services, programs, or activities of state and local governments"; the Federal Register published the final rule on April 24, 2024; on April 20, 2026 it published an Interim Final Rule extending the compliance date to April 26, 2027 for entities with a total population of 50,000 or more, and to April 26, 2028 for those under 50,000 and special district governments; WCAG 2.1, Level AA is the technical standard; examples of state and local governments include "Public schools, community colleges, and public universities"; exceptions for archived web content, preexisting conventional electronic documents (not those "currently being used to apply for, access, or participate in" a program), content posted by a third party, individualized password-protected documents ("about a specific person, property, or account"), and preexisting social media posts; even when content is excepted, a government "would likely still need to provide the content to a person with a disability who needs it in a format that is accessible to them"; smaller parts of a larger government, like a city library, "can look at the population of the larger government they are part of".
+  - title: US Department of Justice, "Extension of Compliance Dates for Nondiscrimination on the Basis of Disability; Accessibility of Web Information and Services of State and Local Government Entities", interim final rule, 91 FR 20902 (20 April 2026)
+    url: https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web
+    note: Effective April 20, 2026; extends the dates from April 24, 2026 to April 26, 2027 (population 50,000 or more) and from April 26, 2027 to April 26, 2028 (under 50,000, or special district); "Advanced technology, such as generative AI, does not yet reliably automate the remediation of inaccessible content at scale"; the 2023 proposal's exceptions "for certain course content used by public educational institutions" were removed in the 2024 final rule; the Department "will consider issuing an NPRM" on the substance of the rule during the extension; "covered entities have an ongoing obligation" under title II regardless of the compliance dates.
+  - title: US Department of Justice, Regulatory Agenda (Unified Agenda), Federal Register (14 August 2026), entry 278, RIN 1190-AA82
+    url: https://www.federalregister.gov/documents/2026/08/14/2026-16606/regulatory-agenda
+    note: The Department "is considering whether to extend the deadlines for implementation of the final rule then publish a Notice of Proposed Rulemaking (NPRM) to reconsider whether some of the regulatory provisions imposed by the April 24, 2024 rule could be made less burdensome"; the NPRM's date is "To Be Determined". A search of the Federal Register API on 16 December 2026 found no later DOJ document on this rule.
+  - title: US Department of Health and Human Services, "Extension of Compliance Dates for Nondiscrimination on the Basis of Disability; Accessibility of Web Content and Mobile Applications of Recipients of Departmental Financial Assistance", interim final rule, 91 FR 25496 (11 May 2026)
+    url: https://www.federalregister.gov/documents/2026/05/11/2026-09266/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web
+    note: Revises the regulations implementing section 504; the technical standard is WCAG 2.1 Level AA; extends the compliance date for recipients with fifteen or more employees from May 11, 2026 to May 11, 2027, and for those with fewer than fifteen from May 10, 2027 to May 10, 2028; example of a student at "a college or university that receives Federal financial assistance from HHS", where "the Department expects that the college or university will make those necessary course materials accessible for the student with a disability", subject to undue burden and fundamental alteration.
+  - title: W3C Web Accessibility Initiative, "WCAG 2 Overview"
+    url: https://www.w3.org/WAI/standards-guidelines/wcag/
+    note: WCAG 2.1 was published on 5 June 2018; WCAG 2.2 was published on 5 October 2023; "content that conforms to WCAG 2.2 also conforms to WCAG 2.1 and WCAG 2.0".
+  - title: W3C, Web Content Accessibility Guidelines (WCAG) 2.1, W3C Recommendation
+    url: https://www.w3.org/TR/WCAG21/
+    note: Success criteria quoted. 1.1.1 (A), non-text content needs "a text alternative that serves the equivalent purpose"; 1.2.2 (A), captions for all prerecorded audio in synchronized media; 1.2.4 (AA), captions for all live audio; 1.3.1 (A), structure conveyed through presentation "can be programmatically determined"; 1.4.1 (A), color is not "the only visual means of conveying information"; 1.4.3 (AA), text contrast of at least 4.5 to 1, or 3 to 1 for large-scale text; 2.4.4 (A), link purpose from the link text or its context; 3.1.2 (AA), the language of each passage can be programmatically determined; 3.1.5 Reading Level is Level AAA.
+  - title: W3C Web Accessibility Initiative, "Understanding Success Criterion 3.1.5, Reading Level"
+    url: https://www.w3.org/WAI/WCAG21/Understanding/reading-level.html
+    note: Lower secondary education is "more than nine years of school"; the criterion "helps people with reading disabilities while also allowing authors to publish difficult or complex web content"; "there are people with disabilities, including reading disabilities, even among highly educated users with specialized knowledge of the subject matter".
+  - title: W3C Web Accessibility Initiative, "Understanding Success Criterion 3.1.2, Language of Parts"
+    url: https://www.w3.org/WAI/WCAG21/Understanding/language-of-parts.html
+    note: Says "Screen readers can use the pronunciation rules of the language of the text."
+  - title: W3C Web Accessibility Initiative, Images Tutorial, "Complex Images"
+    url: https://www.w3.org/WAI/tutorials/images/complex/
+    note: Graphs and charts, diagrams and maps need "a two-part text alternative", a short description to identify the image and a long description, "a textual representation of the essential information conveyed by the image".
+  - title: WebAIM, "Alternative Text" (last updated 19 October 2021)
+    url: https://webaim.org/techniques/alttext/
+    note: Alt text should "be succinct" ("Typically, only a few words are necessary, though rarely a short sentence or two may be appropriate"), should "not be redundant or provide the same information as text near the image", and should "not include phrases like 'image of ...' or 'graphic of ...'", since "screen readers already announce 'graphic'"; alt text depends on the image's content and function in context.
+  - title: W3C Web Accessibility Initiative, "Captions/Subtitles"
+    url: https://www.w3.org/WAI/media/av/captions/
+    note: Says "Automatically-generated captions do not meet user needs or accessibility requirements, unless they are confirmed to be fully accurate"; example, spoken "Broil on high for 4 to 5 minutes. You should not preheat the oven." captioned as "Broil on high for 45 minutes. You should know to preheat the oven."
+  - title: W3C Web Accessibility Initiative, "Transcripts"
+    url: https://www.w3.org/WAI/media/av/transcripts/
+    note: Descriptive transcripts include "visual information needed to understand the content" and "are needed to provide audio and video content to people who are both Deaf and blind"; they are also used by people who process text better than audio and visual information.
+  - title: WebAIM, "Screen Reader User Survey #11 Results" (last updated 29 September 2026)
+    url: https://webaim.org/projects/screenreadersurvey11/
+    note: Surveyed July to August 2026, 1780 valid responses; "The sample was not controlled and may not represent all screen reader users"; on a lengthy page, 67.8% first navigate through the headings; 85.6% say PDF documents are very or somewhat likely to pose significant accessibility issues, against 31.1% for Word documents; 60.1% commonly use AI "To generate image descriptions / alternative text".
+  - title: Apple Support, VoiceOver User Guide, "Turn VoiceOver on or off on Mac"
+    url: https://support.apple.com/guide/voiceover/turn-voiceover-on-or-off-vo2682/mac
+    note: Under the heading Turn VoiceOver on or off, "Press Command-F5."
+  - title: Microsoft Support, "Complete guide to Narrator, Chapter 1, Introducing Narrator"
+    url: https://support.microsoft.com/en-us/accessibility/windows/narrator/chapter-1-introducing-narrator
+    note: Says "To launch Narrator, press the Windows logo key + Ctrl + Enter"; navigation by headings, links and landmarks.
+  - title: NV Access, "About NVDA"
+    url: https://www.nvaccess.org/about-nvda/
+    note: NVDA is "100% free to use globally"; a screen reader for Windows.
+  - title: Information Technology Industry Council, "Voluntary Product Accessibility Template (VPAT)"
+    url: https://www.itic.org/voluntary-product-accessibility-template-vpat/
+    note: Says "Companies use the VPAT to create an Accessibility Conformance Report, or ACR, that provides clear, consistent information about a product's accessibility to buyers."
+  - title: WebAIM, "The WebAIM Million, The 2026 report on the accessibility of the top 1,000,000 home pages" (last updated 30 March 2026)
+    url: https://webaim.org/projects/million/
+    note: Data from February 2026. 95.9% of home pages had detected WCAG 2 failures; low contrast text 83.9%, missing alternative text for images 53.1%, missing form input labels 51%, empty links 46.3%, empty buttons 30.6%, missing document language 13.5%. The year-by-year table for 2019 to 2026 gives the low contrast and missing alt text figures used in the chart example.
+  - title: WebAIM, "PDF Accessibility, Defining PDF Accessibility"
+    url: https://webaim.org/techniques/acrobat/
+    note: The tags layer "contains the document's structure, including headings, links, lists, and tables"; "an untagged PDF would not be considered 'accessible.'"
+  - title: Microsoft Support, "Create accessible PDFs"
+    url: https://support.microsoft.com/en-us/accessibility/office-accessibility/create-accessible-pdfs
+    note: Run the Accessibility Checker before saving as PDF; in Save As, select Options and ensure "Document structure tags for accessibility" is selected.
+  - title: The LaTeX Project, "Using LaTeX to produce accessible PDF", guidelines for LaTeX2e 2026-06-01
+    url: https://latex3.github.io/tagging-project/documentation/usage-instructions
+    note: Add a \DocumentMetadata declaration before \documentclass with tagging=on, plus keys such as lang and pdfstandard; luaLaTeX "is the preferred engine recommended for new documents"; every graphic must be marked as an artifact or given alternative text, for example with the alt key of \includegraphics; header rows of data tables must be identified.
+  - title: The LaTeX Project, "Tagging Status" of contributed classes and packages
+    url: https://latex3.github.io/tagging-project/tagging-status/
+    note: Read 16 December 2026. Tracks "over 1800 contributed packages" (project home page); beamer, no-support, "Internals rebox material repeatedly in a way that is not compatible with any form of tagging support"; ltx-talk, compatible, "intended as a substitute for the popular beamer class for presentations".
+  - title: HintWise, Tagging Doctor
+    url: https://tagging-doctor.hintwise.org
+    note: Read 16 December 2026. "Find out what stops your LaTeX course materials from producing a tagged PDF, file by file"; "Drop a zip of your LaTeX project, or one .tex file", and nothing is uploaded because the scan runs in your browser; shows "which classes and packages block a tagged PDF, with the file, the line and a suggested fix"; "Each fix is made on a copy of your files"; figure descriptions are drafted, checked and approved, and "nothing goes in until you approve it"; "The scan works without signing in"; drafts use your own Anthropic key or "free drafts on HintWise's key", then credits; a draft sends the figure's image file, its caption and label, and the text around it to Anthropic, "only when you choose Draft or Draft all". No price is listed. The author works with HintWise.
+  - title: W3C Web Accessibility Initiative, Tables Tutorial, and "Caption and Summary"
+    url: https://www.w3.org/WAI/tutorials/tables/
+    note: Says "Header cells must be marked up with th, and data cells with td to make tables accessible"; screen readers "speak one cell at a time and reference the associated header cells"; on the Caption and Summary page, "A caption functions like a heading for a table" and "Most screen readers announce the content of captions".
+  - title: Microsoft Support, "Get your document's readability and level statistics"
+    url: https://support.microsoft.com/en-us/word/get-your-document-s-readability-and-level-statistics-in-microsoft-word
+    note: Says "Readability test ratings are based on the average number of syllables per word and words per sentence"; gives the Flesch-Kincaid Grade Level formula.
+  - title: American Statistical Association, "American Statistical Association Releases Statement on Statistical Significance and P-Values" (7 March 2016)
+    url: https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf
+    note: The six principles, including "P-values do not measure the probability that the studied hypothesis is true, or the probability that the data were produced by random chance alone" and "A p-value, or statistical significance, does not measure the size of an effect or the importance of a result."
+  - title: Martha K. Smith, University of Texas at Austin, "Common Mistakes in Using Statistics", pages on p-values and on Type I and Type II errors
+    url: https://web.ma.utexas.edu/users/mks/statmistakes/misinterppvalues.html
+    note: The p-value is "the probability of obtaining a test statistic at least as extreme as the one from the data at hand", assuming the model assumptions and the null hypothesis are true; it is not "the probability that the null hypothesis is true"; "a larger sample size typically results in a smaller p-value"; on the errortypes page, "Not rejecting the null hypothesis when in fact the alternate hypothesis is true is called a Type II error".
+  - title: W. Liang, M. Yuksekgonul, Y. Mao, E. Wu and J. Zou, "GPT detectors are biased against non-native English writers", Patterns 4(7) (2023); open preprint arXiv 2304.02819
+    url: https://doi.org/10.1016/j.patter.2023.100779
+    note: Stanford authors; seven widely used GPT detectors on 91 human-authored TOEFL essays; they "misclassified over half of the TOEFL essays as 'AI-generated'" (average false positive rate 61.22% in the arXiv version), while native writing samples were accurately identified. Also cited in module 10.
+  - title: CAST, Universal Design for Learning Guidelines version 3.0 (2024), "About the Guidelines 3.0 Update"
+    url: https://udlguidelines.cast.org/more/about-guidelines-3-0/
+    note: Says "This new update, released in July 2024".
+  - title: CAST, UDL Guidelines 3.0, Consideration 2.5, "Illustrate through multiple media"
+    url: https://udlguidelines.cast.org/representation/language-symbols/multiple-media/
+    note: Says "relying on text as a single mode of representation can impose barriers", particularly for learners "who have text- or language-related disabilities or learners who communicate in languages other than the dominant language"; present key concepts in other formats, such as "diagram, table, model, video"; "Clarify links between information provided in texts and any accompanying representation".
+  - title: CAST, UDL Guidelines 3.0, Consideration 2.3, "Cultivate understanding and respect across languages and dialects"
+    url: https://udlguidelines.cast.org/representation/language-symbols/languages-dialects/
+    note: Says "The language of curricular materials is usually monolingual, but often the learners in the classroom are not"; suggestions include "Link key vocabulary words to definitions and pronunciations in both dominant and heritage languages", "Define domain-specific vocabulary ... using both domain-specific and common terms", and "Incorporate electronic translation tools or links to multilingual glossaries on the web".
+---
+
+import TryIt from '../../../src/components/TryIt.astro';
+import CheckIt from '../../../src/components/CheckIt.astro';
+import Example from '../../../src/components/Example.astro';
+import chart from './examples/chart-alt-text.json';
+import handout from './examples/handout-rewrite.json';
+import table from './examples/scanned-table.json';
+
+I think it's easy to treat accessibility as something you fix when a student brings an accommodation letter. For public colleges in the US, a federal rule now says what you put online has to be accessible from the start. AI can do a lot of the work. It also makes accessibility mistakes of its own, so this module is about both.
+
+## The rule, and its dates
+
+In April 2024 the US Department of Justice published a rule under Title II of the Americans with Disabilities Act. Title II covers state and local governments, and DOJ's examples include community colleges and public universities. Their web content and mobile apps must meet WCAG 2.1 Level AA, the W3C's Web Content Accessibility Guidelines from June 2018. (Version 2.2 followed in October 2023; anything that meets 2.2 also meets 2.1.)
+
+The deadlines have moved. On 20 April 2026, four days before the first one, DOJ pushed both back a year:
+
+| Who | Original date | Date as of 16 December 2026 |
+| --- | --- | --- |
+| Population of 50,000 or more | 24 April 2026 | 26 April 2027 |
+| Population under 50,000, and special districts | 26 April 2027 | 26 April 2028 |
+
+DOJ's fact sheet says a part of a larger government that has no population listed, such as a city library, "can look at the population of the larger government they are part of." So my reading is that a university run by a state is on the April 2027 line. At a community college, ask your accessibility office which date applies.
+
+Two cautions, as of 16 December 2026. The rule may change again: DOJ's August 2026 regulatory agenda lists a proposal to reconsider whether parts of it "could be made less burdensome", date to be determined. I found nothing newer in the Federal Register. And the deadline isn't where your obligations start. DOJ says the obligation under Title II is ongoing, and that even content the rule exempts would likely still have to be provided in an accessible format to a person with a disability who needs it.
+
+**What it covers.** The 2023 draft had exceptions for some course content; the final rule dropped them. The exceptions left are narrow, such as archived content and password-protected documents about one person (a bill, say). A handout for the whole class isn't about one person. My reading is that it has to meet WCAG 2.1 AA once the deadline passes, and that one posted earlier probably gets no exception while you're still using it in a course, since the exception for older documents excludes those "currently being used to apply for, access, or participate in" a program. Ask your accessibility office.
+
+**Private colleges.** Title II covers state and local governments, so a private college falls outside it. A parallel rule might still apply. HHS has a Section 504 rule with the same standard for organizations that receive HHS funding, now due 11 May 2027 for those with 15 or more employees. Its example, about obligations that hold even before then, is a student with a disability in a class whose materials are on the college website: HHS "expects that the college or university will make those necessary course materials accessible".
+
+Public or private, your accessibility office has the final word on all of this.
+
+## What a screen reader needs
+
+A screen reader turns the screen into speech or braille. In WebAIM's 2026 survey of 1,780 screen reader users, 67.8% said that on a long page the first thing they do is jump through the headings. (The sample wasn't controlled, WebAIM notes.) A line in bold that only looks like a heading doesn't help: a screen reader can only jump to a real one.
+
+You can try one for free, today:
+
+- **Mac:** VoiceOver is built in. Command-F5 turns it on and off.
+- **Windows:** Narrator is built in, with the Windows logo key + Ctrl + Enter. NVDA is a free download.
+
+Module 17 suggested checking a shared course page with a screen reader. The five-minute version: turn it on, open the page, and jump by headings. Do they tell you what's there? Tab through the links: does each say where it goes ("Week 3 slides", not "click here")? Then find an image and listen to what it says.
+
+Module 4 asked whether an AI tool works with a screen reader. The vendor's answer is often in an Accessibility Conformance Report, written on a template called the VPAT. Ask your IT office for it before you require a tool, then try the tool yourself.
+
+## Alt text
+
+Alt text is what a screen reader reads in place of an image; WCAG asks for "a text alternative that serves the equivalent purpose". WebAIM's advice fits in three lines. Be succinct. Don't repeat the text around the image. Don't start with "image of": screen readers already announce a graphic.
+
+Charts, diagrams and maps are harder. W3C asks for two parts: a short description that identifies the image, and a long description that gives the essential information in text.
+
+In the same WebAIM survey, 60.1% of screen reader users said they commonly use AI to generate image descriptions or alt text. Good alt text is still your job, because it depends on what the image is for.
+
+The runner I use for these examples takes text only, so I described a chart in words, with its data. In claude.ai you'd attach the image, and then also check that Claude read the numbers right.
+
+<Example title="Alt text for a line chart, described in text" transcript={chart}>
+<p>A line chart for a workshop slide, made from the WebAIM Million data.</p>
+<div slot="after">
+<p>A good answer, though at 139 characters (my count) the short text is longer than the few words WebAIM says are typically enough. I'd shorten it, since the long description carries the data. No "image of". The long description has every number, plus a table. It left out red and blue, and said why: the colours "only help sighted readers tell the lines apart, and the labels already do that job." It also noticed that the chart separates the lines by style as well as colour, which is what WCAG asks for.</p>
+<p>I checked every number and trend against WebAIM's report and found no errors. It even caught that missing alt text rose in 2023 and 2025. One change I'd make: "stayed on 79 to 86%" in the short text hides the jump from 79.1% to 83.9% in 2026. For a workshop on whether things are getting better, that jump is the story.</p>
+</div>
+</Example>
+
+## Captions and transcripts
+
+WCAG 2.1 asks for captions on prerecorded video with audio (Level A) and on live video (Level AA). I think automatic captions are a start, not an answer. W3C says automatically generated captions "do not meet user needs or accessibility requirements, unless they are confirmed to be fully accurate." Its example: "Broil on high for 4 to 5 minutes. You should not preheat the oven" came out as "Broil on high for 45 minutes. You should know to preheat the oven."
+
+Transcripts do a different job. A descriptive transcript adds what's on screen to what's said, and W3C says people who are both Deaf and blind need one.
+
+I'd expect Claude to tidy a lecture's automatic transcript well (punctuation, speakers, headings), but it sees only the text, so a garbled word becomes a guess. Check numbers, names and technical terms against the recording.
+
+## Reading level without losing rigor
+
+WCAG has a reading-level criterion, but at Level AAA, beyond what the rule requires. It asks for a simpler version when text needs more than about nine years of school, which university courses often do, and should. W3C makes the point that matters here: the criterion helps people with reading disabilities "while also allowing authors to publish difficult or complex web content", and there are people with reading disabilities "even among highly educated users with specialized knowledge of the subject matter."
+
+So the goal isn't easier ideas. It's the same ideas in shorter sentences, with the logic in plain view. Readability scores can't tell you whether you got there: Word's Flesch-Kincaid grade level counts words per sentence and syllables per word, so a rewrite can score better and be wrong.
+
+I wrote a dense paragraph on p-values for a made-up statistics handout, two sentences of 82 and 83 words, and asked for a rewrite that keeps every technical claim.
+
+<Example title="A dense statistics paragraph, rewritten for first-year students" transcript={handout}>
+<p>A paragraph I wrote for this course, as if from an introductory statistics handout.</p>
+<div slot="after">
+<p>Before running it, I checked my paragraph against the American Statistical Association's 2016 statement and Martha Smith's notes at UT Austin, and listed its claims. Every one survived, including the two the paragraph exists for: a p-value isn't the probability that the null is true, and missing α = 0.05 isn't evidence for the null. It added one sentence of its own, about small samples, and flagged it. That's the habit you want.</p>
+<p>Two things to notice. The rewrite is longer, about 248 words to 165 (my count), but its longest sentence is 29 words. More sentences, shorter ones. And it marked its section titles with bold text. In a Word handout, make those real headings, or a screen reader can't jump to them.</p>
+</div>
+</Example>
+
+## Documents and PDFs
+
+PDFs are the hard case. In the 2026 survey, 85.6% of screen reader users said PDFs are very or somewhat likely to cause them significant problems, against 31.1% for Word documents. A PDF needs tags, a hidden layer that records its structure, and WebAIM says "an untagged PDF would not be considered 'accessible.'" So fix the source, then export:
+
+- **Word and PowerPoint:** use real headings and built-in lists, run the Accessibility Checker, then save as PDF with "Document structure tags for accessibility" selected.
+- **LaTeX:** recent releases can tag. Put `\DocumentMetadata` with `tagging=on` before `\documentclass` (LuaLaTeX is the preferred engine), give each meaningful `\includegraphics` an `alt` text, and mark the header rows of tables. Not every package works yet: the LaTeX Project tracks over 1,800, and Beamer isn't supported at all. For slides it points to a new class, ltx-talk.
+- **Scans:** a scanned page is a picture of text. Rebuild it as text, as in the example below.
+
+For LaTeX there's Tagging Doctor (tagging-doctor.hintwise.org). You drop in a LaTeX project or one .tex file, and it scans it in your browser and lists the classes and packages that block a tagged PDF, with the file, the line and a suggested fix, which you accept or skip on a copy of your files. It can also draft alt text for figures, which goes in only after you approve it. The scan works without signing in, and the site doesn't list a price; alt-text drafts use your own Anthropic key, or a free allowance on HintWise's key and then credits. A draft sends the figure, its caption and the text around it to Anthropic, and only when you ask for one. Disclosure: Tagging Doctor is a HintWise tool, and I work with HintWise.
+
+An accessible table has header cells, so a screen reader can say which row and column each number belongs to, and a caption, which works like a heading for the table. I made up a lab table and pasted it as text with errors planted: the letter O for zero, the letter l for one, a word broken in two, a mean that doesn't match its trials, and a unit I wasn't sure of myself. In claude.ai you could attach the scan; the runner takes text only.
+
+<Example title="A table from a scanned handout, made accessible" transcript={table}>
+<p>A made-up enzyme table, pasted as messy text from a scan.</p>
+<div slot="after">
+<p>Every number matches what I pasted, after the fixes it listed: 20, 50 and 0.4 for the O's, 2.1 for the l. Header cells for the columns and for each temperature, units in the caption. And it caught the mean. The trials at 40 °C average 3.77, not 3.71, and it didn't "fix" that. It left 3.71 as printed and asked me to check the original, because it couldn't tell whether the mean or a trial was misread. Right call.</p>
+<p>What it missed: the unit. I wrote pmol/min, which could be the real unit or a misread µmol/min, a factor of a million apart. It kept it without a word. Neither of us can know without the original, which is the point: check a rebuilt table against the scan.</p>
+</div>
+</Example>
+
+## One idea, several ways
+
+Universal Design for Learning, from CAST (version 3.0, July 2024), asks for several representations of the same idea. Relying on text alone "can impose barriers", CAST says, particularly for learners with text- or language-related disabilities, or who communicate in languages other than the dominant one. It suggests presenting key concepts in another format too, such as a diagram, table or video, and making the links between them clear.
+
+I think this is where AI helps most. You can ask Claude to describe a diagram in words, write a worked example for an equation, or turn a paragraph into a table. Then check that each says the same thing as the original. I think an analogy that contradicts your diagram is worse than none (module 17 has a prompt for analogies that say where they break).
+
+## Multilingual students
+
+CAST makes a separate point about language: course materials are usually in one language, and the students often aren't. It suggests defining technical vocabulary in both technical and everyday terms, linking key words to definitions in students' home languages, and pointing to translation tools or multilingual glossaries.
+
+You can ask Claude to draft a glossary for a unit: each term, a plain definition, an example. I'd check the definitions myself, and any translation with someone who reads the language. I think plain sentences help second-language readers too, which is why I asked for them in the p-value rewrite. And mark any passage in another language as such (WCAG asks for this at AA), so a screen reader pronounces it with the right rules.
+
+One caution from module 10: in a 2023 Stanford study, seven detectors labelled more than half of 91 human-written TOEFL essays by non-native English speakers as AI. If you encourage translation tools, say so in your AI policy (module 11).
+
+## Checking what AI gives you
+
+When DOJ extended the deadlines, one reason it gave was that generative AI "does not yet reliably automate the remediation of inaccessible content at scale." That matches what happened here. Claude did well on all three tasks, and each answer still needed checking: a summary that hid a jump, bold text standing in for headings, a unit nobody questioned.
+
+WebAIM's 2026 scan of a million home pages shows where mistakes cluster: low contrast text (on 83.9% of pages), missing alt text (53.1%), missing form labels, empty links and buttons, and a missing document language. For anything Claude drafts, check:
+
+- Real headings, in order.
+- Alt text on every image that carries meaning: succinct, no "image of", and a long description for charts.
+- No information in colour alone, and text contrast of at least 4.5 to 1 (3 to 1 for large text).
+- Tables with header cells and a caption, and numbers checked against the source.
+- Link text that says where the link goes, not "click here".
+- Rigor intact after a rewrite: list the claims before, and find each one after.
+
+## Try it
+
+<TryIt title="Try it: alt text for a chart" look="Every number against your data, no colour-only cues, and whether the short text says what the image is for.">
+This image appears in [where: slides, a handout, the course page] for [what it's for]. [Attach the image, or describe it and give its data.] Write short alt text for it, and if it's a chart or diagram, a longer description that includes the data. Don't start with "image of", and don't rely on colour to tell things apart.
+</TryIt>
+
+<TryIt title="Try it: readable without losing rigor" look="List the claims yourself before reading its list, then find each one. Watch for softened words and anything it added.">
+Here's a paragraph from my [course] handout: [paste it]. Rewrite it so [who your students are], including students who read English as a second language, can follow it. Don't drop or soften any technical claim. After the rewrite, list each technical claim in the original and say where it appears in your version.
+</TryIt>
+
+<TryIt title="Try it: check one document" look="Anything it says it couldn't check, and each fix confirmed with an accessibility checker or a screen reader.">
+(Attach a handout, slides or your syllabus.) Check this document for accessibility problems: headings, alt text, tables, colour and contrast, link text, and reading level. List each problem with where it is and a suggested fix. Don't rewrite the content.
+</TryIt>
+
+<CheckIt>
+Before you post anything AI helped make accessible, check three things: every number and claim against the original, that headings and tables are real structure and not just formatting, and five minutes with a screen reader.
+</CheckIt>

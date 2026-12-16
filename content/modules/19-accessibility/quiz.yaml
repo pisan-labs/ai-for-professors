@@ -1,0 +1,146 @@
+draw: 5
+pass: 4
+questions:
+  - id: m19-dates
+    type: single
+    prompt: As of 16 December 2026, by when must a public entity with a population of 50,000 or more meet WCAG 2.1 AA under DOJ's Title II rule?
+    options:
+      - 26 April 2027, after DOJ's one-year extension
+      - 24 April 2026, the date in the original rule
+      - 26 April 2028, the same date as every other public entity
+      - There is no date, because the rule was withdrawn in 2025
+    answer: [0]
+    explanation: DOJ's interim final rule of 20 April 2026 moved the date from 24 April 2026 to 26 April 2027. Smaller entities and special districts moved to 26 April 2028.
+    section: the-rule-and-its-dates
+
+  - id: m19-standard
+    type: single
+    prompt: Which technical standard does DOJ's Title II rule adopt for web content and mobile apps?
+    options:
+      - WCAG 2.1 Level AA
+      - WCAG 2.2 Level AAA
+      - WCAG 2.0 Level A
+      - PDF/UA, for documents only
+    answer: [0]
+    explanation: The rule adopts WCAG 2.1 Level AA, published in June 2018. Content that meets WCAG 2.2 also meets 2.1.
+    section: the-rule-and-its-dates
+
+  - id: m19-private
+    type: single
+    prompt: You teach at a private college. What does the module say about the rules?
+    options:
+      - Title II doesn't cover it, but an HHS rule may if it gets HHS funding
+      - Title II covers it exactly as it covers a public university
+      - No accessibility rule of any kind can apply to a private college
+      - It must meet WCAG 2.2 AAA under Title II by April 2026
+    answer: [0]
+    explanation: Title II covers state and local governments. HHS has a parallel Section 504 rule with the same standard for recipients of HHS funding, now due 11 May 2027 for those with 15 or more employees. Ask your accessibility office whether it applies.
+    section: the-rule-and-its-dates
+
+  - id: m19-headings
+    type: single
+    prompt: In WebAIM's 2026 survey, what did most screen reader users say they do first on a long web page?
+    options:
+      - Jump through the headings
+      - Read the page from the top
+      - Use the Find feature
+      - Move through the landmarks
+    answer: [0]
+    explanation: 67.8% navigate by headings first. That's why a bold line that only looks like a heading doesn't help.
+    section: what-a-screen-reader-needs
+
+  - id: m19-image-of
+    type: single
+    prompt: Why does WebAIM say alt text shouldn't start with "image of"?
+    options:
+      - Screen readers already announce a graphic, so it's redundant
+      - WCAG forbids the word "image" in alt text
+      - Screen readers skip alt text that starts with it
+      - It makes the image file larger
+    answer: [0]
+    explanation: WebAIM's advice is to be succinct, not repeat the nearby text, and leave out "image of" or "graphic of", which screen readers already announce.
+    section: alt-text
+
+  - id: m19-complex
+    type: single
+    prompt: What does W3C ask for when the image is a chart?
+    options:
+      - A short description, plus a long one with the essential information
+      - The chart's title, repeated as the alt text and nothing else
+      - A list of every colour used, so readers can match the legend
+      - Nothing at all, because charts count as decoration under WCAG
+    answer: [0]
+    explanation: W3C calls charts, diagrams and maps complex images and asks for a two-part text alternative.
+    section: alt-text
+
+  - id: m19-captions
+    type: single
+    prompt: What does W3C say about automatically generated captions?
+    options:
+      - They don't meet requirements unless confirmed to be fully accurate
+      - They meet WCAG as they are, because they're synchronized with the video
+      - They're banned, so every caption has to be typed from scratch
+      - They're only needed for live video, never for recordings
+    answer: [0]
+    explanation: W3C's example turned "4 to 5 minutes" into "45 minutes". My view is that they're still a useful starting point, as long as you edit them against the audio.
+    section: captions-and-transcripts
+
+  - id: m19-reading
+    type: single
+    prompt: What's the goal of a readability rewrite of a university handout, as the module puts it?
+    options:
+      - The same ideas in shorter sentences, with every technical claim intact
+      - A Flesch-Kincaid grade of 9 or lower, whatever it takes
+      - Removing the technical terms
+      - Cutting the text to half its length
+    answer: [0]
+    explanation: Readability scores count words per sentence and syllables per word, so a rewrite can score better and be wrong. List the claims before, and find each one after.
+    section: reading-level-without-losing-rigor
+
+  - id: m19-pdf
+    type: single
+    prompt: What does a PDF need so that a screen reader can follow its headings, lists and tables?
+    options:
+      - Tags, a layer that records its structure
+      - A higher image resolution
+      - A password
+      - A larger font size
+    answer: [0]
+    explanation: WebAIM says an untagged PDF would not be considered accessible. Fix the source, then export with tags.
+    section: documents-and-pdfs
+
+  - id: m19-table-mean
+    type: single
+    prompt: In the scanned-table example, the 40 °C mean didn't match its trials. What did Claude do?
+    options:
+      - Left the printed value and asked me to check the original, since either number could be the misread one
+      - Silently changed the mean to match the trials
+      - Deleted the row
+      - Changed a trial value so the mean would match
+    answer: [0]
+    explanation: The trials average 3.77, not 3.71. Without the original, neither Claude nor I could know which number was wrong.
+    section: documents-and-pdfs
+
+  - id: m19-udl
+    type: single
+    prompt: What does CAST's Universal Design for Learning say about presenting an idea in text alone?
+    options:
+      - It can impose barriers, especially for some disabilities and languages
+      - Text is the most accessible format for every learner, so add nothing
+      - It's a concern only in primary and secondary schools, not in college
+      - Every idea must be presented as a video instead of text
+    answer: [0]
+    explanation: UDL 3.0 (July 2024) suggests a second format for key concepts, such as a diagram, table or video, with the links between them made clear.
+    section: one-idea-several-ways
+
+  - id: m19-multilingual
+    type: single
+    prompt: Which of these is one of CAST's suggestions for students learning in a second language?
+    options:
+      - Define technical vocabulary in both technical and everyday terms
+      - Keep materials in one language so everyone gets the same thing
+      - Avoid glossaries, because they slow students down
+      - Replace written explanations with images only
+    answer: [0]
+    explanation: CAST also suggests linking key words to definitions in students' home languages, and pointing to translation tools or multilingual glossaries.
+    section: multilingual-students
