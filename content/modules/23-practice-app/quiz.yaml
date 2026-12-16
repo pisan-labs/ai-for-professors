@@ -77,12 +77,12 @@ questions:
     type: single
     prompt: A Supabase project has two kinds of key. Which statement is right?
     options:
-      - The public (publishable or anon) key is made to sit in a web page, and the secret one bypasses every access rule and must stay on a server
+      - The publishable key (anon in older projects) is made to sit in a web page, and the secret one bypasses every access rule and must stay on a server
       - Both keys are safe to put in a web page
       - The secret key is the one for the web page, because it is encrypted
       - Either key works the same once Row Level Security is on
     answer: [0]
-    explanation: The public key can do only what the table's rules allow. The secret key ignores them; if it lands in a page, a repository or a chat, replace it at once.
+    explanation: The publishable key can do only what the table's rules allow. The secret key ignores them; if it lands in a page, a repository or a chat, replace it at once.
     section: optional-anonymous-results-in-supabase
 
   - id: m23-timestamps
@@ -101,19 +101,19 @@ questions:
     type: single
     prompt: The module tested Claude's database rules on plain Postgres and they held. What should you still do?
     options:
-      - Run the same checks in your own Supabase project with the public key, because Supabase sets some permissions of its own
+      - Run the same checks in your own Supabase project with the publishable key, because Supabase sets some permissions of its own
       - Nothing; the test proves the rules are safe everywhere
       - Turn Row Level Security off to make testing easier
       - Put the secret key in the page so the results page works
     answer: [0]
-    explanation: The test used Supabase's role names but wasn't a Supabase project. Read the table with the public key in your own project; you should get nothing back.
+    explanation: The test used Supabase's role names but wasn't a Supabase project. Read the table with the publishable key in your own project; you should get nothing back.
     section: optional-anonymous-results-in-supabase
 
   - id: m23-sleep
     type: single
     prompt: Why might a quiz with Supabase results fail the night before your final, after working in October?
     options:
-      - A free Supabase project goes to sleep after about a week without activity
+      - A free Supabase project is paused after a week without enough activity
       - Supabase deletes tables after a month
       - The artifact link expires after eight weeks
       - Practice quizzes stop working during exam weeks

@@ -14,6 +14,27 @@ sources:
   - title: Yusuf Pisan, Claude for STEM Professors, version of 21 August 2026
     url: https://github.com/pisanuw/claude-for-stem-professors
     note: "Project 2, a practice-problem app (1 to 2 hours): \"students pick answers, get instant feedback and explanations, see a score. No accounts, no server, no student data collected\". It needs the GitHub token and the Netlify connector. \"Read the questions before you share the link. Claude writes plausible questions. You still need to check.\" The optional Supabase step stores \"one row per answered question\" with \"no session id that could link one student's answers together across questions\", and asks Claude to show its policy. Part 3.7 on Supabase keys, Row Level Security and the free tier's pausing; Part 7 has a keep-alive job."
+  - title: "Supabase Docs, \"API keys\" (updated 18 November 2026)"
+    url: https://supabase.com/docs/guides/api/api-keys
+    note: "Read 16 December 2026. Anything you ship uses the publishable key: \"Anyone can read it, so it only reaches what Row Level Security allows\"; the secret key \"bypasses Row Level Security, so it must never leave your control\". \"Supabase is deprecating the anon and service_role keys in early 2027. Use the publishable (sb_publishable_xxx) and secret (sb_secret_xxx) keys instead.\" Keys are under Settings, API Keys, or in the Connect dialog."
+  - title: "Supabase Docs, \"Tables\""
+    url: https://supabase.com/docs/guides/database/tables
+    note: "Read 16 December 2026. \"Until you enable row level security and write a policy, anyone holding your project's publishable key can read and write every row in it. The Table Editor enables row level security for you when you create a table in the Dashboard. When you create a table with SQL, enable it yourself.\""
+  - title: "Supabase Docs, \"Row Level Security\" (updated 7 December 2026) and \"Securing your API\" (updated 14 December 2026)"
+    url: https://supabase.com/docs/guides/database/postgres/row-level-security
+    note: "Read 16 December 2026. \"Once RLS is enabled, no data is accessible through the API when using a publishable key, until you create policies.\" \"Grants decide whether a role can run an operation on the table at all. Policies decide which rows that operation applies to.\" Securing your API: \"Supabase is changing the platform default to revoke these automatic grants so that exposure becomes opt-in.\""
+  - title: "Supabase JavaScript reference, \"insert\", and PostgreSQL, CREATE POLICY"
+    url: https://supabase.com/docs/reference/javascript/insert
+    note: "Read 16 December 2026. \"By default, inserted rows are not returned. To return it, chain the call with .select().\" PostgreSQL: \"If a data-modifying query has a RETURNING clause, SELECT permissions are required on the relation\" (PostgreSQL documentation, CREATE POLICY)."
+  - title: "Supabase, Pricing, and Docs, \"Free project pausing\" (updated 22 September 2026)"
+    url: https://supabase.com/docs/guides/platform/free-project-pausing
+    note: "Read 16 December 2026. Pricing: \"Free projects are paused after 1 week of inactivity. Limit of 2 active projects.\" Pausing: \"Typically a few user requests to the database each day over the previous week is enough to keep the project from being paused.\" A warning email arrives roughly a week before; \"You can restore a paused project for up to 1 year after it was paused\"."
+  - title: "Netlify Docs, \"Credit-based pricing plans\" and \"How credits work\" (updated 10 December 2026)"
+    url: https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/how-credits-work/
+    note: "Read 16 December 2026. \"The Free plan includes 300 credits/month with a hard limit and no auto recharge option.\" A production deployment is 15 credits and 1 GB of bandwidth 20. \"Once your credit balance is completely used up, all of your web projects (sites/apps) are paused and visitors to your web projects will find a Site not available page\"."
+  - title: "KaTeX and MathJax documentation"
+    url: https://katex.org/
+    note: "Read 16 December 2026. KaTeX: \"The fastest math typesetting library for the web.\" MathJax: \"an open-source JavaScript display engine for LaTeX, MathML, and AsciiMath notation that works in all modern browsers\" (docs.mathjax.org)."
   - title: My own check of Claude's database code, 16 December 2026
     note: "The probes and their output are in this module's examples folder (supabase-check.sql). PostgreSQL 16 with roles named like Supabase's, not a Supabase project."
 ---
@@ -88,7 +109,9 @@ This is Project 2 from my STEM guide. Claude writes the quiz, pushes it to a Git
 
 I didn't run this route. The script that runs the examples gives Claude no tools, so it can't reach GitHub or Netlify. The starter prompt below is the guide's, with my conventions line added.
 
-Then try what the guide suggests: paste in your own question bank ("replace the questions with these 20"), or upload an old exam and ask for a quiz built from its problems. If your subject needs real math notation, ask for it to be rendered properly; Claude will usually reach for a math library such as KaTeX or MathJax.
+One change since my guide. Netlify's free plan is now 300 credits a month with a hard limit. Each production deploy costs 15 credits and each gigabyte students download costs 20, and when the credits run out every site on the account shows "Site not available" until the month turns over. A quiz page is small, so the deploys are what count: batch your fixes and redeploy once, and check your usage before exam week.
+
+Then try what the guide suggests: paste in your own question bank ("replace the questions with these 20"), or upload an old exam and ask for a quiz built from its problems. If your subject needs real math notation, ask for it to be rendered properly, with a library such as KaTeX or MathJax, both made for showing LaTeX on a web page.
 
 ## Optional: anonymous results in Supabase
 
@@ -96,8 +119,9 @@ Practice with no records is the default. But "question 7 is missed by 80 percent
 
 My guide uses Supabase, a hosted Postgres database with a free plan. Two things from it matter here:
 
-- **It has two kinds of key.** One is made to sit in a web page where anyone can read it. The other bypasses every access rule and stays on a server. If the second one ever lands in a page, a repository or a chat, replace it at once.
-- **Row Level Security is what protects the data.** The public key can do whatever the table's rules allow. With the rules off, anyone who opens your quiz can read and change every row.
+- **It has two kinds of key.** The **publishable** key is made to sit in a web page where anyone can read it. The **secret** key bypasses every access rule and stays on a server. If the secret one ever lands in a page, a repository or a chat, replace it at once. My guide calls them the anon and service_role keys; Supabase now calls those the legacy versions and is retiring them in early 2027.
+- **Row Level Security is what protects the data.** The publishable key can do only what the table's rules allow. Until you turn the rules on and write a policy, anyone who opens your quiz can read and change every row. A table made in Supabase's Table Editor gets them switched on; a table made with SQL, which is what Claude gives you, doesn't, so the SQL has to do it.
+- **Rules decide which rows; grants decide whether at all.** Supabase is changing its default so new tables no longer let the publishable key in automatically. Claude's SQL below takes everything away and then grants adding a row, nothing else, which is the safe way round either way.
 
 I gave Claude the guide's prompt, adapted for a single page with no build step, and said the results page should be mine alone without a login.
 
@@ -106,12 +130,13 @@ I gave Claude the guide's prompt, adapted for a single page with no build step, 
 <div slot="after">
 <p>This time it asked first, and the questions were good. The best one wasn't on my list. "Anonymity depends on more than the absence of a session id." If every row has an exact time, someone who can read the table can group the rows that arrived seconds apart and rebuild one student's run through the quiz. It suggested rounding the time to the hour, in the database, so the page can't send a precise one. I hadn't thought of that, and it's right.</p>
 <p>For a results page without a login, it chose a passphrase you type into the page, checked by a database function that returns totals per question and never a row. Then it said what that costs: anyone who learns the passphrase sees the percentages, nothing limits guessing beyond a one-second delay, and a real login would be safer. It said it hadn't run any of it.</p>
-<p>So I ran it. I applied its SQL unchanged, except for the passphrase, to a Postgres database set up with Supabase's role names, and tried everything a student's browser could try with the public key. Adding an answer worked. Reading the table back was refused, and so were asking for the new row back, sending an exact time, an id outside q1 to q10, changing or deleting rows, and reading the stored passphrase hash. A wrong passphrase got "forbidden"; the right one got percentages per question and nothing else. Every stored time was on the hour. Each probe and its output are in this module's examples folder.</p>
-<p>That was plain Postgres, not a Supabase project, and Supabase sets some permissions of its own. Run the same checks in your own project before you trust it. Claude told you how: read the table with the public key, and you should get nothing back.</p>
+<p>So I ran it. I applied its SQL unchanged, except for the passphrase, to a Postgres database set up with Supabase's role names, and tried everything a student's browser could try with the publishable key. Adding an answer worked. Reading the table back was refused, and so were asking for the new row back, sending an exact time, an id outside q1 to q10, changing or deleting rows, and reading the stored passphrase hash. A wrong passphrase got "forbidden"; the right one got percentages per question and nothing else. Every stored time was on the hour. Each probe and its output are in this module's examples folder.</p>
+<p>That was plain Postgres, not a Supabase project, and Supabase sets some permissions of its own. Run the same checks in your own project before you trust it. Claude told you how: read the table with the publishable key, and you should get nothing back.</p>
+<p>One detail it got right that's easy to get wrong. Its page sends each answer without asking for the new row back. Ask for it back (in Supabase's JavaScript library, by adding <code>.select()</code> to the insert) and Postgres needs permission to read the row, which this table never gives, so every insert fails.</p>
 </div>
 </Example>
 
-Two more costs, from the guide. Anyone with the public key, which is in your page, can add made-up rows; the id check keeps them tidy, not honest. And a free Supabase project goes to sleep after about a week without activity. Build the quiz in October, and in December, the night before the final, it may be asleep. Wake it a few days ahead, or use the scheduled job in module 25.
+Two more costs. Anyone with the publishable key, which is in your page, can add made-up rows; the id check keeps them tidy, not honest. And a free Supabase project is paused after a week without enough activity. Supabase emails you about a week before, and you can restore a paused project for up to a year, but build the quiz in October and in December, the night before the final, it may be asleep. Wake it a few days ahead, or see module 25 for a scheduled job, and for why my guide's every-three-days version may not be enough.
 
 ## Try it
 
@@ -151,7 +176,7 @@ Push to the repo, deploy to Netlify with the Netlify connector, give me the URL.
 Ask me any questions before you start.
 </TryIt>
 
-<TryIt title="Try it: anonymous results in Supabase" look="Questions about how you'll read the results and how precise the times are. A policy it explains line by line. Then test it yourself with the public key before any student uses the quiz.">
+<TryIt title="Try it: anonymous results in Supabase" look="Questions about how you'll read the results and how precise the times are. A policy it explains line by line. Then test it yourself with the publishable key before any student uses the quiz.">
 Add anonymous result tracking to my practice quiz using Supabase. The quiz is [a single HTML page / the repository above].
 
 Store one row per answered question: question id, whether it was correct, and a timestamp. No names, no emails, no student identifiers, no IP addresses, and no session id that could link one student's answers together across questions.
@@ -164,5 +189,5 @@ Ask me any questions before you start.
 </TryIt>
 
 <CheckIt>
-Before students see it: every question worked by you, every wrong option, every explanation, your conventions in the question text where they matter, and one click-through on a phone. Nothing about a student goes in. If you added results: no names or identifiers in the table, the public key can add a row and read nothing back (test it), the secret key in no page or file, and a note on the page saying what is recorded.
+Before students see it: every question worked by you, every wrong option, every explanation, your conventions in the question text where they matter, and one click-through on a phone. Nothing about a student goes in. If you added results: no names or identifiers in the table, the publishable key can add a row and read nothing back (test it), the secret key in no page or file, and a note on the page saying what is recorded.
 </CheckIt>

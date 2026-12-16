@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 47656,
+  "stop_reason": "end_turn",
+  "session_id": "1c03e097-b106-474f-8f83-1e5d9a7a036c",
+  "total_cost_usd": 0.0789638,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 1122,
+    "cache_read_input_tokens": 618,
+    "output_tokens": 6168,
+    "output_tokens_details": {
+      "thinking_tokens": 2369
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1122,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 6168,
+        "cache_read_input_tokens": 618,
+        "cache_creation_input_tokens": 1122,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1122
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 7193,
+      "thinkingTokens": 2871,
+      "cacheReadInputTokens": 618,
+      "cacheCreationInputTokens": 1740,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 1740,
+      "webSearchRequests": 0,
+      "costUSD": 0.0789638,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote this as two files, with no third-party dependencies (Python standard library only).\n\n## `.github/workflows/canvas-weekly-digest.yml`\n\n```yaml\nname: Weekly Canvas digest\n\non:\n  schedule:\n    # GitHub cron is UTC only. 7 am Seattle is 14:00 UTC (PST) or 15:00 UTC (PDT).\n    # Both are scheduled; the \"gate\" step lets only the one that is 7 am in Seattle continue.\n    # Minute 7 avoids the top-of-hour congestion that delays scheduled runs.\n    - cron: \"7 14 * * 1\"\n    - cron: \"7 15 * * 1\"\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  digest:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - name: Gate on 7 am Seattle time\n        id: gate\n        run: |\n          hour=$(TZ=America/Los_Angeles date +%H)\n          if [ \"$GITHUB_EVENT_NAME\" = \"workflow_dispatch\" ] || [ \"$hour\" = \"07\" ]; then\n            echo \"run=true\" >> \"$GITHUB_OUTPUT\"\n          else\n            echo \"Seattle hour is $hour, not 07. Skipping this duplicate trigger.\"\n            echo \"run=false\" >> \"$GITHUB_OUTPUT\"\n          fi\n\n      - name: Check out repository\n        if: steps.gate.outputs.run == 'true'\n        uses: actions/checkout@v4\n        with:\n          persist-credentials: false\n\n      - name: Send Canvas digest\n        if: steps.gate.outputs.run == 'true'\n        env:\n          CANVAS_TOKEN: ${{ secrets.CANVAS_TOKEN }}\n          CANVAS_BASE_URL: ${{ secrets.CANVAS_BASE_URL }}\n          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}\n          MAIL_TO: ${{ secrets.MAIL_TO }}\n          CANVAS_COURSE_ID: \"12345\"\n        run: python3 -I .github/scripts/canvas_digest.py\n```\n\n## `.github/scripts/canvas_digest.py`\n\n```python\n#!/usr/bin/env python3\n\"\"\"Email a summary of Canvas assignments due in the next 7 days, via Resend.\"\"\"\n\nimport html\nimport json\nimport os\nimport re\nimport sys\nimport urllib.error\nimport urllib.parse\nimport urllib.request\nfrom datetime import datetime, timedelta, timezone\nfrom zoneinfo import ZoneInfo\n\nTZ = ZoneInfo(\"America/Los_Angeles\")  # Seattle\nUA = \"canvas-weekly-digest/1.0\"       # Resend's CDN rejects requests without a User-Agent\nFROM_ADDR = \"onboarding@resend.dev\"\n\n\ndef require(name):\n    value = os.environ.get(name, \"\").strip()\n    if not value:\n        sys.exit(f\"Missing required environment variable: {name}\")\n    return value\n\n\ndef canvas_get(url, token, base):\n    # Never send the token anywhere except the configured Canvas host.\n    if not url.startswith(base + \"/\"):\n        sys.exit(\"Refusing to follow a pagination link outside CANVAS_BASE_URL.\")\n    req = urllib.request.Request(\n        url, headers={\"Authorization\": f\"Bearer {token}\", \"User-Agent\": UA}\n    )\n    try:\n        with urllib.request.urlopen(req, timeout=30) as resp:\n            return json.load(resp), resp.headers.get(\"Link\", \"\")\n    except urllib.error.HTTPError as e:\n        sys.exit(f\"Canvas API returned HTTP {e.code} for {urllib.parse.urlsplit(url).path}\")\n    except urllib.error.URLError as e:\n        sys.exit(f\"Could not reach Canvas: {e.reason}\")\n\n\ndef fetch_assignments(base, token, course_id):\n    query = urllib.parse.urlencode(\n        {\"bucket\": \"upcoming\", \"include[]\": \"submission\", \"order_by\": \"due_at\", \"per_page\": 100}\n    )\n    url = f\"{base}/api/v1/courses/{course_id}/assignments?{query}\"\n    items = []\n    while url:\n        page, link = canvas_get(url, token, base)\n        items.extend(page)\n        m = re.search(r'<([^>]+)>;\\s*rel=\"next\"', link)\n        url = m.group(1) if m else None\n    return items\n\n\ndef fetch_course_name(base, token, course_id):\n    try:\n        data, _ = canvas_get(f\"{base}/api/v1/courses/{course_id}\", token, base)\n        return data.get(\"name\") or f\"Course {course_id}\"\n    except SystemExit:\n        return f\"Course {course_id}\"\n\n\ndef is_submitted(a):\n    sub = a.get(\"submission\") or {}\n    return bool(sub.get(\"submitted_at\")) or sub.get(\"workflow_state\") in (\"submitted\", \"graded\")\n\n\ndef build_message(course_name, assignments, start, end):\n    rng = f\"{start:%b %-d} – {end:%b %-d}\"\n    n = len(assignments)\n    if n == 0:\n        subject = f\"Nothing due this week ({rng})\"\n        text = f\"{course_name}\\n\\nNothing due this week ({rng}). Enjoy it!\\n\"\n        body = f\"<p><strong>{html.escape(course_name)}</strong></p><p>Nothing due this week ({rng}). Enjoy it!</p>\"\n        return subject, text, body\n\n    subject = f\"{n} assignment{'s' if n != 1 else ''} due this week ({rng})\"\n    text_lines = [f\"{course_name}: due {rng}\", \"\"]\n    html_items = []\n    for due, a in assignments:\n        name = a.get(\"name\", \"(untitled)\")\n        when = f\"{due:%a %b %-d, %-I:%M %p %Z}\"\n        pts = a.get(\"points_possible\")\n        pts_s = f\"{pts:g} pts\" if isinstance(pts, (int, float)) else \"ungraded\"\n        status = \"submitted\" if is_submitted(a) else \"not submitted\"\n        link = a.get(\"html_url\", \"\")\n        text_lines.append(f\"- {name}\\n  {when} | {pts_s} | {status}\\n  {link}\")\n        html_items.append(\n            f'<li><a href=\"{html.escape(link, quote=True)}\">{html.escape(name)}</a><br>'\n            f\"{html.escape(when)} &middot; {html.escape(pts_s)} &middot; {status}</li>\"\n        )\n    body = (\n        f\"<p><strong>{html.escape(course_name)}</strong>: due {rng}</p>\"\n        f\"<ul>{''.join(html_items)}</ul>\"\n    )\n    return subject, \"\\n\".join(text_lines) + \"\\n\", body\n\n\ndef send_email(api_key, to_addrs, subject, text, body_html):\n    payload = json.dumps(\n        {\"from\": FROM_ADDR, \"to\": to_addrs, \"subject\": subject, \"text\": text, \"html\": body_html}\n    ).encode()\n    req = urllib.request.Request(\n        \"https://api.resend.com/emails\",\n        data=payload,\n        method=\"POST\",\n        headers={\n            \"Authorization\": f\"Bearer {api_key}\",\n            \"Content-Type\": \"application/json\",\n            \"User-Agent\": UA,\n        },\n    )\n    try:\n        with urllib.request.urlopen(req, timeout=30) as resp:\n            print(f\"Resend accepted the email (HTTP {resp.status}).\")\n    except urllib.error.HTTPError as e:\n        sys.exit(f\"Resend returned HTTP {e.code}: {e.read().decode(errors='replace')[:500]}\")\n    except urllib.error.URLError as e:\n        sys.exit(f\"Could not reach Resend: {e.reason}\")\n\n\ndef main():\n    token = require(\"CANVAS_TOKEN\")\n    base = require(\"CANVAS_BASE_URL\").rstrip(\"/\")\n    api_key = require(\"RESEND_API_KEY\")\n    to_addrs = [a.strip() for a in require(\"MAIL_TO\").split(\",\") if a.strip()]\n    course_id = os.environ.get(\"CANVAS_COURSE_ID\", \"12345\")\n\n    if not base.startswith(\"https://\"):\n        sys.exit(\"CANVAS_BASE_URL must start with https://\")\n\n    now = datetime.now(timezone.utc)\n    end = now + timedelta(days=7)\n\n    due_items = []\n    for a in fetch_assignments(base, token, course_id):\n        if not a.get(\"due_at\"):\n            continue\n        due = datetime.fromisoformat(a[\"due_at\"].replace(\"Z\", \"+00:00\"))\n        if now <= due <= end:\n            due_items.append((due.astimezone(TZ), a))\n    due_items.sort(key=lambda pair: pair[0])\n\n    course_name = fetch_course_name(base, token, course_id)\n    subject, text, body = build_message(\n        course_name, due_items, now.astimezone(TZ), end.astimezone(TZ)\n    )\n    send_email(api_key, to_addrs, subject, text, body)\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n## Setup\n\n1. Add the four secrets under Settings → Secrets and variables → Actions.\n2. `CANVAS_BASE_URL` should look like `https://yourschool.instructure.com` (no trailing path).\n3. Commit both files to the **default branch**. Scheduled runs and the \"Run workflow\" button only work from there.\n4. Test with Actions → Weekly Canvas digest → Run workflow. Manual runs skip the 7 am gate.\n\n## What I assumed\n\n- **Daylight saving:** Two crons plus a gate step, as proposed. One of them always exits early, so one of the two runs each Monday will show as a quick no-op.\n- **Delays:** GitHub can delay scheduled runs. If a run starts after 7:59 am Seattle time, the gate skips it and you get no email that week. That's rare, but possible.\n- **Student view:** Each item shows \"submitted\" or \"not submitted\". It lists everything due, including submitted items. If you're a teacher, the status will say \"not submitted\" for everything, so tell me and I'll remove it.\n- **Window:** From the moment the job runs to 7 days later. Assignments with no due date or already overdue are left out.\n- **Email contents:** Each item has its name (linked), due time in Seattle time, points, and status, in both plain text and HTML. The subject line has the count and date range.\n- **Resend test sender:** `onboarding@resend.dev` only delivers to the email address on your Resend account, so `MAIL_TO` must match it until you verify a domain. `MAIL_TO` can also be comma-separated for several recipients.\n- **Course ID:** `12345` is in the workflow as a non-secret env var. I didn't treat it as sensitive.\n- **Safety:** The script refuses to send your Canvas token to any host other than `CANVAS_BASE_URL`, and it doesn't print secrets or Canvas response bodies in the logs. Actions are pinned by version tag, not commit SHA. Pin to a SHA if you want stricter supply-chain control.",
+  "ttft_ms": 17861,
+  "type": "result",
+  "duration_ms": 39012,
+  "uuid": "523e30ab-5033-4e72-b23b-1276b21ee86e",
+  "ttft_stream_ms": 632,
+  "time_to_request_ms": 105,
+  "first_content_frame_ms": 632,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

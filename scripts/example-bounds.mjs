@@ -56,14 +56,17 @@ export function turnLimit(canaryTokens, promptsSoFar, earlierOutputTokens) {
 // attribution reminder, the session link, the system-reminder wrapper, the
 // session's scratchpad or a home folder (Linux or macOS), the account block, or anyone's email
 // address. Case does not matter.
-const LEAK = /Co-Authored-By|Claude-Session|claude\.ai\/code\/session|system-reminder|userEmail|scratchpad|\/root\b|\/home\/[\w.-]+\/|\/Users\/[\w.-]+\/|\/tmp\/claude-\d+\//i;
+const LEAK = /Co-Authored-By|Claude-Session|claude\.ai\/code\/session|system-reminder|userEmail|scratchpad|\/root\b|\/home\/(?!runner\/)[\w.-]+\/|\/Users\/[\w.-]+\/|\/tmp\/claude-\d+\//i;
 // An email address needs a top-level domain of letters, so a package version
-// (react@18.3.1) is not one.
-const EMAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b/g;
+// (react@18.3.1) is not one, and is never followed by "(", so a Python decorator
+// right after a word (x@app.errorhandler(404)) is not one either.
+const EMAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b(?!\()/g;
 // Addresses that appear in clean answers: GitHub's no-reply and SSH remotes
 // (git@github.com:owner/repo.git), and example.com, .org and .net (reserved for
-// examples, RFC 2606) plus example.edu (not reserved, but a common stand-in).
-const ALLOWED_EMAIL = /@users\.noreply\.github\.com$|^git@(github|gitlab)\.com$|@example\.(com|org|net|edu)$/i;
+// examples, RFC 2606) plus example.edu (not reserved, but a common stand-in), and
+// onboarding@resend.dev, the test sender Resend gives every account (module 25).
+// /home/runner/ is a GitHub Actions runner's home folder, not this computer's.
+const ALLOWED_EMAIL = /@users\.noreply\.github\.com$|^git@(github|gitlab)\.com$|@example\.(com|org|net|edu)$|^onboarding@resend\.dev$/i;
 
 /** The first piece of leaked session context in text, or null. */
 export function findLeak(text) {

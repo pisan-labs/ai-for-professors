@@ -48,6 +48,8 @@ test('findLeak catches session context and email addresses, in any case', () => 
     'push to git@evil.com',
     'The user email is someone@school.edu.',
     'Write to Someone@Example-University.org',
+    'from someone@resend.dev',
+    'the checkout at /home/runner2/x',
   ]) assert.notEqual(findLeak(text), null, text);
 });
 
@@ -58,6 +60,9 @@ test('findLeak passes ordinary text, example domains, SSH remotes and package ve
     'git remote add origin git@github.com:owner/repo.git',
     'npm install react@18.3.1',
     'Email the TA at ta@example.edu.',
+    'Send from onboarding@resend.dev for now.',
+    'The checkout is at /home/runner/work/repo/repo on the runner.',
+    'return render(page)@app.errorhandler(404)',
   ]) assert.equal(findLeak(text), null, text);
 });
 

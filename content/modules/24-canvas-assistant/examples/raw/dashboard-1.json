@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 12192,
+  "stop_reason": "end_turn",
+  "session_id": "fea5a1e7-8c62-4ed0-8cc9-2676409cf84e",
+  "total_cost_usd": 0.016136,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 693,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1336,
+    "output_tokens_details": {
+      "thinking_tokens": 572
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 693,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1336,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 693,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 693
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 1336,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 693,
+      "webSearchRequests": 0,
+      "costUSD": 0.016136,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 572,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 693,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Before I write anything, a few questions. The first one matters most.\n\n1. **Open access on Render.** Without authentication, anyone who finds the Render URL can see your courses and student grades. I don't want to hand you something that does that by accident. Which of these do you prefer?\n   - **(a)** Run it only on your machine until Google login is in, and deploy afterwards.\n   - **(b)** Deploy now, but the app refuses to start unless you set `ALLOW_UNAUTHENTICATED=true`. That makes the exposure a deliberate choice, and the check is easy to replace with the Google login later.\n   - **(c)** Something else you have in mind, such as Render's private networking or an IP allowlist.\n\n2. **Your role.** Are you a teacher or TA in these courses? Submission counts and grade distributions need instructor-level access, and a student token would see only your own data.\n\n3. **Which courses.** Should the list show only active courses where you're a teacher, or all of them, including past and concluded ones?\n\n4. **Announcement draft.**\n   - I'd generate it from a plain template with no AI API, so there's no extra key. Is that fine?\n   - How far ahead should \"upcoming\" look: 7 days, 14 days, or a setting on the page?\n   - Is showing it in a text box with a \"copy\" button enough?\n\n5. **Grade distribution.** My default is 10%-wide buckets of `points_possible`, graded submissions only, drawn in the browser with Chart.js loaded from a CDN. Is that OK, or would you rather have no CDN dependency and have the server render the chart?\n\n6. **Details.**\n   - What is your Canvas base URL? Something like `https://yourschool.instructure.com` is enough, and it isn't a secret.\n   - Which time zone should due dates appear in?\n   - Is there a Python version you want pinned? Otherwise I'll target 3.12 with gunicorn.\n\nIf you'd rather skip these, I'll go with: **1(b)**, teacher role, active courses only, template draft covering 14 days, Chart.js via CDN, UTC display time with a `DISPLAY_TZ` env var to override it, and Python 3.12. The token will only ever be read from `CANVAS_TOKEN` in Render's environment settings, and I'll add a `.gitignore` that excludes `.env` files.",
+  "ttft_ms": 6056,
+  "type": "result",
+  "duration_ms": 12276,
+  "uuid": "8e113f4f-275a-4ec3-9db8-6927f12e087b",
+  "ttft_stream_ms": 528,
+  "time_to_request_ms": 84,
+  "first_content_frame_ms": 528,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

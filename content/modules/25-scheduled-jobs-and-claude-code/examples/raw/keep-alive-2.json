@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 33003,
+  "stop_reason": "end_turn",
+  "session_id": "19b02a4e-83fe-483d-8dc0-c22345d8d499",
+  "total_cost_usd": 0.0479689,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 1204,
+    "cache_read_input_tokens": 649,
+    "output_tokens": 2960,
+    "output_tokens_details": {
+      "thinking_tokens": 1275
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1204,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 2960,
+        "cache_read_input_tokens": 649,
+        "cache_creation_input_tokens": 1204,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1204
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 4048,
+      "thinkingTokens": 1532,
+      "cacheReadInputTokens": 649,
+      "cacheCreationInputTokens": 1853,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 1853,
+      "webSearchRequests": 0,
+      "costUSD": 0.0479689,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't create files or run anything in this chat, so below is the file to commit. Your working directory also isn't a git repo, so I couldn't check your layout.\n\n## What I assumed\n\n- **No inserts and no passphrase call.** The job only does `GET /rest/v1/answers?select=*&limit=1`. It never writes to `public.answers` and never calls `question_stats`. Because the publishable key can't read that table, I expect `200` with `[]`, which still means a real query reached your database. The response body is discarded and never printed.\n- **Success means HTTP 200.** Anything else fails the job, so GitHub emails you.\n- **Schedule:** `0 6 */3 * *` (06:00 UTC, days 1, 4, 7, … of each month). Gaps are at most 3 days, and the pause threshold is 7.\n- **Path:** `.github/workflows/supabase-keepalive.yml`.\n- **Permissions:** the workflow gets no token permissions and doesn't check out your code.\n- **Auth:** only the `apikey` header is sent, which works for both legacy anon keys and `sb_publishable_...` keys.\n\n## The workflow\n\n```yaml\nname: Supabase keepalive\n\non:\n  schedule:\n    - cron: \"0 6 */3 * *\"\n  workflow_dispatch:\n\npermissions: {}\n\njobs:\n  ping:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    steps:\n      - name: Query Supabase (read-only, 1 row max)\n        env:\n          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}\n          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}\n        run: |\n          set -euo pipefail\n\n          if [ -z \"${SUPABASE_URL:-}\" ] || [ -z \"${SUPABASE_ANON_KEY:-}\" ]; then\n            echo \"::error::SUPABASE_URL and/or SUPABASE_ANON_KEY secret is missing or empty.\"\n            exit 1\n          fi\n\n          status=$(curl -sS -o /dev/null -w '%{http_code}' \\\n            --max-time 30 --retry 2 --retry-delay 5 \\\n            -H \"apikey: ${SUPABASE_ANON_KEY}\" \\\n            \"${SUPABASE_URL%/}/rest/v1/answers?select=*&limit=1\")\n\n          echo \"HTTP status: ${status}\"\n\n          if [ \"${status}\" != \"200\" ]; then\n            echo \"::error::Expected HTTP 200 from Supabase but got ${status}.\"\n            exit 1\n          fi\n\n          echo \"Supabase responded OK.\"\n```\n\n## Adding the secrets\n\n1. In Supabase, open your project, then **Project Settings → API** (or **API Keys**). Copy the **Project URL** (like `https://abcdxyz.supabase.co`) and the **publishable** key (or legacy `anon` key).\n2. In GitHub, open your repo, then **Settings → Secrets and variables → Actions → Secrets tab → New repository secret**.\n3. Add two secrets, spelled exactly like this:\n   - Name `SUPABASE_URL`, value: the project URL\n   - Name `SUPABASE_ANON_KEY`, value: the publishable/anon key\n\nUse *repository secrets*, not Variables or Environment secrets.\n\n## Testing it\n\n1. Commit the file to your **default branch**. The \"Run workflow\" button and the schedule only work from there.\n2. Go to the **Actions** tab, click **Supabase keepalive** in the left sidebar, then **Run workflow → Run workflow**.\n3. Refresh after a few seconds and open the run.\n\n## What success looks like\n\n- The run shows a green check and finishes in about 5–15 seconds.\n- Open **ping → Query Supabase** and you'll see:\n  ```\n  HTTP status: 200\n  Supabase responded OK.\n  ```\n- Scheduled runs appear in the same list with the event label `schedule`.\n\n## If it fails\n\n- **Missing secret error:** a secret name is misspelled or empty.\n- **`HTTP status: 401`:** the URL or key is wrong, or has stray whitespace.\n- **`HTTP status: 403`:** the table-level SELECT privilege for the anon role has been revoked entirely, not just blocked by RLS. Tell me and I'll switch the query to something that works with your setup. The cleanest option is a tiny `public.keepalive()` function that returns `1` and is executable by anon, so you wouldn't need to touch `answers`.\n- **`HTTP status: 404`:** wrong table name or schema is not exposed to the API.\n\n## One thing to know about public repos\n\nGitHub automatically disables scheduled workflows after **60 days with no repository activity** (commits, etc.) in public repos. This workflow's own runs don't count. If that happens, you'll get an email, and you can re-enable it in the Actions tab with one click. Any commit, even a trivial one, also resets the clock.",
+  "ttft_ms": 12311,
+  "type": "result",
+  "duration_ms": 23107,
+  "uuid": "94116dab-23f2-488b-9539-af88e6d4cc76",
+  "ttft_stream_ms": 1061,
+  "time_to_request_ms": 86,
+  "first_content_frame_ms": 1061,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

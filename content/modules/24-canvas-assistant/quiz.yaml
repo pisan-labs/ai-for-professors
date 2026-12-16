@@ -1,0 +1,134 @@
+draw: 5
+pass: 4
+questions:
+  - id: m24-rule-first
+    type: single
+    prompt: Before putting any Canvas grades or submissions into Claude, what comes first?
+    options:
+      - Your institution's rule on student data in outside tools, because grades are covered by FERPA
+      - Checking that Claude can read CSV files
+      - Making the token never expire, so the dashboard keeps working
+      - Sharing the export with a colleague for a second opinion
+    answer: [0]
+    explanation: Some institutions allow it under an institutional account with a data agreement, some don't, many haven't said. A personal Claude account isn't covered by your institution's agreement.
+    section: student-data-first
+
+  - id: m24-personal-token
+    type: single
+    prompt: What does the course say about a personal Canvas token for a dashboard only you use?
+    options:
+      - It's fine unless your institution says otherwise; give it an expiration date and keep it out of every file
+      - It's never allowed under any circumstances
+      - It should be shared with your TAs so they can use the dashboard too
+      - It should be written into the code so the app can find it
+    answer: [0]
+    explanation: Module 21 reads Instructure's policy as aimed at applications that collect other people's tokens. The token acts as you, so it expires and lives only in Render's environment variables.
+    section: student-data-first
+
+  - id: m24-export-copy
+    type: single
+    prompt: You export the gradebook from Canvas. Where else does a copy end up, according to Instructure?
+    options:
+      - In your own Canvas files, in a folder called Unfiled
+      - In every student's Canvas inbox
+      - Nowhere; the download is the only copy
+      - In the course's public files
+    answer: [0]
+    explanation: Gradebook exports save automatically to your user files. Delete the copy when you're done.
+    section: start-with-an-export
+
+  - id: m24-none
+    type: single
+    prompt: In the module's example, nobody had missed two or more labs. How did Claude answer "list every student who has missed two or more labs"?
+    options:
+      - '"No one", then the students who had missed exactly one, by lab, with its totals checked'
+      - It listed four students who had missed two labs
+      - It refused because the data had blanks
+      - It listed every student
+    answer: [0]
+    explanation: The honest empty answer, with enough detail to see why. All its counts matched the author's script.
+    section: start-with-an-export
+
+  - id: m24-counting
+    type: single
+    prompt: Claude counted 24 rows correctly by reading them. What does the module suggest for a file of 300 students in the Claude app?
+    options:
+      - Ask it to count with code and show the code, then check one or two numbers by hand anyway
+      - Trust the count, since it was right on 24 rows
+      - Split the file into 24-row pieces and paste them one by one
+      - Count everything by hand instead
+    answer: [0]
+    explanation: Reading is fine for a small table. For a big one, code is more reliable, and a spot check catches the rest.
+    section: start-with-an-export
+
+  - id: m24-pages
+    type: single
+    prompt: A script lists your Canvas assignments but shows only ten of them. What's the likely cause?
+    options:
+      - It ignores Canvas's pagination; results come ten at a time unless it follows the next-page links
+      - Canvas only allows ten assignments per course
+      - The token has expired
+      - The course is unpublished
+    answer: [0]
+    explanation: Instructure's page says results are paginated to 10 items by default and that the Link headers lead to more.
+    section: explore-the-api-in-chat
+
+  - id: m24-render-public
+    type: single
+    prompt: Which is true of a free Render web service, as of December 2026?
+    options:
+      - It has a public address anyone can open, sleeps after 15 minutes without visitors, and loses anything written to its own disk when it restarts
+      - It is private to your account until you share it
+      - It never sleeps
+      - It can send email over the usual mail ports
+    answer: [0]
+    explanation: Private services are a separate, paid type. That's why the sign-in step follows straight away.
+    section: build-the-dashboard
+
+  - id: m24-allowlist
+    type: single
+    prompt: Google sign-in is working. What decides who actually gets into the dashboard?
+    options:
+      - The ALLOWED_EMAILS list the app checks after Google says who someone is
+      - Google's test-user list, for every app in testing mode
+      - Whether the visitor has a Google account at all
+      - The Canvas token
+    answer: [0]
+    explanation: Google proves who someone is. For an app asking only for name, email and profile, Google says users don't need to be on the test-user list, so the app's own allowlist is the gate.
+    section: put-a-lock-on-it
+
+  - id: m24-test-stranger
+    type: single
+    prompt: How should you test the lock?
+    options:
+      - In a private window, sign in with your account (it should work) and with a different Google account (it should get "not authorized" and no data)
+      - Sign in once with your own account; if that works, the lock works
+      - Ask a student to try it
+      - Check that the login page loads
+    answer: [0]
+    explanation: If the second account gets in, the allowlist isn't being checked. Take the service down and tell Claude exactly that.
+    section: put-a-lock-on-it
+
+  - id: m24-redirect
+    type: single
+    prompt: Google shows redirect_uri_mismatch when you sign in. What's the fix?
+    options:
+      - Make the redirect address in the Google console match the app's exactly, including scheme, capitals and the trailing slash
+      - Add yourself as a test user
+      - Create a new Google account
+      - Wait an hour and try again
+    answer: [0]
+    explanation: Google requires an exact match. Paste both addresses into the chat and compare them character by character.
+    section: put-a-lock-on-it
+
+  - id: m24-magic-mail
+    type: single
+    prompt: Why does the module's magic-link prompt say to send through Resend's HTTP API, not SMTP?
+    options:
+      - Render's free web services can't send on the usual mail ports
+      - Resend has no SMTP service
+      - SMTP is slower for one email
+      - Google sign-in requires it
+    answer: [0]
+    explanation: Render's free plan blocks ports 25, 465 and 587, so mail has to go out through Resend's web interface.
+    section: magic-links-if-you-need-them

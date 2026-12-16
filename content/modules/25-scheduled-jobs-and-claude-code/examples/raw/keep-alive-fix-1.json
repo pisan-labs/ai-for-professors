@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 8559,
+  "stop_reason": "end_turn",
+  "session_id": "4b6bc68f-a7e9-4c74-8cf6-83176dab32b6",
+  "total_cost_usd": 0.011914,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 650,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 931,
+    "output_tokens_details": {
+      "thinking_tokens": 255
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 650,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 931,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 650,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 650
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 931,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 650,
+      "webSearchRequests": 0,
+      "costUSD": 0.011914,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 255,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 650,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Before I write it, a few questions. I've put the default I'll use if you don't mind.\n\n1. **Which table should the query hit?** The anon key only works if Row Level Security allows `select` on that table. If you give me the quiz results table name, I'll query that with `limit=1`. If you'd rather not grant anon read access, I can use a different request, but a real table query is the most reliable way to count as activity. *Default: you tell me the name; I'll use a placeholder like `quiz_results`.*\n\n2. **Is the anon key allowed to read that table?** If your policy is insert-only, which is common for anonymous results, a `select` will return an empty array or a 401/403. Options: add a narrow read policy, or point the workflow at a small dedicated table such as `keepalive` with a public `select` policy. *Default: I'll assume you'd rather not expose quiz results and will give you the SQL to create a tiny `keepalive` table.*\n\n3. **What schedule do you want?** `*/3` in the day-of-month field restarts each month, so you get a 1-day gap at the end of 31-day months. That's harmless for a 7-day pause window. *Default: `0 6 */3 * *` (06:00 UTC).*\n\n4. **Is the repo public or private?** GitHub disables scheduled workflows on public repos after 60 days without repo activity. Supabase's pause window is 7 days, so this matters. *Default: I'll add a note about it and not add a commit-based workaround.*\n\n5. **What is the workflow file path and name?** *Default: `.github/workflows/supabase-keepalive.yml`.*\n\n6. **Should it fail loudly?** *Default: the job fails on any non-2xx response, so GitHub's failure emails alert you.*\n\nOnce you answer, or just say \"go with the defaults\", I'll write the workflow, list the exact secrets to add (`SUPABASE_URL` and `SUPABASE_ANON_KEY`, under Settings → Secrets and variables → Actions → New repository secret), and describe what a successful run looks like in the Actions tab.",
+  "ttft_ms": 3127,
+  "type": "result",
+  "duration_ms": 8668,
+  "uuid": "f02184f7-f057-4a3d-bbae-aadaf1a2883c",
+  "ttft_stream_ms": 995,
+  "time_to_request_ms": 109,
+  "first_content_frame_ms": 996,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

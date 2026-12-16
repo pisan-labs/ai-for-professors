@@ -1,0 +1,197 @@
+---
+number: 25
+title: Scheduled jobs and Claude Code
+description: Jobs that run on a schedule with GitHub Actions, such as keeping a free database awake or emailing yourself a weekly digest, and Claude Code, the same Claude working with files on your own computer.
+minutes: 40
+version: "0.1"
+lastChecked: "not yet (draft)"
+objectives:
+  - Set up a scheduled GitHub Actions job with its secrets kept out of the workflow file, and know when a schedule runs late, stops or never fires.
+  - Check what Claude writes for a scheduled job against what you know about your own setup, including time zones.
+  - Install Claude Code, start a first session, and choose how often it asks before it acts.
+inYourCourse: Pick one chore you do on a schedule for a course (a weekly reminder to yourself, a check that an app is awake before an exam, a backup). Write down when it should run in your local time, what it needs to read, what secrets it needs, and what you'd want to see if it failed. That's the brief for Claude.
+sources:
+  - title: Yusuf Pisan, Claude for STEM Professors, version of 21 August 2026
+    url: https://github.com/pisanuw/claude-for-stem-professors
+    note: "Part 7, scheduled jobs with GitHub Actions: keeping a Supabase project awake with \"a query every few days\", a weekly digest pulled from Canvas and emailed through Resend, and backups. \"Secrets go in the repository, never in the workflow file.\" The keep-alive prompt runs \"every three days\". Part 8, Claude Code: install, first session, connectors, /init and CLAUDE.md."
+  - title: GitHub Docs, "Events that trigger workflows", schedule
+    url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+    note: "Read 16 December 2026. \"By default, scheduled workflows run in UTC. You can optionally specify a timezone using an IANA timezone string for timezone-aware scheduling.\" \"The shortest interval you can run scheduled workflows is once every 5 minutes.\" \"The schedule event can be delayed during periods of high loads of GitHub Actions workflow runs. High load times include the start of every hour. If the load is sufficiently high enough, some queued jobs may be dropped.\" \"Scheduled workflows will only run on the default branch. In a public repository, scheduled workflows are automatically disabled when no repository activity has occurred in 60 days.\" The page does not say GitHub emails you first."
+  - title: GitHub Docs, "GitHub Actions billing"
+    url: https://docs.github.com/en/billing/concepts/product-billing/github-actions
+    note: "Read 16 December 2026. Standard GitHub-hosted runners are free in public repositories. GitHub Free includes $12 of compute a month for private repositories; a standard Linux runner costs $0.006 a minute (so about 2,000 minutes, my arithmetic)."
+  - title: GitHub Docs, "Using secrets in GitHub Actions" and "Secrets"
+    url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
+    note: "Read 16 December 2026. Settings, then Secrets and variables, then Actions, the Secrets tab, New repository secret. \"With the exception of GITHUB_TOKEN, secrets are not passed to the runner when a workflow is triggered from a forked repository.\" \"GitHub Actions automatically redacts the contents of all GitHub secrets that are printed to workflow logs.\""
+  - title: Supabase Docs, "Free project pausing" (updated 22 September 2026)
+    url: https://supabase.com/docs/guides/platform/free-project-pausing
+    note: "Read 16 December 2026. \"A Free plan project is considered inactive if it does not receive sufficient user database activity over the past week.\" \"Typically a few user requests to the database each day over the previous week is enough to keep the project from being paused.\""
+  - title: Resend, Pricing and "Account quotas and limits"
+    url: https://resend.com/docs/knowledge-base/account-quotas-and-limits
+    note: "Read 16 December 2026. Free: 3,000 emails a month and 100 a day. \"The daily quota is a UTC calendar day (00:00–24:00 UTC) and resets at midnight UTC.\" \"When a quota stops a send, the API returns a 429 error with daily_quota_exceeded or monthly_quota_exceeded. Resend doesn't queue or retry that email.\""
+  - title: Instructure, Canvas LMS REST API, "Pagination"
+    url: https://canvas.instructure.com/doc/api/file.pagination.html
+    note: "Read 16 December 2026. \"Requests that return multiple items will be paginated to 10 items by default.\" \"To retrieve additional pages, the returned Link headers should be used.\" The page says the API documentation has moved to developerdocs.instructure.com."
+  - title: Claude Code Docs, "Set up Claude Code" and "Authentication"
+    url: https://code.claude.com/docs/en/setup
+    note: "Read 16 December 2026. macOS, Linux, WSL: curl -fsSL https://claude.ai/install.sh | bash. Windows PowerShell: irm https://claude.ai/install.ps1 | iex. Also brew install --cask claude-code (\"Homebrew installations do not auto-update\") and winget install Anthropic.ClaudeCode. \"Claude Code requires a Pro, Max, Ultra, Team, Enterprise, or Console account. The free claude.ai plan does not include Claude Code access.\" \"Prefer a graphical interface? The Desktop app lets you use Claude Code without the terminal.\" Authentication: \"Claude Code opens a browser window for you to log in on first launch\"."
+  - title: Claude Code Docs, "Memory" (CLAUDE.md)
+    url: https://code.claude.com/docs/en/memory
+    note: "Read 16 December 2026. CLAUDE.md files \"give Claude persistent instructions for a project\"; \"Claude reads them at the start of every session.\" \"Run /init to generate a starting CLAUDE.md automatically.\""
+  - title: Claude Code Docs, "Permission modes" and "Permissions"
+    url: https://code.claude.com/docs/en/permission-modes
+    note: "Read 16 December 2026. Built-in starting mode in a terminal or the VS Code extension: \"auto with Claude Code v2.1.283 or later\"; \"in auto mode a classifier reviews actions instead of you\". In Manual mode, editing files and running shell commands ask first (except a built-in set of read-only commands). To start every session in Manual mode, set { \"permissions\": { \"defaultMode\": \"default\" } } in ~/.claude/settings.json."
+  - title: Claude Code Docs, "MCP" and "VS Code"
+    url: https://code.claude.com/docs/en/mcp
+    note: "Read 16 December 2026. \"claude mcp add --transport http <name> <url>\"; \"Use /mcp to authenticate with remote servers that require OAuth 2.0 authentication\". VS Code: \"The Claude Code extension adds a chat panel to VS Code, next to the files you're working on.\""
+  - title: Netlify Docs, "Agent setup overview" (updated 18 November 2026), and Render Docs, "Render MCP server"
+    url: https://docs.netlify.com/build/build-with-ai/agent-setup-guides/agent-setup-overview/
+    note: "Read 16 December 2026. Netlify: \"Use https://mcp.netlify.com/mcp for new connections\"; the previous address still works. Render (render.com/docs/mcp-server) suggests /plugin install render@claude-plugins-official in Claude Code."
+  - title: My own check of Claude's keep-alive function, 16 December 2026
+    note: "PostgreSQL 16 with a role named anon, as in Supabase; not a Supabase project. As anon, select public.keepalive() returned 1; the authenticated role was refused. Module 23's results table refuses any read by anon (module 23's supabase-check.sql, probe 2)."
+---
+
+import TryIt from '../../../src/components/TryIt.astro';
+import CheckIt from '../../../src/components/CheckIt.astro';
+import Example from '../../../src/components/Example.astro';
+import keepAlive from './examples/keep-alive.json';
+import keepAliveFix from './examples/keep-alive-fix.json';
+import digest from './examples/weekly-digest.json';
+
+Some course chores happen on a clock. Check that the practice quiz's database is awake before the exam. Email yourself what's due this week. Back up the results. GitHub can run a small script on a schedule for you, with no new account, no new token and no server. This module sets two of those up with Claude, and both times Claude got something wrong that only I could have caught.
+
+The second half is Claude Code: the same Claude, working in a folder on your own computer instead of a chat window. Every worked example in this course ran through its command-line tool, with its tools turned off.
+
+## Scheduled jobs with GitHub Actions
+
+GitHub Actions runs a script in GitHub's own machines when something happens, and one of the things that can happen is a time on the clock. The script and its schedule live in a file in your repository, under `.github/workflows/`.
+
+What it costs: nothing in a public repository. A private repository on GitHub's free plan gets $12 of compute a month, which by my arithmetic is about 2,000 minutes on the standard Linux machine. A small job uses a tiny fraction of that.
+
+What you need to know about schedules, from GitHub's own page:
+
+- **Times are in UTC** unless you add a time zone to the schedule. GitHub lets you now; Claude, below, didn't know that.
+- **Schedules run late,** especially at the start of an hour, and under heavy load some runs are dropped. Never schedule anything to the minute, and avoid minute 0.
+- **Only the default branch counts.** A workflow file on another branch never runs on its schedule.
+- **In a public repository, scheduled workflows are switched off after 60 days without activity** in the repository. A keep-alive job you deliberately ignore is exactly that case. Look at the Actions tab at the start of each term. GitHub's page doesn't say it warns you first; don't count on an email.
+
+**Secrets go in the repository's settings, never in the workflow file:** **Settings**, **Secrets and variables**, **Actions**, the **Secrets** tab, **New repository secret**. The workflow reads them by name. GitHub blanks them out if a script prints one to the log, and doesn't hand them to workflows started from someone else's copy of your repository. Anyone reading the file sees the name, never the value.
+
+## A keep-alive for Supabase
+
+Module 23's results database sleeps after a week without enough activity. My guide's fix is a job that makes one small query every three days. I gave Claude the guide's prompt, told it the table from module 23 lets the public key add rows and not read them, and asked it not to add fake answers.
+
+<Example title="A keep-alive job for module 23's database" transcript={keepAlive}>
+<p>The guide's keep-alive prompt, then my answers: the results table and its rules, no fake answers, a public repository.</p>
+<div slot="after">
+<p>A careful workflow. It never writes a row, never calls the passphrase function, gives the job no GitHub permissions, sends only the header that works with both kinds of Supabase key, and fails loudly so GitHub tells you. It knew that "every three days" in cron restarts each month, so the gap is sometimes one day, and that the 60-day rule is for public repositories.</p>
+<p>It won't work against module 23's table, though. It reads one row and expects an empty answer, on the theory that Row Level Security hides the rows. But module 23's SQL took read permission away from the public key altogether, and when I tried that read in my test database, it was refused outright: "permission denied". So every run would fail. To be fair, its own list of failures describes this case and suggests the fix, a tiny function that reads no table. But it guessed wrong, and the test said so.</p>
+<p>The schedule is the other problem, and that one's my guide's. Supabase's page now says "Typically a few user requests to the database each day over the previous week is enough". Once every three days may not count as enough.</p>
+</div>
+</Example>
+
+So I ran the conversation again from the start, with a third turn reporting both problems.
+
+<Example title="The keep-alive again, with my two corrections" transcript={keepAliveFix}>
+<p>The same two turns, then: the read is refused with a permission error, and Supabase wants a few requests each day. Fix both; don't make the table readable.</p>
+<div slot="after">
+<p>A different run, a different answer, and this time I was the one who was wrong. In this conversation Claude had designed the tiny function from the start (<code>keepalive()</code>, which returns 1 and touches no table), so my first complaint didn't apply. It said so, politely: "I think the first problem is a misreading, so please check it before you change anything." It was right. I'd written my third turn about the first run. Good: you want it to check your claim, not agree with it.</p>
+<p>It took the second point and moved the schedule to four times a day, at 17 minutes past the hour to stay out of the busy minute. I tested its function in my Postgres: the public key's role gets 1 back, and nothing else gets anything. It also said what it can't know: whether Supabase counts a call that touches no table as activity. Neither do I. If a pause warning arrives anyway, its next step is a function that touches a small table of its own.</p>
+</div>
+</Example>
+
+## A weekly digest
+
+The second job from my guide: every Monday morning, read what's due this week in Canvas and email yourself a summary through Resend. Module 21 covers the Canvas token. Resend's free plan allows 100 emails a day and 3,000 a month; past the daily limit an email is refused and not retried, and the day resets at midnight UTC, not yours.
+
+<Example title="A weekly Canvas digest, every Monday at 7 am Seattle time" transcript={digest}>
+<p>A workflow that emails me what's due in the next seven days, Mondays at 7 am Seattle time, with four secrets named. Then my answers to its questions.</p>
+<div slot="after">
+<p>It saw the real problem first: GitHub's clock is UTC, and Seattle moves an hour twice a year. Its fix schedules both possible UTC hours and adds a step that lets through only the run where it's actually 7 am in Seattle. That works.</p>
+<p>Its explanation is backwards, though. It says 7 am Seattle is "14:00 UTC in winter and 15:00 UTC in summer". It's the other way round: 15:00 UTC in winter, when Seattle is eight hours behind, and 14:00 in summer. Because it schedules both and checks the local hour, the mistake doesn't matter to the code. It would matter if you took its word and kept one schedule. And it says GitHub's cron is "UTC only"; GitHub's page now lets a schedule name a time zone, which would make the whole two-schedule trick unnecessary.</p>
+<p>It asked whether I was a student or a teacher. I didn't answer that one; I wrote "use your judgment". It assumed student, so every item says "submitted" or "not submitted", which for a teacher is meaningless. It did say so at the end. My fault: answer its questions.</p>
+<p>The rest is good. It follows Canvas's page links, so a course with many assignments isn't cut off at the first page, and it refuses to send your Canvas token to any address but your Canvas. Nothing secret is printed to the log. It also says Resend's test sender, onboarding@resend.dev, delivers only to the address on your Resend account; I couldn't find Resend's pages saying so either way, so send yourself a test first. I didn't run the workflow; I have no Canvas course or Resend account here to run it against.</p>
+</div>
+</Example>
+
+One more thing my guide skipped: a weekly email that lists students is student data in your inbox and in GitHub's logs. Keep the digest to assignments and counts.
+
+## Claude Code
+
+Everything so far in Part 6 ran in the claude.ai chat. Claude Code is Claude in a terminal on your own computer: it reads and edits the files in a folder, runs programs, and uses git directly. It's worth it when a project outgrows the chat window, or you want the files on your own disk. Every worked example in this course ran through it, with its tools switched off, so the examples show only what Claude wrote. With its tools on, it builds, runs and fixes things itself.
+
+**Plans.** It needs a paid plan: Pro, Max, Ultra, Team or Enterprise, or a Console account. The free plan doesn't include it. There's no API key to look after on a subscription.
+
+**Install.** In Terminal on a Mac or Linux:
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+In PowerShell on Windows:
+
+```powershell
+irm https://claude.ai/install.ps1 | iex
+```
+
+Homebrew users can run `brew install --cask claude-code`, but that copy doesn't update itself. If you'd rather not use a terminal at all, the Claude desktop app runs Claude Code too.
+
+**First session.** Make a folder, go into it, and start it:
+
+```bash
+mkdir my-first-project && cd my-first-project
+claude
+```
+
+The first time, it opens a browser window for you to sign in with your Claude account. Then you talk to it in English, as in the chat: "Build the practice quiz from module 23 in this folder."
+
+**How often it asks.** My guide said it asks before changing files or running commands. That has changed. A new terminal or VS Code session now starts in **auto** mode, where a classifier reviews each action instead of asking you. If you want it to ask, as I'd suggest until it has earned your trust, choose **Manual** mode; to make that the default, put this in `~/.claude/settings.json`:
+
+```json
+{ "permissions": { "defaultMode": "default" } }
+```
+
+Either way, read what it proposes when it does ask.
+
+**Connectors.** Claude Code adds them from the command line. For Netlify:
+
+```bash
+claude mcp add --transport http netlify https://mcp.netlify.com/mcp
+```
+
+Then type `/mcp` inside a session and sign in to Netlify in the browser. Render now suggests its plugin instead: `/plugin install render@claude-plugins-official`. Tokens, such as GitHub's, follow module 21's rules here too: never in a file.
+
+**Two habits.**
+
+- Run `/init` once in each project folder. Claude writes a `CLAUDE.md` describing the project, and reads it at the start of every session after. Standing instructions belong there: "never commit tokens", "log every change in CHANGES.md", "ask before deploying".
+- Prefer windows to terminals? The VS Code extension puts the same tool in a panel next to your files.
+
+## Try it
+
+<TryIt title="Try it: a keep-alive for a free database" look="Questions about what it may read and how often. A workflow with no secret values in it, a function or query that reads nothing private, and a schedule of a few times a day. Run it by hand once from the Actions tab.">
+My GitHub repository holds [an app] that uses a free Supabase project. Add a GitHub Actions workflow that keeps the project from being paused for inactivity. Supabase says a few requests to the database each day are typically enough.
+
+The publishable key can [what your tables allow]. Don't read or write any real data; if that means adding a tiny database function, give me its SQL.
+
+Read the credentials from repository secrets named SUPABASE_URL and SUPABASE_ANON_KEY. Nothing sensitive in the workflow file. Add a workflow_dispatch trigger so I can run it by hand.
+
+Tell me exactly which secrets to add and where, and what a successful run looks like in the Actions tab.
+
+Ask me any questions before you start.
+</TryIt>
+
+<TryIt title="Try it: a weekly digest" look="It should raise the time zone. Check the UTC arithmetic yourself, or ask for GitHub's timezone setting. Run it by hand once and read the email before trusting the schedule.">
+Write a GitHub Actions workflow that runs every [DAY] at [TIME] [YOUR CITY] time. It reads [what you want] for my Canvas course [COURSE ID] through the Canvas API, and emails me a short summary through Resend. I'm the teacher of the course. No student names in the email. Secrets: CANVAS_TOKEN, CANVAS_BASE_URL, RESEND_API_KEY and MAIL_TO. Nothing sensitive in the workflow file. Add a workflow_dispatch trigger so I can test it by hand.
+
+Ask me any questions before you start.
+</TryIt>
+
+<TryIt title="Try it: a first Claude Code session" look="A plan before it edits anything, files you can open, and a CLAUDE.md after /init. Keep it in Manual mode until you trust it.">
+[In an empty folder, after running claude:]
+
+Build a single-page practice quiz for [TOPIC] in this folder, as index.html. Ten questions, instant feedback with a short explanation, a running score, and a try-again that reshuffles. Store nothing about the user. Before you write any file, tell me your plan and ask me any questions.
+</TryIt>
+
+<CheckIt>
+For any scheduled job: no secret value in the workflow file, the schedule worked out in your own time zone (check the UTC arithmetic yourself), a manual run from the Actions tab that you watched succeed, and what happens when it fails. In a public repository, a reminder to look at the Actions tab each term. No student names in anything it emails or logs. For Claude Code: Manual mode until you trust it, and standing rules in CLAUDE.md.
+</CheckIt>
