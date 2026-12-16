@@ -1,0 +1,60 @@
+---
+title: Syllabus scavenger hunt
+description: An interactive quiz, built as an artifact, that sends students into your syllabus to find the answers in the first week.
+minutes: 20
+order: 1
+lastChecked: "16 December 2026"
+youGet: A short first-week quiz students open by link, with every answer in your syllabus and a pointer to where to look, and nothing saved about who took it.
+relatedModules: [17, 18, 22]
+sources:
+  - title: Anthropic Help Center, "Share artifacts"
+    url: https://support.claude.com/en/articles/9547008-share-artifacts
+    note: Read 16 December 2026. Artifacts start private; share with Anyone with the link from the Share menu; on Free, link sharing is for docs, slides and sheets, from an account at least 30 days old; to stop, choose Only you.
+  - title: Yusuf Pisan, Claude for STEM Professors, version of 21 August 2026
+    url: https://github.com/pisanuw/claude-for-stem-professors
+    note: Every starter prompt ends with "Ask me any questions before you start." Project 2's practice app has "No accounts, no server, no student data collected, which keeps both the engineering and the privacy story simple."
+---
+
+import fictional from './examples/scavenger-hunt.json';
+
+Every term I answer the same emails in week 3. When are office hours? Is the quiz on Wednesday? Can I hand it in late? It's all in the syllabus. Nobody reads the syllabus.
+
+A scavenger hunt makes them open it once. Eight questions, each answerable only by finding something in the syllabus, with a pointer to the right section after each answer. Ten minutes in the first week, and the syllabus stops being a document they've never seen.
+
+I add one twist. One or two questions have the answer "it's not in the syllabus, ask me". Students learn that the syllabus doesn't cover everything, and that asking is fine. You also find out what your syllabus is missing.
+
+## The starter prompt
+
+<TryIt title="Try it: a syllabus scavenger hunt" look="Its questions first. Then whether every answer is really in your syllabus, and every 'ask me' answer really isn't.">
+I teach [COURSE]. Build a syllabus scavenger hunt as an interactive artifact for my students, to use in the first week. Eight questions, each one answerable only by finding something in the syllabus below. After each answer, say whether it's right and tell the student which part of the syllabus to look at. Mix in one or two questions where the answer is "it's not in the syllabus, ask me". Keep it in one HTML file, working on phones, and store nothing about the student: no names, no scores saved.
+
+Ask me any questions before you start.
+
+[Paste your syllabus.]
+</TryIt>
+
+## What came back
+
+I used the syllabus for FICT 210, Introduction to Lichen Ecology, a course I made up for module 22. Dr. A. Example doesn't exist either. I answered Claude's questions in a second turn.
+
+<Example title="A scavenger hunt for FICT 210 (a fictional course)" transcript={fictional}>
+<p>The starter prompt with the fictional syllabus, then my answers: multiple choice, a retry after a wrong answer, a score on screen that nothing saves.</p>
+<div slot="after">
+<p>Seven questions back, each with a sensible default, which is the best kind of question: I can say "use your defaults" if I'm in a hurry. My answers were numbered to match a different run's questions, so they don't line up one for one. It sorted that out by topic.</p>
+<p>I checked all eight questions against the syllabus. The six "find it" answers are right, including the arithmetic one: two days late at 10% a day is 20% off. The two "ask me" questions are good choices, because my syllabus really doesn't say where field walks meet or how long the identification project is. Those are emails I'd get in week 6. Now I know to add them.</p>
+<p>One design flaw, and it's a nice one. The "not in the syllabus" option is on every question, as I asked, so students can't spot the trick questions by that. But the two trick questions have three other options and the rest have four. A sharp student will count. Easy to fix: "Give every question the same number of options."</p>
+<p>It also skipped questions about quiz dates, because the syllabus says "Wednesday of week 4" and never gives a date. It said that adding those dates to the syllabus would make a good ninth question. Fair point.</p>
+<p>And it said, "I had no way to run code here, so I haven't tested it in a browser." True: this ran through Claude's command-line tool, with no artifact panel. In the app you'd click through it in the panel. Do that either way.</p>
+</div>
+</Example>
+
+<CheckIt>
+Take the hunt yourself, wrong answers included. Every "find it" answer has to be in the syllabus students will actually have, in the words it actually uses, and every "ask me" answer has to be missing from it. Check that it stores nothing and asks for no names. Then share it by link (module 22 has how, and which plans can).
+</CheckIt>
+
+## Then try
+
+- "Give every question the same number of options, and shuffle the order of the options."
+- "Add a question about the AI policy where the tempting wrong answer is the most common misreading."
+- "Make a version for the week before the final, about the exam: date, room, what to bring, what it covers."
+- Run it in class and count which questions people miss. Those are the parts of your syllabus to rewrite.

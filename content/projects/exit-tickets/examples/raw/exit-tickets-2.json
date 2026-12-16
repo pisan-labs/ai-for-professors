@@ -1,0 +1,221 @@
+{
+  "duration_api_ms": 47993,
+  "stop_reason": "end_turn",
+  "session_id": "6fd3b0d9-b2e0-4ca1-b5d4-3495fd07fe0c",
+  "total_cost_usd": 0.06245610000000001,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 1473,
+    "cache_read_input_tokens": 1827,
+    "output_tokens": 4053,
+    "output_tokens_details": {
+      "thinking_tokens": 2265
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1473,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 4053,
+        "cache_read_input_tokens": 1827,
+        "cache_creation_input_tokens": 1473,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1473
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 5286,
+      "thinkingTokens": 2945,
+      "cacheReadInputTokens": 2801,
+      "cacheCreationInputTokens": 2326,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 2326,
+      "webSearchRequests": 0,
+      "costUSD": 0.06245610000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "# Exit ticket (Canvas survey, anonymous)\n\nI used new sentences in Q2 so it tests whether students can apply the idea, not whether they remember the library vote. Total time is about 3 minutes.\n\n**Q1. Main idea (short answer, about 60 seconds)**\nIn your own words, what is the difference between a topic and a thesis? Answer in one or two sentences.\n\n**Q2. Misconception check (multiple choice plus a short reason, about 75 seconds)**\nWhich of these is a thesis about the campus bus stop?\n\n- (a) I love the campus bus stop.\n- (b) This essay will discuss the campus bus stop.\n- (c) The campus bus stop shows commuter students every day that the university plans for residents first.\n- (d) The campus bus stop on the east side serves five routes.\n\nWhy did you choose that one? (One sentence is fine.)\n\n**Q3. What's still unclear (short answer, about 45 seconds)**\nFinish this sentence: \"I'm still not sure how to ______.\" If you're feeling clear, instead write the thesis you revised today and name one thing you'd still improve.\n\nThe fallback in Q3 gets useful information from confident students too, and no one has to invent a confusion.\n\n**Setup note:** Check how your survey type handles anonymity and completion credit together. I'm not certain how it behaves in your Canvas setup, so test it with a dummy submission. Also put the survey link on your last slide so students can start right away.\n\n# Reading 30 answers in about 10 minutes\n\nUse the survey's question-by-question results view, not individual submissions.\n\n**Minutes 0-2: Q2 tally.** Canvas counts the multiple-choice answers for you. Write down the number for each option.\n- (c) is correct.\n- (a) means \"thesis = strong opinion.\"\n- (b) means \"thesis = announcing the topic.\"\n- (d) means \"thesis = a fact,\" which you haven't named as a misconception but may see.\n\n**Minutes 2-4: Q2 reasons, wrong answers only.** Skim the \"why\" for students who didn't pick (c). Look for whether they chose (a) because it's personal or emphatic, or (b) because it sounds like an essay opener. Also check whether any (c) answers are right for weak reasons, such as \"it's the longest.\"\n\n**Minutes 4-7: Q1 in three piles.** Make tally marks as you scan.\n- **Got it:** mentions a claim, arguing, or someone being able to disagree, and ideally says why it matters.\n- **Partial:** says \"more specific,\" \"has an opinion,\" or \"is the main point,\" with no mention of arguability.\n- **Off:** restates the topic, or describes a thesis as a summary or announcement.\n\n**Minutes 7-10: Q3 themes.** Group answers into two or three clusters, such as \"can't turn my own topic into a claim,\" \"don't get why it matters,\" or \"not sure what counts as arguable.\" Pick two or three short quotes to read aloud. Skip the revised-thesis fallbacks unless a few are striking. They're useful as anonymous examples to put on screen.\n\n**Rough thresholds (1 student is about 3%):**\n- 24 or more correct on Q2 and Q1 mostly in \"got it\": solid.\n- 15-23: partial, so spend your 10 minutes on it.\n- Under 15: the idea hasn't landed yet, so reteach before evidence.\n\n# Next class: your 10 minutes\n\n**1. Most students got it (Q2 mostly (c), Q1 mostly \"got it\").**\nSpend 3 minutes on a recap using one or two Q3 quotes, then move on. Bridge to evidence: \"A thesis is a promise your evidence has to keep.\"\n\n**2. Opinion misconception dominates (many chose (a)).**\nUse \"I love the library.\" Run the opposite test: someone can say \"I don't love it,\" but nobody needs convincing, because it's taste, not a claim. Then have pairs spend 4 minutes turning it into a claim about what the library does or means, with a reason. This also sets up evidence: a claim needs reasons others can check.\n\n**3. Announcement misconception dominates (many chose (b)).**\nPut \"This essay will discuss the library's cafe\" on screen and delete the frame, which leaves a topic. Have students do the same on three sentences, then ask what's left and whether it's arguable. Close by having them add the claim.\n\n**4. Both are common.**\nSpend about 4 minutes on each, starting with the larger group. Use the \"what's left after you delete the frame?\" test for (b) and the \"does anyone need convincing?\" test for (a).\n\n**5. Q2 mostly right, Q1 weak (they recognize a thesis but can't explain it).**\nHave students say the opposite test aloud to a partner with a new sentence, then state in one sentence why it works. Explaining is the skill they're missing.\n\n**6. Q3 shows they can't revise their own topic.**\nModel one live revision from a volunteer's topic sentence, narrating each move. Then give a frame such as \"Although most people think ___, ___ because ___,\" and have them try it on their own sentence.\n\n**7. Scattered confusion, fewer than about 5 students.**\nDon't use class time. Post a short Canvas announcement with one worked example and offer office hours.\n\nIf many Q3 answers mention \"why it matters,\" note that this is the part of your definition that sentence (c) models and the others lack. It's easy to skip in a recap, so address it directly.",
+  "ttft_ms": 22916,
+  "type": "result",
+  "duration_ms": 36764,
+  "uuid": "7fdab059-8ad8-48f3-b094-f26a76157d67",
+  "ttft_stream_ms": 605,
+  "time_to_request_ms": 40,
+  "time_to_request_phases_ms": {
+    "other": 2,
+    "system_prompt": 1,
+    "resume_other": 0,
+    "process_user_input": 0,
+    "input_attachments": 2,
+    "input_hooks": 0,
+    "conversation_append": 0,
+    "transcript_persist": 1,
+    "tool_pool_refresh": 0,
+    "init_message": 2,
+    "init_frame_send": 1,
+    "engine_pickup": 0,
+    "loop_entry": 4,
+    "message_prep": 0,
+    "model_config_wait": 21,
+    "autocompact": 0,
+    "request_announcements": 1,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 1,
+    "message_normalization": 1,
+    "client_creation": 1,
+    "request_build": 2
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 0,
+  "time_to_request_cpu_ms": 38,
+  "time_to_request_major_faults": 0,
+  "process_rss_mib_turn_start": 138,
+  "process_anon_mib_turn_start": 32,
+  "process_rss_mib_result": 146,
+  "process_anon_mib_result": 30,
+  "process_peak_rss_mib": 147,
+  "process_cpu_ms_turn": 304,
+  "process_wall_ms_turn": 36764,
+  "tool_pool_build_count": 4,
+  "tool_pool_build_lapsed_count": 1,
+  "tool_pool_moved_at_lapse_count": 0,
+  "tool_pool_limit_ms": 30000,
+  "process_cpu_ms_streaming": 246,
+  "process_wall_ms_streaming": 36153,
+  "main_stream_count": 1,
+  "main_stream_event_count": 417,
+  "main_stream_chunk_count": 410,
+  "process_turn_states": {
+    "main_stream": {
+      "cpu_ms": 246,
+      "wall_ms": 36153,
+      "entries": 1
+    },
+    "first_event_wait": {
+      "cpu_ms": 13,
+      "wall_ms": 565,
+      "entries": 1
+    },
+    "before_first_request": {
+      "cpu_ms": 38,
+      "wall_ms": 39,
+      "entries": 1
+    },
+    "after_last_request": {
+      "cpu_ms": 7,
+      "wall_ms": 7,
+      "entries": 1
+    }
+  },
+  "input_attachments_detail": {
+    "slowest_producer": "deferred_tools_delta",
+    "slowest_producer_ms": 0,
+    "cpu_ms": 1,
+    "major_faults": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 0,
+    "ambient_wait_ms": 0,
+    "render_ms": 0,
+    "producers": 46,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 0,
+    "placement_ms": 0,
+    "render_ms": 0,
+    "after_ms": 0,
+    "other_ms": 1,
+    "tools": 0,
+    "new_schemas": 0
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 1,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 12,
+    "wire_messages": 4
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 1,
+    "cache_break_record_ms": 0,
+    "plans_ms": 1,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 0,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 605,
+  "time_to_request_from_spawn_ms": 560875,
+  "warm_spare_claimed": false,
+  "flag_fetch_kick": "not_asked_warm",
+  "time_origin_ms": 1797420333591.1577,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "process_start_tuning": 0
+}

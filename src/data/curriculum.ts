@@ -1,4 +1,4 @@
-// The course map: 20 modules in five parts. Order and slugs are the source
+// The course map: 20 core modules in five parts, and an optional Part 6. Order and slugs are the source
 // for the module map, prev/next links and the certificate rule.
 
 export interface ModuleInfo {
@@ -7,11 +7,14 @@ export interface ModuleInfo {
   title: string;
   summary: string;
   part: number;
+  /** Optional modules (Part 6) are outside the certificate rule. */
+  optional?: boolean;
 }
 
 export interface PartInfo {
   number: number;
   title: string;
+  optional?: boolean;
 }
 
 export const COURSE = {
@@ -27,6 +30,7 @@ export const PARTS: PartInfo[] = [
   { number: 3, title: 'What students are doing' },
   { number: 4, title: 'Designing assignments and assessment' },
   { number: 5, title: 'Teaching, research and building with Claude' },
+  { number: 6, title: 'Build it (optional)', optional: true },
 ];
 
 export const MODULES: ModuleInfo[] = [
@@ -50,7 +54,15 @@ export const MODULES: ModuleInfo[] = [
   { number: 18, part: 5, slug: 'practice-and-feedback', title: 'Practice materials and feedback', summary: 'Question banks, practice quizzes and feedback drafts. Grading stays yours.' },
   { number: 19, part: 5, slug: 'accessibility', title: 'Accessible and inclusive materials', summary: 'Alt text, readable documents, accessible PDFs, and checking what AI gives you.' },
   { number: 20, part: 5, slug: 'research-and-next', title: 'Research, scholarship, and what comes next', summary: 'Literature, data, writing, journal policies, and agents.' },
+  { number: 21, part: 6, optional: true, slug: 'accounts-and-tokens', title: 'Accounts, tokens and connectors', summary: 'GitHub, Netlify and Render accounts, the tokens Claude needs, connectors, and keeping tokens safe.' },
+  { number: 22, part: 6, optional: true, slug: 'course-website', title: 'Build a course website', summary: 'Last year’s syllabus becomes a public course site: as a Claude artifact shared by link, or on GitHub and Netlify.' },
+  { number: 23, part: 6, optional: true, slug: 'practice-app', title: 'Build a practice-problem app', summary: 'An interactive quiz for your subject, with instant feedback and no student data.' },
+  { number: 24, part: 6, optional: true, slug: 'canvas-assistant', title: 'Build a Canvas assistant', summary: 'A dashboard over the Canvas API: courses, submissions, grade distributions and draft announcements.' },
+  { number: 25, part: 6, optional: true, slug: 'scheduled-jobs-and-claude-code', title: 'Scheduled jobs and Claude Code', summary: 'Jobs that run on a schedule with GitHub Actions, and Claude Code on your own computer.' },
 ];
+
+/** The modules the certificate counts: every module outside Part 6. */
+export const CORE_MODULES: ModuleInfo[] = MODULES.filter((m) => !m.optional);
 
 /** Modules whose "In your course" notes make up the capstone. */
 export const CAPSTONE_MODULES = [11, 14, 18, 20];
