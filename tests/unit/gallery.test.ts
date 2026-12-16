@@ -20,11 +20,9 @@ function memStorage() {
 
 test('a good share has no errors', () => assert.deepEqual(validateShare(good), {}));
 
-test('links: only claude.ai artifact links', () => {
+test('links: only published claude.ai artifact links (question 34)', () => {
   assert.ok(LINK_PATTERN.test(good.url));
-  assert.ok(LINK_PATTERN.test('https://claude.ai/artifact/abcdef12-3456'));
-  assert.ok(LINK_PATTERN.test('https://claude.ai/code/artifact/abcdef12-3456'));
-  for (const bad of ['http://claude.ai/public/artifacts/abcdef123', 'https://claude.ai.evil.com/public/artifacts/abcdef123', 'https://example.com/x', 'https://claude.ai/chat/abcdef12-3456', 'javascript:alert(1)']) {
+  for (const bad of ['https://claude.ai/artifact/abcdef12-3456', 'https://claude.ai/code/artifact/abcdef12-3456', 'http://claude.ai/public/artifacts/abcdef123', 'https://claude.ai.evil.com/public/artifacts/abcdef123', 'https://example.com/x', 'https://claude.ai/chat/abcdef12-3456', 'javascript:alert(1)']) {
     assert.ok(validateShare({ ...good, url: bad }).url, bad);
   }
 });
@@ -38,6 +36,12 @@ test('normalizeLink drops a trailing slash, so one artifact is one link', () => 
 test('cleanReason turns control characters into spaces and caps the length', () => {
   assert.equal(cleanReason(' tab\there\nline '), 'tab here line');
   assert.equal(cleanReason('x'.repeat(400)).length, 300);
+});
+
+test('a link copied from claude.ai Share works as it comes (question 27, the owner\'s link, id changed)', () => {
+  const copied = 'https://claude.ai/public/artifacts/12345678-abcd-4ef0-9123-456789abcdef#no_universal_links';
+  assert.equal(normalizeLink(copied), 'https://claude.ai/public/artifacts/12345678-abcd-4ef0-9123-456789abcdef');
+  assert.deepEqual(validateShare({ ...good, url: copied }), {});
 });
 
 test('normalizeLink drops a query string and fragment', () => {

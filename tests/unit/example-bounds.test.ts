@@ -50,6 +50,16 @@ test('findLeak catches session context and email addresses, in any case', () => 
     'mail a@example.com.evil.io',
     'The user email is someone@school.edu.',
     'Write to Someone@Example-University.org',
+    // macOS home folders, as the raw JSON the scan reads has them (review of #25).
+    '{"result":"Your folder is:\\n/Users/someone/code/x"}',
+    '{"result":"Your folder is:\\t/Users/someone/code/x"}',
+    'open file:///Users/someone/notes.txt',
+    'cc -I/Users/someone/include x.c',
+    '<x>/Users/someone/code</x>',
+    'see [/Users/someone/code]',
+    'at @/Users/someone/code',
+    'in /users/someone/code',
+    'on /Volumes/Disk/Users/someone/code',
   ]) assert.notEqual(findLeak(text), null, text);
 });
 
