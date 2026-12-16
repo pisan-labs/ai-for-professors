@@ -60,6 +60,16 @@ test('findLeak catches session context and email addresses, in any case', () => 
     'at @/Users/someone/code',
     'in /users/someone/code',
     'on /Volumes/Disk/Users/someone/code',
+    'from someone@resend.dev',
+    'the checkout at /home/runner/work/x',
+    'up and out: /home/runner/../name/x',
+    'in /home/RUNNER/x',
+    'user@domain.com(',
+    'first.last@university.edu(',
+    '@user@domain.com(',
+    'name@school.edu(Name)',
+    'onboarding@resend.dev@evil.com',
+    'x@onboarding@resend.dev',
   ]) assert.notEqual(findLeak(text), null, text);
 });
 
@@ -71,6 +81,9 @@ test('findLeak passes ordinary text, example domains, SSH remotes and package ve
     'npm install react@18.3.1',
     'Email the TA at ta@example.edu.',
     'curl https://api.github.com/users/octocat/repos',
+    'Send from onboarding@resend.dev for now.',
+    // A Python decorator after a JSON-escaped newline, as in module 24's dashboard files.
+    '"return redirect(url_for(\\"login\\"))\\n\\n@app.route(\\"/logout\\", methods=[\\"POST\\"])"',
   ]) assert.equal(findLeak(text), null, text);
 });
 

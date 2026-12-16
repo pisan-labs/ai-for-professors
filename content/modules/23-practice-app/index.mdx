@@ -1,0 +1,193 @@
+---
+number: 23
+title: Build a practice-problem app
+description: A practice quiz for your subject with instant feedback and nothing stored about students, built with Claude as an artifact or on GitHub and Netlify, with anonymous results in Supabase as an option.
+minutes: 45
+version: "0.1"
+lastChecked: "not yet (draft)"
+objectives:
+  - Build a practice quiz with Claude that gives instant feedback and stores nothing about the student.
+  - Tell Claude your course's conventions, and check every question and answer yourself before a student sees it.
+  - Decide whether to collect anonymous results, and test the database rules Claude writes before you trust them.
+inYourCourse: Pick one topic students get wrong every term and build a ten-question practice quiz on it, from your own old exam questions if you have them. Work every question yourself before you look at Claude's answer, fix what's wrong, and write down which conventions you had to spell out (rounding, notation, which method).
+sources:
+  - title: Yusuf Pisan, Claude for STEM Professors, version of 21 August 2026
+    url: https://github.com/pisanuw/claude-for-stem-professors
+    note: "Project 2, a practice-problem app (1 to 2 hours): \"students pick answers, get instant feedback and explanations, see a score. No accounts, no server, no student data collected\". It needs the GitHub token and the Netlify connector. \"Read the questions before you share the link. Claude writes plausible questions. You still need to check.\" The optional Supabase step stores \"one row per answered question\" with \"no session id that could link one student's answers together across questions\", and asks Claude to show its policy. Part 3.7 on Supabase keys, Row Level Security and the free tier's pausing; Part 7 has a keep-alive job."
+  - title: "Supabase Docs, \"API keys\" (updated 18 November 2026)"
+    url: https://supabase.com/docs/guides/api/api-keys
+    note: "Read 16 December 2026. Anything you ship uses the publishable key: \"Anyone can read it, so it only reaches what Row Level Security allows\"; the secret key \"bypasses Row Level Security, so it must never leave your control\". \"Supabase is deprecating the anon and service_role keys in early 2027. Use the publishable (sb_publishable_xxx) and secret (sb_secret_xxx) keys instead.\" Keys are under Settings, API Keys, or in the Connect dialog."
+  - title: "Supabase Docs, \"Tables\""
+    url: https://supabase.com/docs/guides/database/tables
+    note: "Read 16 December 2026. \"Until you enable row level security and write a policy, anyone holding your project's publishable key can read and write every row in it. The Table Editor enables row level security for you when you create a table in the Dashboard. When you create a table with SQL, enable it yourself.\""
+  - title: "Supabase Docs, \"Row Level Security\" (updated 7 December 2026) and \"Securing your API\" (updated 14 December 2026)"
+    url: https://supabase.com/docs/guides/database/postgres/row-level-security
+    note: "Read 16 December 2026. \"Once RLS is enabled, no data is accessible through the API when using a publishable key, until you create policies.\" \"Grants decide whether a role can run an operation on the table at all. Policies decide which rows that operation applies to.\" Securing your API: \"Supabase is changing the platform default to revoke these automatic grants so that exposure becomes opt-in.\""
+  - title: "Supabase JavaScript reference, \"insert\", and PostgreSQL, CREATE POLICY"
+    url: https://supabase.com/docs/reference/javascript/insert
+    note: "Read 16 December 2026. \"By default, inserted rows are not returned. To return it, chain the call with .select().\" PostgreSQL: \"If a data-modifying query has a RETURNING clause, SELECT permissions are required on the relation\" (PostgreSQL documentation, CREATE POLICY)."
+  - title: "Supabase, Pricing, and Docs, \"Free project pausing\" (updated 22 September 2026)"
+    url: https://supabase.com/docs/guides/platform/free-project-pausing
+    note: "Read 16 December 2026. Pricing: \"Free projects are paused after 1 week of inactivity. Limit of 2 active projects.\" Pausing: \"Typically a few user requests to the database each day over the previous week is enough to keep the project from being paused.\" A warning email arrives roughly a week before; \"You can restore a paused project for up to 1 year after it was paused\"."
+  - title: "Netlify Docs, \"Credit-based pricing plans\" and \"How credits work\" (updated 10 December 2026)"
+    url: https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/how-credits-work/
+    note: "Read 16 December 2026. \"The Free plan includes 300 credits/month with a hard limit and no auto recharge option.\" A production deployment is 15 credits and 1 GB of bandwidth 20. \"Once your credit balance is completely used up, all of your web projects (sites/apps) are paused and visitors to your web projects will find a Site not available page\"."
+  - title: "KaTeX and MathJax documentation"
+    url: https://katex.org/
+    note: "Read 16 December 2026. KaTeX: \"The fastest math typesetting library for the web.\" MathJax: \"an open-source JavaScript display engine for LaTeX, MathML, and AsciiMath notation that works in all modern browsers\" (docs.mathjax.org)."
+  - title: My own check of Claude's database code, 16 December 2026
+    note: "The probes and their output are in this module's examples folder (supabase-check.sql). PostgreSQL 16 with roles named like Supabase's, not a Supabase project."
+---
+
+import TryIt from '../../../src/components/TryIt.astro';
+import CheckIt from '../../../src/components/CheckIt.astro';
+import Example from '../../../src/components/Example.astro';
+import firstRun from './examples/quiz-questions.json';
+import build from './examples/quiz-build.json';
+import results from './examples/supabase-results.json';
+
+Students ask for practice problems, and the textbook's run out by week 4. A practice quiz that tells them right away whether they got it, and why, is one of the most useful small things Claude can build for a course. Module 18 made the case for it and checked a question bank; this module builds the quiz.
+
+It stores nothing about the student. No accounts, no server, no names, no scores kept anywhere. That keeps both the building and the privacy story simple. At the end there's an optional step that records anonymous results, so you can see which questions people miss, and that one needs more care.
+
+There are two routes again, as in module 22: an artifact shared by link, or the project from my STEM guide on GitHub and Netlify. Start with the artifact.
+
+## What to give Claude
+
+- **The topic and the level.** "Describing data, for first-year students who aren't math majors" gets better questions than "statistics".
+- **Your own questions, if you have them.** An old exam or a question bank beats invented questions. Claude turns them into a quiz and writes the explanations; you already know the questions are right.
+- **Your conventions.** This is the one people skip. There's more than one way to compute a quartile, a standard deviation can divide by n or by n - 1, and rounding rules differ. A question can be right by one textbook and wrong by yours. Say which you use.
+- **"Ask me any questions before you start."** Usually Claude asks. In the runs below it didn't, which is worth seeing.
+
+And keep student names and grades out. A practice quiz doesn't need them.
+
+## Route 1: an artifact
+
+For the examples I made up a course, FICT 120: Introduction to Statistics. It doesn't exist. I picked descriptive statistics because I can check every answer with a calculator. I asked for ten questions on mean, median, mode, range, quartiles, standard deviation and outliers, and ended with the sentence.
+
+<Example title="FICT 120 (fictional): a practice quiz from one prompt" transcript={firstRun}>
+<p>The artifact starter prompt for a statistics topic, ending with "Ask me any questions before you start."</p>
+<div slot="after">
+<p>It didn't ask. "I went ahead and built it rather than asking questions up front." Then it listed its assumptions and asked three questions at the end, after the work was done. Module 22's run of the same sentence asked ten questions first. Same sentence, different behaviour. If Claude skips the questions, answer the ones it lists afterwards, or tell it to stop and ask first.</p>
+<p>Its guesses were sensible. It used the sample standard deviation, the median-of-halves method for quartiles and the 1.5 x IQR rule for outliers, and it wrote the method into the question text, so a student can't be marked wrong for using a different textbook's. That's exactly the problem conventions cause, handled without being asked.</p>
+<p>I worked all ten questions before reading its answer key. All ten are right. One wording slip: question 3 asks "which measure of center" fits survey categories and offers the range, which isn't a measure of center. Harmless, but a sharp student will notice.</p>
+<p>These examples run through Claude's command-line tool, which has no artifact panel, so the quiz comes back as code. In the Claude app you'd get the working quiz next to the chat.</p>
+</div>
+</Example>
+
+I had written my answers to the questions I expected, before I saw that it wouldn't ask. So I sent them anyway, as a second turn, in a fresh run of the same conversation.
+
+<Example title="FICT 120 (fictional): my conventions, then the quiz" transcript={build}>
+<p>The same prompt, then my answers: six computing questions and four conceptual ones, my textbook's quartile method, the sample standard deviation to two decimals, the 1.5 x IQR rule, plain text math, the working shown in each explanation, and answer options shuffled too.</p>
+<div slot="after">
+<p>It built again without asking, then rebuilt the quiz to my answers, and said what changed. My quartile wording appears in both questions that use quartiles. The standard deviation question says to divide by n - 1 and to round to two decimals, and it formatted every option to two decimals "so the format doesn't give away the answer". Each wrong option is a mistake a student would make: the population standard deviation, the variance, the median where the mean was asked.</p>
+<p>It said "I hand-checked every calculation". I checked anyway. All ten are right, including the outlier question, where both the smallest and the largest value fall outside the fences.</p>
+<p>It also said it couldn't test the page. So I opened it in a browser at phone width and clicked through all ten questions: no errors, the summary screen worked, nothing went over the network, and nothing was stored in the browser. That's your job too, once, before you share the link.</p>
+</div>
+</Example>
+
+Twenty questions, twenty right answers. That's a good result, not a promise. Statistics with small whole numbers is about the easiest thing to get right; a question bank on reaction mechanisms or case law won't go as cleanly.
+
+## Check every question
+
+A practice quiz with a wrong answer key teaches the wrong thing, with confidence, to the students who are trying hardest. So before anyone sees it:
+
+- **Work each question yourself, before you read Claude's working.** Reading its working first makes a wrong answer look right.
+- **Check the wrong options too.** A distractor that is correct under another convention, or a second option that's also defensible, is a common problem.
+- **Read the explanations, not just the letter.** In module 18, all six keys in a question bank were right and two explanations of wrong options were not. An explanation with a wrong step teaches the wrong step.
+- **Open it on a phone and click through once,** and once with the keyboard alone (module 19). Most students will use a phone.
+
+When you find a mistake, tell Claude exactly what's wrong and ask for that question only. Asking for "a corrected version" invites changes you didn't want.
+
+## Sharing it
+
+An artifact is shared by link from its **Share** menu, as module 22 describes, including the limits on the Free plan and on Team and Enterprise plans. Check that menu yourself: what can be shared, and with whom, depends on your plan. Link to the quiz from your learning management system, and say on the page that it's practice and nothing is recorded, so students aren't afraid to get things wrong.
+
+## Route 2: GitHub and Netlify
+
+This is Project 2 from my STEM guide. Claude writes the quiz, pushes it to a GitHub repository under your account and deploys it with the Netlify connector. You need the same setup as module 22's second route: a GitHub token that expires and never goes in a file, and the Netlify connector. Module 21 walks through both.
+
+I didn't run this route. The script that runs the examples gives Claude no tools, so it can't reach GitHub or Netlify. The starter prompt below is the guide's, with my conventions line added.
+
+One change since my guide. Netlify's free plan is now 300 credits a month with a hard limit. Each production deploy costs 15 credits and each gigabyte students download costs 20, and when the credits run out every site on the account shows "Site not available" until the month turns over. A quiz page is small, so the deploys are what count: batch your fixes and redeploy once, and check your usage before exam week.
+
+Then try what the guide suggests: paste in your own question bank ("replace the questions with these 20"), or upload an old exam and ask for a quiz built from its problems. If your subject needs real math notation, ask for it to be rendered properly, with a library such as KaTeX or MathJax, both made for showing LaTeX on a web page.
+
+## Optional: anonymous results in Supabase
+
+Practice with no records is the default. But "question 7 is missed by 80 percent of attempts" is useful to know before the exam, and you can collect it without knowing who anyone is. Adding a database changes the privacy story, so do it on purpose. Anonymous counts per question carry almost no risk. Named results per student are a different thing, and a conversation with your privacy office first.
+
+My guide uses Supabase, a hosted Postgres database with a free plan. Three things matter here:
+
+- **It has two kinds of key.** The **publishable** key is made to sit in a web page where anyone can read it. The **secret** key bypasses every access rule and stays on a server. If the secret one ever lands in a page, a repository or a chat, replace it at once. My guide calls them the anon and service_role keys; Supabase now calls those the legacy versions and is retiring them in early 2027.
+- **Row Level Security is what protects the data.** The publishable key can do only what the table's rules allow. Until you turn the rules on and write a policy, anyone who opens your quiz can read and change every row. A table made in Supabase's Table Editor gets them switched on; a table made with SQL, which is what Claude gives you, doesn't, so the SQL has to do it.
+- **Rules decide which rows; grants decide whether at all.** Supabase is changing its default so new tables no longer let the publishable key in automatically. Claude's SQL below takes everything away and then grants adding a row, nothing else, which is the safe way round either way.
+
+I gave Claude the guide's prompt, adapted for a single page with no build step, and said the results page should be mine alone without a login.
+
+<Example title="Anonymous quiz results: the database rules" transcript={results}>
+<p>The guide's Supabase prompt for the quiz, then my answers: question ids q1 to q10, a results page only I can see without building a login, and a quiz that carries on if a row fails to send.</p>
+<div slot="after">
+<p>This time it asked first, and the questions were good. The best one wasn't on my list. "Anonymity depends on more than the absence of a session id." If every row has an exact time, someone who can read the table can group the rows that arrived seconds apart and rebuild one student's run through the quiz. It suggested rounding the time to the hour, in the database, so the page can't send a precise one. I hadn't thought of that, and it's right.</p>
+<p>For a results page without a login, it chose a passphrase you type into the page, checked by a database function that returns totals per question and never a row. Then it said what that costs: anyone who learns the passphrase sees the percentages, nothing limits guessing beyond a one-second delay, and a real login would be safer. It said it hadn't run any of it.</p>
+<p>So I ran it. I applied its SQL unchanged, except for the passphrase, to a Postgres database set up with Supabase's role names, and tried everything a student's browser could try with the publishable key. Adding an answer worked. Reading the table back was refused, and so were asking for the new row back, sending an exact time, an id outside q1 to q10, changing or deleting rows, and reading the stored passphrase hash. A wrong passphrase got "forbidden"; the right one got percentages per question and nothing else. Every stored time was on the hour. Each probe and its output are in this module's examples folder.</p>
+<p>That was plain Postgres, not a Supabase project, and Supabase sets some permissions of its own. Run the same checks in your own project before you trust it. Claude told you how: read the table with the publishable key, and you should get nothing back.</p>
+<p>One detail it got right that's easy to get wrong. Its page sends each answer without asking for the new row back. Ask for it back (in Supabase's JavaScript library, by adding <code>.select()</code> to the insert) and Postgres needs permission to read the row, which this table never gives, so every insert fails.</p>
+</div>
+</Example>
+
+Two more costs. Anyone with the publishable key, which is in your page, can add made-up rows; the id check keeps them tidy, not honest. And a free Supabase project is paused after a week without enough activity. Supabase emails you about a week before, and you can restore a paused project for up to a year, but build the quiz in October and in December, the night before the final, it may be asleep. Wake it a few days ahead, or see module 25 for a scheduled job, and for why my guide's every-three-days version may not be enough.
+
+## Try it
+
+<TryIt title="Try it: a practice quiz as an artifact" look="Its questions, or its list of assumptions if it builds first. Then every question worked by you, every wrong option, every explanation, and one click-through on a phone.">
+Build a single-page practice quiz app for [COURSE: TOPIC], as a single HTML file I can publish as a Claude artifact and share by link with my students. Requirements:
+
+- 10 multiple-choice questions with 4 options each, at the level of [AUDIENCE]. I will review and correct them, so make them your best attempt.
+- After each answer: immediately show right or wrong plus a 2-3 sentence explanation.
+- A running score and a final summary screen with a "try again" that reshuffles the question order.
+- Works well on phones. Store nothing about the user.
+
+My conventions: [methods, notation and rounding your course uses].
+
+Ask me any questions before you start.
+</TryIt>
+
+<TryIt title="Try it: the quiz from your own questions" look="Your questions unchanged, unless it tells you what it changed and why. The explanations checked like any other answer.">
+Here are [NUMBER] questions from my old exams, with the correct answers: [paste them]. Build a single-page practice quiz from them, as a single HTML file I can share as a Claude artifact. Keep my questions and answers exactly as written; if you think one is wrong or ambiguous, tell me instead of changing it. For each question, write a 2-3 sentence explanation of the right answer. Shuffle the questions and the options. Works on phones. Store nothing about the user.
+
+Ask me any questions before you start.
+</TryIt>
+
+<TryIt title="Try it: GitHub and Netlify" look="Its questions, then a repository with no token in any file and a live address. The same checks as the artifact. Delete the chat or rotate the token when you're done.">
+Here is my GitHub token: PASTE_GITHUB_TOKEN
+
+Create a public GitHub repo called SUBJECT-practice under my account. Build a single-page practice quiz app for TOPIC. Requirements:
+
+- 10 multiple-choice questions with 4 options each, at the level of AUDIENCE. I will review and correct them, so make them your best attempt.
+- After each answer: immediately show right/wrong plus a 2-3 sentence explanation.
+- A running score and a final summary screen with a "try again" that reshuffles question order.
+- Works well on phones. Store nothing about the user. No token in any file.
+
+My conventions: [methods, notation and rounding].
+
+Push to the repo, deploy to Netlify with the Netlify connector, give me the URL.
+
+Ask me any questions before you start.
+</TryIt>
+
+<TryIt title="Try it: anonymous results in Supabase" look="Questions about how you'll read the results and how precise the times are. A policy it explains line by line. Then test it yourself with the publishable key before any student uses the quiz.">
+Add anonymous result tracking to my practice quiz using Supabase. The quiz is [a single HTML page / the repository above].
+
+Store one row per answered question: question id, whether it was correct, and a timestamp. No names, no emails, no student identifiers, no IP addresses, and no session id that could link one student's answers together across questions.
+
+Enable Row Level Security on the table. The publishable (anon) key may insert rows and may not read them back. Show me the policy you wrote and explain what it allows, because I want to check it myself. Then tell me exactly how to test, with the publishable key, that a student can't read the table.
+
+Add a separate page for me that shows the percentage correct per question, sorted worst first.
+
+Ask me any questions before you start.
+</TryIt>
+
+<CheckIt>
+Before students see it: every question worked by you, every wrong option, every explanation, your conventions in the question text where they matter, and one click-through on a phone. Nothing about a student goes in. If you added results: no names or identifiers in the table, the publishable key can add a row and read nothing back (test it), the secret key in no page or file, and a note on the page saying what is recorded.
+</CheckIt>

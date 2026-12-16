@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 8749,
+  "stop_reason": "end_turn",
+  "session_id": "1c03e097-b106-474f-8f83-1e5d9a7a036c",
+  "total_cost_usd": 0.012726000000000001,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 618,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1025,
+    "output_tokens_details": {
+      "thinking_tokens": 502
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 618,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1025,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 618,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 618
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 1025,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 618,
+      "webSearchRequests": 0,
+      "costUSD": 0.012726000000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 502,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 618,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Before I write it, a few questions. If you don't care about one, say \"default\" and I'll use what's in brackets.\n\n1. **Daylight saving:** GitHub cron runs in UTC, and 7 am Seattle is 14:00 UTC in winter and 15:00 UTC in summer. [Default: schedule both times and add a step that exits unless it's actually 7 am in Seattle, so you get exactly one email year-round.] Or would you accept a single cron that drifts to 6 or 8 am for part of the year?\n2. **Sender address:** Resend only lets you send from a verified domain. The `onboarding@resend.dev` test sender only delivers to the email on your Resend account. Which `from` address should I use? I can't hardcode it as a secret, since you listed only four. [Default: use `onboarding@resend.dev` and note that you need to change it for a custom domain.]\n3. **Your role in the course:** Are you a student or a teacher? For a student, I can show submission status and skip assignments you've already turned in. [Default: student, list everything due, and mark submitted items.]\n4. **Contents of each item:** [Default: name, due date and time in Seattle time, points, and a link.] Anything else you'd like?\n5. **Empty weeks:** Should I send a \"nothing due\" email, or skip sending? [Default: send a short \"nothing due\" email.]\n6. **Implementation:** [Default: bash with `curl` and `jq`, with no extra dependencies.] Or would you prefer Python or Node?\n7. **Email format:** [Default: plain text plus a simple HTML version.]",
+  "ttft_ms": 4751,
+  "type": "result",
+  "duration_ms": 8846,
+  "uuid": "071241ad-8891-41e9-bac7-d5998f4d1871",
+  "ttft_stream_ms": 668,
+  "time_to_request_ms": 96,
+  "first_content_frame_ms": 668,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

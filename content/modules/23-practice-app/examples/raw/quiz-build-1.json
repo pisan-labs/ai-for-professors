@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 73045,
+  "stop_reason": "end_turn",
+  "session_id": "c5448fff-4285-4743-8d5b-c089fd5a0d22",
+  "total_cost_usd": 0.112656,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 683,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 10992,
+    "output_tokens_details": {
+      "thinking_tokens": 4138
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 683,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 10992,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 683,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 683
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 10992,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 683,
+      "webSearchRequests": 0,
+      "costUSD": 0.112656,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4138,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 683,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I went ahead and built it rather than waiting, since the requirements were clear. The assumptions I made are listed below the code so you can change them.\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>FICT 120 Practice Quiz: Describing Data</title>\n<style>\n  :root {\n    --bg: #f4f6fb; --card: #ffffff; --text: #1d2433; --muted: #5b6577;\n    --border: #d5dbe8; --accent: #3558d6; --accent-text: #ffffff;\n    --good: #12794a; --good-bg: #e3f6ec; --bad: #b3261e; --bad-bg: #fde8e6;\n  }\n  @media (prefers-color-scheme: dark) {\n    :root {\n      --bg: #12151c; --card: #1b2030; --text: #eef1f8; --muted: #a2adc2;\n      --border: #333c52; --accent: #7b97ff; --accent-text: #101524;\n      --good: #6fdca5; --good-bg: #16342a; --bad: #ff9b93; --bad-bg: #3b1d1b;\n    }\n  }\n  * { box-sizing: border-box; }\n  body {\n    margin: 0; background: var(--bg); color: var(--text);\n    font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n    line-height: 1.45; -webkit-text-size-adjust: 100%;\n  }\n  main { max-width: 640px; margin: 0 auto; padding: 16px; }\n  h1 { font-size: 1.2rem; margin: 4px 0 2px; }\n  .sub { color: var(--muted); font-size: .9rem; margin: 0 0 14px; }\n  .card {\n    background: var(--card); border: 1px solid var(--border);\n    border-radius: 14px; padding: 18px;\n  }\n  .topbar {\n    display: flex; justify-content: space-between; font-size: .9rem;\n    color: var(--muted); margin-bottom: 8px;\n  }\n  .topbar strong { color: var(--text); }\n  .bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; margin-bottom: 16px; }\n  .bar > div { height: 100%; background: var(--accent); transition: width .25s; }\n  .topic { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 6px; }\n  .question { font-size: 1.1rem; font-weight: 600; margin: 0 0 14px; white-space: pre-line; }\n  .options { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }\n  .opt {\n    width: 100%; text-align: left; font: inherit; color: inherit;\n    background: var(--card); border: 2px solid var(--border); border-radius: 12px;\n    padding: 14px; min-height: 52px; cursor: pointer; display: flex; gap: 12px; align-items: flex-start;\n  }\n  .opt:hover:not(:disabled) { border-color: var(--accent); }\n  .opt:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }\n  .opt:disabled { cursor: default; }\n  .letter {\n    flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--border);\n    display: grid; place-items: center; font-size: .8rem; font-weight: 700;\n  }\n  .opt.correct { border-color: var(--good); background: var(--good-bg); }\n  .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }\n  .opt.correct .letter { border-color: var(--good); color: var(--good); }\n  .opt.wrong .letter { border-color: var(--bad); color: var(--bad); }\n  .feedback { margin-top: 16px; padding: 14px; border-radius: 12px; }\n  .feedback.good { background: var(--good-bg); }\n  .feedback.bad { background: var(--bad-bg); }\n  .feedback .verdict { font-weight: 700; margin: 0 0 4px; }\n  .feedback.good .verdict { color: var(--good); }\n  .feedback.bad .verdict { color: var(--bad); }\n  .feedback p { margin: 0; }\n  .btn {\n    display: block; width: 100%; margin-top: 16px; padding: 14px; font: inherit; font-weight: 700;\n    background: var(--accent); color: var(--accent-text); border: 0; border-radius: 12px;\n    cursor: pointer; min-height: 52px;\n  }\n  .btn.secondary { background: transparent; color: var(--accent); border: 2px solid var(--accent); }\n  .big { font-size: 2.6rem; font-weight: 800; margin: 6px 0; }\n  .center { text-align: center; }\n  .review { text-align: left; margin-top: 18px; }\n  .review h2 { font-size: 1rem; margin: 0 0 8px; }\n  .review ul { padding-left: 20px; margin: 0; }\n  .review li { margin-bottom: 8px; }\n  .hidden { display: none; }\n</style>\n</head>\n<body>\n<main>\n  <h1>FICT 120 Practice Quiz</h1>\n  <p class=\"sub\">Describing data: center, spread and outliers</p>\n  <div class=\"card\" id=\"app\"></div>\n</main>\n\n<script>\n(function () {\n  // Conventions used in the questions:\n  //  - Quartiles: \"median of each half\" method (median excluded from halves when n is odd).\n  //  - Standard deviation: sample SD (divide by n - 1) where a calculation is asked.\n  var QUESTIONS = [\n    {\n      topic: \"Mean\",\n      q: \"What is the mean of this data set?\\n\\n3, 5, 6, 8, 13\",\n      options: [\"6\", \"7\", \"8\", \"35\"],\n      answer: 1,\n      explain: \"Add the values and divide by how many there are: 3 + 5 + 6 + 8 + 13 = 35, and 35 ÷ 5 = 7. The value 6 is the median (the middle value), not the mean.\"\n    },\n    {\n      topic: \"Median\",\n      q: \"What is the median of this data set?\\n\\n12, 7, 3, 9, 15, 10\",\n      options: [\"9\", \"9.3\", \"9.5\", \"10\"],\n      answer: 2,\n      explain: \"First put the values in order: 3, 7, 9, 10, 12, 15. With an even number of values, the median is the average of the two middle ones: (9 + 10) ÷ 2 = 9.5. The value 9.3 is the mean, not the median.\"\n    },\n    {\n      topic: \"Mode\",\n      q: \"A survey asks 200 students for their favorite pizza topping (pepperoni, mushroom, cheese, etc.). Which measure of center can be used to describe the \\\"typical\\\" answer?\",\n      options: [\"Mean\", \"Median\", \"Mode\", \"Range\"],\n      answer: 2,\n      explain: \"The mode is the most frequent value, and it is the only measure of center that works for categories like toppings. You cannot add up or rank \\\"pepperoni\\\" and \\\"mushroom\\\", so the mean and median do not make sense here. The range is a measure of spread, not center.\"\n    },\n    {\n      topic: \"Range\",\n      q: \"Five friends' daily step counts (in hundreds) are:\\n\\n22, 35, 18, 41, 29\\n\\nWhat is the range?\",\n      options: [\"18\", \"23\", \"29\", \"59\"],\n      answer: 1,\n      explain: \"The range is the largest value minus the smallest: 41 − 18 = 23. It is a single number showing how far apart the extremes are, not a pair of values.\"\n    },\n    {\n      topic: \"Quartiles and IQR\",\n      q: \"Find the interquartile range (IQR) of this data set. Use the method where Q1 and Q3 are the medians of the lower and upper halves (leave out the overall median).\\n\\n3, 5, 6, 8, 12, 14, 20\",\n      options: [\"8\", \"9\", \"14\", \"17\"],\n      answer: 1,\n      explain: \"The median is 8 (the 4th value). The lower half 3, 5, 6 has median Q1 = 5, and the upper half 12, 14, 20 has median Q3 = 14. So IQR = Q3 − Q1 = 14 − 5 = 9. Note that 8 is the median, 14 is Q3 and 17 is the range.\"\n    },\n    {\n      topic: \"Quartiles and IQR\",\n      q: \"A data set has an IQR of 12. What does this tell you?\",\n      options: [\n        \"The average distance of the values from the mean is 12\",\n        \"The largest value is 12 more than the smallest value\",\n        \"The middle 50% of the values spread across 12 units\",\n        \"12% of the values are outliers\"\n      ],\n      answer: 2,\n      explain: \"The IQR is Q3 − Q1, so it measures how wide the middle half of the data is. Because it ignores the lowest and highest quarters, it is not much affected by extreme values. The difference between the largest and smallest values is the range, not the IQR.\"\n    },\n    {\n      topic: \"Standard deviation\",\n      q: \"Two classes take the same exam. Both have a mean of 70. Class A has a standard deviation of 5 and Class B has a standard deviation of 15. Which statement is correct?\",\n      options: [\n        \"Class B scored higher overall\",\n        \"Class B's scores are more spread out than Class A's\",\n        \"Class A has more students\",\n        \"The two classes have identical score distributions\"\n      ],\n      answer: 1,\n      explain: \"Standard deviation measures how far values typically fall from the mean, so a larger SD means more spread. Class A's scores cluster tightly around 70, while Class B's are scattered more widely. The same mean does not mean the same distribution, and the SD says nothing about class size.\"\n    },\n    {\n      topic: \"Standard deviation\",\n      q: \"Calculate the sample standard deviation (divide by n − 1) of this data set:\\n\\n4, 6, 8\",\n      options: [\"1.6\", \"2\", \"4\", \"8\"],\n      answer: 1,\n      explain: \"The mean is 6, so the deviations are −2, 0 and 2, and their squares add up to 4 + 0 + 4 = 8. Divide by n − 1 = 2 to get the variance, 4, then take the square root: SD = 2. The value 4 is the variance, and 1.6 is what you get if you divide by n instead of n − 1.\"\n    },\n    {\n      topic: \"Outliers\",\n      q: \"A data set has Q1 = 20 and Q3 = 40. Using the 1.5 × IQR rule, which of these values is an outlier?\",\n      options: [\"5\", \"45\", \"65\", \"75\"],\n      answer: 3,\n      explain: \"IQR = 40 − 20 = 20, and 1.5 × 20 = 30. The fences are 20 − 30 = −10 and 40 + 30 = 70, and anything outside them is an outlier. Only 75 is above 70; 5, 45 and 65 are all inside the fences.\"\n    },\n    {\n      topic: \"Outliers\",\n      q: \"In a neighborhood, most houses sell for around $300,000. Then one mansion sells for $12,000,000 and is added to the data. What happens?\",\n      options: [\n        \"The median rises sharply, but the mean barely changes\",\n        \"The mean rises sharply, but the median barely changes\",\n        \"The mean and the median rise by the same amount\",\n        \"Neither the mean nor the median changes\"\n      ],\n      answer: 1,\n      explain: \"The mean uses every value's size, so one huge value drags it upward. The median depends only on the middle position in the ordered list, so it hardly moves. This is why the median is called resistant to outliers and is often preferred for skewed data like house prices.\"\n    }\n  ];\n\n  var app = document.getElementById(\"app\");\n  var LETTERS = [\"A\", \"B\", \"C\", \"D\"];\n  var order, pos, score, answered, missed, locked;\n\n  function shuffle(arr) {\n    var a = arr.slice();\n    for (var i = a.length - 1; i > 0; i--) {\n      var j = Math.floor(Math.random() * (i + 1));\n      var t = a[i]; a[i] = a[j]; a[j] = t;\n    }\n    return a;\n  }\n\n  function el(tag, cls, text) {\n    var e = document.createElement(tag);\n    if (cls) e.className = cls;\n    if (text !== undefined) e.textContent = text;\n    return e;\n  }\n\n  function start() {\n    order = shuffle(QUESTIONS.map(function (_, i) { return i; }));\n    pos = 0; score = 0; answered = 0; missed = [];\n    showQuestion();\n  }\n\n  function showQuestion() {\n    locked = false;\n    var q = QUESTIONS[order[pos]];\n    app.textContent = \"\";\n\n    var top = el(\"div\", \"topbar\");\n    top.appendChild(el(\"span\", \"\", \"Question \" + (pos + 1) + \" of \" + QUESTIONS.length));\n    var sc = el(\"span\");\n    sc.appendChild(document.createTextNode(\"Score: \"));\n    sc.appendChild(el(\"strong\", \"\", score + \" / \" + answered));\n    top.appendChild(sc);\n    app.appendChild(top);\n\n    var bar = el(\"div\", \"bar\");\n    var fill = el(\"div\");\n    fill.style.width = (pos / QUESTIONS.length * 100) + \"%\";\n    bar.appendChild(fill);\n    app.appendChild(bar);\n\n    app.appendChild(el(\"p\", \"topic\", q.topic));\n    var qt = el(\"h2\", \"question\", q.q);\n    qt.style.fontSize = \"1.1rem\";\n    qt.tabIndex = -1;\n    app.appendChild(qt);\n\n    var ul = el(\"ul\", \"options\");\n    var buttons = [];\n    q.options.forEach(function (text, i) {\n      var li = el(\"li\");\n      var b = el(\"button\", \"opt\");\n      b.type = \"button\";\n      b.appendChild(el(\"span\", \"letter\", LETTERS[i]));\n      b.appendChild(el(\"span\", \"\", text));\n      b.addEventListener(\"click\", function () { choose(i, buttons, q); });\n      buttons.push(b);\n      li.appendChild(b);\n      ul.appendChild(li);\n    });\n    app.appendChild(ul);\n\n    var fb = el(\"div\", \"hidden\");\n    fb.id = \"fb\";\n    fb.setAttribute(\"aria-live\", \"polite\");\n    app.appendChild(fb);\n    window.scrollTo(0, 0);\n  }\n\n  function choose(i, buttons, q) {\n    if (locked) return;\n    locked = true;\n    answered++;\n    var right = i === q.answer;\n    if (right) score++; else missed.push(q);\n\n    buttons.forEach(function (b, k) {\n      b.disabled = true;\n      if (k === q.answer) b.classList.add(\"correct\");\n      else if (k === i) b.classList.add(\"wrong\");\n    });\n    // Add a text marker so color is not the only cue\n    var mark = function (b, t) { b.lastChild.textContent += t; };\n    if (right) mark(buttons[i], \"  ✓\");\n    else { mark(buttons[i], \"  ✗\"); mark(buttons[q.answer], \"  ✓\"); }\n\n    var fb = document.getElementById(\"fb\");\n    fb.className = \"feedback \" + (right ? \"good\" : \"bad\");\n    fb.textContent = \"\";\n    fb.appendChild(el(\"p\", \"verdict\", right ? \"Correct!\" : \"Not quite. The correct answer is \" + LETTERS[q.answer] + \".\"));\n    fb.appendChild(el(\"p\", \"\", q.explain));\n\n    var last = pos === QUESTIONS.length - 1;\n    var next = el(\"button\", \"btn\", last ? \"See my results\" : \"Next question\");\n    next.type = \"button\";\n    next.addEventListener(\"click\", function () {\n      pos++;\n      if (pos < QUESTIONS.length) showQuestion(); else showSummary();\n    });\n    fb.appendChild(next);\n\n    // Update score display immediately\n    var strong = app.querySelector(\".topbar strong\");\n    if (strong) strong.textContent = score + \" / \" + answered;\n    app.querySelector(\".bar > div\").style.width = ((pos + 1) / QUESTIONS.length * 100) + \"%\";\n\n    next.focus({ preventScroll: true });\n    fb.scrollIntoView({ behavior: \"smooth\", block: \"nearest\" });\n  }\n\n  function showSummary() {\n    app.textContent = \"\";\n    var wrap = el(\"div\", \"center\");\n    var pct = Math.round(score / QUESTIONS.length * 100);\n    wrap.appendChild(el(\"p\", \"topic\", \"Quiz complete\"));\n    wrap.appendChild(el(\"div\", \"big\", score + \" / \" + QUESTIONS.length));\n    wrap.appendChild(el(\"p\", \"\", pct + \"%\"));\n\n    var msg;\n    if (score === QUESTIONS.length) msg = \"Perfect score! You've got the basics of describing data down.\";\n    else if (pct >= 70) msg = \"Nice work. Review the questions you missed below and try again.\";\n    else if (pct >= 40) msg = \"A decent start. Look over the explanations below, then try again.\";\n    else msg = \"Keep practicing. Review the explanations below and try again. You can do it!\";\n    wrap.appendChild(el(\"p\", \"\", msg));\n\n    if (missed.length) {\n      var rev = el(\"div\", \"review\");\n      rev.appendChild(el(\"h2\", \"\", \"Review the ones you missed (\" + missed.length + \")\"));\n      var ul = el(\"ul\");\n      missed.forEach(function (q) {\n        var li = el(\"li\");\n        li.appendChild(el(\"strong\", \"\", q.topic + \": \"));\n        li.appendChild(document.createTextNode(\n          \"Answer: \" + q.options[q.answer] + \". \" + q.explain));\n        ul.appendChild(li);\n      });\n      rev.appendChild(ul);\n      wrap.appendChild(rev);\n    }\n\n    var again = el(\"button\", \"btn\", \"Try again (new order)\");\n    again.type = \"button\";\n    again.addEventListener(\"click\", start);\n    wrap.appendChild(again);\n    app.appendChild(wrap);\n    window.scrollTo(0, 0);\n  }\n\n  start();\n})();\n</script>\n</body>\n</html>\n```\n\n**How it behaves**\n- Each answer locks immediately and shows a \"Correct!\" or \"Not quite\" message with the explanation. A ✓/✗ marker accompanies the color, so it doesn't rely on color alone.\n- The running score shows at the top as correct/answered. The summary screen lists the questions a student missed, with the answers and explanations. \"Try again\" reshuffles the question order.\n- Nothing is stored: there is no localStorage, cookies or network calls. Progress lives in memory only, so a page refresh restarts the quiz.\n- Buttons are large for phones, and the layout follows the device's light or dark mode.\n\n**Assumptions to check when you review**\n1. **Quartile method:** Q5 states the \"median of each half, excluding the overall median\" method. I picked a data set (n = 7) where this agrees with most textbooks and with Excel's `QUARTILE.EXC`. It differs from `QUARTILE.INC` and from some calculators, so change the wording if your course uses another method.\n2. **Standard deviation:** Q8 says \"sample SD (divide by n − 1)\" and uses 4, 6, 8 (answer 2). The distractor 1.6 is the population SD, so adjust it if your course teaches the population formula first.\n3. **Difficulty:** the questions are mostly single-step calculations or concepts. Three (Q6, Q7 and Q10) are purely conceptual.\n4. **Options:** the order of the answer options is fixed, and only the question order is shuffled, as you asked. Correct answers fall in positions B, C and D.\n\n**Questions I would have asked**\n- Should the quartile and SD conventions match your lecture notes or textbook?\n- Do you want an \"I'm not sure\" option or a hint button?\n- Should answer options also be shuffled?\n- Would you like a few harder or easier questions, or course branding and a different title?",
+  "ttft_ms": 34243,
+  "type": "result",
+  "duration_ms": 73130,
+  "uuid": "165cde92-5d2d-42c7-badc-2b47159640ed",
+  "ttft_stream_ms": 481,
+  "time_to_request_ms": 85,
+  "first_content_frame_ms": 481,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

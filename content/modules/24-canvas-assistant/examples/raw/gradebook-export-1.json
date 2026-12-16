@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 11776,
+  "stop_reason": "end_turn",
+  "session_id": "090ae462-e0c8-4e35-953c-fb78629cec0a",
+  "total_cost_usd": 0.024138000000000003,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1261,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1909,
+    "output_tokens_details": {
+      "thinking_tokens": 1065
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1261,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1909,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1261,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1261
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 1909,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 1261,
+      "webSearchRequests": 0,
+      "costUSD": 0.024138000000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1065,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 1261,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "## 1. Midterm distribution (24 scores)\n\n| Bin | Count | Students (score) |\n|---|---|---|\n| 40-49 | 1 | Quinn (49) |\n| 50-59 | 4 | Noel (52), Finley (55), Val (56), Oakley (57) |\n| 60-69 | 5 | Indigo (60), Devon (62), Emery (65), Yael (66), Casey (69) |\n| 70-79 | 7 | Sage (71), Logan (73), Morgan (73), Reese (73), Avery (74), Taylor (75), Parker (77) |\n| 80-89 | 3 | Harper (83), Wren (84), Umber (85) |\n| 90-100 | 4 | Jordan (91), Kai (92), Gray (94), Blake (97) |\n\nThe bins sum to 1+4+5+7+3+4 = 24, which matches the number of students. Your list stopped at \"and so on,\" so I made the top bin 90-100 to include the 97.\n\n## 2. Students who missed two or more labs\n\n**No one.** Every student has at most one blank among the four labs.\n\n- **Missed exactly one lab (16 students):**\n  - Lab 1: Devon, Harper, Indigo, Kai, Logan, Morgan, Wren (7)\n  - Lab 2: Casey, Finley, Gray, Val (4)\n  - Lab 3: Oakley, Umber (2)\n  - Lab 4: Blake, Emery, Jordan (3)\n- **Missed none (8 students):** Avery, Noel, Parker, Quinn, Reese, Sage, Taylor, Yael\n\nThe check: 7+4+2+3 = 16 missed labs, which equals the 16 students with one miss. And 16 + 8 = 24 students.\n\n## 3. Draft announcement\n\n**Subject: Reminders: Lab 5 and midterm regrades**\n\nHello everyone,\n\nTwo quick reminders:\n\n- **Lab 5** is due **Friday, 22 January, at 11:59 pm**.\n- **Midterm regrade requests** close on **Monday, 25 January**. If you'd like a regrade, please submit your request before then.\n\nIf you have any missing earlier labs, come see me or send me a message so we can sort it out.\n\nThanks, and see you in class.\n\n[Your name]\n\nI added the line about missing labs because 16 students have one blank. You can delete it if you don't want it in the announcement. I also checked that 22 January falls on a Friday and 25 January on a Monday in 2027, so the dates agree with each other.",
+  "ttft_ms": 6351,
+  "type": "result",
+  "duration_ms": 11862,
+  "uuid": "b43064d6-0d82-4ea9-8644-74d79787eb71",
+  "ttft_stream_ms": 598,
+  "time_to_request_ms": 85,
+  "first_content_frame_ms": 598,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

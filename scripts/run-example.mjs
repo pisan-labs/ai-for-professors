@@ -60,8 +60,12 @@ function runClaude(args, timeout = 10 * 60 * 1000) {
     const shown = !partial ? '' : findLeak(partial) ? '; its output held session context and is not shown' : `: ${partial.slice(0, 500)}`;
     throw new Error(`the claude tool failed (${why})${shown}`);
   }
-  // The leaked text itself is not repeated in the message.
-  if (findLeak(out)) throw new Error('not clean: the output contains session context; nothing was saved');
+  // The leaked text itself is not repeated in the message, only what kind of thing it was.
+  const hit = findLeak(out);
+  if (hit) {
+    const kind = hit.includes('@') ? `an email address ending in .${hit.split('.').pop()}` : 'a session marker or a home folder path';
+    throw new Error(`not clean: the output contains ${kind}; nothing was saved`);
+  }
   return out;
 }
 

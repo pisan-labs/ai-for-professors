@@ -1,0 +1,7 @@
+{
+  "title": "Anonymous quiz results in Supabase: the SQL and the policy",
+  "turns": [
+    "My practice quiz is a single HTML page (no build step) that my students open by link. I want to add anonymous result tracking with Supabase, so I can see which questions people miss. I have a Supabase project, its URL and its publishable (anon) key.\n\nStore one row per answered question: question id, whether it was correct, and a timestamp. No names, no emails, no student identifiers, no IP addresses, and no session id that could link one student's answers together across questions.\n\nEnable Row Level Security on the table. The anon key may insert rows and may not read them back. Show me the policy you wrote and explain what it allows, because I want to check it myself. Give me the SQL to paste into the Supabase SQL editor, and the JavaScript to add to the page.\n\nAdd a separate page for me that shows the percentage correct per question, sorted worst first.\n\nAsk me any questions before you start.",
+    "Answers:\n1. The question ids are q1 to q10.\n2. Only I should see the results page. I would rather not build a login. Suggest the simplest way that keeps students from reading the results, and tell me what it costs in safety.\n3. Sending a row should never get in the way of the quiz. If it fails, the quiz carries on.\nFor anything else, use your judgment and tell me what you assumed. Now write it."
+  ]
+}
