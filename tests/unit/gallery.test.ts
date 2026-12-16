@@ -40,6 +40,12 @@ test('cleanReason turns control characters into spaces and caps the length', () 
   assert.equal(cleanReason('x'.repeat(400)).length, 300);
 });
 
+test('a link copied from claude.ai Share works as it comes (question 27, the owner\'s link, id changed)', () => {
+  const copied = 'https://claude.ai/public/artifacts/12345678-abcd-4ef0-9123-456789abcdef#no_universal_links';
+  assert.equal(normalizeLink(copied), 'https://claude.ai/public/artifacts/12345678-abcd-4ef0-9123-456789abcdef');
+  assert.deepEqual(validateShare({ ...good, url: copied }), {});
+});
+
 test('normalizeLink drops a query string and fragment', () => {
   assert.equal(normalizeLink(' https://claude.ai/public/artifacts/abcdef12-3456?utm=x#top '), 'https://claude.ai/public/artifacts/abcdef12-3456');
   assert.deepEqual(validateShare({ ...good, url: good.url + '?ref=share' }), {});

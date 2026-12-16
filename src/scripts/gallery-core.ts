@@ -24,7 +24,13 @@ export interface ShareInput {
   consent: boolean;
 }
 
-/** The same pattern as the database's check on shared_items.url. */
+/**
+ * The same pattern as the database's check on shared_items.url. The form a
+ * claude.ai share gives today, confirmed from the owner's own link on
+ * 16 December 2026 (question 27): https://claude.ai/public/artifacts/<uuid>,
+ * sometimes with #no_universal_links at the end, which normalizeLink drops.
+ * The other two forms were accepted before any real link was seen.
+ */
 export const LINK_PATTERN = /^https:\/\/claude\.ai\/(public\/artifacts|artifact|code\/artifact)\/[A-Za-z0-9-]{8,64}$/;
 export const SHARES_PER_DAY = 5;
 export const REPORTS_TO_HIDE = 3;
