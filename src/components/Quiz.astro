@@ -167,5 +167,6 @@ const data = JSON.stringify({ slug, draw, pass, questions });
     };
 
     startBtn.addEventListener('click', start);
+    root.dataset.ready = 'true'; // the buttons work from here on (the e2e waits for this)
   }
 </script>

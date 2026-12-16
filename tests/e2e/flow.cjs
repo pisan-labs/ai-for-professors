@@ -32,7 +32,7 @@ async function hiddenSoon(locator) {
 
 /** Answer the current quiz attempt, getting `wrong` questions wrong on purpose. */
 async function takeQuiz(page, wrong) {
-  await page.waitForLoadState('networkidle'); // the quiz's script must have bound its buttons
+  await page.locator('.quiz[data-ready="true"]').waitFor(); // the quiz's script has bound its buttons
   await page.getByRole('button', { name: /Start the quiz|Try again/ }).click();
   ok(await hiddenSoon(page.locator('.quiz button.start')), 'start button is hidden while a quiz is under way');
   const data = JSON.parse(await page.locator('.quiz-data').textContent());
@@ -131,7 +131,8 @@ async function firstWrongIndex(labels, right, n) {
   ok((await page.locator('.feedback').count()) >= 1, 'Enter on Check answer shows feedback');
 
   // Certificate preview unlocked by module 1.
-  await page.goto(BASE + 'certificate/', { waitUntil: 'networkidle' });
+  await page.goto(BASE + 'certificate/');
+  await page.locator('#show-preview[data-ready="true"]').waitFor();
   ok((await hiddenSoon(page.locator('#certificate'))) && (await hiddenSoon(page.locator('#print'))), 'certificate and print button hidden until the preview is asked for');
   ok(await page.locator('#show-preview').isEnabled(), 'certificate preview unlocked after module 1');
   await page.locator('#cert-name').fill('Ada Lovelace');

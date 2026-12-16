@@ -96,4 +96,5 @@ const base = import.meta.env.BASE_URL;
     hint.textContent = 'Preview shown below.';
   });
   printBtn.addEventListener('click', () => window.print());
+  showBtn.dataset.ready = 'true'; // the page's script has run (the e2e waits for this)
 </script>
