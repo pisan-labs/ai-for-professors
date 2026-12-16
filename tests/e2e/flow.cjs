@@ -268,7 +268,9 @@ async function firstWrongIndex(labels, right, n) {
   } else {
     await page.evaluate(() => localStorage.setItem('afp:theme', 'light'));
     await page.goto(BASE + 'gallery/');
-    await page.waitForFunction(() => !/Loading/i.test(document.querySelector('#list-status')?.textContent ?? '') || document.querySelector('.gallery-item'));
+    // The list status names a count or says nothing is shared; an error from the database would say something else.
+    const loaded = await page.waitForFunction(() => /shared items?\.|Nothing shared/.test(document.querySelector('#list-status')?.textContent ?? ''), null, { timeout: 15000 }).then(() => true, () => false);
+    ok(loaded, `the gallery list loads from the shared database (status: ${await page.locator('#list-status').textContent()})`);
     ok(!(await page.locator('#demo-note').isVisible()), 'no demo note on a live build');
     ok(await page.locator('#signin-needed').isVisible() && !(await page.locator('#share-form').isVisible()), 'signed out: no share form, a note to sign in');
     ok((await page.locator('#signin').textContent()).includes('Sign in'), 'the header shows the sign-in buttons');

@@ -32,6 +32,9 @@ const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); if 
   });
   await page.goto(BASE + 'gallery/');
   await page.waitForSelector('.gallery-item');
+  await page.waitForTimeout(500); // let any repeat loads arrive before counting them
+  const galleryCalls = db.filter((d) => d === 'POST /rest/v1/rpc/gallery').length;
+  ok((await page.locator('#list-status').textContent()).includes('1 shared item'), 'the status counts the items');
   ok(!(await page.locator('#demo-note').isVisible()), 'no demo note when the backend is live');
   ok((await page.locator('.gallery-item .by').textContent()).includes('Shared by Ann Example'), 'the name is shown next to the item');
   ok((await page.locator('.gallery-item .vote').textContent()).includes('4 thumbs up'), 'vote count shown');
@@ -42,6 +45,7 @@ const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); if 
   await page.goto(BASE + 'modules/how-llms-work/');
   ok(await page.locator('[data-runit] input[value="gateway"]').isEnabled(), 'the HintWise key can be chosen once the backend is live');
   ok(db.some((d) => d.includes('/rest/v1/rpc/gallery')), `the database was reached only through the stub (${[...new Set(db)].join(', ')})`);
+  ok(galleryCalls === 1, `the gallery page loads the list once (${galleryCalls} calls)`);
   ok(errors.length === 0, `no page errors or CSP violations${errors.length ? ': ' + errors.join(' | ') : ''}`);
   await browser.close();
   console.log(failures ? `${failures} failed` : 'all passed');

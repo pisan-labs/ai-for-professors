@@ -133,10 +133,21 @@ const tags = [
   }
 
   async function setup() {
+    const want = params.get('project');
+    if (want && tagLabels.has(want)) {
+      $<HTMLSelectElement>('f-tag').value = want;
+      filter.value = want;
+    }
     if (live) {
       const session = await import('../../scripts/session');
       store = new LiveStore(session.getSupabase());
+      // The first answer (the stored session, or none) loads the list; after that, only a change of
+      // person does. Supabase reports the same session twice on load, which used to load it three times.
+      let lastUser: string | null | undefined;
       session.watchUser((user) => {
+        const id = user?.id ?? null;
+        if (id === lastUser) return;
+        lastUser = id;
         signedIn = Boolean(user);
         form.hidden = !signedIn;
         $('signin-needed').hidden = signedIn;
@@ -149,13 +160,8 @@ const tags = [
       signedIn = true; // the demo acts as one signed-in person
       $('demo-note').hidden = false;
       form.hidden = false;
+      await refresh();
     }
-    const want = params.get('project');
-    if (want && tagLabels.has(want)) {
-      $<HTMLSelectElement>('f-tag').value = want;
-      filter.value = want;
-    }
-    await refresh();
   }
 
   function button(text: string, cls: string, onClick: () => void): HTMLButtonElement {

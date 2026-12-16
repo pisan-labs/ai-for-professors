@@ -8,7 +8,7 @@
 //     api.anthropic.com.
 // The prompt stays fixed apart from the topic, so the box is not a free chat
 // on the owner's key. Nothing typed here is stored by the course.
-import { RUNIT_MAX_TOKENS, TOPIC_MAX } from '../scripts/runit-core';
+import { RUNIT_CALLS_PER_DAY, RUNIT_CALLS_PER_WEEK, RUNIT_MAX_TOKENS, TOPIC_MAX } from '../scripts/runit-core';
 
 interface Props {
   title?: string;
@@ -33,7 +33,7 @@ const modelName = 'Claude Haiku 5.5';
     <legend>Which key</legend>
     <label class="check">
       <input type="radio" name={`${id}-mode`} value="gateway" />
-      <span>The HintWise key: free for signed-in learners, a few runs a day. <span class="runit-gateway-note"></span></span>
+      <span>The HintWise key: free for signed-in learners, {RUNIT_CALLS_PER_DAY} runs a day and {RUNIT_CALLS_PER_WEEK} a week{times > 1 ? ` (this box uses ${times} a click)` : ''}. <span class="runit-gateway-note"></span></span>
     </label>
     <label class="check">
       <input type="radio" name={`${id}-mode`} value="byok" />
