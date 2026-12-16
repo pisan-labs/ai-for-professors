@@ -1,0 +1,122 @@
+draw: 5
+pass: 4
+questions:
+  - id: m22-ask-first
+    type: single
+    prompt: Why does every starter prompt in this module end with "Ask me any questions before you start."?
+    options:
+      - Without it Claude fills gaps with plausible guesses, such as invented office hours or a meeting room
+      - Claude refuses to build a web page unless you invite questions
+      - It makes Claude use fewer tokens
+      - It stops Claude from publishing the page before you check it
+    answer: [0]
+    explanation: Told to ask first, Claude comes back with questions about the gaps instead of filling them with guesses that look right.
+    section: what-to-give-claude
+
+  - id: m22-keep-out
+    type: single
+    prompt: Which of these should stay off a course page you share by link?
+    options:
+      - A list of enrolled students and their sections
+      - Your office hours and room
+      - The grading breakdown
+      - The week-by-week schedule
+    answer: [0]
+    explanation: Anyone with the link can open the page, so nothing about a student goes on it.
+    section: what-to-give-claude
+
+  - id: m22-same-prompt
+    type: single
+    prompt: The module ran the same starter prompt twice, in fresh conversations. What happened?
+    options:
+      - The two runs asked different sets of questions
+      - The two runs asked exactly the same eight questions
+      - The second run skipped the questions and built the page
+      - The second run refused because the course was fictional
+    answer: [0]
+    explanation: Replies are generated with some randomness, so the same prompt can get different questions. Answer what this run asked, not what you expected.
+    section: route-1-an-artifact
+
+  - id: m22-no-room
+    type: single
+    prompt: In the second run, Claude asked for the meeting time and room, and the answers didn't include them. What did it do?
+    options:
+      - Left them off the page and said so in its list of assumptions
+      - Invented a plausible room and time
+      - Refused to build the page
+      - Copied last year's room from the old website
+    answer: [0]
+    explanation: A page without a room is better than a page with an invented one. Its list of assumptions said what it left out.
+    section: route-1-an-artifact
+
+  - id: m22-ai-sentence
+    type: single
+    prompt: Which change in Claude's page did the module say needs your decision before you share it?
+    options:
+      - It added "Other uses of AI on assignments are not permitted", carried over from last year's ban
+      - It moved the final exam into finals week
+      - It changed the grading weights
+      - It added an instructor email address
+    answer: [0]
+    explanation: Claude flagged it as an assumption. It's a policy change the instructor didn't make, so it's the instructor's call.
+    section: route-1-an-artifact
+
+  - id: m22-assumptions
+    type: single
+    prompt: Claude gives you a page and lists no assumptions. What does the module suggest?
+    options:
+      - Ask "What did you assume that I didn't tell you?"
+      - Share it, since no assumptions means none were made
+      - Start again in a new chat
+      - Ask Claude whether the page is correct
+    answer: [0]
+    explanation: Every page rests on some assumptions. Asking for them gives you a list to check.
+    section: checking-the-page
+
+  - id: m22-free-plan
+    type: single
+    prompt: According to Anthropic's help page in December 2026, what can a Free account share with "Anyone with the link"?
+    options:
+      - Docs, slides and sheets, once the account is at least 30 days old
+      - Any artifact, from the first day
+      - Nothing; Free accounts can't share artifacts
+      - Only artifacts made inside a Project
+    answer: [0]
+    explanation: Free link sharing covers docs, slides and sheets, and the account must be at least 30 days old. The module suggests making the course page as a doc on Free, or taking route 2.
+    section: publishing-and-sharing
+
+  - id: m22-stop-sharing
+    type: single
+    prompt: You shared a course page artifact by link and want to stop. Which step is sure to work?
+    options:
+      - Set sharing back to "Only you", or delete the artifact
+      - Delete the chat where you made it
+      - Close the browser tab
+      - Change the page's title
+    answer: [0]
+    explanation: Anthropic's page says deleting the chat may not stop sharing; changing the setting, or deleting the artifact, does.
+    section: publishing-and-sharing
+
+  - id: m22-netlify-setup
+    type: multiple
+    prompt: For route 2, which of these does the module say you need? Choose all that apply.
+    options:
+      - A GitHub token with an expiration date
+      - The Netlify connector, connected with a browser sign-in
+      - Code execution with network access turned on
+      - A Netlify token pasted into every chat
+    answer: [0, 1, 2]
+    explanation: The connector uses a sign-in instead of a token. Netlify's setup page asks for network access so Claude can reach Netlify when it deploys.
+    section: route-2-github-and-netlify
+
+  - id: m22-token-done
+    type: single
+    prompt: You've finished a session where you pasted your GitHub token into the chat. What should you do?
+    options:
+      - Delete the conversation or rotate the token
+      - Nothing, since the token expires in 90 days anyway
+      - Save the token in the repository's README so you can find it next time
+      - Paste it into a new chat to check it still works
+    answer: [0]
+    explanation: A pasted token sits in the chat history. Delete the conversation or rotate the token, and never put a token in a file.
+    section: tokens-briefly

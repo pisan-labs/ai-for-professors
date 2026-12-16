@@ -8,6 +8,10 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # Netlify's secret scanner stays on. This one value is the shared HintWise
+  # database's publishable (anon) key, public by design (src/lib/backend.json,
+  # claude-built-apps platform/supabase.json), so the scanner may skip it.
+  SECRETS_SCAN_SMART_DETECTION_OMIT_VALUES = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFya3R4bHJseWNlZmZ5b3pkd2hxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY4ODEwMTAsImV4cCI6MjA5MjQ1NzAxMH0.Vuku-irT3kAHZYibK23q6dpyOEqV_Eg5zB78I3dyshE"
 
 # The canonical address is ai-for-professors.hintwise.org; the netlify.app name
 # redirects there. Deploy previews use other hosts, so they are unaffected.

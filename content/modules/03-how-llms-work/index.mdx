@@ -39,6 +39,7 @@ sources:
 import TryIt from '../../../src/components/TryIt.astro';
 import CheckIt from '../../../src/components/CheckIt.astro';
 import Example from '../../../src/components/Example.astro';
+import RunIt from '../../../src/components/RunIt.astro';
 import citation from './examples/citation-test.json';
 import pushback from './examples/push-back.json';
 
@@ -107,6 +108,14 @@ Write three multiple-choice questions to check whether students understood the m
 
 (Then open a new chat and paste exactly the same prompt.)
 </TryIt>
+
+<RunIt
+  title="Run it here: one prompt, three answers"
+  template="Write three multiple-choice questions to check whether students understood the main idea of {topic}. Give the correct answer for each."
+  topicExample="opportunity cost"
+  times={3}
+  look="The same prompt, sent three times on its own each time. Do the three sets test the same idea? Does any answer key disagree with another, or with what you would mark correct?"
+/>
 
 <TryIt title="Try it: the citation test" look="Whether every reference exists, whether the authors, year and journal match, and whether the paper says what Claude says it says. Note whether Claude warned you to check.">
 Give me five peer-reviewed articles on [a narrow topic in your field], with authors, year, journal and DOI, and one sentence on what each found.

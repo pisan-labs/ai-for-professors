@@ -1,0 +1,221 @@
+{
+  "duration_api_ms": 9407,
+  "stop_reason": "end_turn",
+  "session_id": "44b55287-d160-4caa-a4fb-483df09af632",
+  "total_cost_usd": 0.0140873,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 852,
+    "cache_read_input_tokens": 1253,
+    "output_tokens": 1055,
+    "output_tokens_details": {
+      "thinking_tokens": 414
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 852,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1055,
+        "cache_read_input_tokens": 1253,
+        "cache_creation_input_tokens": 852,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 852
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 1055,
+      "cacheReadInputTokens": 1253,
+      "cacheCreationInputTokens": 852,
+      "webSearchRequests": 0,
+      "costUSD": 0.0140873,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 414,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 852,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here are a few questions before I build it. If you'd rather skip them, the default in parentheses is what I'll use.\n\n1. **Format:** Do you want one self-contained HTML file with no external libraries, fonts, or network calls? It would work offline and could be uploaded to your LMS or a web page. (Yes.)\n2. **Card count and granularity:** Your notes give about 25 natural cards: definitions, the conjugate pairs, the strong acid list, each everyday pH value, neutralization, and the two common mistakes. Should I split the everyday pH values into separate cards, or keep them as one \"everyday pH\" card? (Separate cards for the pH values that make good questions, such as \"What is the approximate pH of lemon juice?\", plus one summary card.)\n3. **Common mistakes:** Should these be cards, for example \"True or false: pH 4 is twice as acidic as pH 5\"? (Yes, phrased as questions.)\n4. **Chemical notation:** Is it OK to render formulas with proper subscripts and superscripts, such as H₃O⁺ and Cl⁻? (Yes.)\n5. **Extras:** I'm planning a card counter (\"5 / 25\"), a header reading \"FICT 105 · Lecture 9: Acids and Bases\", and keyboard controls: Space or Enter to flip, left and right arrows for previous and next, and S to shuffle. Do you want a \"reset to original order\" button too? (Yes.)\n6. **Privacy:** I'll use no cookies, localStorage, analytics, or tracking, so nothing about the student is stored or sent anywhere. Progress resets on reload. (Yes.)\n7. **Look:** Do you have preferred colors or a school style, such as UW purple and gold? (Clean, high-contrast, with light and dark mode following the device setting.)\n\nI'll use only the content in your notes. Where you gave approximate values, such as \"about 11\", the cards will say \"about\" too.",
+  "ttft_ms": 4514,
+  "type": "result",
+  "duration_ms": 9459,
+  "uuid": "e515766a-241d-48b0-a3e4-bd762eb4f2a8",
+  "ttft_stream_ms": 1080,
+  "time_to_request_ms": 51,
+  "time_to_request_phases_ms": {
+    "other": 2,
+    "system_prompt": 0,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_attachments": 2,
+    "input_hooks": 5,
+    "conversation_append": 1,
+    "transcript_persist": 3,
+    "tool_pool_refresh": 1,
+    "init_message": 3,
+    "init_frame_send": 2,
+    "engine_pickup": 1,
+    "loop_entry": 3,
+    "message_prep": 0,
+    "model_config_wait": 14,
+    "autocompact": 1,
+    "request_announcements": 6,
+    "query_setup": 1,
+    "model_gates": 0,
+    "tool_schema_build": 0,
+    "message_normalization": 1,
+    "client_creation": 1,
+    "request_build": 3
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 0,
+  "time_to_request_cpu_ms": 56,
+  "time_to_request_major_faults": 0,
+  "process_rss_mib_turn_start": 133,
+  "process_anon_mib_turn_start": 31,
+  "process_rss_mib_result": 144,
+  "process_anon_mib_result": 28,
+  "process_peak_rss_mib": 144,
+  "process_cpu_ms_turn": 153,
+  "process_wall_ms_turn": 9459,
+  "tool_pool_build_count": 3,
+  "tool_pool_build_lapsed_count": 0,
+  "tool_pool_moved_at_lapse_count": 0,
+  "tool_pool_limit_ms": 30000,
+  "process_cpu_ms_streaming": 64,
+  "process_wall_ms_streaming": 8374,
+  "main_stream_count": 1,
+  "main_stream_event_count": 149,
+  "main_stream_chunk_count": 142,
+  "process_turn_states": {
+    "main_stream": {
+      "cpu_ms": 64,
+      "wall_ms": 8374,
+      "entries": 1
+    },
+    "first_event_wait": {
+      "cpu_ms": 27,
+      "wall_ms": 1029,
+      "entries": 1
+    },
+    "before_first_request": {
+      "cpu_ms": 57,
+      "wall_ms": 51,
+      "entries": 1
+    },
+    "after_last_request": {
+      "cpu_ms": 5,
+      "wall_ms": 5,
+      "entries": 1
+    }
+  },
+  "input_attachments_detail": {
+    "slowest_producer": "deferred_tools_delta",
+    "slowest_producer_ms": 0,
+    "cpu_ms": 2,
+    "major_faults": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 0,
+    "ambient_wait_ms": 0,
+    "render_ms": 0,
+    "producers": 46,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 0,
+    "placement_ms": 0,
+    "render_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "tools": 0,
+    "new_schemas": 0
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 0,
+    "images_ms": 0,
+    "post_process_ms": 1,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 8,
+    "wire_messages": 2
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 1,
+    "headers_ms": 0,
+    "cache_break_record_ms": 0,
+    "plans_ms": 0,
+    "retry_setup_ms": 1,
+    "sent_build_ms": 0,
+    "record_attempt_ms": 0,
+    "other_ms": 1,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 1080,
+  "time_to_request_from_spawn_ms": 548935,
+  "warm_spare_claimed": false,
+  "flag_fetch_kick": "not_asked_warm",
+  "time_origin_ms": 1797420321657.2754,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "process_start_tuning": 0
+}

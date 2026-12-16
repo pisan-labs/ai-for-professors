@@ -1,0 +1,299 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { MODULES } from '../../data/curriculum';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+// What a shared item can go with: a small project, a build module, or anything else.
+const tags = [
+  ...projects.map((p) => ({ value: p.id, label: `Small project: ${p.data.title}` })),
+  ...MODULES.filter((m) => m.optional && m.slug !== 'accounts-and-tokens').map((m) => ({ value: m.slug, label: `Module ${m.number}: ${m.title}` })),
+  { value: 'other', label: 'Something else for teaching' },
+];
+---
+
+<Base
+  title="Gallery"
+  description="Claude artifacts that teachers taking the course have built and shared: flashcards, practice quizzes, course pages and more, with thumbs up."
+  current="gallery"
+>
+  <h1>Gallery</h1>
+  <p class="lede">
+    Things teachers in this course have built in Claude and published: practice quizzes, flashcards, course pages. Open
+    one, try it, and give a thumbs up to the ones you'd use.
+  </p>
+
+  <div class="notice" id="demo-note" hidden>
+    <strong>This is a demo.</strong> The gallery opens to everyone when sign-in launches. Until then, what you add here
+    stays in this browser and nobody else sees it. You can give your own items a thumbs up here to try the button; the live gallery won't let you.
+  </div>
+
+  <section aria-labelledby="list-title">
+    <div class="gallery-bar">
+      <h2 id="list-title">Shared so far</h2>
+      <label class="filter">
+        Show
+        <select id="filter">
+          <option value="">Everything</option>
+          {tags.map((t) => <option value={t.value}>{t.label}</option>)}
+        </select>
+      </label>
+    </div>
+    <p id="list-status" role="status" aria-live="polite">Loading the gallery…</p>
+    <ul class="gallery" id="items"></ul>
+  </section>
+
+  <section class="box share-form no-print" aria-labelledby="share-title" id="share">
+    <h2 class="box-title" id="share-title">Share yours</h2>
+    <p id="signin-needed" hidden>Sign in (top right) to share, give thumbs up and report. Anyone can look.</p>
+    <form id="share-form" novalidate hidden>
+      <p>
+        In Claude, open the artifact, click <strong>Share</strong>, choose <strong>Anyone with the link</strong>, and copy
+        the link. (Older artifacts have <strong>Publish</strong> instead.) Only claude.ai artifact links can be shared
+        here. Check that the link opens in a private browser window before you share it.
+      </p>
+      <label for="f-url">Link to the published artifact</label>
+      <input id="f-url" name="url" type="url" inputmode="url" placeholder="https://claude.ai/public/artifacts/…" required aria-describedby="e-url" />
+      <p class="field-error" id="e-url"></p>
+
+      <label for="f-title">Title</label>
+      <input id="f-title" name="title" maxlength="80" required aria-describedby="e-title" />
+      <p class="field-error" id="e-title"></p>
+
+      <label for="f-description">One line about it (optional)</label>
+      <input id="f-description" name="description" maxlength="200" aria-describedby="e-description" />
+      <p class="field-error" id="e-description"></p>
+
+      <label for="f-tag">Goes with</label>
+      <select id="f-tag" name="tag" aria-describedby="e-tag">
+        {tags.map((t) => <option value={t.value}>{t.label}</option>)}
+      </select>
+      <p class="field-error" id="e-tag"></p>
+
+      <label for="f-name">Your name, as it will be shown</label>
+      <input id="f-name" name="displayName" maxlength="60" autocomplete="name" required aria-describedby="e-displayName" />
+      <p class="field-error" id="e-displayName"></p>
+
+      <fieldset aria-describedby="e-consent">
+        <legend>Before you share</legend>
+        <label class="check"><input type="checkbox" id="f-public" /> I understand that the name above is shown publicly next to this item.</label>
+        <label class="check"><input type="checkbox" id="f-own" /> It is my own work and holds no student names, grades or other student data.</label>
+      </fieldset>
+      <p class="field-error" id="e-consent"></p>
+
+      <button type="submit" class="button">Share</button>
+      <p id="share-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="prose" aria-labelledby="rules-title">
+    <h2 id="rules-title">How the gallery works</h2>
+    <ul>
+      <li>
+        <strong>What is public:</strong> the title, the line about it, the link, what it goes with, the date it was shared, the number of
+        thumbs up, and the name you typed. Who gave a thumbs up is not shown.
+      </li>
+      <li><strong>Removing your item:</strong> "Remove" on your own item deletes it at once. Deleting your HintWise account removes everything you shared.</li>
+      <li>
+        <strong>Reporting:</strong> "Report" on any item. After reports from three different people it is hidden until an
+        admin looks at it. To ask for something to be taken down, or to tell us about anything else, write to
+        <a href="mailto:builder@hintwise.org?subject=AI%20for%20Professors%20gallery">builder@hintwise.org</a>.
+      </li>
+      <li><strong>Limits:</strong> five shares a person a day. The link must be a published Claude artifact; the course never hosts the page itself.</li>
+      <li>
+        Shared artifacts are made and hosted by Anthropic, not by this course. Opening one takes you to claude.ai.
+        More in <a href="../about/#privacy">privacy</a>.
+      </li>
+    </ul>
+  </section>
+</Base>
+
+<script>
+  import { LINK_PATTERN, cleanReason, errorMessage, validateShare, votesLabel, type GalleryItem, type ShareInput } from '../../scripts/gallery-core';
+  import { DemoStore, LiveStore, type GalleryStore } from '../../scripts/gallery-store';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const live = Boolean(import.meta.env.VITE_SUPABASE_URL);
+  const params = new URLSearchParams(location.search);
+  const filter = $<HTMLSelectElement>('filter');
+  const form = $<HTMLFormElement>('share-form');
+  const list = $<HTMLUListElement>('items');
+  const status = $('list-status');
+  const tagLabels = new Map([...filter.options].map((o) => [o.value, o.textContent ?? '']));
+
+  let store: GalleryStore;
+  let signedIn = false;
+
+  function storageOrNull(): Storage | null {
+    try {
+      return localStorage;
+    } catch {
+      return null;
+    }
+  }
+
+  async function setup() {
+    if (live) {
+      const session = await import('../../scripts/session');
+      store = new LiveStore(session.getSupabase());
+      session.watchUser((user) => {
+        signedIn = Boolean(user);
+        form.hidden = !signedIn;
+        $('signin-needed').hidden = signedIn;
+        const name = $<HTMLInputElement>('f-name');
+        if (user && !name.value) name.value = session.suggestedName(user);
+        void refresh();
+      });
+    } else {
+      store = new DemoStore(storageOrNull());
+      signedIn = true; // the demo acts as one signed-in person
+      $('demo-note').hidden = false;
+      form.hidden = false;
+    }
+    const want = params.get('project');
+    if (want && tagLabels.has(want)) {
+      $<HTMLSelectElement>('f-tag').value = want;
+      filter.value = want;
+    }
+    await refresh();
+  }
+
+  function button(text: string, cls: string, onClick: () => void): HTMLButtonElement {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `button secondary ${cls}`;
+    b.textContent = text;
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  function render(items: GalleryItem[]) {
+    list.replaceChildren();
+    for (const item of items) {
+      const li = document.createElement('li');
+      li.className = 'gallery-item';
+      li.dataset.id = item.id;
+      const h = document.createElement('h3');
+      // Only a claude.ai artifact link becomes a link; anything else shows as plain text.
+      if (LINK_PATTERN.test(item.url)) {
+        const a = document.createElement('a');
+        a.href = item.url;
+        a.rel = 'nofollow ugc noopener';
+        a.textContent = item.title;
+        h.append(a);
+      } else {
+        h.textContent = item.title;
+      }
+      const by = document.createElement('p');
+      by.className = 'by';
+      by.textContent = `Shared by ${item.display_name} · ${tagLabels.get(item.tag) ?? item.tag}`;
+      li.append(h, by);
+      if (item.description) {
+        const d = document.createElement('p');
+        d.textContent = item.description;
+        li.append(d);
+      }
+      const row = document.createElement('div');
+      row.className = 'item-actions';
+      const vote = button(`👍 ${votesLabel(item.votes)}`, 'vote', () => void act(() => store.vote(item.id, !item.voted), item.voted ? 'Thumbs up taken back.' : 'Thumbs up given.'));
+      vote.setAttribute('aria-pressed', String(item.voted));
+      vote.setAttribute('aria-label', `Thumbs up for ${item.title}: ${votesLabel(item.votes)}${item.voted ? ', including yours' : ''}`);
+      const ownLive = item.mine && store.kind === 'live';
+      vote.disabled = !signedIn || ownLive;
+      if (ownLive) vote.title = 'Your own item';
+      row.append(vote);
+      if (signedIn && item.mine) {
+        row.append(button('Remove', 'remove', () => {
+          if (confirm(`Remove "${item.title}" from the gallery?`)) void act(() => store.remove(item.id), 'Removed.');
+        }));
+      } else if (signedIn) {
+        row.append(button('Report', 'report', () => {
+          const reason = prompt('What is wrong with it? (optional, up to 300 characters)');
+          if (reason === null) return;
+          const note = store.kind === 'demo' ? 'Reported. In the demo it is hidden at once; in the live gallery, after three people report it.' : 'Reported. Thank you.';
+          void act(() => store.report(item.id, cleanReason(reason)), note);
+        }));
+      }
+      li.append(row);
+      list.append(li);
+    }
+  }
+
+  async function refresh(message?: string) {
+    try {
+      const items = await store.list(filter.value || undefined);
+      render(items);
+      const what = filter.value ? 'for this choice' : 'yet';
+      status.textContent = message ?? (items.length ? `${items.length} shared ${items.length === 1 ? 'item' : 'items'}.` : `Nothing shared ${what}. Be the first.`);
+    } catch (err) {
+      status.textContent = errorMessage(err);
+    }
+  }
+
+  async function act(fn: () => Promise<unknown>, done: string) {
+    try {
+      await fn();
+      await refresh(done);
+    } catch (err) {
+      status.textContent = errorMessage(err);
+    }
+  }
+
+  filter.addEventListener('change', () => void refresh());
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const input: ShareInput = {
+      url: $<HTMLInputElement>('f-url').value,
+      title: $<HTMLInputElement>('f-title').value,
+      description: $<HTMLInputElement>('f-description').value,
+      tag: $<HTMLSelectElement>('f-tag').value,
+      displayName: $<HTMLInputElement>('f-name').value,
+      consent: $<HTMLInputElement>('f-public').checked && $<HTMLInputElement>('f-own').checked,
+    };
+    const errors = validateShare(input);
+    for (const key of ['url', 'title', 'description', 'tag', 'displayName', 'consent'] as const) {
+      $(`e-${key}`).textContent = errors[key] ?? '';
+      const field = key === 'consent' ? null : form.querySelector(`[name="${key}"]`);
+      field?.setAttribute('aria-invalid', String(Boolean(errors[key])));
+    }
+    const shareStatus = $('share-status');
+    const first = Object.keys(errors)[0];
+    if (first) {
+      shareStatus.textContent = 'Check the fields marked above.';
+      (first === 'consent' ? $<HTMLInputElement>('f-public') : (form.querySelector(`[name="${first}"]`) as HTMLElement)).focus();
+      return;
+    }
+    try {
+      await store.share(input);
+      form.reset();
+      shareStatus.textContent = store.kind === 'demo' ? 'Shared in the demo (this browser only).' : 'Shared. It is in the gallery now.';
+      filter.value = '';
+      await refresh();
+    } catch (err) {
+      shareStatus.textContent = errorMessage(err);
+    }
+  });
+
+  void setup();
+</script>
+
+<style>
+  .gallery-bar { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: baseline; justify-content: space-between; }
+  .filter select { margin-left: 0.4rem; max-width: 100%; }
+  .gallery { list-style: none; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+  .gallery-item { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.8rem 1rem; background: var(--surface); }
+  .gallery-item h3 { margin: 0 0 0.25rem; font-size: 1.05rem; overflow-wrap: anywhere; }
+  .gallery-item p { margin: 0.25rem 0; overflow-wrap: anywhere; }
+  .gallery-item .by { color: var(--muted); font-size: 0.9rem; }
+  .item-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
+  .vote[aria-pressed='true'] { font-weight: 700; }
+  .share-form label { display: block; margin-top: 0.75rem; font-weight: 600; }
+  .share-form label.check { font-weight: 400; display: flex; gap: 0.5rem; align-items: flex-start; }
+  .share-form input:not([type='checkbox']), .share-form select { width: 100%; max-width: 36rem; padding: 0.45rem; font: inherit; }
+  .share-form fieldset { border: 0; padding: 0; margin: 1rem 0 0; }
+  .share-form legend { font-weight: 600; }
+  .share-form button[type='submit'] { margin-top: 1rem; }
+  .field-error { color: var(--bad); margin: 0.2rem 0 0; min-height: 0; }
+  .field-error:empty { display: none; }
+</style>

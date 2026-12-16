@@ -243,3 +243,4 @@ input.text { font: inherit; padding: 0.5rem 0.6rem; border: 1px solid var(--bord
 .tab-panel[role='tabpanel'] { border: 1px solid var(--border); border-top: none; border-radius: 0 0 8px 8px; padding: 0.25rem 1rem 1rem; background: var(--surface); }
 .tab-panel[role='tabpanel']:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 @media print { .tab-panel[hidden] { display: block !important; } }
+.part-note { color: var(--muted); margin: -0.25rem 0 0.75rem; }
