@@ -1,0 +1,101 @@
+{
+  "duration_api_ms": 11672,
+  "stop_reason": "end_turn",
+  "session_id": "a97583d5-4271-4ed4-b54a-8dc77908ba2e",
+  "total_cost_usd": 0.015214,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 715,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1235,
+    "output_tokens_details": {
+      "thinking_tokens": 305
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 715,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1235,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 715,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 715
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 1235,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 715,
+      "webSearchRequests": 0,
+      "costUSD": 0.015214,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 305,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 715,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Before I write anything, there are a few decisions that change the SQL and the admin page.\n\n**1. How should the admin page read the data?**\nThe anon key can't read the table, so the admin page needs another route. The options:\n- **A. Supabase Auth login (recommended).** You create one user for yourself in the dashboard. The policy lets only that user `select`, and the admin page has a login form. Raw rows stay private to you.\n- **B. Public aggregate function.** A `security definer` function returns only per-question totals and percentages, and the anon key can call it. There's no login, but anyone who has the page and key can see the stats. Individual rows still can't be read.\n- **C. Admin page with a secret in the URL.** I'd advise against this. It's weak protection, because the secret ends up in browser history and in the page source.\n\nWhich do you prefer? If you pick A, what is your email address, so the policy can be limited to your user?\n\n**2. How precise should the timestamp be?**\nAnonymity depends on more than the absence of a session id. If rows are stamped to the millisecond, someone with read access could group rows that arrived seconds apart and reconstruct one student's run through the quiz. I'd suggest rounding timestamps to the hour or day, which is enough for \"which questions are missed\". Is that acceptable, or do you need exact times? I'd do the rounding in the database with a trigger, so the page can't send a precise value.\n\n**3. About the questions:**\n- Do they have stable ids already, such as `q1` or `fractions-03`, or should I add them to your question array?\n- Can a student answer the same question more than once, for example by retrying? If so, should every attempt count, or only the first? Without a student identifier, I can only count every attempt.\n- Roughly how many questions are there, and roughly how many students? This tells me whether the admin page can aggregate in the browser or should do it in SQL, which I'd prefer anyway.\n\n**4. Abuse protection.**\nAnyone with the anon key, which is visible in your page source, can insert rows, including fake ones. I can add constraints, such as a length and format check on `question_id` and a check that it matches a list of valid ids, but I can't fully prevent spam. Is that acceptable for a practice quiz?\n\n**5. Your page.**\nIf you can paste your current HTML, or at least the part that checks answers, I'll put the tracking call in the right place. If you can't, I'll write a generic `reportAnswer(questionId, isCorrect)` function and tell you where to call it.\n\nAlso confirm that you're happy loading `supabase-js` from a CDN, or I can use plain `fetch` calls to the REST API with no library.\n\nIf you'd rather skip the details, I'll go with: option A, timestamps rounded to the hour, every attempt counted, an id format check, and plain `fetch`. Just say \"use your defaults\" and give me your email for the admin user.",
+  "ttft_ms": 3499,
+  "type": "result",
+  "duration_ms": 11763,
+  "uuid": "6b6932d0-a0b6-4a2d-a4ec-e5eb26f0bad8",
+  "ttft_stream_ms": 559,
+  "time_to_request_ms": 91,
+  "first_content_frame_ms": 559,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
