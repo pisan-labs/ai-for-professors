@@ -51,3 +51,7 @@
 
 2026-12-16 [doc] Module 18 drafted by a subagent: question bank (keys right, 2 of 18 distractor explanations wrong), feedback draft, three identical grading runs; quiz of 12
 2026-12-16 [doc] Module 18 fact-check fixes: delegation figures stated as nearly half, opinions marked, three quiz items tightened
+
+2026-12-16 [doc] Module 20 drafted by a subagent: policies (ICMJE, Springer Nature, NIH, NSF) quoted from their pages, critical summary of Scarfe et al. (found a real Table 1 inconsistency), fictional dataset analysis verified with scipy; quiz of 12
+2026-12-16 [doc] Module 20 fact-check fixes: Claude Science dates, sign on the adjusted difference, year-3 module count, reviewer-rule wording, opinions marked
+2026-12-16 [code] e2e: dropped the module 20 being-written check now that module 20 exists; the jump-to-module-20 check stays
