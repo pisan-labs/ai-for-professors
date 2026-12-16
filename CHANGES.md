@@ -65,3 +65,4 @@
 2026-12-16 [code] CSP follow-up: the theme script is a file loaded first in body (after the policy, before paint); the build check fails on any inline script outside the policy or before it; e2e ignores Netlify's preview toolbar messages
 2026-12-16 [code] Review minors on #1: one line per CHANGES.md entry, course length about 9 hours (525 minutes), a malformed hash no longer throws in Tabs, transcript links only for http(s), mailto and in-page targets, e2e waits for page state instead of racing scripts
 2026-12-16 [code] #3 on main: the CSP allows api.anthropic.com (Run it here with your own key); once live, auth.hintwise.org, Turnstile, the sign-in panel's style by hash and style attributes for Google's G
+2026-12-16 [doc] Module 21 (Accounts, tokens and connectors) drafted: GitHub fine-grained tokens, connectors, Canvas, the seven rules, three worked examples run in Claude, a quiz of 10; lastChecked not yet (draft)

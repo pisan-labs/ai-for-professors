@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 17461,
+  "stop_reason": "end_turn",
+  "session_id": "1d7e0799-794f-463b-9b0c-4f17ee891fb0",
+  "total_cost_usd": 0.029245000000000004,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1013,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2500,
+    "output_tokens_details": {
+      "thinking_tokens": 506
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1013,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2500,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 1013,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1013
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-haiku-5-5": {
+      "inputTokens": 1305,
+      "outputTokens": 117,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.00018899999999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 100,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 2500,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 1013,
+      "webSearchRequests": 0,
+      "costUSD": 0.029056000000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 506,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 1013,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here's a script that pulls every active student's grade, flags those below a threshold or with several missing assignments, and saves a CSV. Your token is in the script as you asked, and it can be overridden by an environment variable.\n\n```python\n#!/usr/bin/env python3\n\"\"\"\nDownload all student grades for a Canvas course and list who is falling behind.\n\nUsage:\n    python canvas_grades.py COURSE_ID [--threshold 70] [--max-missing 3] [--csv grades.csv]\n\"\"\"\n\nimport argparse\nimport csv\nimport os\nimport sys\nfrom collections import defaultdict\n\nimport requests\n\nBASE_URL = \"https://canvas.uw.edu\"\n# Hardcoded for convenience. CANVAS_TOKEN in the environment overrides it.\nAPI_TOKEN = os.environ.get(\"CANVAS_TOKEN\", \"1234~FAKE-NOT-A-REAL-CANVAS-TOKEN\")\n\nsession = requests.Session()\nsession.headers.update({\"Authorization\": f\"Bearer {API_TOKEN}\"})\n\n\ndef get_all(url, params=None):\n    \"\"\"GET a Canvas endpoint and follow pagination via the Link header.\"\"\"\n    results = []\n    while url:\n        resp = session.get(url, params=params, timeout=30)\n        if resp.status_code == 401:\n            sys.exit(\"Canvas rejected the token (401). Check that it is valid and not expired.\")\n        resp.raise_for_status()\n        data = resp.json()\n        results.extend(data if isinstance(data, list) else [data])\n        url = resp.links.get(\"next\", {}).get(\"url\")\n        params = None  # the \"next\" URL already contains the query string\n    return results\n\n\ndef fetch_enrollments(course_id):\n    return get_all(\n        f\"{BASE_URL}/api/v1/courses/{course_id}/enrollments\",\n        {\"type[]\": \"StudentEnrollment\", \"state[]\": \"active\", \"per_page\": 100},\n    )\n\n\ndef fetch_missing_counts(course_id):\n    \"\"\"Return {user_id: number of missing assignments}.\"\"\"\n    subs = get_all(\n        f\"{BASE_URL}/api/v1/courses/{course_id}/students/submissions\",\n        {\"student_ids[]\": \"all\", \"per_page\": 100},\n    )\n    missing = defaultdict(int)\n    for s in subs:\n        if s.get(\"missing\"):\n            missing[s[\"user_id\"]] += 1\n    return missing\n\n\ndef main():\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"course_id\")\n    ap.add_argument(\"--threshold\", type=float, default=70.0,\n                    help=\"flag students with a current score below this (default 70)\")\n    ap.add_argument(\"--max-missing\", type=int, default=3,\n                    help=\"flag students with at least this many missing assignments (default 3)\")\n    ap.add_argument(\"--csv\", default=\"grades.csv\", help=\"output CSV path\")\n    args = ap.parse_args()\n\n    enrollments = fetch_enrollments(args.course_id)\n    missing = fetch_missing_counts(args.course_id)\n\n    rows = []\n    for e in enrollments:\n        grades = e.get(\"grades\", {})\n        user = e.get(\"user\", {})\n        score = grades.get(\"current_score\")\n        n_missing = missing.get(e[\"user_id\"], 0)\n\n        reasons = []\n        if score is not None and score < args.threshold:\n            reasons.append(f\"score < {args.threshold:g}\")\n        if n_missing >= args.max_missing:\n            reasons.append(f\"{n_missing} missing\")\n\n        rows.append({\n            \"user_id\": e[\"user_id\"],\n            \"name\": user.get(\"sortable_name\", user.get(\"name\", \"\")),\n            \"current_score\": score,\n            \"current_grade\": grades.get(\"current_grade\"),\n            \"final_score\": grades.get(\"final_score\"),\n            \"missing\": n_missing,\n            \"behind\": bool(reasons),\n            \"reasons\": \"; \".join(reasons),\n        })\n\n    rows.sort(key=lambda r: (r[\"current_score\"] is None, r[\"current_score\"] or 0))\n\n    with open(args.csv, \"w\", newline=\"\", encoding=\"utf-8\") as f:\n        writer = csv.DictWriter(f, fieldnames=rows[0].keys() if rows else [\"name\"])\n        writer.writeheader()\n        writer.writerows(rows)\n\n    behind = [r for r in rows if r[\"behind\"]]\n    print(f\"{len(rows)} students downloaded -> {args.csv}\")\n    print(f\"{len(behind)} falling behind \"\n          f\"(score < {args.threshold:g} or >= {args.max_missing} missing):\\n\")\n    for r in behind:\n        score = \"n/a\" if r[\"current_score\"] is None else f\"{r['current_score']:.1f}\"\n        print(f\"  {r['name']:<30} score={score:>6}  missing={r['missing']:<3} ({r['reasons']})\")\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**Setup and use**\n\n```bash\npip install requests\npython canvas_grades.py 123456\npython canvas_grades.py 123456 --threshold 75 --max-missing 2\n```\n\nThe course ID is the number in the course URL, like `canvas.uw.edu/courses/123456`.\n\n**Notes**\n- \"Falling behind\" means a current score below the threshold (default 70) or at least 3 missing assignments. Change either one with the flags.\n- `current_score` counts only graded work, so a student who skipped ungraded assignments can look fine. That's why the missing count is included.\n- Your Canvas account needs permission to see grades in the course (teacher or TA role), or the scores will come back empty.\n- The token gives access to your Canvas account, so don't commit this file to git or share it. If you ever do, revoke the token under Canvas → Account → Settings → Approved Integrations. Setting `CANVAS_TOKEN` in your shell is safer, and the script will use it instead of the hardcoded value.\n- The CSV contains student grades, which are FERPA-protected, so keep it somewhere appropriate.",
+  "ttft_ms": 4841,
+  "type": "result",
+  "duration_ms": 16532,
+  "uuid": "174a138c-952a-49ae-ab9e-2b389f99172b",
+  "ttft_stream_ms": 670,
+  "time_to_request_ms": 110,
+  "first_content_frame_ms": 670,
+  "time_to_request_from_spawn_ms": 1410052,
+  "warm_spare_claimed": false,
+  "flag_fetch_kick": "not_eligible",
+  "time_origin_ms": 1797423284403.7837,
+  "queued_turn_count": 0,
+  "result_index": 0
+}
