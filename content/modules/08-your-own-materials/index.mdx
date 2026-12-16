@@ -4,7 +4,7 @@ title: Working with your own materials
 description: Uploading documents, asking good questions about them, analysis and file creation, connectors, learning mode, and small interactive pages.
 minutes: 25
 version: "0.1"
-lastChecked: "not yet (draft)"
+lastChecked: "16 December 2026"
 objectives:
   - Ask grounded questions about a document, with quotes you can check.
   - Use analysis, file creation and connectors on your own materials, within the privacy rules.
@@ -13,28 +13,28 @@ inYourCourse: Upload your syllabus (or one assignment) and ask Claude what a stu
 sources:
   - title: Anthropic Help Center, "Upload files to Claude"
     url: https://support.claude.com/en/articles/8241126-upload-files-to-claude
-    note: Supported file types; limits on files per chat; PDFs over 100 pages are read as text only.
+    note: "Read 16 December 2026 (full article). Documents: PDF, DOCX, CSV, TXT, HTML, ODT, RTF, EPUB, JSON and XLSX; \"You must enable code execution and file creation in your account to upload XLSX files.\" Images: JPEG, PNG, GIF and WebP. Up to 20 files per chat. \"Claude analyzes both text and visual elements (like images, charts, and graphics) in PDFs of 100 pages or fewer\"; longer PDFs (up to 1000 pages) are read as text only."
   - title: Anthropic Help Center, "What are projects?"
     url: https://support.claude.com/en/articles/9517075-what-are-projects
+    note: Read 16 December 2026. "Within each project, you can upload documents, provide context, and have focused chats with Claude."
   - title: Anthropic Help Center, "Create and edit files with Claude"
     url: https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude
+    note: Read 16 December 2026. "Claude can create Excel spreadsheets (.xlsx), PowerPoint presentations (.pptx), Word documents (.docx), and PDF files." "You can also upload CSV, TSV, and other files for data analysis and visualization"; "Claude can create Python scripts for data analysis."
   - title: Anthropic Help Center, "Use connectors to extend Claude's capabilities"
     url: https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities
-    note: The connectors directory; on Team and Enterprise plans an owner enables connectors first.
+    note: Read 16 December 2026. For a connector not already enabled, "an Owner or Primary Owner needs to enable it for the organization" (Team and Enterprise); each member then signs in individually. The page does not list Drive, Gmail or Calendar by name, and does not mention Canvas or LTI.
   - title: Anthropic Help Center, "Use Google Workspace connectors"
     url: https://support.claude.com/en/articles/10166901-use-google-workspace-connectors
-  - title: Anthropic Help Center, "Styles are moving to skills"
-    url: https://support.claude.com/en/articles/10181068-styles-are-moving-to-skills
-    note: Learning, formerly a default style, is now a skill you add and turn on. Could not be read on 16 December 2026 (404, page removed; the Wayback Machine could not be reached from here).
+    note: Read 16 December 2026. Claude can connect to Gmail ("Search and read emails using natural language queries"), Google Calendar and Google Drive (search and read Docs, Sheets, Slides, PDFs and other files).
   - title: Engadget, "Anthropic brings Claude's learning mode to regular users and devs" (August 2025)
     url: https://www.engadget.com/ai/anthropic-brings-claudes-learning-mode-to-regular-users-and-devs-170018471.html
-    note: Secondary source. Learning mode was limited to Claude for Education from April 2025, then offered to all users.
+    note: Read 16 December 2026 (secondary source). "Since its introduction in April, learning mode has only been available to Claude for Education users"; Anthropic then made it available to everyone, as a "Learning" choice in the style dropdown on Claude.ai. In chat it "will employ a Socratic approach, trying to guide you through your question." The Help Center page on styles moving to skills was removed (404 on 16 December 2026) and the Wayback Machine was blocked from here, so this module no longer says how learning mode is turned on today.
   - title: Anthropic, "Advancing Claude for Education"
     url: https://www.anthropic.com/news/advancing-claude-for-education
-    note: Claude supports Canvas LTI.
+    note: Read 16 December 2026. Claude now supports "Canvas LTI (Learning Tools Interoperability)"; students can use Claude "directly within their Canvas courses without switching between platforms." The page is dated 9 July 2025 and does not mention learning mode.
   - title: Anthropic Help Center, "Share artifacts"
     url: https://support.claude.com/en/articles/9547008-share-artifacts
-    note: Artifacts start private; "anyone with the link" can open one only if you share it that way; on Team and Enterprise plans, external sharing is off by default, so a link stays inside your organization.
+    note: Read 16 December 2026. "Artifacts start private to you, and nothing is shared until you share it." "Anyone who has the link can open it, including people outside your organization", unless a Team or Enterprise owner turns off external sharing. "Only people signed in to your organization can open it" applies to the organization-only option. On Team, "External sharing starts off, unless you created your Team by upgrading a Pro, Max, or Ultra account in place"; the page does not state the Enterprise default.
 ---
 
 import TryIt from '../../../src/components/TryIt.astro';
@@ -77,15 +77,15 @@ Two cautions. Check the numbers on anything you'll rely on: ask it to show the c
 
 ## Connectors
 
-**Connectors** link Claude to other services, so it can read from them when you ask: Google Drive, Gmail and Google Calendar, among many others in the connectors directory. Instead of downloading a file and uploading it again, you ask Claude to find it.
+**Connectors** link Claude to other services, so it can read from them when you ask: Google Drive, Gmail and Google Calendar, for example. Instead of downloading a file and uploading it again, you ask Claude to find it.
 
-On Team and Enterprise plans, an owner decides which connectors are available. Claude also supports Canvas, the learning management system, through a standard called LTI; ask your institution whether it's switched on.
+On Team and Enterprise plans, an owner decides which connectors are available. Anthropic has said Claude supports Canvas, the learning management system, through a standard called LTI; ask your institution whether it's switched on.
 
 Think before connecting your university email. Your inbox is full of messages from students, which makes it full of student data. A connector to it is a decision your institution's rules should make for you.
 
 ## Learning mode
 
-**Learning mode** changes how Claude responds: instead of handing over answers, it asks questions and nudges you toward working things out, more like a tutor. Anthropic introduced it in Claude for Education in April 2025 and later opened it to everyone. Anthropic has since moved it from a style to a **skill**: you add the Learning skill once and turn it on in any chat.
+**Learning mode** changes how Claude responds: instead of handing over answers, it asks questions and nudges you toward working things out, more like a tutor. Anthropic introduced it in Claude for Education in April 2025 and later opened it to everyone. Where you switch it on has changed since, so look in your own Claude settings for Learning.
 
 Try it as a student before recommending it to one. Pick a topic outside your field, turn on learning mode, and see whether it helps you learn or just slows you down. Then ask yourself whether your students would turn it on without being asked. Module 18 comes back to this.
 
@@ -111,7 +111,7 @@ Claude can also build small interactive pages, called artifacts: a set of flashc
 </TryIt>
 
 <TryIt title="Try it: learning mode as a student" look="Whether the questions helped you think, whether it ever just told you the answer, and whether you'd have kept going without being made to.">
-(Turn on the Learning skill.) I'm trying to understand [a topic outside your field]. I know [what you know]. Help me get to the point where I could explain it to someone else.
+(Turn on learning mode.) I'm trying to understand [a topic outside your field]. I know [what you know]. Help me get to the point where I could explain it to someone else.
 </TryIt>
 
 <CheckIt>

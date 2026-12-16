@@ -99,7 +99,7 @@ questions:
 
   - id: m18-steiss
     type: single
-    prompt: Steiss and colleagues (2024) compared feedback from trained human raters and from ChatGPT on 200 secondary-school essays. What did they find?
+    prompt: Steiss and colleagues (2024) compared feedback from trained human raters and from ChatGPT on secondary-school students' essays. What did they find?
     options:
       - The humans did better on every measure except being criteria-based
       - ChatGPT did better on every measure

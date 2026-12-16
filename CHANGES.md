@@ -95,3 +95,6 @@
 2026-12-16 [decision] Question 33 defaulted to the recommendation: module 21's Canvas Try it says to try a sandbox course first; to undo, remove the last clause of its look text
 2026-12-16 [code] Review of #14: env builder (childEnv) is a tested pure function; leak scan ignores case and catches home paths; closing canary bounded by the opening one and required for later runs; Draft badge explained on the home page
 2026-12-16 [code] Diff check of #14: failed runs scanned before anything is printed; PASS pinned; macOS home paths; module 21 credits Claude on Metadata, with GitHub's example quoted
+2026-12-16 [doc] Fact check, module 8: read every source; cut the unreadable "Styles are moving to skills" claim (learning mode is no longer said to be a skill), softened the connectors and Canvas LTI wording, corrected the artifact-sharing note; lastChecked set.
+2026-12-16 [doc] Fact check, module 18: read the Dunlosky monograph, Funder and Ozer, and Steiss papers in full instead of abstracts; corrected Steiss sample (200 students, 198 essays scored, ChatGPT v.3.5 per the paper); quiz wording adjusted; lastChecked set.
+2026-12-16 [doc] Fact check, module 21: re-read all sources; softened Render "can't undo" and the connector-revoke attribution, cut "hard to change" for GitHub usernames, added Instructure's policy line on user-generated tokens; lastChecked set.
