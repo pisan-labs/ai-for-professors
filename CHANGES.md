@@ -57,3 +57,5 @@
 2026-12-16 [code] netlify.toml: ai-for-professors.netlify.app redirects (301) to ai-for-professors.hintwise.org
 2026-12-16 [decision] Question 29 defaulted to the recommendation: examples run through the claude command-line tool record date, tool version, model and system prompt in place of a plan; CLAUDE.md says so. Undo: revert this line and re-run the examples in claude.ai
 2026-12-16 [code] run-example.mjs runs claude in a clean environment (fresh HOME, no session variables): child runs had been seeing the account email and a commit-attribution reminder
+
+2026-12-16 [code] run-example.mjs builds the child env from an allowlist, names its sign-in path, makes a bare canary run and refuses runs over a prompt-token limit; the test checks raw/ too
