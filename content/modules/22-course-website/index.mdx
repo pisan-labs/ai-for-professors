@@ -4,7 +4,7 @@ title: Build a course website
 description: Turn last year's syllabus into a course site students can open, either as a Claude artifact shared by link or as a GitHub repository published on Netlify.
 minutes: 45
 version: "0.1"
-lastChecked: "not yet (draft)"
+lastChecked: "16 December 2026"
 objectives:
   - Build a one-page course site with Claude from last year's syllabus, starting with Claude's questions.
   - Publish it as an artifact shared by link, knowing who can open it and how to stop sharing.
@@ -16,7 +16,7 @@ sources:
     note: Project 1, a course website from last year's syllabus on GitHub and Netlify, needs the GitHub token (3.1, a classic token with the repo and workflow scopes and a 90-day expiration) and the Netlify connector (4.2, a browser sign-in, no token). Every starter prompt ends with "Ask me any questions before you start." Part 5 has seven token rules, among them one token per purpose, always set an expiration, tokens never go in files, and delete the conversation or rotate the token after a heavy session.
   - title: Anthropic Help Center, "Share artifacts"
     url: https://support.claude.com/en/articles/9547008-share-artifacts
-    note: Read 16 December 2026. "Artifacts start private to you, and nothing is shared until you share it." To share, open the artifact, click Share, choose Anyone with the link and copy it. On Free, link sharing is "For docs, slides, and sheets. Your account must be at least 30 days old." On Team and Enterprise "an owner decides whether users can share artifacts outside your organization", and external sharing starts off unless the Team was upgraded in place from a personal plan. "Most artifacts shared with 'Anyone with the link' open without a Claude account or sign-in"; outside viewers can't use parts that need connected apps or Claude, and can't see comments. To stop, choose Only you (Only people invited on Team and Enterprise). "Deleting the chat where you made the artifact may not stop sharing it"; deleting the artifact does. Sharing can't be changed in the iOS or Android apps. Legacy chat artifacts are shared with Publish, and "You can't publish an artifact again after you unpublish it."
+    note: Read 16 December 2026. "Artifacts start private to you, and nothing is shared until you share it." To share, open the artifact, click Share, choose Anyone with the link and copy it. On Free, link sharing is "For docs, slides, and sheets. Your account must be at least 30 days old." On Team and Enterprise "an owner decides whether users can share artifacts outside your organization", and external sharing starts off unless the Team was upgraded in place from a personal plan. "Most artifacts shared with 'Anyone with the link' open without a Claude account or sign-in"; outside viewers can't use parts that need connected apps or Claude, and can't see comments. To stop, choose Only you (Only people invited on Team and Enterprise). "Deleting the chat where you made the artifact may not stop sharing it"; deleting the artifact does. Sharing can't be changed in the iOS or Android apps. Legacy artifacts show Publish (Free, Pro, Max and Ultra) or "Share & copy link" (Team and Enterprise) instead of Share, and "You can't publish an artifact again after you unpublish it."
   - title: Anthropic Help Center, "What are artifacts and how do I use them?"
     url: https://support.claude.com/en/articles/9487310
     note: Read 16 December 2026. Artifacts are available on every plan, Free included; chat artifacts include single-page websites; creating them needs the Create and edit files capability. Legacy artifacts are those "made in a chat before September 16, 2026".
@@ -26,9 +26,12 @@ sources:
   - title: GitHub Docs, "Managing your personal access tokens"
     url: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
     note: Read 16 December 2026. "GitHub recommends that you use fine-grained personal access tokens instead of personal access tokens (classic)"; a classic token "can access every repository that you can access"; GitHub highly recommends an expiration; "Treat your access tokens like passwords."
+  - title: Yale University Press, Irwin M. Brodo, Sylvia Duran Sharnoff and Stephen Sharnoff, Lichens of North America (2001)
+    url: https://yalebooks.yale.edu/book/9780300082494/lichens-of-north-america/
+    note: Read 16 December 2026. Three authors, Brodo, Sylvia Duran Sharnoff and Stephen Sharnoff; published 10 September 2001 by Yale University Press.
   - title: Yale University Press, Irwin M. Brodo, Keys to Lichens of North America, Revised and Expanded (2016)
     url: https://yalebooks.yale.edu/9780300195736/keys-to-lichens-of-north-america
-    note: A 2016 companion to Lichens of North America by Brodo, Sylvia Duran Sharnoff and Stephen Sharnoff (Yale, 2001), which is what Claude said in the first example.
+    note: Read 16 December 2026. A 2016 book by Brodo alone, with photography by the Sharnoffs, which Yale describes as "this addition to the acclaimed book, Lichens of North America". Related to the 2001 book, but a different one.
   - title: 5 U.S. Code 6103, Holidays (Legal Information Institute, Cornell Law School)
     url: https://www.law.cornell.edu/uscode/text/5/6103
     note: Martin Luther King Jr. Day is the third Monday in January and Washington's Birthday the third Monday in February; in 2027, 18 January and 15 February, the closures in the fictional calendar.
@@ -65,7 +68,7 @@ For the examples I made up a course: FICT 210, Introduction to Lichen Ecology, t
 <Example title="FICT 210 (fictional): Claude's questions before it builds" transcript={questions}>
 <p>The artifact starter prompt, with a short syllabus for a course I made up and the Winter 2027 calendar.</p>
 <div slot="after">
-<p>Eight questions, and good ones. It worked out that Mondays and Wednesdays from 4 January to 12 March, minus two holidays, give 18 class meetings, and that weeks 3 and 7 have only one. I counted. It's right. It asked what happens to late work after day three, which my syllabus never said, and which building Room 104 is in. It noticed the textbook lists only Brodo when the book has three authors, Brodo, Sharnoff and Sharnoff, and that Brodo's 2016 <em>Keys to Lichens of North America</em> is a related but different book. Both true, according to Yale's catalogue. It wouldn't vouch for the course website link, since it can't open links, and it said so.</p>
+<p>Eight questions, and good ones. It worked out that Mondays and Wednesdays from 4 January to 12 March, minus two holidays, give 18 class meetings, and that weeks 3 and 7 have only one. I counted. It's right. It asked what happens to late work after day three, which my syllabus never said, and which building Room 104 is in. It noticed the textbook lists only Brodo when the book has three authors, Brodo, Sharnoff and Sharnoff, and that Brodo's 2016 <em>Keys to Lichens of North America</em> is a related but different book. Both true, according to Yale University Press's pages for the two books. It wouldn't vouch for the course website link, since it can't open links, and it said so.</p>
 <p>It didn't question the AI policy. Module 17's run did; this one didn't. Old isn't wrong, but a blanket ban from last year is worth a second look (module 11), and you can't count on Claude to raise it.</p>
 <p>One more thing: "I can't publish artifacts from here." True. These examples run through Claude's command-line tool, which has no artifact panel, so the page comes back as code in the reply. In the Claude app you'd get the artifact itself.</p>
 </div>
@@ -100,7 +103,7 @@ From Anthropic's help pages, as of December 2026:
 - **Team and Enterprise:** an owner decides whether anything can be shared outside the organization, and external sharing starts off. If "Anyone with the link" is greyed out, that's why.
 - Most artifacts shared this way open without a Claude account. People with only the link can't use parts that rely on Claude or connected apps, and can't see comments. A plain course page has neither.
 - **To stop sharing,** open Share again and choose **Only you** (**Only people invited** on Team and Enterprise). Deleting the chat may not stop sharing. Deleting the artifact does.
-- Artifacts made in a chat before 16 September 2026 are "legacy" artifacts, shared with **Publish** and stopped with **Unpublish**. You can't publish one again after unpublishing it.
+- Artifacts made in a chat before 16 September 2026 are "legacy" artifacts. On the individual plans they show **Publish** instead of Share, and you stop sharing with **Unpublish**; on Team and Enterprise they show **Share & copy link**. You can't publish an artifact again after unpublishing it.
 
 Then link to the page from your learning management system, and keep the official syllabus where your institution expects it. Anyone with the link means anyone, so the page carries nothing you wouldn't put on a public website.
 

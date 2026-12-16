@@ -76,3 +76,4 @@
 2026-12-16 [code] Gallery: migration 0001_gallery.sql (not applied; reads only through gallery(), writes through functions, 5 shares a day, hidden at 3 reports, admin restore or delete) with 34 database checks on a scratch PostgreSQL
 2026-12-16 [code] Gallery page with a demo store in the browser until the backend is live; Run it here box (own key now, HintWise key once live) in module 3; e2e for both, and a live-wiring e2e with the database stubbed
 2026-12-16 [doc] About page: the gallery shows the name you type publicly; how to remove an item or ask for a takedown; what Run it here sends where
+2026-12-16 [doc] Fact check of module 22, three small projects, About and Gallery text: Yale source split into the 2001 and 2016 books, legacy Publish wording by plan, gateway and account-deletion text matched to platform.md, lastChecked set where every source was read (flashcards stays draft: Dunlosky full text blocked)
