@@ -66,9 +66,9 @@ async function firstWrongIndex(labels, right, n) {
   await page.goto(BASE + 'certificate/');
   ok(await page.locator('#show-preview').isDisabled(), 'certificate preview locked before module 1 is passed');
 
-  // Home: map of 20, nothing started.
+  // Home: map of 25 (20 core, 5 optional), nothing started.
   await page.goto(BASE);
-  ok((await page.locator('.tile').count()) === 20, 'home shows 20 module tiles');
+  ok((await page.locator('.tile').count()) === 25, 'home shows 25 module tiles');
   ok((await page.locator('#progress-text').textContent()).includes("haven't started"), 'home says nothing started yet');
   await axe(page, 'home (light)');
   await shot(page, '01-home.png');
@@ -98,7 +98,7 @@ async function firstWrongIndex(labels, right, n) {
   // Home reflects progress and offers to continue.
   await page.goto(BASE);
   ok((await page.locator('[data-badge="start-here"]').textContent()) === 'Quiz passed', 'map shows module 1 passed');
-  ok((await page.locator('#progress-text').textContent()).startsWith('1 of 20'), 'home counts 1 of 20');
+  ok((await page.locator('#progress-text').textContent()).startsWith('1 of 20 certificate'), 'home counts 1 of 20 certificate quizzes');
   ok((await page.locator('#continue').textContent()).includes('module 1'), 'continue points at the last module');
 
   // Keyboard-only quiz attempt on module 2.

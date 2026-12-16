@@ -4,16 +4,18 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
-import { MODULES } from '../../src/data/curriculum.ts';
+import { MODULES, CORE_MODULES } from '../../src/data/curriculum.ts';
 import { validatePool } from '../../src/scripts/quiz-core.ts';
 
 const dir = 'content/modules';
 const folders = readdirSync(dir).filter((f) => /^\d\d-/.test(f));
 
-test('the curriculum has 20 modules with unique slugs, numbered 1 to 20', () => {
-  assert.equal(MODULES.length, 20);
-  assert.deepEqual(MODULES.map((m) => m.number), Array.from({ length: 20 }, (_, i) => i + 1));
-  assert.equal(new Set(MODULES.map((m) => m.slug)).size, 20);
+test('the curriculum has 20 core modules and 5 optional ones, numbered 1 to 25, with unique slugs', () => {
+  assert.equal(MODULES.length, 25);
+  assert.deepEqual(MODULES.map((m) => m.number), Array.from({ length: 25 }, (_, i) => i + 1));
+  assert.equal(new Set(MODULES.map((m) => m.slug)).size, 25);
+  assert.deepEqual(CORE_MODULES.map((m) => m.number), Array.from({ length: 20 }, (_, i) => i + 1));
+  assert.ok(MODULES.filter((m) => m.number > 20).every((m) => m.optional && m.part === 6));
 });
 
 for (const folder of folders) {

@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import TryIt from '../../components/TryIt.astro';
+import CheckIt from '../../components/CheckIt.astro';
+import Example from '../../components/Example.astro';
+import { getCollection, render } from 'astro:content';
+import { MODULES } from '../../data/curriculum';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, prev: projects[i - 1], next: projects[i + 1] } }));
+}
+
+const { entry, prev, next } = Astro.props;
+const { Content } = await render(entry);
+const base = import.meta.env.BASE_URL;
+const related = entry.data.relatedModules.map((n: number) => MODULES.find((m) => m.number === n)!).filter(Boolean);
+const components = { TryIt, CheckIt, Example };
+---
+
+<Base title={entry.data.title} description={entry.data.description} current="projects">
+  <article data-project={entry.id}>
+    <header class="module-header">
+      <p class="kicker"><a href={`${base}projects/`}>Small projects</a> · not needed for the certificate</p>
+      <h1>{entry.data.title}</h1>
+      <ul class="meta">
+        <li>About {entry.data.minutes} minutes</li>
+        <li>{entry.data.lastChecked.startsWith('not yet') ? 'Draft, not yet fact-checked' : `Last checked ${entry.data.lastChecked}`}</li>
+      </ul>
+    </header>
+    <section class="objectives" aria-label="What you get">
+      <p><strong>What you get:</strong> {entry.data.youGet}</p>
+      {
+        related.length > 0 && (
+          <p>
+            Goes with{' '}
+            {related.map((m: (typeof MODULES)[number], i: number) => (
+              <>
+                {i > 0 && ', '}
+                <a href={`${base}modules/${m.slug}/`}>module {m.number}, {m.title}</a>
+              </>
+            ))}
+            .
+          </p>
+        )
+      }
+    </section>
+    <div class="prose">
+      <Content components={components} />
+    </div>
+    <aside class="box share no-print" aria-labelledby="share-title">
+      <p class="box-title" id="share-title">Share yours</p>
+      <p>
+        Published your version from Claude? Add the link to the <a href={`${base}gallery/?project=${entry.id}`}>gallery</a> so
+        other teachers can try it. Your name shows next to it, publicly.
+      </p>
+    </aside>
+    <section class="prose" aria-labelledby="sources-title">
+      <h2 id="sources-title">Sources and further reading</h2>
+      <ul>
+        {
+          entry.data.sources.map((src: { title: string; url?: string; note?: string }) => (
+            <li>
+              {src.url ? <a href={src.url}>{src.title}</a> : src.title}
+              {src.note && <>. {src.note}</>}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    <nav class="pager" aria-label="Project navigation">
+      {prev ? <a href={`${base}projects/${prev.id}/`}>&larr; {prev.data.title}</a> : <span />}
+      {next ? <a href={`${base}projects/${next.id}/`}>{next.data.title} &rarr;</a> : <span />}
+    </nav>
+  </article>
+</Base>

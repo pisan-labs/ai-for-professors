@@ -9,7 +9,7 @@ const idFromFolder = ({ entry }: { entry: string }) =>
 const modules = defineCollection({
   loader: glob({ pattern: '*/index.mdx', base: './content/modules', generateId: idFromFolder }),
   schema: z.object({
-    number: z.number().int().min(1).max(20),
+    number: z.number().int().min(1).max(25),
     title: z.string(),
     description: z.string(),
     minutes: z.number().int(),
@@ -42,4 +42,19 @@ const quizzes = defineCollection({
   }),
 });
 
-export const collections = { modules, quizzes };
+// Small projects: folder "flashcards" becomes the id "flashcards".
+const projects = defineCollection({
+  loader: glob({ pattern: '*/index.mdx', base: './content/projects', generateId: ({ entry }) => entry.split('/')[0] }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    minutes: z.number().int(),
+    order: z.number().int(),
+    lastChecked: z.string(),
+    youGet: z.string(),
+    relatedModules: z.array(z.number().int()).default([]),
+    sources: z.array(z.object({ title: z.string(), url: z.string().url().optional(), note: z.string().optional() })).min(1),
+  }),
+});
+
+export const collections = { modules, quizzes, projects };

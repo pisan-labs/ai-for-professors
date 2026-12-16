@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { COURSE, MODULES } from '../../data/curriculum';
+import { COURSE, CORE_MODULES as MODULES } from '../../data/curriculum';
 
 const ISSUER = { name: 'Yusuf Pisan', title: 'Chief Education Officer, HintWise' };
 const base = import.meta.env.BASE_URL;
@@ -54,7 +54,7 @@ const base = import.meta.env.BASE_URL;
 
 <script>
   import { load, passedCount, setCertName, stateOf } from '../../scripts/progress';
-  import { MODULES } from '../../data/curriculum';
+  import { CORE_MODULES as MODULES } from '../../data/curriculum';
 
   const p = load();
   const slugs = MODULES.map((m) => m.slug);

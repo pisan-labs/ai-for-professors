@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const base = import.meta.env.BASE_URL;
+---
+
+<Base
+  title="Small projects"
+  description="Short builds for teachers, each 15 to 30 minutes in Claude: a starter prompt, a real run, and what to check before students see it."
+  current="projects"
+>
+  <h1>Small projects</h1>
+  <p class="lede">
+    Each of these takes 15 to 30 minutes in Claude and leaves you with something for your course. Every one has a starter
+    prompt, a real run so you can see what comes back, and what to check before a student sees it.
+  </p>
+  <p>
+    None of them counts toward the certificate. When you have built one you like, publish it from Claude and
+    <a href={`${base}gallery/`}>share it in the gallery</a>.
+  </p>
+  {
+    projects.length === 0 ? (
+      <p class="notice">The first projects are being written.</p>
+    ) : (
+      <ol class="tiles projects">
+        {projects.map((p) => (
+          <li class="tile">
+            <a href={`${base}projects/${p.id}/`}>
+              <span class="num">About {p.data.minutes} minutes</span>
+              <span class="title">{p.data.title}</span>
+              <span class="summary">{p.data.description}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+</Base>
