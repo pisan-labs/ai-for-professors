@@ -3,7 +3,7 @@
 // scripts/run-example.mjs and checked against the raw output by
 // tests/unit/examples.test.ts. Until then, `pending` says so on the page.
 import { Marked } from 'marked';
-import { safeHref } from '../scripts/safe-href';
+import { linkRenderer } from '../scripts/safe-href';
 
 interface Turn {
   role: 'you' | 'claude';
@@ -30,10 +30,7 @@ md.use({
   renderer: {
     html: ({ text }: { text: string }) => escape(text),
     // Only web, mail and in-page links become links; anything else (javascript:, data:) is shown as its text.
-    link(this: any, { href, tokens }: { href: string; tokens: any[] }) {
-      const text = this.parser.parseInline(tokens);
-      return safeHref(href) ? `<a href="${escape(href).replace(/"/g, '&quot;')}" rel="nofollow noopener">${text}</a>` : text;
-    },
+    link: linkRenderer,
     image: ({ text }: { text: string }) => escape(text), // no images from a transcript
     // Headings in a reply sit two levels below the page's own, so the module's outline stays clean.
     heading(this: any, { tokens, depth }: { tokens: any[]; depth: number }) {
