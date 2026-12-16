@@ -88,3 +88,4 @@
 2026-12-16 [code] run-example.mjs builds the child env from an allowlist, names its sign-in path, makes a bare canary run and refuses runs over a prompt-token limit; the test checks raw/ too
 2026-12-16 [doc] All 54 worked examples re-run clean (sonnet default, canary checked); prose, quizzes and notes in modules 2-22 and the 10 projects rewritten to match the new answers
 2026-12-16 [code] Gallery filter fits 375 px with ten project names (the select shrinks inside a flex label)
+2026-12-16 [code] backend.json live: true (PManager: migrations, schema, check and gateway caps applied); html carries data-backend, and the e2e flow tests either a live or a demo build

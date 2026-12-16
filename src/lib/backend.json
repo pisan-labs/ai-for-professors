@@ -1,6 +1,6 @@
 {
-  "comment": "The shared HintWise database's public address and publishable (anon) key, public by design (claude-built-apps platform/supabase.json). live stays false until PManager has applied supabase/migrations, added the sign-in label and registered the course with the gateway; until then sign-in is hidden and the gallery runs as a demo stored in this browser.",
-  "live": false,
+  "comment": "The shared HintWise database's public address and publishable (anon) key, public by design (claude-built-apps platform/supabase.json). live is true since 16 December 2026: the migrations are applied, the schema exposed and checked, and the course registered with the gateway. Set AFP_BACKEND=off to build the demo version (sign-in hidden, gallery stored in this browser).",
+  "live": true,
   "url": "https://auth.hintwise.org",
   "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFya3R4bHJseWNlZmZ5b3pkd2hxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY4ODEwMTAsImV4cCI6MjA5MjQ1NzAxMH0.Vuku-irT3kAHZYibK23q6dpyOEqV_Eg5zB78I3dyshE"
 }
