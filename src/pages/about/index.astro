@@ -36,8 +36,9 @@ const live = Boolean(import.meta.env.VITE_SUPABASE_URL);
     <p>
       You don't need to sign in to take the course. You need it only to share in the gallery, give thumbs up or report, and to
       use the HintWise key in "Run it here". Your HintWise account holds your email address and a display name: your Google
-      name, or the part of your email address before the @. Signing in doesn't copy your progress, quiz scores or notes
-      anywhere; they stay on this device.
+      name, or the part of your email address before the @. Signed in, your progress and quiz scores also go to
+      HintWise so they follow you to another device (<a href="#progress-across-devices">Progress across devices</a>, below);
+      your notes and capstone text never leave this browser.
     </p>
     <p>
       "Sign in with Google" goes through Google's own page. The sign-in service (Supabase) also keeps the basic profile Google
@@ -68,6 +69,28 @@ const live = Boolean(import.meta.env.VITE_SUPABASE_URL);
       up and your reports. The record of what a run cost stays, without your name. To ask for anything else to be taken down, write to
       <a href="mailto:builder@hintwise.org?subject=AI%20for%20Professors%20gallery">builder@hintwise.org</a>.
     </p>
+    <h3 id="progress-across-devices">Progress across devices</h3>
+    <p>
+      If you sign in, your progress also goes to HintWise's database (Supabase, US East), so it follows you to another
+      device. For each module: when you first and last opened it, how many times you took its quiz, your best score, when you
+      passed, and whether you ticked the box to do it in your course and when you last changed that tick. And the name for
+      your certificate, whether the capstone is done, when you last changed each, and when each record was last updated.
+      Your "In your course" notes and your capstone text are not sent; they stay in this browser. It is kept until you
+      delete it (below) or delete your HintWise account.
+    </p>
+    <p>
+      When you sign in on a device, its progress and your account's merge: your best score and your earliest pass stay. For a
+      ticked box, the capstone and the certificate name, the latest change wins, so unticking a box on one device unticks it
+      on the others when they next sync. "Delete my progress everywhere" (below, once you're signed in) deletes your
+      account's copy and this device's; another browser where you're still signed in keeps its own copy and sends it back, so
+      delete it there too.
+    </p>
+    <p>
+      This browser also remembers which HintWise account its progress last synced with (an account id, not your name or
+      address). If a different account signs in, the progress this browser holds is discarded, not sent, and replaced by that
+      account's; your own account keeps yours. The notes typed in this browser stay in it whoever signs in, so on a shared
+      computer use "Delete my progress on this device" before you leave. That button also clears the remembered account.
+    </p>
     <h3>"Run it here" boxes</h3>
     <p>
       Some modules let you run a prompt against Claude from the page. With the HintWise key (signed in), the prompt goes
@@ -95,6 +118,7 @@ const live = Boolean(import.meta.env.VITE_SUPABASE_URL);
     <p class="quiz-actions no-print">
       <button type="button" class="button secondary" id="export">Download my progress (JSON)</button>
       <button type="button" class="button secondary" id="reset">Delete my progress on this device</button>
+      <button type="button" class="button secondary" id="reset-all" hidden>Delete my progress everywhere</button>
     </p>
     <p class="hint" id="about-status" aria-live="polite"></p>
 
@@ -119,9 +143,33 @@ const live = Boolean(import.meta.env.VITE_SUPABASE_URL);
     URL.revokeObjectURL(url);
     status.textContent = 'Downloaded.';
   });
+  let signedIn = false;
   document.getElementById('reset')!.addEventListener('click', () => {
-    if (!window.confirm('Delete all your progress, scores and notes on this device? This cannot be undone.')) return;
+    const more = signedIn ? ' Your account keeps its copy and brings it back at the next sync; use "Delete my progress everywhere" to remove that too.' : '';
+    if (!window.confirm(`Delete all your progress, scores and notes on this device? This cannot be undone.${more}`)) return;
     clearAll();
     status.textContent = 'Deleted. Your progress on this device is gone.';
   });
+
+  // Signed in (live builds only): the account's copy can be deleted too.
+  if (import.meta.env.VITE_SUPABASE_URL) {
+    const all = document.getElementById('reset-all') as HTMLButtonElement;
+    void import('../../scripts/session').then((session) =>
+      session.watchUser((user) => {
+        signedIn = Boolean(user);
+        all.hidden = !signedIn;
+      }),
+    );
+    all.addEventListener('click', async () => {
+      if (!window.confirm('Delete your progress, scores and notes on this device and in your HintWise account? This cannot be undone.')) return;
+      try {
+        const sync = await import('../../scripts/progress-sync');
+        await sync.deleteStoredProgress();
+        clearAll();
+        status.textContent = 'Deleted, here and in your account.';
+      } catch {
+        status.textContent = 'Could not reach HintWise. Nothing was deleted; try again in a minute.';
+      }
+    });
+  }
 </script>
