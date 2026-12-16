@@ -43,6 +43,8 @@ import Example from '../../../src/components/Example.astro';
 import bank from './examples/question-bank.json';
 import feedback from './examples/feedback-draft.json';
 import gradeA from './examples/grade-run-a.json';
+import gradeB from './examples/grade-run-b.json';
+import gradeC from './examples/grade-run-c.json';
 
 Students learn by practising, and practice needs material: questions, worked solutions, feedback on drafts. It's slow to write, and Claude can draft most of it. It's also where a wrong answer key does quiet damage. One line holds all the way through this module: Claude drafts, you check, and the grade is yours.
 
@@ -120,6 +122,14 @@ Module 3 says each next piece of a reply is picked with a bit of randomness, so 
 
 <Example title="The same work, graded by Claude (run 1 of 3)" transcript={gradeA}>
 <p>The same paragraph and rubric, in a fresh conversation, with a request for the scores and nothing else.</p>
+</Example>
+
+<Example title="The same work, graded by Claude (run 2 of 3)" transcript={gradeB}>
+<p>The same request again, in another fresh conversation.</p>
+</Example>
+
+<Example title="The same work, graded by Claude (run 3 of 3)" transcript={gradeC}>
+<p>And a third time.</p>
 <div slot="after">
 <p>All three runs gave the same answer: Interpretation 1 out of 4, Limitations 1 out of 3, Claims 0 out of 3, total 2 out of 10. If the scores had differed, this would be a section about consistency. They didn't, so it isn't. Three runs on one paragraph is a small test, and this paragraph is easy to score: "proves" and "causes" from a correlation, one generic limitation, none of the study's numbers. Borderline work is where graders disagree, and I didn't test that.</p>
 <p>I think the scores are defensible against the rubric. They still aren't a grade I could give. There are no reasons, because I asked for none, so there's nothing to check and nothing to tell the student. Ask for reasons and you have a feedback draft, which is the previous section: something you read, correct and sign.</p>

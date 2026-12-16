@@ -7,13 +7,14 @@
 // The spec holds the title and the user's turns. The script writes, next to it:
 //   <name>.json          the transcript the page shows (never edit by hand)
 //   raw/<name>-<n>.json  the tool's own output for each turn, kept as evidence;
-//   raw/<name>-canary.json  a bare run made first, to show the environment is clean.
+//   raw/<name>-canary.json  a bare run made first, to show the environment is clean;
+//   raw/<name>-canary-after.json  another after the last turn.
 // tests/unit/examples.test.ts checks the transcript against the raw output.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { dirname, basename, join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { CANARY_PROMPT, canaryLimit, promptTokens, turnLimit } from './example-bounds.mjs';
+import { CANARY_PROMPT, canaryLimit, findLeak, promptTokens, turnLimit } from './example-bounds.mjs';
 
 const specPath = process.argv[2];
 if (!specPath || !specPath.endsWith('.spec.json')) {
@@ -39,7 +40,7 @@ const SYSTEM =
 const PASS = [
   'PATH', 'TMPDIR', 'LANG', 'LC_ALL', // find the tool and a temp folder
   'HTTPS_PROXY', 'https_proxy', 'HTTP_PROXY', 'http_proxy', 'NO_PROXY', 'no_proxy', // reach the network
-  'NODE_EXTRA_CA_CERTS', 'SSL_CERT_FILE', 'NODE_OPTIONS', // trust that network's certificates
+  'NODE_EXTRA_CA_CERTS', 'SSL_CERT_FILE', // trust that network's certificates
 ];
 // How the run signs in. Only these two paths, chosen on purpose and named in the
 // transcript; ANTHROPIC_API_KEY is never passed, so a run cannot bill a key.
@@ -63,9 +64,12 @@ if (process.env.CLAUDE_CODE_OAUTH_TOKEN) {
 }
 
 function ask(args) {
-  const out = execFileSync('claude', args, { cwd, env, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, timeout: 10 * 60 * 1000 });
+  // stdin closed: otherwise the tool waits a few seconds for piped input.
+  const out = execFileSync('claude', args, { cwd, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 32 * 1024 * 1024, timeout: 10 * 60 * 1000 });
   const raw = JSON.parse(out);
   if (raw.is_error || typeof raw.result !== 'string') throw new Error(`run failed: ${out.slice(0, 500)}`);
+  const leak = findLeak(out);
+  if (leak) throw new Error(`not clean: the output contains session context (${leak})`);
   return raw;
 }
 const baseArgs = ['-p', '--safe-mode', '--tools', '', '--strict-mcp-config', '--system-prompt', SYSTEM, '--output-format', 'json'];
@@ -100,6 +104,15 @@ try {
     console.error(`turn ${i + 1} of ${spec.turns.length} done (${used} of ${limit} prompt tokens)`);
   }
 
+  // A second bare run after the last turn, in a fresh conversation: the
+  // environment must still be clean at the end, not only at the start.
+  const after = ask([...baseArgs, CANARY_PROMPT]);
+  const canaryAfterTokens = promptTokens(after.usage);
+  if (canaryAfterTokens > canaryLimit(SYSTEM)) {
+    throw new Error(`not clean: the closing bare run read ${canaryAfterTokens} prompt tokens (limit ${canaryLimit(SYSTEM)})`);
+  }
+  writeFileSync(join(dir, 'raw', `${name}-canary-after.json`), JSON.stringify(after, null, 2) + '\n');
+
   const transcript = {
     title: spec.title,
     ranOn: today,
@@ -110,6 +123,7 @@ try {
     clean: true,
     auth,
     canaryTokens,
+    canaryAfterTokens,
     system: SYSTEM,
     turns,
   };

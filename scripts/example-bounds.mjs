@@ -21,6 +21,10 @@ const CHARS_PER_TOKEN = 3;
 // a token, so a turn's limit is coarser. The canary is the real check on the
 // environment; the turn limit is a backstop against a leak that appears later.
 const DENSE_CHARS_PER_TOKEN = 2;
+// Each message in a conversation carries a few tokens of framing (its role and
+// boundaries) that no character count sees. A short two-turn run came within
+// 6 tokens of the limit without this.
+const TOKENS_PER_TURN = 10;
 
 export const CANARY_PROMPT = 'Reply with the word ok.';
 
@@ -37,12 +41,29 @@ export function canaryLimit(system) {
 /**
  * The most prompt tokens turn n may use: what the canary read (the tool's own
  * lines and the system prompt), every prompt so far, and everything Claude wrote
- * in earlier turns (output_tokens counts any thinking as well as the reply).
+ * in earlier turns (output_tokens counts any thinking as well as the reply),
+ * plus a little framing per message.
  * @param {number} canaryTokens prompt tokens the canary read
  * @param {string[]} promptsSoFar prompts 1..n
  * @param {number} earlierOutputTokens sum of output_tokens for turns 1..n-1
  */
 export function turnLimit(canaryTokens, promptsSoFar, earlierOutputTokens) {
   const chars = promptsSoFar.reduce((sum, p) => sum + p.length, 0);
-  return canaryTokens + Math.ceil(chars / DENSE_CHARS_PER_TOKEN) + earlierOutputTokens;
+  return canaryTokens + Math.ceil(chars / DENSE_CHARS_PER_TOKEN) + earlierOutputTokens + TOKENS_PER_TURN * promptsSoFar.length;
+}
+
+// What a run that saw a Claude Code session's own context looked like: the
+// attribution reminder, the session link, the system-reminder wrapper, the
+// session's scratchpad or home folder, the account block, or anyone's email
+// address. GitHub's no-reply address appears legitimately (a commit example).
+const LEAK = /Co-Authored-By|Claude-Session|claude\.ai\/code\/session|system-reminder|userEmail|scratchpad|\/root\b/;
+const EMAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
+const ALLOWED_EMAIL = /@users\.noreply\.github\.com$/;
+
+/** The first piece of leaked session context in text, or null. */
+export function findLeak(text) {
+  const m = LEAK.exec(text);
+  if (m) return m[0];
+  for (const e of text.match(EMAIL) ?? []) if (!ALLOWED_EMAIL.test(e)) return e;
+  return null;
 }
