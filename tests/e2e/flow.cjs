@@ -25,10 +25,16 @@ async function shot(page, name) {
   await page.screenshot({ path: path.join(SHOTS, name), fullPage: true });
 }
 
+/** True once the locator is hidden, waiting up to 5 s: the page's scripts may still be loading on a slow network. */
+async function hiddenSoon(locator) {
+  try { await locator.waitFor({ state: 'hidden', timeout: 5000 }); return true; } catch { return false; }
+}
+
 /** Answer the current quiz attempt, getting `wrong` questions wrong on purpose. */
 async function takeQuiz(page, wrong) {
+  await page.waitForLoadState('networkidle'); // the quiz's script must have bound its buttons
   await page.getByRole('button', { name: /Start the quiz|Try again/ }).click();
-  ok(!(await page.locator('.quiz button.start').isVisible()), 'start button is hidden while a quiz is under way');
+  ok(await hiddenSoon(page.locator('.quiz button.start')), 'start button is hidden while a quiz is under way');
   const data = JSON.parse(await page.locator('.quiz-data').textContent());
   for (let i = 0; i < data.draw; i++) {
     const prompt = await page.locator('.quiz legend').evaluate((l) => l.lastChild.textContent);
@@ -125,8 +131,8 @@ async function firstWrongIndex(labels, right, n) {
   ok((await page.locator('.feedback').count()) >= 1, 'Enter on Check answer shows feedback');
 
   // Certificate preview unlocked by module 1.
-  await page.goto(BASE + 'certificate/');
-  ok(!(await page.locator('#certificate').isVisible()) && !(await page.locator('#print').isVisible()), 'certificate and print button hidden until the preview is asked for');
+  await page.goto(BASE + 'certificate/', { waitUntil: 'networkidle' });
+  ok((await hiddenSoon(page.locator('#certificate'))) && (await hiddenSoon(page.locator('#print'))), 'certificate and print button hidden until the preview is asked for');
   ok(await page.locator('#show-preview').isEnabled(), 'certificate preview unlocked after module 1');
   await page.locator('#cert-name').fill('Ada Lovelace');
   await page.locator('#show-preview').click();
