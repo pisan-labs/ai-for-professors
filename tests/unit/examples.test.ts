@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { canaryLimit, findLeak, promptTokens, turnLimit } from '../../scripts/example-bounds.mjs';
+import { CANARY_DRIFT_TOKENS, CLOSING_CANARY_SINCE, canaryLimit, findLeak, promptTokens, turnLimit } from '../../scripts/example-bounds.mjs';
 
 
 const folders = [
@@ -36,11 +36,16 @@ for (const folder of folders) {
       assert.ok(t.canaryTokens <= canaryLimit(t.system), `the bare run read ${t.canaryTokens} prompt tokens, more than a clean run needs`);
 
       // Runs made after 16 December 2026 also make a bare run after the last turn.
+      const ranOn = Date.parse(`${t.ranOn} UTC`);
+      assert.ok(!Number.isNaN(ranOn), `ranOn is a date (${t.ranOn})`);
+      if (ranOn >= CLOSING_CANARY_SINCE) assert.equal(typeof t.canaryAfterTokens, 'number', 'runs after 16 December 2026 record the closing bare run');
       if (t.canaryAfterTokens !== undefined) {
         const afterText = readFileSync(join(dir, 'raw', `${name}-canary-after.json`), 'utf8');
         assert.equal(findLeak(afterText), null, 'no session context in the closing bare run');
-        assert.equal(promptTokens(JSON.parse(afterText).usage), t.canaryAfterTokens, 'canaryAfterTokens matches the closing bare run');
-        assert.ok(t.canaryAfterTokens <= canaryLimit(t.system), `the closing bare run read ${t.canaryAfterTokens} prompt tokens, more than a clean run needs`);
+        const after = JSON.parse(afterText);
+        assert.equal(after.is_error, false);
+        assert.equal(promptTokens(after.usage), t.canaryAfterTokens, 'canaryAfterTokens matches the closing bare run');
+        assert.ok(t.canaryAfterTokens <= t.canaryTokens + CANARY_DRIFT_TOKENS, `the closing bare run read ${t.canaryAfterTokens} prompt tokens, against ${t.canaryTokens} at the start`);
       }
 
       assert.equal(t.turns.length, spec.turns.length * 2, 'one reply per prompt');

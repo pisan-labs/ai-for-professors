@@ -2,7 +2,7 @@
 // on 16 December 2026, and pass the clean runs measured the same day.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CANARY_PROMPT, canaryLimit, findLeak, promptTokens, turnLimit } from '../../scripts/example-bounds.mjs';
+import { CANARY_PROMPT, PASS, canaryLimit, childEnv, findLeak, promptTokens, turnLimit } from '../../scripts/example-bounds.mjs';
 
 const SHORT = 'You are Claude.';
 const DEFAULT =
@@ -32,18 +32,50 @@ test('promptTokens counts cached and uncached input', () => {
   assert.equal(promptTokens(undefined), 0);
 });
 
-test('findLeak catches session context and email addresses', () => {
+test('findLeak catches session context and email addresses, in any case', () => {
   for (const text of [
     'Co-Authored-By: Claude',
+    'co-authored-by: x',
     'Claude-Session: https://claude.ai/code/session_x',
     '<system-reminder>',
-    'Scratchpad directory: /tmp/claude-0/s/1/scratchpad',
+    'System-Reminder',
+    'Scratchpad directory: /tmp/x',
+    'files under /tmp/claude-0/s/755542301878/',
     'saved under /root/.claude',
+    'the repository at /home/user/ai-for-professors',
     'The user email is someone@school.edu.',
+    'Write to Someone@Example-University.org',
   ]) assert.notEqual(findLeak(text), null, text);
 });
 
-test('findLeak passes ordinary text and GitHub no-reply addresses', () => {
-  assert.equal(findLeak('git config user.email "41898282+github-actions[bot]@users.noreply.github.com"'), null);
-  assert.equal(findLeak('My Canvas address is https://canvas.uw.edu and the course is BIOL 180.'), null);
+test('findLeak passes ordinary text, example domains, SSH remotes and package versions', () => {
+  for (const text of [
+    'git config user.email "41898282+github-actions[bot]@users.noreply.github.com"',
+    'My Canvas address is https://canvas.uw.edu and the course is BIOL 180.',
+    'git remote add origin git@github.com:owner/repo.git',
+    'npm install react@18.3.1',
+    'Email the TA at ta@example.edu.',
+  ]) assert.equal(findLeak(text), null, text);
+});
+
+test('childEnv passes only the allowlist, never a key or session variables', () => {
+  const parent = {
+    PATH: '/usr/bin', TMPDIR: '/tmp', HTTPS_PROXY: 'http://127.0.0.1:1', NODE_EXTRA_CA_CERTS: '/ca.pem',
+    HOME: '/home/someone', NODE_OPTIONS: '--require /evil.js', NODE_PATH: '/lib', ANTHROPIC_API_KEY: 'k',
+    ANTHROPIC_BASE_URL: 'https://x', CLAUDE_CODE_SESSION_ID: 's', CLAUDE_CODE_REMOTE: 'true', CLAUDE_CODE_USER_EMAIL: 'a@b.edu',
+  };
+  const child = childEnv(parent, '/tmp/afp-home-1');
+  assert.ok(child);
+  assert.deepEqual(Object.keys(child.env).sort(), ['HOME', 'HTTPS_PROXY', 'NODE_EXTRA_CA_CERTS', 'PATH', 'TMPDIR']);
+  assert.equal(child.env.HOME, '/tmp/afp-home-1');
+  assert.match(child.auth, /proxy/);
+  for (const k of PASS) assert.doesNotMatch(k, /^(NODE_OPTIONS|NODE_PATH|HOME)$|ANTHROPIC|CLAUDE/, `${k} is not on the allowlist`);
+});
+
+test('childEnv signs in with a subscription token when one is set, and refuses with no way in', () => {
+  const token = childEnv({ PATH: '/usr/bin', CLAUDE_CODE_OAUTH_TOKEN: 't', ANTHROPIC_API_KEY: 'k' }, '/h');
+  assert.equal(token?.env.CLAUDE_CODE_OAUTH_TOKEN, 't');
+  assert.equal(token?.env.ANTHROPIC_API_KEY, undefined);
+  assert.match(token?.auth ?? '', /CLAUDE_CODE_OAUTH_TOKEN/);
+  assert.equal(childEnv({ PATH: '/usr/bin', ANTHROPIC_API_KEY: 'k' }, '/h'), null);
 });

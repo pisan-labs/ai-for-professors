@@ -32,6 +32,7 @@ const base = import.meta.env.BASE_URL;
 
   <section id="map" aria-labelledby="map-title">
     <h2 id="map-title" class="visually-hidden">Module map</h2>
+    {drafts.size > 0 && <p class="hint">A module marked <strong>Draft</strong> is written, but I haven't yet read every source behind it.</p>}
     {
       PARTS.map((part) => (
         <section class="part" aria-labelledby={`part-${part.number}`}>
