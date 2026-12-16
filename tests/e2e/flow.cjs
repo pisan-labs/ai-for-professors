@@ -283,6 +283,17 @@ async function firstWrongIndex(labels, right, n) {
   await axe(page, 'gallery (dark)');
   await page.evaluate(() => { localStorage.setItem('afp:theme', 'light'); localStorage.removeItem('afp:gallery-demo:v1'); });
 
+  // The HintWise footer (claude-built-apps scripts/site-footer.mjs), once per page, styled (its CSP hash works),
+  // with "More apps" going to hintwise.org; on a live build, the platform's analytics tag.
+  await page.goto(BASE);
+  ok((await page.locator('site-footer[data-site-footer]').count()) === 1, 'the HintWise footer is on the page once');
+  ok((await page.locator('site-footer a', { hasText: 'hintwise.org' }).last().getAttribute('href')) === 'https://hintwise.org/', '"More apps" links to hintwise.org');
+  ok((await page.locator('site-footer aside').evaluate((el) => getComputedStyle(el).textAlign)) === 'center', 'the footer\'s own style applies (the CSP allows its hash)');
+  const tag = page.locator('script[src$="hw-events.js"]');
+  if (live) ok((await tag.count()) === 1 && (await tag.getAttribute('data-app')) === 'ai-for-professors', 'live: the analytics script is tagged for this course');
+  else ok((await tag.count()) === 0, 'demo: no analytics');
+  ok((await page.locator('link[rel="icon"]').count()) === 1, 'the HintWise favicon is set');
+
   // Projects index.
   await page.goto(BASE + 'projects/');
   ok((await page.locator('h1').textContent()) === 'Small projects', 'projects page loads');

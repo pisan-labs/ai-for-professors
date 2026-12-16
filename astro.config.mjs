@@ -4,6 +4,12 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { SIGN_IN_CSS } from './src/lib/platform/signin-styles.ts';
 
+// The HintWise footer (claude-built-apps scripts/site-footer.mjs, copied byte for
+// byte into src/lib/platform/site-footer.html) carries one <style> in its shadow
+// root; its hash is the platform's FOOTER_STYLE_CSP. The footer is on every page.
+const footer = readFileSync(new URL('./src/lib/platform/site-footer.html', import.meta.url), 'utf8');
+const FOOTER_STYLE = footer.match(/<style>([\s\S]*?)<\/style>/)[1];
+
 // The platform modules (src/lib/platform) read VITE_SUPABASE_URL and
 // VITE_SUPABASE_ANON_KEY. They are public values; while the backend is not
 // live they are empty, and the site runs without sign-in (src/lib/backend.json).
@@ -14,9 +20,10 @@ const live = (backend.live === true || process.env.AFP_BACKEND === 'on') && proc
 // Hosts the Content-Security-Policy allows beyond the site's own. Run it here with
 // the learner's own key calls api.anthropic.com from the browser. Once the backend
 // is live: sign-in, the database and the LLM gateway on auth.hintwise.org, and the
-// Turnstile check from challenges.cloudflare.com. The platform's sign-in panel adds
-// one <style> (hashed here), and Google's G logo carries style attributes, which
-// can style but never run code.
+// Turnstile check from challenges.cloudflare.com; the platform's cookieless
+// analytics (public/hw-events.js) also sends to auth.hintwise.org. The platform's
+// sign-in panel adds one <style> (hashed here), and Google's G logo carries style
+// attributes, which can style but never run code.
 const sha256 = (s) => `sha256-${createHash('sha256').update(s).digest('base64')}`;
 const connect = ["'self'", 'https://api.anthropic.com', ...(live ? ['https://auth.hintwise.org'] : [])];
 const turnstile = live ? ['https://challenges.cloudflare.com'] : [];
@@ -44,12 +51,12 @@ export default defineConfig({
         "form-action 'self'",
       ],
       scriptDirective: { resources: ["'self'", ...turnstile] },
-      ...(live && {
-        styleDirective: {
-          resources: ["'self'", { resource: "'unsafe-inline'", kind: 'attribute' }],
-          hashes: [sha256(SIGN_IN_CSS)],
-        },
-      }),
+      styleDirective: live
+        ? {
+            resources: ["'self'", { resource: "'unsafe-inline'", kind: 'attribute' }],
+            hashes: [sha256(FOOTER_STYLE), sha256(SIGN_IN_CSS)],
+          }
+        : { hashes: [sha256(FOOTER_STYLE)] },
     },
   },
   vite: {

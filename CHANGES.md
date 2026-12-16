@@ -90,3 +90,4 @@
 2026-12-16 [code] Gallery filter fits 375 px with ten project names (the select shrinks inside a flex label)
 2026-12-16 [code] backend.json live: true (PManager: migrations, schema, check and gateway caps applied); html carries data-backend, and the e2e flow tests either a live or a demo build
 2026-12-16 [code] Hotfix: sign-in is the last header item, so its email-code panel stays on screen on phones (it opened off the left edge on an iPhone); e2e checks each step at 375 and 390 px
+2026-12-16 [code] HintWise footer (embedded byte for byte, its style hash in the CSP), favicon, and the platform's cookieless analytics (hw-events.js, live builds); copies pinned by sha256
