@@ -94,3 +94,4 @@
 2026-12-16 [doc] Privacy page, review of #15: what the device keeps once signed in, the Google profile, the email-code log (30 days, keyed hashes) and mail service, and what Delete my account does and does not reach
 2026-12-16 [code] e2e waits for the gallery's ?project= preselect instead of reading it at once (it failed against production at 4d9e5d1)
 2026-12-16 [doc] Privacy page, diff check of #15: the stored sign-in session holds the email address and name; the browser id and code time are kept when a code is asked for, signed in or not
+2026-12-16 [doc] Privacy page: the stored session holds the Google profile only with Google sign-in; when the code time and the browser id are removed
