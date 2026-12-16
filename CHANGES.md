@@ -53,3 +53,4 @@
 2026-12-16 [code] Security headers: a hash-based Content-Security-Policy meta tag from Astro on every page (own host only), and frame-ancestors, X-Frame-Options, nosniff, Referrer-Policy, HSTS and Permissions-Policy in netlify.toml
 2026-12-16 [code] CSP follow-up: the theme script is a file loaded first in body (after the policy, before paint); the build check fails on any inline script outside the policy or before it; e2e ignores Netlify's preview toolbar messages
 2026-12-16 [code] Review minors on #1: one line per CHANGES.md entry, course length about 9 hours (525 minutes), a malformed hash no longer throws in Tabs, transcript links only for http(s), mailto and in-page targets, e2e waits for page state instead of racing scripts
+2026-12-16 [doc] Source pass, modules 1 to 7: modules 1, 3 to 7 checked; module 2 stays draft (5 sources unreadable); fixed Deep Blue, LLaMA, constitution, custom GPTs, Free plan, GDPR wording
