@@ -75,8 +75,14 @@ async function firstWrongIndex(labels, right, n) {
 
   // Content-Security-Policy: Astro's meta tag with hashes, no 'unsafe-inline'.
   await page.goto(BASE);
+  // A live build has sign-in and the shared gallery (src/lib/backend.json); a demo build has neither.
+  // On a live build this suite only reads from the shared database, never writes.
+  const live = (await page.locator('html').getAttribute('data-backend')) === 'live';
+  console.log(`(testing a ${live ? 'live' : 'demo'} build)`);
   const csp = await page.locator('meta[http-equiv="content-security-policy"]').getAttribute('content');
-  ok(/default-src 'self'/.test(csp) && /script-src 'self' 'sha256-/.test(csp) && !/unsafe-inline/.test(csp), 'pages carry a hash-based Content-Security-Policy');
+  // Live, the platform's sign-in buttons set inline style attributes, so style-src-attr allows them; nothing else may.
+  const cspRest = live ? csp.replace("style-src-attr 'unsafe-inline'", '') : csp;
+  ok(/default-src 'self'/.test(csp) && /script-src 'self'[^;]*'sha256-/.test(csp) && !/unsafe-inline/.test(cspRest), 'pages carry a hash-based Content-Security-Policy');
 
   // Certificate locked before any quiz is passed.
   await page.goto(BASE + 'certificate/');
@@ -225,38 +231,52 @@ async function firstWrongIndex(labels, right, n) {
   }
 
 
-  // Gallery (demo mode until the backend is live): share, validation, thumbs up, report, remove.
-  await page.evaluate(() => { localStorage.removeItem('afp:gallery-demo:v1'); localStorage.setItem('afp:theme', 'light'); });
-  await page.goto(BASE + 'gallery/');
-  ok(await page.locator('#demo-note').isVisible(), 'gallery says it is a demo while the backend is off');
-  ok((await page.locator('#list-status').textContent()).includes('Nothing shared'), 'empty gallery says so');
-  await page.locator('#f-url').fill('https://example.com/not-claude');
-  await page.getByRole('button', { name: 'Share', exact: true }).click();
-  ok((await page.locator('#e-url').textContent()).includes('claude.ai'), 'a non-Claude link is refused with a reason');
-  ok((await page.locator('#e-consent').textContent()).length > 0, 'sharing needs both boxes ticked');
-  await page.locator('#f-url').fill('https://claude.ai/public/artifacts/0f3c2a9e-1b2c-4d5e-8f90-123456789abc?ref=x');
-  await page.locator('#f-title').fill('Cell biology flashcards');
-  await page.locator('#f-description').fill('Twenty cards for week 2.');
-  await page.locator('#f-name').fill('Test Teacher');
-  await page.locator('#f-public').check();
-  await page.locator('#f-own').check();
-  await page.getByRole('button', { name: 'Share', exact: true }).click();
-  await page.waitForSelector('.gallery-item');
-  ok((await page.locator('.gallery-item .by').first().textContent()).includes('Shared by Test Teacher'), 'the shared item shows the name typed');
-  ok((await page.locator('.gallery-item a').first().getAttribute('href')) === 'https://claude.ai/public/artifacts/0f3c2a9e-1b2c-4d5e-8f90-123456789abc', 'the link is stored without its query string');
-  const vote = page.locator('.gallery-item .vote').first();
-  await vote.click();
-  await page.waitForFunction(() => document.querySelector('.gallery-item .vote')?.getAttribute('aria-pressed') === 'true');
-  ok((await page.locator('.gallery-item .vote').first().textContent()).includes('1 thumb up'), 'thumbs up counts one');
-  await page.locator('.gallery-item .vote').first().click();
-  await page.waitForFunction(() => document.querySelector('.gallery-item .vote')?.getAttribute('aria-pressed') === 'false');
-  ok((await page.locator('.gallery-item .vote').first().textContent()).includes('0 thumbs up'), 'a second click takes the thumbs up back');
-  await axe(page, 'gallery (light)');
-  await shot(page, '06-gallery.png');
-  page.once('dialog', (d) => d.accept());
-  await page.locator('.gallery-item .remove').first().click();
-  await page.waitForFunction(() => document.querySelectorAll('.gallery-item').length === 0);
-  ok(true, 'the person removes their own item');
+  // Gallery. Demo build: share, validation, thumbs up, report, remove, all in this browser.
+  // Live build: the list comes from the shared database, and a visitor who is not signed in can look but not share or vote.
+  if (!live) {
+    await page.evaluate(() => { localStorage.removeItem('afp:gallery-demo:v1'); localStorage.setItem('afp:theme', 'light'); });
+    await page.goto(BASE + 'gallery/');
+    ok(await page.locator('#demo-note').isVisible(), 'gallery says it is a demo while the backend is off');
+    ok((await page.locator('#list-status').textContent()).includes('Nothing shared'), 'empty gallery says so');
+    await page.locator('#f-url').fill('https://example.com/not-claude');
+    await page.getByRole('button', { name: 'Share', exact: true }).click();
+    ok((await page.locator('#e-url').textContent()).includes('claude.ai'), 'a non-Claude link is refused with a reason');
+    ok((await page.locator('#e-consent').textContent()).length > 0, 'sharing needs both boxes ticked');
+    await page.locator('#f-url').fill('https://claude.ai/public/artifacts/0f3c2a9e-1b2c-4d5e-8f90-123456789abc?ref=x');
+    await page.locator('#f-title').fill('Cell biology flashcards');
+    await page.locator('#f-description').fill('Twenty cards for week 2.');
+    await page.locator('#f-name').fill('Test Teacher');
+    await page.locator('#f-public').check();
+    await page.locator('#f-own').check();
+    await page.getByRole('button', { name: 'Share', exact: true }).click();
+    await page.waitForSelector('.gallery-item');
+    ok((await page.locator('.gallery-item .by').first().textContent()).includes('Shared by Test Teacher'), 'the shared item shows the name typed');
+    ok((await page.locator('.gallery-item a').first().getAttribute('href')) === 'https://claude.ai/public/artifacts/0f3c2a9e-1b2c-4d5e-8f90-123456789abc', 'the link is stored without its query string');
+    const vote = page.locator('.gallery-item .vote').first();
+    await vote.click();
+    await page.waitForFunction(() => document.querySelector('.gallery-item .vote')?.getAttribute('aria-pressed') === 'true');
+    ok((await page.locator('.gallery-item .vote').first().textContent()).includes('1 thumb up'), 'thumbs up counts one');
+    await page.locator('.gallery-item .vote').first().click();
+    await page.waitForFunction(() => document.querySelector('.gallery-item .vote')?.getAttribute('aria-pressed') === 'false');
+    ok((await page.locator('.gallery-item .vote').first().textContent()).includes('0 thumbs up'), 'a second click takes the thumbs up back');
+    await axe(page, 'gallery (light)');
+    await shot(page, '06-gallery.png');
+    page.once('dialog', (d) => d.accept());
+    await page.locator('.gallery-item .remove').first().click();
+    await page.waitForFunction(() => document.querySelectorAll('.gallery-item').length === 0);
+    ok(true, 'the person removes their own item');
+  } else {
+    await page.evaluate(() => localStorage.setItem('afp:theme', 'light'));
+    await page.goto(BASE + 'gallery/');
+    await page.waitForFunction(() => !/Loading/i.test(document.querySelector('#list-status')?.textContent ?? '') || document.querySelector('.gallery-item'));
+    ok(!(await page.locator('#demo-note').isVisible()), 'no demo note on a live build');
+    ok(await page.locator('#signin-needed').isVisible() && !(await page.locator('#share-form').isVisible()), 'signed out: no share form, a note to sign in');
+    ok((await page.locator('#signin').textContent()).includes('Sign in'), 'the header shows the sign-in buttons');
+    const votes = page.locator('.gallery-item .vote');
+    ok((await votes.count()) === 0 || (await votes.first().isDisabled()), 'a visitor who is not signed in cannot vote');
+    await axe(page, 'gallery (light)');
+    await shot(page, '06-gallery.png');
+  }
   await page.evaluate(() => localStorage.setItem('afp:theme', 'dark'));
   await page.goto(BASE + 'gallery/?project=other');
   ok((await page.locator('#f-tag').inputValue()) === 'other', '?project= preselects what the item goes with');
@@ -285,8 +305,13 @@ async function firstWrongIndex(labels, right, n) {
   });
   await page.goto(BASE + 'modules/how-llms-work/');
   const runit = page.locator('[data-runit]').first();
-  ok(await runit.locator('input[value="gateway"]').isDisabled(), 'the HintWise key is off until sign-in launches');
-  ok(await runit.locator('input[value="byok"]').isChecked(), 'own key is chosen when the HintWise key is off');
+  if (!live) {
+    ok(await runit.locator('input[value="gateway"]').isDisabled(), 'the HintWise key is off until sign-in launches');
+    ok(await runit.locator('input[value="byok"]').isChecked(), 'own key is chosen when the HintWise key is off');
+  } else {
+    ok(await runit.locator('input[value="gateway"]').isEnabled() && (await runit.locator('input[value="gateway"]').isChecked()), 'live: the HintWise key is offered first');
+    await runit.locator('input[value="byok"]').check();
+  }
   await runit.locator('.runit-go').click();
   ok((await runit.locator('.runit-status').textContent()).includes('topic'), 'asks for a topic first');
   await runit.locator('.runit-topic').fill('opportunity cost');

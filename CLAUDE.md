@@ -2,7 +2,7 @@
 
 A free 20-module course for college and university teachers. The plan, the questions and the decisions live in pisan-labs/hintwise-workflow `projects/ai-for-professors/` (PLAN.md and the card); read them first.
 
-- **Checks before every commit:** `npm test`, `npm run check`, and `npx astro check`. Before a pull request, also `npm run e2e` against `npm run preview`.
+- **Checks before every commit:** `npm test`, `npm run check`, and `npx astro check`. Before a pull request, also `npm run e2e` against `npm run preview` (a live build; it only reads from the shared database), against a demo build (`AFP_BACKEND=off`), and `npm run e2e:live`.
 - **Branches and releases:** work on a branch and open a pull request. PManager reviews (a fresh Reviewer) and merges; nothing here deploys on its own word.
 - **Content rules:**
   - Every worked example is run in Claude for real and pasted verbatim with its date and how it ran. A run in claude.ai records its date and plan. A run through the `claude` command-line tool (`scripts/run-example.mjs`, on the subscription, never an API key) records its date, the tool's version, the model and the system prompt instead, keeps the tool's raw output in `examples/raw/`, and says on the page that it was not the claude.ai app (owner's default, 16 December 2026, question 29). Until then, the `Example` component is marked `pending`. Never invent a transcript.
