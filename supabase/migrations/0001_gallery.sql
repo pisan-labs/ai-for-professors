@@ -20,9 +20,9 @@
 -- - 3 reports from different people hide an item until an admin looks; admins
 --   (platform.admins) restore or delete; 5 shares a person a day (question 23).
 -- - Shares are counted from share_log, which a person cannot delete from, so
---   removing an item does not give a share back. A link hidden by reports or by
---   an admin, or removed by its owner after a report, goes on blocked_links and
---   cannot be shared again until an admin restores it.
+--   removing an item does not give a share back. A link hidden by reports (3
+--   people, never its owner) or by an admin goes on blocked_links and cannot be
+--   shared again until an admin restores the item or unblocks the link.
 
 create schema if not exists app_ai_for_professors;
 comment on schema app_ai_for_professors is 'ai-for-professors: the course gallery of shared Claude artifacts; dropping the schema retires it.';
@@ -75,10 +75,10 @@ create table if not exists app_ai_for_professors.share_log (
 create index if not exists share_log_user_created_idx on app_ai_for_professors.share_log (user_id, created_at);
 comment on table app_ai_for_professors.share_log is 'When each person shared, for the 5-a-day limit; no link or content. Written only by share_item().';
 
--- Links that may not be shared again: hidden by reports or an admin, or removed by their owner after a report.
+-- Links that may not be shared again: hidden by three people's reports or by an admin.
 create table if not exists app_ai_for_professors.blocked_links (
   url text primary key,
-  reason text not null check (reason in ('reports', 'admin', 'removed-after-report')),
+  reason text not null check (reason in ('reports', 'admin')),
   created_at timestamptz not null default now()
 );
 comment on table app_ai_for_professors.blocked_links is 'Artifact links that cannot be shared again until an admin restores them; no personal data. Written only by the functions.';
@@ -159,18 +159,13 @@ $$;
 
 create or replace function app_ai_for_professors.remove_item(p_id uuid) returns boolean
 language plpgsql volatile security definer set search_path = '' as $$
-declare
-  item record;
 begin
-  select i.id, i.url, i.user_id into item from app_ai_for_professors.shared_items i
+  -- A link hidden by reports or an admin is already on blocked_links, so
+  -- removing it does not free it. Removal alone blocks nothing: a single report
+  -- the owner cannot see must not lock the link for everyone.
+  delete from app_ai_for_professors.shared_items i
   where i.id = p_id and (i.user_id = auth.uid() or app_ai_for_professors.is_admin());
-  if not found then return false; end if;
-  -- A reported link stays blocked after its owner removes it, so it cannot come back without its reports.
-  if exists (select 1 from app_ai_for_professors.reports r where r.item_id = p_id) then
-    insert into app_ai_for_professors.blocked_links (url, reason) values (item.url, 'removed-after-report') on conflict do nothing;
-  end if;
-  delete from app_ai_for_professors.shared_items where id = p_id;
-  return true;
+  return found;
 end
 $$;
 
@@ -206,6 +201,9 @@ begin
   if uid is null then raise exception 'sign-in-required' using errcode = '28000'; end if;
   if not exists (select 1 from app_ai_for_professors.shared_items i where i.id = p_id) then
     raise exception 'not-found' using errcode = 'P0002';
+  end if;
+  if exists (select 1 from app_ai_for_professors.shared_items i where i.id = p_id and i.user_id = uid) then
+    raise exception 'own-item' using errcode = '42501';
   end if;
   -- Control characters (a pasted tab or line break) become spaces rather than an error.
   insert into app_ai_for_professors.reports (item_id, user_id, reason)
@@ -257,6 +255,26 @@ begin
 end
 $$;
 
+-- Admins: the blocked links, and unblocking one whose item is gone (an item still
+-- listed is restored with admin_set_hidden, which also unblocks its link).
+create or replace function app_ai_for_professors.admin_blocked_links()
+returns table (url text, reason text, created_at timestamptz)
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not app_ai_for_professors.is_admin() then raise exception 'admin-only' using errcode = '42501'; end if;
+  return query select b.url, b.reason, b.created_at from app_ai_for_professors.blocked_links b order by b.created_at desc;
+end
+$$;
+
+create or replace function app_ai_for_professors.admin_unblock_link(p_url text) returns boolean
+language plpgsql volatile security definer set search_path = '' as $$
+begin
+  if not app_ai_for_professors.is_admin() then raise exception 'admin-only' using errcode = '42501'; end if;
+  delete from app_ai_for_professors.blocked_links where url = rtrim(btrim(p_url), '/');
+  return found;
+end
+$$;
+
 -- For the HintWise admin list (service role only): items shared per person.
 create or replace function app_ai_for_professors.admin_user_counts()
 returns table (user_id uuid, counts jsonb)
@@ -271,7 +289,8 @@ revoke all on all functions in schema app_ai_for_professors from public, anon, a
 grant execute on function app_ai_for_professors.gallery(text) to anon, authenticated;
 grant execute on function app_ai_for_professors.share_item(text, text, text, text, text, boolean), app_ai_for_professors.remove_item(uuid),
   app_ai_for_professors.set_vote(uuid, boolean), app_ai_for_professors.report_item(uuid, text),
-  app_ai_for_professors.is_admin(), app_ai_for_professors.admin_items(), app_ai_for_professors.admin_set_hidden(uuid, boolean) to authenticated;
+  app_ai_for_professors.is_admin(), app_ai_for_professors.admin_items(), app_ai_for_professors.admin_set_hidden(uuid, boolean),
+  app_ai_for_professors.admin_blocked_links(), app_ai_for_professors.admin_unblock_link(text) to authenticated;
 grant execute on function app_ai_for_professors.admin_user_counts() to service_role;
 
 -- ---- The LLM gateway ------------------------------------------------------------------

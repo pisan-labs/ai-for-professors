@@ -120,7 +120,7 @@ export class DemoStore implements GalleryStore {
   }
 
   // As in the database: shares are counted from a log that removing an item does not shorten,
-  // and a reported link that is removed or hidden cannot be shared again.
+  // and a link hidden by reports cannot be shared again.
   private readList(key: string, fallback: string[]): string[] {
     if (!this.storage) return fallback;
     try {
@@ -178,8 +178,6 @@ export class DemoStore implements GalleryStore {
 
   async remove(id: string): Promise<boolean> {
     const rows = this.read();
-    const gone = rows.find((r) => r.id === id && r.mine);
-    if (gone && gone.reports > 0) this.writeList(DEMO_BLOCKED_KEY, [...this.readList(DEMO_BLOCKED_KEY, this.memoryBlocked), gone.url]);
     const keep = rows.filter((r) => !(r.id === id && r.mine));
     this.write(keep);
     return keep.length !== rows.length;

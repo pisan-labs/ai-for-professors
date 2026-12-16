@@ -92,6 +92,7 @@ select set_config('request.jwt.claim.sub', :'C', false);
 select app_ai_for_professors.share_item('Cy', 'Kinematics quiz', '', 'https://claude.ai/public/artifacts/cccccccc-0001/', 'other', true);
 select pg_temp.expect((select url from app_ai_for_professors.shared_items limit 1) = 'https://claude.ai/public/artifacts/cccccccc-0001', 'the link is stored without its trailing slash');
 select pg_temp.expect_error($$select app_ai_for_professors.share_item('Cy', 'Twice', '', 'https://claude.ai/public/artifacts/cccccccc-0001', 'other', true)$$, 'already-shared', 'with or without the slash, one artifact is one item');
+select pg_temp.expect_error($$select app_ai_for_professors.report_item((select id from app_ai_for_professors.gallery() where title = 'Kinematics quiz'), 'mine')$$, 'own-item', 'no one can report their own item');
 select set_config('request.jwt.claim.sub', :'D', false);
 select app_ai_for_professors.report_item((select id from app_ai_for_professors.gallery() where title = 'Kinematics quiz'), E'tab\there\nnew line');
 select set_config('request.jwt.claim.sub', :'C', false);
@@ -100,7 +101,7 @@ reset role;
 select pg_temp.expect((select reason from app_ai_for_professors.reports r join app_ai_for_professors.shared_items i on i.id = r.item_id where i.title = 'Kinematics quiz') = 'tab here new line', 'control characters in a reason become spaces');
 set role authenticated;
 select pg_temp.expect(app_ai_for_professors.remove_item((select id from app_ai_for_professors.gallery() where title = 'Kinematics quiz')), 'C removes the reported item');
-select pg_temp.expect_error($$select app_ai_for_professors.share_item('Cy', 'Back again', '', 'https://claude.ai/public/artifacts/cccccccc-0001', 'other', true)$$, 'link-blocked', 'a reported link removed by its owner cannot be shared again');
+select pg_temp.expect(app_ai_for_professors.share_item('Cy', 'Back again', '', 'https://claude.ai/public/artifacts/cccccccc-0001', 'other', true) is not null, 'one report and a removal block nothing: the link can be shared again');
 
 -- A link hidden by three reports stays blocked even after its owner deletes it; an admin restore unblocks it.
 select set_config('request.jwt.claim.sub', :'D', false);
@@ -123,8 +124,14 @@ select pg_temp.expect(app_ai_for_professors.admin_set_hidden((select id from app
 select set_config('request.jwt.claim.sub', :'D', false);
 select pg_temp.expect(app_ai_for_professors.remove_item((select id from app_ai_for_professors.shared_items where title = 'Spammy again')), 'D deletes the hidden item');
 select pg_temp.expect_error($$select app_ai_for_professors.share_item('Di', 'Third time', '', 'https://claude.ai/public/artifacts/dddddddd-0001', 'other', true)$$, 'link-blocked', 'a link an admin hid cannot come back by deleting and re-sharing');
+select pg_temp.expect_error($$select app_ai_for_professors.admin_unblock_link('https://claude.ai/public/artifacts/dddddddd-0001')$$, 'admin-only', 'only an admin unblocks a link');
+select set_config('request.jwt.claim.sub', :'ADMIN', false);
+select pg_temp.expect((select count(*) from app_ai_for_professors.admin_blocked_links()) = 1, 'admin sees the blocked link');
+select pg_temp.expect(app_ai_for_professors.admin_unblock_link('https://claude.ai/public/artifacts/dddddddd-0001/'), 'admin unblocks a link whose item is gone');
+select set_config('request.jwt.claim.sub', :'D', false);
+select pg_temp.expect(app_ai_for_professors.share_item('Di', 'Fourth time', '', 'https://claude.ai/public/artifacts/dddddddd-0001', 'other', true) is not null, 'an unblocked link can be shared again');
 reset role;
-select pg_temp.expect((select count(*) from app_ai_for_professors.share_log) = 8, 'the share log kept every share (A 5, C 1, D 2)');
+select pg_temp.expect((select count(*) from app_ai_for_professors.share_log) = 10, 'the share log kept every share (A 5, C 2, D 3)');
 select pg_temp.expect((select count(*) from app_ai_for_professors.votes) = 0, 'votes went with the item');
 select pg_temp.expect((select count(*) from platform.llm_apps where slug = 'ai-for-professors' and not enabled) = 1, 'the gateway row exists, switched off');
 

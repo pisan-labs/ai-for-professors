@@ -91,7 +91,7 @@ test('demo store: share, list, vote, remove, limits', async () => {
   await assert.rejects(store.vote(id, true), /not-found/);
   assert.ok(await store.remove('id2'));
   assert.equal((await store.list()).length, 4);
-  await assert.rejects(store.share({ ...good, url: good.url }), /link-blocked/, 'a reported link cannot be shared again');
+  await assert.rejects(store.share({ ...good, url: good.url }), /link-blocked/, 'a link hidden by a report cannot be shared again');
   assert.ok(storage.m.has(DEMO_KEY));
 });
 
