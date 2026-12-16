@@ -124,6 +124,9 @@
 2026-12-16 [code] Progress sync rework (review): newer change wins for ticks, capstone and certificate name; 100 rows a person; a second account on a shared browser gets its own copy; unchanged records not sent
 2026-12-16 [code] #21 diff-check minors: local delete forgets the synced account; a change during a sync is still sent; untimed ticks OR on both sides; certificate name box follows syncs
 2026-12-16 [doc] Privacy wording after #21: sign-in also syncs progress; the certificate name is sent; clearing site data leaves the account's copy; notes never in the account
+2026-12-16 [decision] Question 27 answered by the owner: a claude.ai share link is https://claude.ai/public/artifacts/<uuid>, sometimes ending #no_universal_links; the gallery already accepts it (test added)
+2026-12-16 [decision] Question 34 defaulted to the recommendation: the gallery page accepts only https://claude.ai/public/artifacts/<id> links (the database check stays wider); to undo, add the /artifact/ and /code/artifact/ forms back to LINK_PATTERN
+2026-12-16 [code] Pages read a __AFP_LIVE__ build constant, so a .env file can't make a demo build look live; .env ignored; demo About says its pages send no visit counts
 2026-12-16 [doc] Module 23 (practice-problem app, draft): three real runs, all 20 quiz answers checked by hand, the quiz clicked through in a browser, Claude's Supabase SQL probed on Postgres
 2026-12-16 [doc] Modules 24 (Canvas assistant) and 25 (scheduled jobs, Claude Code), drafts: real runs, counts checked by script, Claude's sign-in lock and keep-alive tested; sources checked against today's docs
 2026-12-16 [code] #27 review: leak check treats JSON escapes as spaces instead of skipping addresses before "("; an allowed address glued to another @ is caught; /home/runner/ exemption removed
