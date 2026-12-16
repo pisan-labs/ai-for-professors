@@ -35,6 +35,13 @@ export interface AskRequest {
   model?: string;
   max_tokens?: number;
   tools?: Tool[];
+  /**
+   * Course addition to the template: the gateway passes `thinking` through
+   * (claude-built-apps platform/src/gateway/thinking.ts). claude-haiku-5-5
+   * thinks adaptively unless told `{ type: 'disabled' }`, and thinking counts
+   * toward max_tokens.
+   */
+  thinking?: { type: 'disabled' | 'adaptive' | 'between_tools' };
 }
 
 /** The minimum of the Anthropic client that BYOK mode uses. */
@@ -156,6 +163,7 @@ export function requestBody(req: AskRequest): Anthropic.Messages.MessageCreatePa
   };
   if (req.system) body.system = req.system;
   if (req.tools) body.tools = req.tools;
+  if (req.thinking) (body as unknown as { thinking: AskRequest['thinking'] }).thinking = req.thinking;
   return body;
 }
 

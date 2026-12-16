@@ -57,7 +57,7 @@ const modelName = 'Claude Haiku 5.5';
 </section>
 
 <script>
-  import { RUNIT_MODEL, RUNIT_MAX_TOKENS, RUNIT_SYSTEM, fillPrompt, topicProblem, capMessage, runError, looksLikeKey } from '../scripts/runit-core';
+  import { RUNIT_MODEL, RUNIT_MAX_TOKENS, RUNIT_SYSTEM, RUNIT_THINKING, fillPrompt, topicProblem, capMessage, runError, looksLikeKey } from '../scripts/runit-core';
 
   const live = Boolean(import.meta.env.VITE_SUPABASE_URL);
   const MODE_KEY = 'hintwise.llmMode';
@@ -133,7 +133,7 @@ const modelName = 'Claude Haiku 5.5';
         if (useByok && !store) llm.setByokKey(key, callStorage);
         const ask = () =>
           llm.ask(
-            { system: RUNIT_SYSTEM, model: RUNIT_MODEL, max_tokens: RUNIT_MAX_TOKENS, messages: [{ role: 'user', content: prompt }] },
+            { system: RUNIT_SYSTEM, model: RUNIT_MODEL, max_tokens: RUNIT_MAX_TOKENS, thinking: RUNIT_THINKING, messages: [{ role: 'user', content: prompt }] },
             { mode: useByok ? 'byok' : 'gateway', storage: callStorage },
           );
         // One at a time, so a cap stops the rest instead of failing them all.

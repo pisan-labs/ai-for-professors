@@ -151,3 +151,10 @@ describe('ask in each mode', () => {
     await expect(ask({ messages }, { mode: 'gateway', getToken: async () => 'jwt', fetch: vi.fn() })).rejects.toThrow(LlmUnavailable);
   });
 });
+
+describe('thinking (course addition)', () => {
+  it('passes thinking through when asked, and leaves it out otherwise', () => {
+    expect(requestBody({ messages, thinking: { type: 'disabled' } })).toMatchObject({ thinking: { type: 'disabled' } });
+    expect(requestBody({ messages })).not.toHaveProperty('thinking');
+  });
+});
