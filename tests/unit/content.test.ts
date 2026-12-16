@@ -45,3 +45,15 @@ for (const folder of folders) {
     assert.ok(quiz.questions.length >= 8, 'pools hold at least 8 questions');
   });
 }
+
+// Small projects: front matter present, no em dashes, the starter prompt keeps the questions line.
+const projectsDir = 'content/projects';
+for (const slug of existsSync(projectsDir) ? readdirSync(projectsDir) : []) {
+  test(`project ${slug} is well formed`, () => {
+    const mdx = readFileSync(join(projectsDir, slug, 'index.mdx'), 'utf8');
+    assert.doesNotMatch(mdx, /—/, 'no em dashes');
+    const fm = parse(mdx.split('---')[1]);
+    assert.ok(fm.title && fm.description && fm.youGet, 'title, description and youGet');
+    assert.match(mdx, /Ask me any questions before you start\./, 'the starter prompt asks for questions first');
+  });
+}
