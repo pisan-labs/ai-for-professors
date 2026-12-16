@@ -61,7 +61,11 @@ async function firstWrongIndex(labels, right, n) {
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  // On a deploy preview, Netlify injects its toolbar (an iframe from app.netlify.com and a styled div),
+  // which the site's Content-Security-Policy rightly blocks. Those messages are not the site's.
+  const preview = /deploy-preview-\d+--/.test(BASE);
+  const fromToolbar = (t) => preview && /app\.netlify\.com|Applying inline style violates/.test(t);
+  page.on('console', (m) => { if (m.type() === 'error' && !fromToolbar(m.text())) errors.push(m.text()); });
 
   // Content-Security-Policy: Astro's meta tag with hashes, no 'unsafe-inline'.
   await page.goto(BASE);
