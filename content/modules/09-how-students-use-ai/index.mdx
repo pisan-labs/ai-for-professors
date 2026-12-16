@@ -19,13 +19,13 @@ sources:
     note: A majority of US college students use AI in coursework at least weekly, about one in five daily; about half say their school discourages or prohibits AI use.
   - title: Anthropic, "Anthropic Education Report, How university students use Claude" (8 April 2025)
     url: https://www.anthropic.com/news/anthropic-education-report-how-university-students-use-claude
-    note: 574,740 student conversations from higher-education accounts; about 47% direct; creating and improving educational content 39.3%; computer science 38.6% of conversations.
+    note: 574,740 student conversations from higher-education accounts; about 47% direct; creating and improving educational content 39.3%; computer science 38.6% of conversations in the body of the report (its key findings say 36.8%).
   - title: H. Bastani and others, "Generative AI without guardrails can harm learning, Evidence from high school mathematics", PNAS 122 (2025)
     url: https://doi.org/10.1073/pnas.2422633122
     note: About a thousand students; unrestricted access raised practice performance, then exam performance without AI fell 17%; a tutor with safeguards largely removed the harm.
   - title: G. Kestin and others, "AI tutoring outperforms in-class active learning", Scientific Reports 15 (2025)
     url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/
-    note: A randomized trial in a Harvard physics course; median learning gains with an instructor-designed AI tutor more than double those of the active-learning class.
+    note: A randomized crossover trial in a Harvard introductory physics course (194 eligible students, two lessons); median learning gains on the AI-tutored lesson more than double those on the matched active-learning lesson.
 ---
 
 import TryIt from '../../../src/components/TryIt.astro';
@@ -33,16 +33,16 @@ import CheckIt from '../../../src/components/CheckIt.astro';
 import Example from '../../../src/components/Example.astro';
 import survey from './examples/student-survey.json';
 
-Before you change an assignment or write a policy, it's worth knowing what your students actually do. The short version: nearly all of them use AI, for nearly everything, and more often than they tell you.
+Before you change an assignment or write a policy, it's worth knowing what your students actually do. The short version: in the UK nearly every student uses AI, in the US most use it every week, and the share putting AI text straight into their work is growing.
 
 ## The numbers
 
 Two recent surveys, one on each side of the Atlantic:
 
-- **In the UK,** the Higher Education Policy Institute surveyed 1,054 full-time undergraduates in December 2025. 95% used AI in at least one way, and 94% used it to help with assessed work. 12% said they put AI-generated text directly into assessed work, up from 3% two years earlier.
+- **In the UK,** the Higher Education Policy Institute surveyed 1,054 full-time undergraduates in December 2025. 95% used AI in at least one way, and 94% used it to help with assessed work. 12% said they put AI-generated text directly into assessed work, up from 8% a year earlier and 3% two years earlier.
 - **In the US,** a Lumina Foundation and Gallup survey published in April 2026 found that a majority of college students use AI in their coursework at least weekly, and about one in five use it daily.
 
-Both are self-reported. People tend to under-report the things they're unsure are allowed, so I'd read these as a floor.
+Both are self-reported. My guess is that people under-report the things they're unsure are allowed, so I'd read the 12% as a floor.
 
 What's changed in two years isn't whether students use AI. It's how ordinary it has become. For most of your students, asking an AI is as unremarkable as searching the web was for us.
 
@@ -50,9 +50,9 @@ What's changed in two years isn't whether students use AI. It's how ordinary it 
 
 Surveys ask students what they do. Usage data shows it. In April 2025, Anthropic published an analysis of 574,740 conversations with Claude from university accounts, with personal details removed.
 
-Two findings stand out. First, nearly half the conversations were **direct**: the student wanted an answer or a finished piece of work with little back-and-forth. The rest were collaborative, with the student working through a problem with Claude. Second, the most common task was creating and improving educational content, at 39% of conversations: essays, summaries, practice questions, explanations.
+Two findings stand out. First, about 47% of the conversations were **direct**: the student wanted an answer or a finished piece of work with little back-and-forth. The rest were largely collaborative, with the student working through a problem with Claude. Second, the most common task was creating and improving educational content, at 39% of conversations: essays, summaries, practice questions, explanations.
 
-One caution: computer science made up 38.6% of the conversations, far more than its share of students. Claude's users skew toward coding, so this is one tool's picture, not every student's.
+One caution: computer science made up well over a third of the conversations (38.6% in the body of the report, 36.8% in its summary), far more than its share of students. Claude's users skew toward coding, so this is one tool's picture, not every student's.
 
 Direct isn't the same as cheating, either. A student asking for a quick definition at 11 pm is using it the way you'd use a textbook index. Whether a given use is fine depends on your course and your assignment, which is what modules 11 and 13 are about.
 
@@ -60,15 +60,15 @@ Direct isn't the same as cheating, either. A student asking for a quick definiti
 
 Both, and the difference is design. Two studies make the point well.
 
-In a field experiment with about a thousand high school math students in Turkey, students with unrestricted access to a ChatGPT-style assistant did better on practice problems. When the assistant was taken away for the exam, they did 17% worse than students who never had it. A second version, designed as a tutor that gave hints instead of answers, largely removed the harm. Students had used the unrestricted version as a crutch.
+In a field experiment with about a thousand high school math students in Turkey, students with unrestricted access to a ChatGPT-style assistant did better on practice problems. When the assistant was taken away for the exam, they did 17% worse than students who never had it. A second version, designed as a tutor that gave teacher-designed hints instead of answers, largely removed the harm, though it didn't make students better than those without AI. The authors' word for how students used the unrestricted version: a "crutch". They asked for solutions and copied them.
 
-In a randomized trial in an introductory physics course at Harvard, students who learned from an AI tutor designed by the course's instructors showed median learning gains more than double those of students in an active-learning class covering the same material. The tutor was built to guide students through the problems step by step, following good teaching practice, rather than hand over answers.
+In a randomized trial in an introductory physics course at Harvard, each student had one lesson with an AI tutor designed by the course's instructors and a matched lesson taught in class with active learning. Median learning gains on the AI-tutored lesson were more than double those on the active-learning one. The tutor was built to guide students through the problems step by step, following good teaching practice, rather than hand over answers.
 
-Same kind of technology, opposite results. When the tool does the thinking, students learn less. When it makes them think, they can learn more. The studies are small and specific, so don't over-read either one. But that pattern is the most useful idea for the rest of this course: the question is less "AI or no AI" and more "who is doing the thinking?"
+Same kind of technology, opposite results. When the tool does the thinking, students learn less. When it makes them think, they can learn more. The studies are small, specific and short-term (the Harvard one covered two lessons), so don't over-read either one. But that pattern is the most useful idea for the rest of this course: the question is less "AI or no AI" and more "who is doing the thinking?"
 
 ## The gap between rules and practice
 
-In the Gallup survey, about half of students said their school discourages or prohibits AI use. Most of them use it anyway.
+In the Gallup survey, about half of students said their school discourages or prohibits AI use. Even so, more than half use it every week.
 
 I don't read that as students being dishonest. I read it as rules that don't match the tools in their pockets. A rule nobody can follow doesn't stop the behavior; it stops students telling you about it. If you want to know what's really happening in your course, and to influence it, students need to be able to say what they do without being accused. Module 10 explains why detection won't fill that gap.
 
@@ -89,7 +89,7 @@ I teach [course and level] with about [number] students. Draft a short anonymous
 <Example title="An anonymous survey for your class" transcript={survey}>
 <p>The survey for a second-year sociology course of about 40 students.</p>
 <div slot="after">
-<p>Two things worth keeping: question 4 asks about checking, not cheating, which gets more honest answers, and the tips at the end are right. One thing to check: the introduction promises the survey is anonymous. Make sure your survey tool really doesn't record who answered before you read that out.</p>
+<p>Two things worth keeping: question 4 asks about checking, not cheating, which is less likely to feel like an accusation, and the tips at the end point at the right settings (check them in your own survey tool). One thing to check: the introduction promises the survey is anonymous. Make sure your survey tool really doesn't record who answered before you read that out.</p>
 </div>
 </Example>
 

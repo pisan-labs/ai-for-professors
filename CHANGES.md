@@ -17,3 +17,5 @@
 2026-12-16 [doc] module 8 (Working with your own materials) drafted with a 10-question pool and one worked example; Part 2 (modules 5 to 8) complete in draft
 2026-12-16 [doc] fact checks of modules 7 and 8: Penn's rule is for unlicensed tools, Bath says arguably, Colorado source replaced with APS 6012; module 8 photos, spreadsheets, Canvas LTI, artifacts sharing; all fixed
 2026-12-16 [doc] module 9 (How students actually use AI) drafted with a 10-question pool and one worked example
+
+2026-12-16 [doc] Module 9 fact check applied: CS share given both ways (38.6%/36.8%), Kestin as a crossover of two lessons, "crutch" quoted from Bastani, Gallup weekly not "most", floor marked as my guess.

@@ -17,7 +17,7 @@ questions:
     type: single
     prompt: What does the module say about the 12% of UK students who put AI-generated text directly into assessed work?
     options:
-      - It was up from 3% two years earlier, and self-reports like this are probably a floor
+      - It was up from 3% two years earlier, and the author reads a self-reported number like this as a floor
       - It proves that 88% of students never use AI
       - It is the share of students caught by detectors
       - It has stayed the same since 2023
@@ -34,7 +34,7 @@ questions:
       - Students use AI only when their school allows it
       - Most students use AI only for entertainment
     answer: [0]
-    explanation: About half also said their school discourages or prohibits AI use; most use it anyway.
+    explanation: 57% used it at least weekly, about one in five daily. About half also said their school discourages or prohibits AI use.
     section: the-numbers
 
   - id: m9-direct
@@ -53,7 +53,7 @@ questions:
     type: single
     prompt: Why does the module caution against reading Anthropic's usage data as every student's picture?
     options:
-      - Computer science made up 38.6% of conversations, far more than its share of students
+      - Computer science made up well over a third of conversations, far more than its share of students
       - The data came from only one university
       - The conversations were all from high school students
       - Anthropic didn't remove personal details
@@ -70,7 +70,7 @@ questions:
       - They did worse on practice but better on the exam
       - Nothing changed in either
     answer: [0]
-    explanation: They used it as a crutch. A version designed as a tutor that gave hints largely removed the harm.
+    explanation: The authors say students used it as a "crutch", asking for and copying solutions. A version designed as a tutor that gave hints largely removed the harm.
     section: does-it-help-or-hurt-learning
 
   - id: m9-kestin
@@ -82,7 +82,7 @@ questions:
       - It replaced the instructors entirely
       - It was used only during exams
     answer: [0]
-    explanation: Median learning gains were more than double those of the active-learning class. The design made students think.
+    explanation: Median learning gains on the AI-tutored lesson were more than double those on the matched active-learning lesson. The design made students think.
     section: does-it-help-or-hurt-learning
 
   - id: m9-thinking
@@ -99,7 +99,7 @@ questions:
 
   - id: m9-gap
     type: single
-    prompt: About half of US students say their school discourages or prohibits AI, yet most use it. How does the module read that?
+    prompt: About half of US students say their school discourages or prohibits AI, yet more than half use it weekly. How does the module read that?
     options:
       - Rules that don't match the tools mostly stop students telling you what they do
       - Students are simply dishonest
