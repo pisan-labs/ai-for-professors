@@ -22,19 +22,19 @@ questions:
       - In multiple-choice tests, which they say AI always fails
       - Nowhere; AI did better in every module
     answer: [0]
-    explanation: It was the only final-year module they could test, and models have improved since 2023.
+    explanation: It was the only final-year module they could test, with three AI submissions, and the study used GPT-4 in 2023.
     section: why-bother
 
   - id: m13-agents
     type: single
-    prompt: What did Colorado State University's October 2025 notice warn about?
+    prompt: What did a Colorado State University teaching page warn about in October 2025?
     options:
       - AI-powered browsers can complete Canvas quizzes and exams, selecting the answers themselves
       - Canvas had started blocking all AI tools
       - Students can no longer log in to Canvas from a browser
       - AI tools refuse to answer quiz questions
     answer: [0]
-    explanation: An agentic browser read the questions and selected the answers, drag-and-drop ordering included. Include online quizzes in your stress test.
+    explanation: A fully agentic browser reads the questions and selects the answers, drag-and-drop ordering included. Include online quizzes in your stress test.
     section: its-not-only-writing
 
   - id: m13-what-you-use
@@ -46,7 +46,7 @@ questions:
       - Only the rubric
       - The answer key, to see if Claude agrees
     answer: [0]
-    explanation: Test what students actually have. Use a free account too, since that's what many students use.
+    explanation: Test what students actually have. Use a free account too, since not every student pays for one.
     section: how-to-stress-test
 
   - id: m13-three-students
@@ -58,12 +58,12 @@ questions:
       - The average one, who asks for one revision
       - None of them, because students don't use AI on assignments
     answer: [0]
-    explanation: Most professors stop at the rushed student. A bad result there doesn't tell you much.
+    explanation: It's tempting to stop at the rushed student. A bad result there doesn't tell you much.
     section: how-to-stress-test
 
   - id: m13-econ
     type: single
-    prompt: In the economics example, what did the module conclude about a standard short-answer question that Claude answered correctly in seconds?
+    prompt: In the economics example, what did the module conclude about a standard short-answer question that Claude answered correctly and completely?
     options:
       - As graded homework, it measures whether a student can paste
       - It should be removed from the course entirely
@@ -77,12 +77,12 @@ questions:
     type: single
     prompt: Claude refused to invent the lab data. Why does the module call this "thinner protection than it looks"?
     options:
-      - It offered to polish any rough answers, which a student could make up, and other tools may not refuse
+      - It offered to polish any rough answers, which a student could make up
       - Claude always invents data in the end
       - Lab reflections can't be graded
       - The refusal only works on weekends
     answer: [0]
-    explanation: Local context makes AI less useful, not useless. Asking for the group's signed data sheet closes the gap.
+    explanation: Local context makes AI less useful, not useless. Asking for the group's signed data sheet narrows the gap.
     section: two-examples
 
   - id: m13-certify
@@ -118,5 +118,5 @@ questions:
       - Only when a student is caught
       - Never; one test is enough
     answer: [0]
-    explanation: A grade that changes between tests tells you the tool changed.
+    explanation: A grade that changes between tests may mean the tool changed, and that your assignment needs another look.
     section: how-to-stress-test

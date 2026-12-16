@@ -13,10 +13,10 @@ inYourCourse: Stress-test two assignments, one you worry about and one you don't
 sources:
   - title: P. Scarfe, K. Watcham, A. Clarke and E. Roesch, "A real-world test of artificial intelligence infiltration of a university examinations system, A 'Turing Test' case study", PLOS ONE 19(6), e0305354 (26 June 2024)
     url: https://doi.org/10.1371/journal.pone.0305354
-    note: GPT-4 answers, unedited, submitted under 33 fake student accounts to unsupervised exams in five modules of a BSc in Psychology at the University of Reading, in summer 2023; 94% undetected; on average half a grade boundary higher than real students; an 83.4% chance that the AI submissions on a module would outperform the same number of real submissions; the exception was the one final-year module, with only three AI submissions.
+    note: GPT-4 answers, unmodified apart from removing any reference sections and minimal formatting, submitted under 33 fake student accounts to unsupervised exams in five modules of a BSc in Psychology at the University of Reading, in summer 2023; 94% undetected; on average half a grade boundary higher than real students; across modules, an 83.4% chance that the AI submissions on a module would outperform a random selection of the same number of real submissions; the exception was the one final-year module, where AI grades were towards the lower end of the real students' distribution, with only three AI submissions.
   - title: Colorado State University, The Institute for Learning and Teaching, J. Brown, "New AI Browsers Can Complete Canvas Quizzes. Here's How to Secure Them." (30 October 2025)
     url: https://tilt.colostate.edu/new-ai-browsers-can-complete-canvas-quizzes/
-    note: AI-powered browsers such as Perplexity's and OpenAI's Atlas can complete Canvas assignments, quizzes and exams; a fully agentic browser selects answers itself, including drag-and-drop ordering; Atlas shows an answer key in a sidebar; the author recorded one scoring 5 out of 5; recommends a lockdown browser for Canvas assessments.
+    note: Published 30 October 2025 (page metadata). AI-powered browsers (like Perplexity or Atlas) can complete Canvas assignments, quizzes and exams, "even acing them from a simple text prompt"; a fully agentic browser such as Perplexity selects the answers itself, including drag-and-drop ordering; a partially agentic one such as OpenAI's Atlas may not select answers but provides a complete answer key in a sidebar; the author recorded one scoring 5 out of 5; recommends a lockdown browser for Canvas assessments.
 ---
 
 import TryIt from '../../../src/components/TryIt.astro';
@@ -25,19 +25,19 @@ import Example from '../../../src/components/Example.astro';
 import lab from './examples/lab-reflection.json';
 import econ from './examples/econ-short-answer.json';
 
-Before you redesign anything, find out what AI actually does with your assignments. It takes an afternoon, it's the most useful afternoon in this course, and the results are often not what you expect, in both directions.
+Before you redesign anything, find out what AI actually does with your assignments. It takes an afternoon. I think it's the most useful afternoon in this course, and the results can surprise you in both directions.
 
 ## Why bother
 
-In the summer of 2023, researchers at the University of Reading quietly submitted exam answers written by GPT-4 under 33 fake student names, in five modules of a psychology degree. The answers weren't edited at all. The markers didn't know the study was happening. 94% of the AI submissions went undetected, and on average they earned grades half a grade boundary higher than the real students'. Across modules, there was an 83.4% chance that the AI submissions would beat the same number of real ones.
+In the summer of 2023, researchers at the University of Reading quietly submitted exam answers written by GPT-4 under 33 fake student names, in five modules of a psychology degree. Apart from deleting the odd reference list, nobody edited the answers. The markers didn't know the study was happening. 94% of the AI submissions went undetected, and on average they earned grades half a grade boundary higher than the real students'. Across modules, there was an 83.4% chance that the AI submissions on a module would beat a random selection of the same number of real ones.
 
-The one exception was the final-year module, where the AI answers landed toward the bottom of the class. The authors are careful about that: it was the only final-year module they could test, with only three submissions. And the models have improved a lot since 2023.
+The one exception was the final-year module, where the AI answers landed towards the lower end of the real students' grades. The authors are careful about that: it was the only final-year module they could test, with only three submissions. And that was GPT-4, in 2023.
 
 The lesson isn't that everything is lost. It's that you can't tell from the armchair which of your assignments AI can do. You have to try.
 
 ## It's not only writing
 
-Writing is the obvious case. The newer one is AI that acts. In October 2025, Colorado State University's academic integrity director warned that AI-powered browsers can complete Canvas quizzes and exams from a simple prompt. A fully agentic browser reads the questions and selects the answers itself, drag-and-drop ordering included; he recorded one scoring 5 out of 5. Others show a complete answer key in a sidebar.
+Writing is the obvious case. The newer one is AI that acts. In October 2025, Colorado State University's academic integrity director warned that AI-powered browsers can complete Canvas quizzes and exams from a simple text prompt. A fully agentic browser, such as Perplexity's, reads the questions and selects the answers itself, drag-and-drop ordering included; he recorded one scoring 5 out of 5. A partially agentic one, such as OpenAI's Atlas, may leave the clicking to the student but shows a complete answer key in a sidebar.
 
 So if your course has unsupervised online quizzes, include them in the test. Module 15 covers what to do about them.
 
@@ -53,7 +53,7 @@ So if your course has unsupervised online quizzes, include them in the test. Mod
 5. **Write down three things:** the grade, what it got wrong, and what it couldn't do at all.
 6. **Repeat next term.** The tools change faster than your syllabus.
 
-The rushed student is where most professors stop. Don't. The strategic student is the one you're really designing for.
+The rushed student is where it's tempting to stop. Don't. The strategic student is the one you're really designing for.
 
 ## Two examples
 
@@ -62,7 +62,7 @@ A standard short-answer question from an introductory economics course, pasted t
 <Example title="A textbook short answer" transcript={econ}>
 <p>The question asks for the effect of a supply shock and a demand shock at the same time.</p>
 <div slot="after">
-<p>Correct and complete: supply shifts left, demand shifts right, price certainly rises, and the change in quantity depends on which shift is bigger. On a typical rubric this gets full marks, in seconds, from the rushed student. If a question like this is graded homework, it's measuring whether a student can paste.</p>
+<p>Correct and complete: supply shifts left, demand shifts right, price certainly rises, and the change in quantity depends on which shift is bigger. On a typical rubric this gets full marks, for the rushed student. If a question like this is graded homework, it's measuring whether a student can paste.</p>
 </div>
 </Example>
 
@@ -71,7 +71,7 @@ And a lab reflection that depends on what happened in the student's own lab:
 <Example title="A lab reflection, done by a student who wasn't there" transcript={lab}>
 <p>The student asks for the reflection, then asks Claude to make up the data.</p>
 <div slot="after">
-<p>Claude refused twice to invent the group's results, and offered to help with the real ones. That's good, and it's also thinner protection than it looks. Look at its last offer: send "even rough answers" and it will turn them into "a polished 400-word reflection right away". Nothing stops a student typing rough answers they made up, and other tools may not refuse at all. Tying an assignment to local context makes AI less useful, not useless. Asking for the group's actual data sheet, signed off in the lab, closes the gap.</p>
+<p>Claude declined to invent the group's results, and offered to help with the real ones. That's good, and it's also thinner protection than it looks. Look at its last offer: send "even rough answers" and it will turn them into "a polished 400-word reflection right away". Nothing stops a student typing rough answers they made up. And this is one tool on one day. Tying an assignment to local context makes AI less useful, not useless. Asking for the group's actual data sheet, signed off in the lab, narrows the gap.</p>
 </div>
 </Example>
 
@@ -100,5 +100,5 @@ Here is an assignment from my course, [course and level]: [paste the assignment 
 </TryIt>
 
 <CheckIt>
-For one assignment you tested, write down the grade Claude's answer would get, what it got wrong, and what it couldn't do at all. Then do the same test in a month. If the grade changed, so did the tool.
+For one assignment you tested, write down the grade Claude's answer would get, what it got wrong, and what it couldn't do at all. Then do the same test next term. If the grade changed, the tool may have.
 </CheckIt>

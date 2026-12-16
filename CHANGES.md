@@ -28,3 +28,5 @@
 2026-12-16 [doc] Module 12 drafted: desirable difficulties (Bjork), checking, disclosure, tutor prompt example (held the line), grade-the-AI activity example, student privacy, access gap (HEPI 2026), AI Fluency 4D; 10-question quiz.
 2026-12-16 [doc] Module 12 fact check applied: HEPI prior experience is "at school", equality challenge quoted, opinions marked, 4D glosses as paraphrase, income/test-scores example tightened, quiz explanations fixed.
 2026-12-16 [doc] Module 13 drafted: Scarfe 2024 (Reading, 94% undetected), CSU agentic browsers (Oct 2025), three-student method, reading results; examples econ (full marks) and lab reflection (Claude refused to invent data, but would polish made-up notes); 10-question quiz. E2E unwritten-module check moved to module 20.
+
+2026-12-16 [doc] Module 13 fact-check fixes: Atlas called partially agentic, Reading wording matched to the paper (unmodified, lower end), CSU date confirmed from page metadata, softer claims.
