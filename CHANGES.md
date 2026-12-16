@@ -90,3 +90,4 @@
 2026-12-16 [code] Gallery filter fits 375 px with ten project names (the select shrinks inside a flex label)
 2026-12-16 [doc] Review minors on #12: module 21 claims cut to their sources (.edu, Free plan, earlier runs), Metadata no longer doubted, Canvas Try it says sandbox first; module 22, quotes and nits fixed; module 18 shows all three grading runs
 2026-12-16 [code] run-example.mjs: closing canary run, leak scan of every output (session context, any email), NODE_OPTIONS dropped, stdin closed, per-turn framing allowance; negative tests; draft badge on home tiles
+2026-12-16 [decision] Question 32 defaulted to the recommendation: worked examples stay on claude-sonnet-5-5, the claude tool's default with an empty home folder; to undo, add a model to each spec and re-run
