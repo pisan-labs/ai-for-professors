@@ -148,10 +148,12 @@ A Canvas token carries all your Canvas permissions. For an instructor that means
 The steps, roughly. The exact menu varies by campus.
 
 1. Log in to your Canvas (at UW, canvas.uw.edu). **Account**, **Settings**, then scroll to **Approved Integrations**.
-2. **Add New Access Token** (my guide calls it **+ New Access Token**). In **Purpose**, name the task. Set an expiration date. Instructure's page says new instructor tokens get 90 days and a warning email a week before they expire, though the same page describes leaving the date empty. Set one yourself. The same page says it is a violation of Canvas API policy to generate a token for yourself and insert it into an application, and that applications must use approved authentication methods. That is one more reason to check with your institution first.
+2. **Add New Access Token** (my guide calls it **+ New Access Token**). In **Purpose**, name the task. Set an expiration date. Instructure's page says new instructor tokens get 90 days and a warning email a week before they expire, though the same page describes leaving the date empty. Set one yourself.
 3. **Generate Token**, and copy it.
 
 No button, or it's greyed out? Your institution limits who can make tokens. Ask LMS support. You'll also need your Canvas address, the one in your browser bar.
+
+The same Instructure page has this line: "It is a violation of Canvas API policy for a user to generate an access token to insert into an application. Applications must use approved authentication methods instead." I read it as a rule for applications that collect other people's tokens, a tool that asks each user to paste theirs in. A script you write with Claude and run only for yourself is a different thing, and Instructure's API documentation calls a token from your own profile page "the simplest option" for testing. That reading is mine, not Instructure's. Your institution's rule comes first. If it says no tokens, work from the files Canvas lets you export instead.
 
 ## Seven rules
 
