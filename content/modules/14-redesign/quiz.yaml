@@ -41,7 +41,7 @@ questions:
     type: single
     prompt: Which kind of process evidence holds up best when a student is determined to use AI?
     options:
-      - A checkpoint you see happen, such as an outline discussed in class
+      - A checkpoint you see happen, such as a TA initialing the lab sheet before the group leaves
       - A chat log the student pastes in
       - The document's version history
       - A signed statement that the work is the student's own
@@ -111,12 +111,12 @@ questions:
 
   - id: m14-trap-objection
     type: single
-    prompt: Apart from whether they work, what are the main objections to hidden-text traps?
+    prompt: Which problems does Marc Watkins raise with hidden-text traps?
     options:
-      - Screen readers read the hidden text aloud, and deceptive methods don't stand up when a student appeals
+      - Screen readers and text-to-speech pick up the hidden text, and deceptive methods don't stand up when a student appeals
       - They cost too much to set up
       - They only work in one learning management system
       - They slow the AI down
     answer: [0]
-    explanation: Marc Watkins raises both. The module adds that a trap tells students you're trying to catch them.
+    explanation: He calls the appeal point the most important reason. The module adds that a trap tells students you're trying to catch them.
     section: what-doesnt-work

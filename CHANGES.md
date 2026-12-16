@@ -32,3 +32,5 @@
 2026-12-16 [doc] Module 13 fact-check fixes: Atlas called partially agentic, Reading wording matched to the paper (unmodified, lower end), CSU date confirmed from page metadata, softer claims.
 
 2026-12-16 [doc] Module 14 drafted: discursive vs structural changes (Corbin, Dawson, Liu 2025), what works, a Claude redesign of the module 13 lab reflection, two trap tests, quiz of 10.
+
+2026-12-16 [doc] Module 14 fact-check fixes: verdict attributed carefully, one-run caveat on the fake-source trap, Watkins wording matched, opinions marked, two quiz items reworded.
