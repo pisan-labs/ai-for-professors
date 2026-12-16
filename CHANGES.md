@@ -13,3 +13,4 @@
 2026-12-16 [doc] four worked examples run and published (ELIZA, citation test, push back, own data); citation test checked against Crossref: all references real, two summaries checkable
 2026-12-16 [doc] module 6 (Prompting that works) drafted with a 10-question pool and three worked examples run through the claude CLI
 2026-12-16 [doc] fact check of module 6: one wrong source note (example count), four overstated (role, chaining, colleague test, vague-quiz commentary); fixed
+2026-12-16 [doc] module 7 (Privacy, student data and your institution's rules) drafted with a 10-question pool and two worked examples

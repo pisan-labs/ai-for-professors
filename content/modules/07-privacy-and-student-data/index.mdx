@@ -1,0 +1,144 @@
+---
+number: 7
+title: Privacy, student data and your institution’s rules
+description: What counts as student data, why the kind of account decides what you may put in, what universities actually say, why de-identifying is harder than it looks, and who to ask.
+minutes: 25
+version: "0.1"
+lastChecked: "not yet (draft)"
+objectives:
+  - Say what counts as student data, and what never goes into a personal account.
+  - Explain why an institutional contract changes what you may share.
+  - Find your institution's rules, and redesign a task so it needs no student data.
+inYourCourse: Write down one task where you've been tempted to paste student work or names into an AI tool. Rewrite the task so it needs no student data, or name the approved tool and the permission you'd need.
+sources:
+  - title: US Code of Federal Regulations, 34 CFR 99.3, definition of "education records" (FERPA)
+    url: https://www.ecfr.gov/current/title-34/subtitle-A/part-99/subpart-A/section-99.3
+  - title: US Code of Federal Regulations, 34 CFR 99.31(a)(1)(i)(B), the school official exception (FERPA)
+    url: https://www.ecfr.gov/current/title-34/subtitle-A/part-99/subpart-D/section-99.31
+  - title: General Data Protection Regulation, Article 28 (processors)
+    url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  - title: University of Wisconsin–Madison, Office of the Registrar, "FERPA and Artificial Intelligence (AI)"
+    url: https://registrar.wisc.edu/ferpa-and-artificial-intelligence-ai/
+  - title: University of Wisconsin–Madison, "Guiding principles for generative AI in teaching"
+    url: https://ctlm.wisc.edu/generativeai/uw-madison-guiding-principles-for-generative-ai-in-teaching/
+    note: If instructors submit student work to AI tools for help with feedback, no identifying information; AI is not the primary source of feedback.
+  - title: University of Colorado, Faculty Council AI Committee, "What can I put in which AI tool?"
+    url: https://www.cu.edu/system/files/pages/349161-faculty-council-artificial-intelligence-committee/docs/what-can-i-put-which-ai-tool.pdf
+    note: Grades and student work that will be graded are confidential data.
+  - title: University of Pennsylvania, CETLI, guidance on generative AI in teaching
+    url: https://cetli.upenn.edu/bnjx
+    note: Do not enter student work without the student's permission, even if anonymized.
+  - title: University of West Georgia, Office of Legal Affairs, "Artificial Intelligence"
+    url: https://www.westga.edu/administration/president/legal/general_counsel/legal_topics/AI.php
+    note: Faculty are not to upload student coursework into generative AI tools.
+  - title: University of Bath, "Staff guidance on the ethical and legal use of GenAI"
+    url: https://teachinghub.bath.ac.uk/guide/staff-guidance-on-the-ethical-and-legal-use-of-genai/
+    note: Copying a student's assessment into a tool without permission would in most cases infringe their copyright.
+---
+
+import TryIt from '../../../src/components/TryIt.astro';
+import CheckIt from '../../../src/components/CheckIt.astro';
+import Example from '../../../src/components/Example.astro';
+import synthetic from './examples/synthetic-answers.json';
+import statement from './examples/syllabus-statement.json';
+
+This is the module where I'm least funny, because the cost of getting it wrong falls on students. It's also short. Most of it comes down to three rules and one phone call.
+
+I'm not a lawyer, and this isn't legal advice. Your institution's rules are the ones that apply to you, and they vary more than you'd expect.
+
+## The short version
+
+1. **Nothing that identifies a student goes into a personal account.** No names, no ID numbers, no grades, no emails from students, no accommodation letters. Free or paid makes no difference.
+2. **Student work goes in only through a tool your institution has approved for it,** and only if your institution's rules allow that use. Many also expect the student's permission. Some say no student work at all.
+3. **When in doubt, ask.** Your registrar, privacy office or teaching center would much rather answer a question now than deal with a disclosure later.
+
+The rest of this module is the why, and some ways to get the help you wanted without the student data.
+
+## What counts as student data
+
+In the US, FERPA protects **education records**: records directly related to a student and kept by the institution or someone acting for it. That covers the obvious things (grades, transcripts, ID numbers) and some less obvious ones: submitted assignments, your comments on them, emails a student sent you about their work, and anything about accommodations or conduct.
+
+Identifying doesn't only mean a name. In a class of twelve, "the student who mentioned her deployment in Afghanistan" identifies someone as surely as a name does. Other countries draw the lines differently. In Europe, the GDPR protects any personal data, which is broader still.
+
+Some things are not student data at all: your own lecture notes, the assignment prompt, your rubric, a practice answer you wrote yourself. Those are yours to use (module 8).
+
+## Why the account matters
+
+Module 4 made the point in general; here is why it matters for student records.
+
+FERPA generally needs a student's consent before their records go to someone outside the institution. One of the exceptions covers a vendor acting as a **school official**: someone doing work the institution would otherwise do itself, under its direct control, and using the records only for that purpose. A contract is the usual way to establish that control. In Europe, the GDPR requires a binding contract with any company that processes personal data on the institution's behalf.
+
+A personal account has no such contract. It follows the consumer terms you clicked through, which your institution never reviewed. That's why rule 1 doesn't care whether you pay: paying changes the plan, not who signed for it.
+
+An institutional account is different, but it isn't a blank cheque. The contract covers certain uses and certain kinds of data, and your institution may still restrict the most sensitive ones.
+
+## What universities actually say
+
+Here is a range, from real university guidance:
+
+- **De-identify first.** The University of Wisconsin–Madison says that if instructors use AI tools to help with feedback, no identifying information should be included, and AI shouldn't be the primary source of feedback.
+- **Treat grades as confidential.** The University of Colorado's faculty guidance classes grades and student work that will be graded as confidential data, for approved tools only.
+- **Ask permission, even when anonymized.** The University of Pennsylvania's teaching center advises not entering student work without the student's permission, even if it is anonymized.
+- **Don't upload coursework at all.** The University of West Georgia tells faculty not to upload student coursework into generative AI tools.
+
+All four are reasonable readings of the same problem. Find out which one your institution chose. If it hasn't chosen, the strictest version you can live with is the safe default.
+
+## De-identifying is harder than it looks
+
+If your institution allows de-identified work, take more off than you think:
+
+- names and ID numbers in the text, the file name, the header and the document's properties;
+- names of other people: roommates, family, teammates;
+- personal stories and specific places, dates and jobs;
+- anything distinctive in a small class.
+
+Then read it as a classmate would. If they could guess who wrote it, it isn't de-identified yet. For many tasks it's easier to skip the student's text entirely, which is what the next section is about.
+
+## Student work is also their work
+
+Privacy is one question; ownership is another. Students generally own the copyright in what they write. A UK university's staff guidance says that copying a student's assessment into a tool without permission would, in most cases, infringe it. US law and university policies vary, but the courtesy holds everywhere: it's their work, so ask.
+
+Asking is also good teaching. It shows students the care you'd like them to take with other people's work, including yours.
+
+## Help that needs no student data
+
+Most of what you'd want help with doesn't need a real student's work:
+
+- **Practice answers.** Ask Claude to write sample answers at different levels and use them to calibrate a rubric or train teaching assistants. The first example below does this.
+- **Feedback templates.** Draft comments for the five most common problems, then adapt them by hand for each student.
+- **Patterns, not people.** "Many students confused correlation with causation; write a short explanation I can post" needs no names.
+- **Your own materials.** Rubrics, prompts, slides and policies are yours (module 8).
+
+## Tell your students
+
+Whatever you decide, say it in the syllabus: what you will and won't do with AI and their work, and how they can ask. It costs a paragraph, it heads off rumors, and it matches what you're asking of them. The second example below drafts one.
+
+## Try it
+
+<TryIt title="Try it: practice answers" look="Whether the three levels are distinct, whether the misconception is one your students really have, and whether the grader notes match your rubric.">
+I'm calibrating a rubric for this short-answer question in my [course]: "[your question]".
+
+Write three answers of about 80 words each, in the voice of a [level] student: one strong, one partly right with a common misconception, and one that is confused. Label which is which, and after each, say in one sentence what a grader should notice.
+</TryIt>
+
+<Example title="Practice answers, with no student data" transcript={synthetic}>
+<p>An economics question, three invented students.</p>
+<div slot="after">
+<p>Three answers at three levels, written to order, with no student's privacy involved. Use them to calibrate a rubric, to train teaching assistants, or as a "which of these is strongest, and why?" activity in class.</p>
+</div>
+</Example>
+
+<TryIt title="Try it: your syllabus statement" look="Whether it says what you will do, what you won't, and how students can ask. Edit it until it sounds like you, and check it against your institution's rules.">
+Draft a short syllabus statement, under 150 words, telling students how I will and won't use AI tools with their work. [What you will do.] [What you won't do.] [How they can ask.] Plain language, warm but direct.
+</TryIt>
+
+<Example title="A syllabus statement about your work and AI" transcript={statement}>
+<p>The statement for a course that uses a university-licensed assistant.</p>
+<div slot="after">
+<p>Read it closely before you paste it. It added two promises nobody asked for: that you take full responsibility for every template, and that saying no has no effect on the grade. Both are good promises. Make sure they're yours before you put them in a syllabus.</p>
+</div>
+</Example>
+
+<CheckIt>
+Find your institution's guidance: try your university's site for "generative AI" with "FERPA", "data classification" or "approved tools". Which tools are approved for which kinds of data? Is student work allowed, and does it need permission? If you can't find an answer in ten minutes, that's the phone call from the top of this module.
+</CheckIt>
