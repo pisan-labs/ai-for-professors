@@ -191,6 +191,88 @@ const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); if 
     await ctx.close();
   }
 
+  // The admin page (0004_admin.sql), with the database stubbed. Signed out: a note, no calls. A signed-in learner
+  // who is not an admin: is_admin() says no and the list is never asked for. An admin: totals and the table, which
+  // scrolls inside its own box at 375 px instead of pushing the page sideways.
+  {
+    const exp = Math.floor(Date.now() / 1000) + 3600;
+    const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+    const rows = [
+      { user_id: 'u1', display_name: 'Bo from Biology', email: 'bo.example.with.a.long.address@example.edu', first_seen: '2026-12-16T08:00:00+00:00', last_seen: '2026-12-16T08:00:00+00:00', last_sign_in: null, core_passed: 0, other_passed: 0, capstone_done: false, cert_name: null },
+      { user_id: 'u2', display_name: 'Ann Example', email: 'ann@example.edu', first_seen: '2026-12-10T10:00:00+00:00', last_seen: '2026-12-13T12:00:00+00:00', last_sign_in: '2026-12-15T09:00:00+00:00', core_passed: 20, other_passed: 2, capstone_done: true, cert_name: 'Ann Q. Example' },
+      { user_id: 'u3', display_name: 'Cy', email: 'cy@example.edu', first_seen: '2026-12-09T10:00:00+00:00', last_seen: '2026-12-09T10:00:00+00:00', last_sign_in: null, core_passed: 3, other_passed: 0, capstone_done: false, cert_name: null },
+    ];
+    const openAdmin = async (userId, isAdmin, width) => {
+      const ctx = await browser.newContext({ viewport: { width, height: 800 } });
+      if (userId) {
+        const user = { id: userId, aud: 'authenticated', role: 'authenticated', email: 'x@example.com', app_metadata: {}, user_metadata: {}, created_at: '2026-12-16T00:00:00Z' };
+        const session = { access_token: `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: userId, exp, role: 'authenticated', aud: 'authenticated' })}.sig`, token_type: 'bearer', expires_in: 3600, expires_at: exp, refresh_token: 'r', user };
+        await ctx.addInitScript((s) => { localStorage.setItem('sb-auth-auth-token', s); }, JSON.stringify(session));
+      }
+      const pg = await ctx.newPage();
+      const errs = [];
+      const calls = [];
+      pg.on('pageerror', (e) => errs.push(e.message));
+      pg.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+      await pg.route('https://auth.hintwise.org/**', async (route) => {
+        const req = route.request();
+        const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
+        if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
+        const rpc = req.url().match(/\/rest\/v1\/rpc\/(\w+)/);
+        if (rpc) {
+          calls.push({ fn: rpc[1], body: req.postData() });
+          if (rpc[1] === 'is_admin') return route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify(isAdmin) });
+          if (rpc[1] === 'admin_learners') {
+            if (!isAdmin) return route.fulfill({ status: 403, contentType: 'application/json', headers: cors, body: JSON.stringify({ code: '42501', message: 'admin-only' }) });
+            return route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify(rows) });
+          }
+          return route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify({ modules: {}, capstoneDone: false }) });
+        }
+        if (req.url().includes('/auth/v1/user')) return route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: '{}' });
+        return route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: 'null' });
+      });
+      await pg.goto(BASE + 'admin/');
+      await pg.waitForFunction(() => !/Checking|Loading/.test(document.getElementById('admin-status').textContent), null, { timeout: 10000 }).catch(() => {});
+      return { pg, ctx, errs, calls };
+    };
+
+    {
+      const { pg, ctx, errs, calls } = await openAdmin(null, false, 1280);
+      ok((await pg.locator('#admin-status').textContent()).includes('Sign in with an administrator account'), 'admin page, signed out: asks for an administrator sign-in');
+      ok(!(await pg.locator('#admin-view').isVisible()) && !calls.some((c) => c.fn === 'admin_learners'), 'admin page, signed out: no list, and the list is never asked for');
+      ok(errs.length === 0, `admin page, signed out: no page errors${errs.length ? ': ' + errs.join(' | ') : ''}`);
+      await ctx.close();
+    }
+    {
+      const { pg, ctx, errs, calls } = await openAdmin('00000000-0000-0000-0000-0000000000e2', false, 1280);
+      ok((await pg.locator('#admin-status').textContent()).includes('not an administrator'), 'admin page, a learner who is not an admin: says so');
+      ok(!(await pg.locator('#admin-view').isVisible()) && (await pg.locator('#admin-rows tr').count()) === 0, 'admin page, not an admin: no table, no rows');
+      ok(calls.some((c) => c.fn === 'is_admin') && !calls.some((c) => c.fn === 'admin_learners'), `admin page, not an admin: only is_admin() is asked (${calls.map((c) => c.fn).join(', ')})`);
+      ok(errs.length === 0, `admin page, not an admin: no page errors${errs.length ? ': ' + errs.join(' | ') : ''}`);
+      await ctx.close();
+    }
+    for (const width of [1280, 375]) {
+      const { pg, ctx, errs, calls } = await openAdmin('00000000-0000-0000-0000-0000000000ad', true, width);
+      const list = calls.find((c) => c.fn === 'admin_learners');
+      const core = list ? JSON.parse(list.body).p_core : [];
+      ok(core.length === 20 && core[0] === 'start-here' && !core.includes('practice-app'), `${width} px, admin: the list is asked for with the 20 core modules (${core.length})`);
+      ok(await pg.locator('#admin-view').isVisible(), `${width} px, admin: the table shows`);
+      ok((await pg.locator('#t-learners').textContent()) === '3' && (await pg.locator('#t-one').textContent()) === '2' && (await pg.locator('#t-all').textContent()) === '1', `${width} px, admin: totals 3 learners, 2 passed one, 1 completed all`);
+      const first = await pg.locator('#admin-rows tr').first().locator('th, td').allTextContents();
+      ok(first[0] === 'Bo from Biology' && first[4] === '0 of 20', `${width} px, admin: rows in the order given, newest first (${first.slice(0, 5).join(' | ')})`);
+      const ann = await pg.locator('#admin-rows tr').nth(1).locator('th, td').allTextContents();
+      ok(ann[4] === '20 of 20 (+2)' && ann[5] === 'Done' && ann[6] === 'Ann Q. Example' && ann[3] === '15 Dec 2026', `${width} px, admin: passes with optional ones in brackets, capstone, certificate name, last sign-in as last seen (${ann.join(' | ')})`);
+      const over = await pg.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      ok(over <= 0, `${width} px, admin: no sideways page scroll (${over}px over)`);
+      if (width === 375) {
+        const box = await pg.locator('.admin-scroll').evaluate((el) => ({ scroll: el.scrollWidth, client: el.clientWidth, focusable: el.tabIndex === 0 }));
+        ok(box.scroll > box.client && box.focusable, `375 px, admin: the table scrolls inside its own box, which takes keyboard focus (${box.scroll} > ${box.client})`);
+      }
+      ok(errs.length === 0, `${width} px, admin: no page errors or CSP violations${errs.length ? ': ' + errs.join(' | ') : ''}`);
+      await ctx.close();
+    }
+  }
+
   await browser.close();
   console.log(failures ? `${failures} failed` : 'all passed');
   process.exit(failures ? 1 : 0);

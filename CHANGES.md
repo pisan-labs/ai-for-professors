@@ -132,3 +132,4 @@
 2026-12-16 [code] #27 review: leak check treats JSON escapes as spaces instead of skipping addresses before "("; an allowed address glued to another @ is caught; /home/runner/ exemption removed
 2026-12-16 [code] run-example.mjs: claude --version goes through the same scanned runner; a missing tool says so; macOS home paths matched case-sensitively; anchor tests
 2026-12-16 [code] #25 review: the macOS home-folder check matches anywhere in a path except inside a web address, so a JSON-escaped newline before /Users/ is caught again
+2026-12-16 [code] Admin page /admin/ (noindex, not in the menu): admins see this course's signed-in learners, modules passed, capstone and certificate name; 0004_admin.sql adds one read-only function; About says so

@@ -45,6 +45,12 @@ const live = __AFP_LIVE__;
       "Sign in with Google" goes through Google's own page. The sign-in service (Supabase) also keeps the basic profile Google
       sends (your name, the address of your picture and your Google account id) and when you last signed in.
     </p>
+    <p id="admins">
+      <strong>Who can see it.</strong> HintWise's administrators, me included, have a page that lists the people who have used
+      the course signed in: display name, email address, when you first and last used the course or signed in, how many
+      module quizzes you have passed, whether you marked the capstone done, and the name for your certificate. Nobody else
+      sees that list. Your notes and capstone text are never sent, so they are not on it.
+    </p>
     <p>
       "Email code" emails you a six-digit code, sent through a mail service (Resend). Each request is logged for 30 days, with
       keyed hashes of your address, your network address and this browser's id, not the values themselves, so that too many

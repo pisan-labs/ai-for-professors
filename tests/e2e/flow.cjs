@@ -306,6 +306,14 @@ async function firstWrongIndex(labels, right, n) {
   await page.goto(BASE);
   ok((await page.locator('link[rel="icon"]').count()) === 1, 'the HintWise favicon is set');
 
+  // The admin page: kept out of search engines and the menu. A demo build says it needs the live backend.
+  await page.goto(BASE + 'admin/');
+  ok((await page.locator('meta[name="robots"]').getAttribute('content')) === 'noindex, nofollow', 'the admin page is noindex');
+  ok((await page.locator('.site-nav a[href$="admin/"]').count()) === 0, 'the menu has no admin link');
+  if (!live) ok(await page.locator('#admin-demo').isVisible() && !(await page.locator('#admin-view').isVisible()), 'demo: the admin page says it needs the live backend and lists nothing');
+  else ok(!(await page.locator('#admin-view').isVisible()), 'live, signed out: the admin page lists nothing');
+  await axe(page, 'admin');
+
   // Projects index.
   await page.goto(BASE + 'projects/');
   ok((await page.locator('h1').textContent()) === 'Small projects', 'projects page loads');
@@ -363,7 +371,7 @@ async function firstWrongIndex(labels, right, n) {
     ok(over <= 0, `375 px, no sideways scroll: /projects/${slug}/ (${over}px over)`);
   }
   await page.evaluate(() => localStorage.setItem('afp:theme', 'light'));
-  for (const p of ['gallery/', 'projects/', 'modules/how-llms-work/', 'about/']) {
+  for (const p of ['gallery/', 'projects/', 'modules/how-llms-work/', 'about/', 'admin/']) {
     await pp.goto(BASE + p);
     const over = await pp.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(over <= 0, `375 px, no sideways scroll: /${p} (${over}px over)`);
