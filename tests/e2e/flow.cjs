@@ -306,6 +306,19 @@ async function firstWrongIndex(labels, right, n) {
   await page.goto(BASE);
   ok((await page.locator('link[rel="icon"]').count()) === 1, 'the HintWise favicon is set');
 
+  // The admin page: kept out of search engines and the menu. A demo build says it needs the live backend.
+  await page.goto(BASE + 'admin/');
+  ok((await page.locator('meta[name="robots"]').getAttribute('content')) === 'noindex, nofollow', 'the admin page is noindex');
+  ok((await page.locator('.site-nav a[href$="admin/"]').count()) === 0, 'the menu has no admin link');
+  if (!live) ok(await page.locator('#admin-demo').isVisible() && !(await page.locator('#admin-view').isVisible()), 'demo: the admin page says it needs the live backend and lists nothing');
+  else ok(!(await page.locator('#admin-view').isVisible()), 'live, signed out: the admin page lists nothing');
+  const note = await page.locator('.admin-note').textContent();
+  ok(note.includes('opened no module') && note.includes('not signing in to other HintWise apps'), 'the admin page says who is not listed and that last seen is this course only');
+  await axe(page, 'admin');
+  await page.goto(BASE + 'about/');
+  const aboutText = await page.locator('main').textContent();
+  ok(aboutText.includes('never shown publicly') && aboutText.includes('when you first and last used the course, how many'), 'About: email never shown publicly; the admin list has course activity, not sign-ins');
+
   // Projects index.
   await page.goto(BASE + 'projects/');
   ok((await page.locator('h1').textContent()) === 'Small projects', 'projects page loads');
@@ -363,7 +376,7 @@ async function firstWrongIndex(labels, right, n) {
     ok(over <= 0, `375 px, no sideways scroll: /projects/${slug}/ (${over}px over)`);
   }
   await page.evaluate(() => localStorage.setItem('afp:theme', 'light'));
-  for (const p of ['gallery/', 'projects/', 'modules/how-llms-work/', 'about/']) {
+  for (const p of ['gallery/', 'projects/', 'modules/how-llms-work/', 'about/', 'admin/']) {
     await pp.goto(BASE + p);
     const over = await pp.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(over <= 0, `375 px, no sideways scroll: /${p} (${over}px over)`);

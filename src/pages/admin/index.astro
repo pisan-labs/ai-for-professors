@@ -1,0 +1,139 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CORE_MODULES } from '../../data/curriculum';
+---
+
+<Base
+  title="Admin"
+  description="Course administrators only: who has signed in to AI for Professors and how many modules each person has passed."
+  noindex
+>
+  <h1>Learners</h1>
+
+  <div class="notice" id="admin-demo" hidden>
+    This page needs the live backend. In this build there is no sign-in and nothing to list.
+  </div>
+  <p id="admin-status" role="status">Checking your account…</p>
+
+  <section id="admin-view" aria-labelledby="totals-title" hidden>
+    <h2 id="totals-title" class="visually-hidden">Totals</h2>
+    <ul class="admin-totals">
+      <li><strong id="t-learners">0</strong> learners</li>
+      <li><strong id="t-one">0</strong> passed at least one core module</li>
+      <li><strong id="t-all">0</strong> passed all {CORE_MODULES.length} core modules</li>
+      <li><strong id="t-cert">0</strong> met the certificate rule (all {CORE_MODULES.length} and the capstone)</li>
+    </ul>
+    <p class="admin-note">
+      Most recently active in this course first. First and last seen are activity in this course only, not signing in to
+      other HintWise apps. Modules counts quiz passes among the {CORE_MODULES.length} core modules, with passes in the
+      optional Part 6 in brackets. People who signed in but opened no module, or only voted or reported in the gallery, are
+      not listed. Read-only.
+    </p>
+    <div class="admin-scroll" role="region" aria-label="Learners table" tabindex="0">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Email</th>
+            <th scope="col">First seen</th>
+            <th scope="col">Last seen</th>
+            <th scope="col">Modules</th>
+            <th scope="col">Capstone</th>
+            <th scope="col">Certificate name</th>
+          </tr>
+        </thead>
+        <tbody id="admin-rows"></tbody>
+      </table>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { CORE_MODULES, MODULES } from '../../data/curriculum';
+  import { adminError, listStatus, normalizeRows, shortDate, totals } from '../../scripts/admin-core';
+
+  const $ = (id: string) => document.getElementById(id)!;
+  const status = $('admin-status');
+  const view = $('admin-view');
+  const core = CORE_MODULES.map((m) => m.slug);
+  const optional = MODULES.filter((m) => m.optional).map((m) => m.slug);
+
+  function cell(text: string): HTMLTableCellElement {
+    const td = document.createElement('td');
+    td.textContent = text;
+    return td;
+  }
+
+  async function load() {
+    const session = await import('../../scripts/session');
+    const client = session.getSupabase();
+    let lastUser: string | null | undefined;
+    session.watchUser(async (user) => {
+      const id = user?.id ?? null;
+      if (id === lastUser) return;
+      lastUser = id;
+      view.hidden = true;
+      $('admin-rows').replaceChildren();
+      if (!user) {
+        status.textContent = 'Sign in with an administrator account to see this page.';
+        return;
+      }
+      status.textContent = 'Loading…';
+      // Ask first, so a non-admin never calls the list; the list refuses them anyway (0004_admin.sql).
+      const admin = await client.rpc('is_admin');
+      if (admin.error || admin.data !== true) {
+        status.textContent = admin.error ? adminError(new Error(admin.error.message)) : adminError(new Error('admin-only'));
+        return;
+      }
+      const { data, error } = await client.rpc('admin_learners', { p_core: core, p_optional: optional });
+      if (id !== lastUser) return; // signed out or switched while loading
+      if (error) {
+        status.textContent = adminError(new Error(error.message));
+        return;
+      }
+      const rows = normalizeRows(data);
+      const t = totals(data);
+      $('t-learners').textContent = String(t.learners);
+      $('t-one').textContent = String(t.passedOne);
+      $('t-all').textContent = String(t.passedAll);
+      $('t-cert').textContent = String(t.certificate);
+      const body = $('admin-rows');
+      for (const r of rows) {
+        const tr = document.createElement('tr');
+        const name = document.createElement('th');
+        name.scope = 'row';
+        name.textContent = r.display_name || '(no name)';
+        tr.append(
+          name,
+          cell(r.email ?? '–'),
+          cell(shortDate(r.first_seen)),
+          cell(shortDate(r.last_seen)),
+          cell(`${r.core_passed} of ${core.length}${r.optional_passed ? ` (+${r.optional_passed})` : ''}`),
+          cell(r.capstone_done ? 'Done' : '–'),
+          cell(r.cert_name ?? '–'),
+        );
+        body.append(tr);
+      }
+      status.textContent = listStatus(rows.length, t.learners);
+      view.hidden = false;
+    });
+  }
+
+  if (__AFP_LIVE__) void load();
+  else {
+    $('admin-demo').hidden = false;
+    status.textContent = '';
+  }
+</script>
+
+<style>
+  .admin-totals { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 1.05rem; }
+  .admin-totals strong { font-size: 1.4rem; }
+  .admin-note { color: var(--muted); font-size: 0.92rem; max-width: var(--measure); }
+  .admin-scroll { overflow-x: auto; max-width: 100%; border: 1px solid var(--border); border-radius: var(--radius); }
+  .admin-scroll:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .admin-table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+  .admin-table th, .admin-table td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .admin-table thead th { background: var(--surface-2); }
+  .admin-table tbody th { font-weight: 600; }
+</style>

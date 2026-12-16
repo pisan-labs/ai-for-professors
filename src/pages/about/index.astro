@@ -46,6 +46,12 @@ const live = __AFP_LIVE__;
       "Sign in with Google" goes through Google's own page. The sign-in service (Supabase) also keeps the basic profile Google
       sends (your name, the address of your picture and your Google account id) and when you last signed in.
     </p>
+    <p id="admins">
+      <strong>Who can see it.</strong> HintWise's administrators, me included, have a page that lists the people who have used
+      the course signed in: display name, email address, when you first and last used the course, how many
+      module quizzes you have passed, whether you marked the capstone done, and the name for your certificate. Nobody else
+      sees that list. Your notes and capstone text are never sent, so they are not on it.
+    </p>
     <p>
       "Email code" emails you a six-digit code, sent through a mail service (Resend). Each request is logged for 30 days, with
       keyed hashes of your address, your network address and this browser's id, not the values themselves, so that too many
@@ -62,7 +68,7 @@ const live = __AFP_LIVE__;
     <p>
       <strong>When you share something in the <a href="../gallery/">gallery</a>, the name you type is shown publicly next to
       it</strong>, to anyone, signed in or not, along with the title, the line about it and the link. You choose the name, and
-      you tick a box to say you understand it is public. Your email address is never shown. Who gave a thumbs up is not shown,
+      you tick a box to say you understand it is public. Your email address is never shown publicly. Who gave a thumbs up is not shown,
       only the count. HintWise stores what you share, your thumbs up and any reports you make, in its database (Supabase, US
       East), and keeps when you first and last used the course.
     </p>

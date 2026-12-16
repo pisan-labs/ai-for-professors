@@ -133,3 +133,4 @@
 2026-12-16 [code] run-example.mjs: claude --version goes through the same scanned runner; a missing tool says so; macOS home paths matched case-sensitively; anchor tests
 2026-12-16 [code] #25 review: the macOS home-folder check matches anywhere in a path except inside a web address, so a JSON-escaped newline before /Users/ is caught again
 2026-12-16 [doc] Polish from reviews: About wording (#29); module 10 reader batches and genre rates, module 9 page refs, module 21 OAuth2 quote; module 25 pre regions; leak check catches more home paths
+2026-12-16 [code] Admin page /admin/ (noindex, not in the menu): admins see this course's signed-in learners, modules passed, capstone and certificate name; 0004_admin.sql adds one read-only function; About says so
