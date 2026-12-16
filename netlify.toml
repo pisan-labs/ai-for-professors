@@ -9,6 +9,14 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# The canonical address is ai-for-professors.hintwise.org; the netlify.app name
+# redirects there. Deploy previews use other hosts, so they are unaffected.
+[[redirects]]
+  from = "https://ai-for-professors.netlify.app/*"
+  to = "https://ai-for-professors.hintwise.org/:splat"
+  status = 301
+  force = true
+
 # Security headers for every page. The Content-Security-Policy for scripts and
 # styles is a <meta> tag that Astro writes with a hash for each inline script
 # (astro.config.mjs, security.csp). This header adds what a meta tag cannot

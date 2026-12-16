@@ -63,13 +63,14 @@ const { label, remember } = Astro.props;
     }
 
     // The id a link points at; a malformed hash such as "#%E0" is no id, not an error.
-    function hashId(): string {
+    function decodeId(fragment: string): string {
       try {
-        return decodeURIComponent(location.hash.slice(1));
+        return decodeURIComponent(fragment);
       } catch {
         return '';
       }
     }
+    const hashId = () => decodeId(location.hash.slice(1));
 
     // Which panel holds the element a link points at, if any.
     function panelForHash(): string | null {
@@ -104,7 +105,7 @@ const { label, remember } = Astro.props;
     document.addEventListener('click', (e) => {
       const a = (e.target as Element | null)?.closest?.('a[href^="#"]');
       if (!a) return;
-      const target = document.getElementById(decodeURIComponent(a.getAttribute('href')!.slice(1)));
+      const target = document.getElementById(decodeId(a.getAttribute('href')!.slice(1)));
       const panel = target?.closest<HTMLElement>('.tab-panel');
       if (panel && root.contains(panel) && panel.hidden) show(ids.indexOf(panel.dataset.tabId!), false, true);
     });
