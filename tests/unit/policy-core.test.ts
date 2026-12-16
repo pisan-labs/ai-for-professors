@@ -72,13 +72,19 @@ test('a placeholder asks for the why in the instructor\'s own words when it is e
   assert.match(buildPolicy({ ...DEFAULT_CHOICES, why: 'Writing is how you think.' }), /Why: Writing is how you think\./);
 });
 
-test('a no-AI stance does not ask students to disclose AI use, but still covers citation', () => {
-  const text = buildPolicy({ ...DEFAULT_CHOICES, stance: 'none' });
+test('a no-AI stance with no AI-allowing assignment has no disclosure or citation rules', () => {
+  const text = buildPolicy({ ...DEFAULT_CHOICES, stance: 'none', assignments: [{ name: 'Essay', level: 'none' }] });
   assert.ok(!text.includes('add a short note'));
   assert.ok(!text.includes('Keep your AI chats'));
-  assert.match(text, /cite it in APA Style/);
+  assert.ok(!text.includes('cite it'));
+});
+
+test('a no-AI stance still asks for disclosure when an assignment allows AI', () => {
+  const text = buildPolicy({ ...DEFAULT_CHOICES, stance: 'none', assignments: [{ name: 'Problem sets', level: 'assisted' }] });
+  assert.match(text, /add a short note/);
+  assert.match(text, /cite it following APA Style's guidance on generative AI/);
 });
 
 test('every policy ends by inviting the student to ask', () => {
-  for (const c of every()) assert.match(buildPolicy(c), /Asking is never a problem\.$/);
+  for (const c of every()) assert.match(buildPolicy(c), /Asking is always fine\.$/);
 });

@@ -24,7 +24,7 @@ const rows = [0, 1, 2, 3, 4];
 
     <fieldset>
       <legend>Labels for your assignments (leave a name empty to skip it)</legend>
-      <p class="hint">Use "No AI" only for work you can see happen, such as in class.</p>
+      <p class="hint">Use "No AI" only for work you can see happen, such as in class. "AI for planning" works best when you assess the planning itself.</p>
       {rows.map((n) => (
         <div class="pb-row">
           <label>Assignment {n + 1} <input type="text" name={`a${n}`} autocomplete="off" /></label>

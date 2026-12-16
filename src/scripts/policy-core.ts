@@ -38,12 +38,12 @@ const LEVEL_TEXT: Record<Level, string> = {
     'You may use AI to brainstorm, find a direction or plan an outline. What you submit must be written by you.',
   assisted:
     'You may use AI to help you draft and revise, as long as you check everything, keep your own voice, and can explain every part of what you submit.',
-  full: 'Use AI as you see fit. You will be assessed on your judgment and on the result.',
+  full: 'Use AI as you see fit. You are responsible for everything you submit.',
 };
 
 const CITE_TEXT: Record<Exclude<Citation, 'off'>, string> = {
-  apa: 'in APA Style',
-  mla: 'in MLA style',
+  apa: "following APA Style's guidance on generative AI",
+  mla: "following MLA's guidance on generative AI",
   course: 'in the citation style we use in this course',
 };
 
@@ -96,16 +96,18 @@ export function buildPolicy(c: PolicyChoices): string {
     }
   }
 
+  // Disclosure applies whenever some AI use is allowed: by the stance, or by an assignment's label.
+  const someAI = c.stance !== 'none' || rows.some((a) => a.level !== 'none');
   const disclosure: string[] = [];
-  if (c.statement && c.stance !== 'none') {
+  if (c.statement && someAI) {
     disclosure.push(
       'At the end of any assignment where you used AI, add a short note: which tool, what you used it for, and what you changed. For example: "I used Claude to suggest an outline and to check my grammar. The argument and the examples are mine."',
     );
   }
-  if (c.keepChats && c.stance !== 'none') {
+  if (c.keepChats && someAI) {
     disclosure.push('Keep your AI chats, or a link to them, until grades are final, in case I ask to see them.');
   }
-  if (c.cite !== 'off') {
+  if (c.cite !== 'off' && someAI) {
     disclosure.push(`If you quote or paraphrase what an AI tool wrote, cite it ${CITE_TEXT[c.cite]}.`);
   }
   if (disclosure.length > 0) {
@@ -121,7 +123,7 @@ export function buildPolicy(c: PolicyChoices): string {
   }
   if (c.access) {
     care.push(
-      'If you use assistive technology that includes AI, this policy does not limit your accommodations. Talk to me or to disability services.',
+      'If you use assistive technology that includes AI, talk to me or to disability services. Approved accommodations come first.',
     );
   }
   if (care.length > 0) {
@@ -131,10 +133,10 @@ export function buildPolicy(c: PolicyChoices): string {
 
   out.push('If you are not sure');
   const integrity = institution
-    ? `Using AI in a way this policy doesn't allow, or without saying so where it asks you to, is handled under ${institution}'s academic integrity policy, like any other undisclosed help.`
-    : "Using AI in a way this policy doesn't allow, or without saying so where it asks you to, is handled under the university's academic integrity policy, like any other undisclosed help.";
+    ? `Using AI in a way this policy doesn't allow, or without saying so where it asks you to, is handled under ${institution}'s academic integrity policy.`
+    : "Using AI in a way this policy doesn't allow, or without saying so where it asks you to, is handled under the university's academic integrity policy.";
   out.push(integrity);
-  out.push("If you're not sure whether a use is allowed, ask me before you submit. Asking is never a problem.");
+  out.push("If you're not sure whether a use is allowed, ask me before you submit. Asking is always fine.");
 
   return out.join('\n\n');
 }
