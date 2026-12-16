@@ -46,7 +46,7 @@ questions:
       - The professor paying for the tool personally
       - The tool being popular with other universities
     answer: [0]
-    explanation: The school official exception covers a vendor doing the institution's work under its direct control, and a contract is the usual way to establish that.
+    explanation: The school official exception covers a vendor doing the institution's work under its direct control; in practice, institutions usually set this out in the vendor's contract.
     section: why-the-account-matters
 
   - id: m7-institutional-limits
@@ -65,12 +65,12 @@ questions:
     type: single
     prompt: According to the module, how do universities' rules on putting student work into AI tools compare?
     options:
-      - They range from de-identify first, to ask permission even if anonymized, to never upload coursework
+      - They range from approved tools and de-identifying, to asking permission for unlicensed tools, to never uploading coursework
       - They all follow the same national rule
       - They all allow it with a paid plan
       - None of them has said anything
     answer: [0]
-    explanation: Wisconsin–Madison, Colorado, Pennsylvania and West Georgia chose different rules. Yours is the one that applies.
+    explanation: Wisconsin–Madison, Colorado, Pennsylvania and West Georgia drew the lines differently. Yours is the one that applies.
     section: what-universities-actually-say
 
   - id: m7-no-rule
@@ -106,7 +106,7 @@ questions:
       - The essay becomes the AI company's property
       - It is only a matter of politeness, with no other reason
     answer: [0]
-    explanation: Ownership is a separate question from privacy. A UK university's guidance says copying it into a tool without permission would in most cases infringe it.
+    explanation: Ownership is a separate question from privacy. A UK university's guidance says putting a student's work into an AI tool without permission arguably infringes their copyright.
     section: student-work-is-also-their-work
 
   - id: m7-no-data

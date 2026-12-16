@@ -22,18 +22,21 @@ sources:
   - title: University of Wisconsin–Madison, "Guiding principles for generative AI in teaching"
     url: https://ctlm.wisc.edu/generativeai/uw-madison-guiding-principles-for-generative-ai-in-teaching/
     note: If instructors submit student work to AI tools for help with feedback, no identifying information; AI is not the primary source of feedback.
-  - title: University of Colorado, Faculty Council AI Committee, "What can I put in which AI tool?"
-    url: https://www.cu.edu/system/files/pages/349161-faculty-council-artificial-intelligence-committee/docs/what-can-i-put-which-ai-tool.pdf
-    note: Grades and student work that will be graded are confidential data.
-  - title: University of Pennsylvania, CETLI, guidance on generative AI in teaching
-    url: https://cetli.upenn.edu/bnjx
-    note: Do not enter student work without the student's permission, even if anonymized.
+  - title: University of Colorado, Administrative Policy Statement 6012, "Responsible use of artificial intelligence"
+    url: https://www.cu.edu/sites/default/files/aps/347904-aps-6012-responsible-use-artificial-intelligence-ai/aps/6012.pdf
+    note: FERPA-protected student information may only be entered into AI approved for the applicable data classification.
+  - title: University of Pennsylvania, CETLI, "Penn AI Tools and Policies"
+    url: https://cetli.upenn.edu/resources/generative-ai/penn-ai-guidance-and-policies/
+    note: "For publicly available (unlicensed) tools: do not enter student work without the student's permission, even if it is anonymized."
   - title: University of West Georgia, Office of Legal Affairs, "Artificial Intelligence"
     url: https://www.westga.edu/administration/president/legal/general_counsel/legal_topics/AI.php
     note: Faculty are not to upload student coursework into generative AI tools.
   - title: University of Bath, "Staff guidance on the ethical and legal use of GenAI"
     url: https://teachinghub.bath.ac.uk/guide/staff-guidance-on-the-ethical-and-legal-use-of-genai/
-    note: Copying a student's assessment into a tool without permission would in most cases infringe their copyright.
+    note: In most cases students own the copyright in their assessments; inputting their work into a GenAI tool without explicit permission arguably infringes it.
+  - title: US Code, 17 USC 201(a), and the UK Copyright, Designs and Patents Act 1988, section 11(1)
+    url: https://www.law.cornell.edu/uscode/text/17/201
+    note: Copyright vests initially in the author (with exceptions for employees and works made for hire).
 ---
 
 import TryIt from '../../../src/components/TryIt.astro';
@@ -56,7 +59,7 @@ The rest of this module is the why, and some ways to get the help you wanted wit
 
 ## What counts as student data
 
-In the US, FERPA protects **education records**: records directly related to a student and kept by the institution or someone acting for it. That covers the obvious things (grades, transcripts, ID numbers) and some less obvious ones: submitted assignments, your comments on them, emails a student sent you about their work, and anything about accommodations or conduct.
+In the US, FERPA protects **education records**: records directly related to a student and kept by the institution or someone acting for it. That covers the obvious things (grades, transcripts, ID numbers) and some less obvious ones: submitted assignments, your comments on them, emails a student sent you about their work, and records about accommodations or conduct.
 
 Identifying doesn't only mean a name. In a class of twelve, "the student who mentioned her deployment in Afghanistan" identifies someone as surely as a name does. Other countries draw the lines differently. In Europe, the GDPR protects any personal data, which is broader still.
 
@@ -66,7 +69,7 @@ Some things are not student data at all: your own lecture notes, the assignment 
 
 Module 4 made the point in general; here is why it matters for student records.
 
-FERPA generally needs a student's consent before their records go to someone outside the institution. One of the exceptions covers a vendor acting as a **school official**: someone doing work the institution would otherwise do itself, under its direct control, and using the records only for that purpose. A contract is the usual way to establish that control. In Europe, the GDPR requires a binding contract with any company that processes personal data on the institution's behalf.
+FERPA generally needs a student's consent before their records go to someone outside the institution. One of the exceptions covers a vendor acting as a **school official**: someone doing work the institution would otherwise do itself, under its direct control, and bound by FERPA's limits on using and passing on the records. In practice, institutions usually set this out in the vendor's contract. In the EU and the UK, the GDPR requires processing by anyone handling personal data on the institution's behalf to be governed by a binding contract.
 
 A personal account has no such contract. It follows the consumer terms you clicked through, which your institution never reviewed. That's why rule 1 doesn't care whether you pay: paying changes the plan, not who signed for it.
 
@@ -76,9 +79,9 @@ An institutional account is different, but it isn't a blank cheque. The contract
 
 Here is a range, from real university guidance:
 
-- **De-identify first.** The University of Wisconsin–Madison says that if instructors use AI tools to help with feedback, no identifying information should be included, and AI shouldn't be the primary source of feedback.
-- **Treat grades as confidential.** The University of Colorado's faculty guidance classes grades and student work that will be graded as confidential data, for approved tools only.
-- **Ask permission, even when anonymized.** The University of Pennsylvania's teaching center advises not entering student work without the student's permission, even if it is anonymized.
+- **Reviewed tools, and de-identify first.** The University of Wisconsin–Madison allows FERPA-protected data only in tools it has reviewed, and says that if instructors use AI tools to help with feedback, no identifying information should be included, and AI shouldn't be the primary source of feedback.
+- **Approved for the data.** The University of Colorado's policy allows FERPA-protected student information only in AI tools approved for that kind of data.
+- **Ask permission, even when anonymized.** For publicly available tools the university hasn't licensed, the University of Pennsylvania's teaching center says not to enter student work without the student's permission, even if it is anonymized.
 - **Don't upload coursework at all.** The University of West Georgia tells faculty not to upload student coursework into generative AI tools.
 
 All four are reasonable readings of the same problem. Find out which one your institution chose. If it hasn't chosen, the strictest version you can live with is the safe default.
@@ -96,7 +99,7 @@ Then read it as a classmate would. If they could guess who wrote it, it isn't de
 
 ## Student work is also their work
 
-Privacy is one question; ownership is another. Students generally own the copyright in what they write. A UK university's staff guidance says that copying a student's assessment into a tool without permission would, in most cases, infringe it. US law and university policies vary, but the courtesy holds everywhere: it's their work, so ask.
+Privacy is one question; ownership is another. Students generally own the copyright in what they write. A UK university's staff guidance says that students in most cases own the copyright in their assessments, and that putting their work into a generative AI tool without explicit permission arguably infringes it. The law here is unsettled and policies vary, but the courtesy holds everywhere: it's their work, so ask.
 
 Asking is also good teaching. It shows students the care you'd like them to take with other people's work, including yours.
 

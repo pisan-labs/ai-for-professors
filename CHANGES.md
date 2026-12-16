@@ -15,3 +15,4 @@
 2026-12-16 [doc] fact check of module 6: one wrong source note (example count), four overstated (role, chaining, colleague test, vague-quiz commentary); fixed
 2026-12-16 [doc] module 7 (Privacy, student data and your institution's rules) drafted with a 10-question pool and two worked examples
 2026-12-16 [doc] module 8 (Working with your own materials) drafted with a 10-question pool and one worked example; Part 2 (modules 5 to 8) complete in draft
+2026-12-16 [doc] fact checks of modules 7 and 8: Penn's rule is for unlicensed tools, Bath says arguably, Colorado source replaced with APS 6012; module 8 photos, spreadsheets, Canvas LTI, artifacts sharing; all fixed

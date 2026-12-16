@@ -28,7 +28,13 @@ sources:
     note: Learning, formerly a default style, is now a skill you add and turn on.
   - title: Engadget, "Anthropic brings Claude's learning mode to regular users and devs" (August 2025)
     url: https://www.engadget.com/ai/anthropic-brings-claudes-learning-mode-to-regular-users-and-devs-170018471.html
-    note: Learning mode was limited to Claude for Education from April 2025, then offered to all users.
+    note: Secondary source. Learning mode was limited to Claude for Education from April 2025, then offered to all users.
+  - title: Anthropic, "Advancing Claude for Education"
+    url: https://www.anthropic.com/news/advancing-claude-for-education
+    note: Claude supports Canvas LTI.
+  - title: Anthropic Help Center, "Share artifacts"
+    url: https://support.claude.com/en/articles/9547008-share-artifacts
+    note: Anyone with the link can open a shared artifact; on Team and Enterprise plans, sharing defaults to your organization.
 ---
 
 import TryIt from '../../../src/components/TryIt.astro';
@@ -42,7 +48,7 @@ Everything here is about **your** material. Module 7's rules still apply to anyt
 
 ## What you can give Claude
 
-You can attach files to a chat or to a Project: PDFs, Word documents, slides, spreadsheets, plain text, and images, including photos of a whiteboard or a page of handwritten notes. Claude reads charts and figures in a PDF as well as the text, up to a length; very long PDFs are read as text only. The help center lists the current limits, which change.
+You can attach files to a chat or to a Project: PDFs, Word documents, plain text, spreadsheets (some need code execution and file creation turned on), and images, including photos of a whiteboard or a page of notes. With photos, check what it read; handwriting and glare don't always survive. Claude reads charts and figures in a PDF as well as the text, up to a length; very long PDFs are read as text only. The help center lists the current limits, which change.
 
 A few habits help:
 
@@ -73,19 +79,19 @@ Two cautions. Check the numbers on anything you'll rely on: ask it to show the c
 
 **Connectors** link Claude to other services, so it can read from them when you ask: Google Drive, Gmail and Google Calendar, among many others in the connectors directory. Instead of downloading a file and uploading it again, you ask Claude to find it.
 
-On an institutional plan, an administrator decides which connectors are available. Some universities have also connected Claude to their learning management system, such as Canvas; that's always an institutional setup, not something you switch on yourself.
+On Team and Enterprise plans, an owner decides which connectors are available. Claude also supports Canvas, the learning management system, through a standard called LTI; ask your institution whether it's switched on.
 
 Think before connecting your university email. Your inbox is full of messages from students, which makes it full of student data. A connector to it is a decision your institution's rules should make for you.
 
 ## Learning mode
 
-**Learning mode** changes how Claude responds: instead of handing over answers, it asks questions and nudges you toward working things out, more like a tutor. It started in Claude for Education in 2025 and was later opened to everyone. Anthropic has since moved it from a style to a **skill**: you add the Learning skill once and turn it on in any chat.
+**Learning mode** changes how Claude responds: instead of handing over answers, it asks questions and nudges you toward working things out, more like a tutor. Anthropic introduced it in Claude for Education in April 2025 and later opened it to everyone. Anthropic has since moved it from a style to a **skill**: you add the Learning skill once and turn it on in any chat.
 
 Try it as a student before recommending it to one. Pick a topic outside your field, turn on learning mode, and see whether it helps you learn or just slows you down. Then ask yourself whether your students would turn it on without being asked. Module 18 comes back to this.
 
 ## Small interactive pages
 
-Claude can also build small interactive pages, called artifacts: a set of flashcards from your glossary, a simple simulation of a concept, a self-check quiz. You can share them with a link. They're quick to make and easy to get slightly wrong, so check one the way you'd check a handout. Module 17 has more.
+Claude can also build small interactive pages, called artifacts: a set of flashcards from your glossary, a simple simulation of a concept, a self-check quiz. You can share them with a link (on some institutional plans, only within your organization). They're quick to make and easy to get slightly wrong, so check one the way you'd check a handout. Module 17 has more.
 
 ## Try it
 
@@ -94,7 +100,7 @@ Claude can also build small interactive pages, called artifacts: a set of flashc
 </TryIt>
 
 <Example title="Asking about a document" transcript={syllabus}>
-<p>A short sample syllabus, written for this example and pasted into the chat, with three questions.</p>
+<p>A short sample syllabus, written for this example and pasted into the prompt, with three questions.</p>
 <div slot="after">
 <p>Every answer comes with a quote, and the third says plainly that the syllabus doesn't answer it. The second is the interesting one. The policy never says whether a grace day covers one day or a whole late submission, or whether it can rescue work past the three-day cutoff. A student would find that hole by the second week, probably in an email to you. Better to find it now.</p>
 </div>
