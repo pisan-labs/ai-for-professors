@@ -34,7 +34,7 @@ questions:
       - Never, on any plan
       - Only on the Free plan
     answer: [0]
-    explanation: Under Anthropic's consumer terms (August 2025), it's your choice. With the setting on, chats are kept for five years; with it off, for 30 days.
+    explanation: Under Anthropic's consumer terms (August 2025), it's your choice. With the setting on, chats are kept for five years; with it off, for 30 days. Chats you rate, or that are flagged for safety review, are the exceptions.
     section: the-account-matters-more-than-the-brand
 
   - id: m4-institutional

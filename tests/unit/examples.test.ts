@@ -1,0 +1,28 @@
+// Every worked-example transcript must match the raw output it came from:
+// the prompts match the spec, and each of Claude's replies is the tool's
+// `result`, byte for byte. Nobody edits a transcript by hand.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+const root = 'content/modules';
+for (const folder of readdirSync(root).filter((f) => /^\d\d-/.test(f))) {
+  const dir = join(root, folder, 'examples');
+  if (!existsSync(dir)) continue;
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.json') && !f.endsWith('.spec.json'))) {
+    const name = file.replace(/\.json$/, '');
+    test(`${folder}/examples/${file} is verbatim`, () => {
+      const t = JSON.parse(readFileSync(join(dir, file), 'utf8'));
+      const spec = JSON.parse(readFileSync(join(dir, `${name}.spec.json`), 'utf8'));
+      assert.ok(t.ranOn && t.how && t.title, 'ranOn, how and title are recorded');
+      assert.equal(t.turns.length, spec.turns.length * 2, 'one reply per prompt');
+      spec.turns.forEach((prompt: string, i: number) => {
+        assert.deepEqual(t.turns[2 * i], { role: 'you', text: prompt }, `prompt ${i + 1} matches the spec`);
+        const raw = JSON.parse(readFileSync(join(dir, 'raw', `${name}-${i + 1}.json`), 'utf8'));
+        assert.equal(raw.is_error, false);
+        assert.deepEqual(t.turns[2 * i + 1], { role: 'claude', text: raw.result }, `reply ${i + 1} matches the raw output`);
+      });
+    });
+  }
+}

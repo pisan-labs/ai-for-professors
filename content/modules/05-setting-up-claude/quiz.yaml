@@ -22,7 +22,7 @@ questions:
       - Stay on Free, because Pro adds nothing for teaching
       - Choose whichever plan your students use
     answer: [0]
-    explanation: Free includes chat, files, web search, memory and Projects. Paying mostly buys capacity, the largest models and Claude Code.
+    explanation: Free includes chat, files, web search, memory and Projects. Paying mostly buys more usage, more powerful models and Claude Code.
     section: free-or-paid
 
   - id: m5-privacy
@@ -34,7 +34,7 @@ questions:
       - Nowhere; personal plans are always used for training
       - By emailing Anthropic support
     answer: [0]
-    explanation: It's one switch under Privacy, and the module's advice is to set it on purpose. Incognito chats are never used for training.
+    explanation: It's one switch under Privacy, and the module's advice is to set it on purpose. Incognito chats are not used for training.
     section: four-settings-worth-five-minutes
 
   - id: m5-memory
@@ -106,7 +106,7 @@ questions:
       - Trust it, because it would have refused if it didn't know
       - Turn off memory and ask again
     answer: [0]
-    explanation: In the current apps Claude searches when it judges a search will help, and shows the pages it used. No sources usually means no search.
+    explanation: In the current apps Claude searches when it judges a search will help, and shows the pages it used. With no sources shown, you can't tell whether it searched.
     section: four-settings-worth-five-minutes
 
   - id: m5-learning-mode

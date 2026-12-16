@@ -7,3 +7,5 @@
 2026-12-16 [doc] module 4 (Choosing an LLM) drafted with a 10-question pool; Claude prices and data terms from Anthropic's own pages, checked 16 Dec 2026; not fact-checked
 2026-12-16 [doc] fact check of modules 1-3 by a fresh reviewer: 3 wrong (tokens per character, memory default, web search switch), 8 overstated, sources added; all fixed
 2026-12-16 [doc] module 5 (Setting up Claude) drafted with a 10-question pool; memory and web search wording follows the help center
+2026-12-16 [doc] fact check of modules 4-5: 3 stale (settings paths, a Microsoft source), 5 overstated (Pro, training exceptions, Gemini eligibility, network setting, FERPA wording); all fixed, sources added
+2026-12-16 [code] Example renders a saved transcript; scripts/run-example.mjs runs one through the claude CLI; a test checks each transcript against the raw output

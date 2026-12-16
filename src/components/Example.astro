@@ -1,20 +1,54 @@
 ---
-// A worked example. Transcripts are pasted verbatim from a real Claude chat,
-// with the date and plan. Until then, `pending` says so on the page.
+// A worked example. Transcripts come from a real run in Claude, saved by
+// scripts/run-example.mjs and checked against the raw output by
+// tests/unit/examples.test.ts. Until then, `pending` says so on the page.
+import { Marked } from 'marked';
+
+interface Turn {
+  role: 'you' | 'claude';
+  text: string;
+}
+interface Transcript {
+  title: string;
+  ranOn: string;
+  how: string;
+  turns: Turn[];
+}
 interface Props {
   title: string;
-  ranOn?: string; // e.g. "16 Dec 2026, Free plan"
+  ranOn?: string; // e.g. "16 Dec 2026, Free plan", for a transcript pasted by hand
   pending?: boolean;
+  transcript?: Transcript;
 }
-const { title, ranOn, pending = false } = Astro.props;
+const { title, ranOn, pending = false, transcript } = Astro.props;
+
+// Claude's answers are Markdown. Raw HTML in them is shown as text, never run.
+const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const md = new Marked({ gfm: true, breaks: false });
+md.use({ renderer: { html: ({ text }: { text: string }) => escape(text) } });
+const render = (t: Turn) => (t.role === 'claude' ? md.parse(t.text, { async: false }) as string : `<p>${escape(t.text).replace(/\n/g, '<br>')}</p>`);
 ---
 
 <section class="box example" aria-label={`Worked example: ${title}`}>
   <p class="box-title">Worked example: {title}</p>
   <slot />
-  {pending && (
+  {transcript && (
+    <details class="transcript" open>
+      <summary>The transcript, verbatim ({transcript.turns.filter((t) => t.role === 'claude').length} {transcript.turns.length > 2 ? 'replies' : 'reply'})</summary>
+      <ol class="turns">
+        {transcript.turns.map((t) => (
+          <li class={`turn ${t.role}`}>
+            <p class="who">{t.role === 'you' ? 'Prompt' : 'Claude'}</p>
+            <div class="said" set:html={render(t)} />
+          </li>
+        ))}
+      </ol>
+      <p class="to-run">Ran on {transcript.ranOn} with {transcript.how}. Your answer will be worded differently.</p>
+    </details>
+  )}
+  {pending && !transcript && (
     <p class="to-run">
-      Transcript to come: this example will be run in Claude and pasted here verbatim, with the date and plan.
+      Transcript to come: this example will be run in Claude and pasted here verbatim, with the date and how it was run.
     </p>
   )}
   {ranOn && <p class="to-run">Ran in Claude on {ranOn}.</p>}
