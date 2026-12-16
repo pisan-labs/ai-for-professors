@@ -1,0 +1,122 @@
+draw: 5
+pass: 4
+questions:
+  - id: m12-hepi
+    type: single
+    prompt: In HEPI's 2026 survey, how did students' view of AI skills compare with the help they felt they were getting?
+    options:
+      - 68% said AI skills are essential, but only 48% felt their teaching staff were helping them develop them
+      - Almost no students thought AI skills mattered
+      - Nearly all students felt fully supported by their teaching staff
+      - Students said they wanted no AI teaching at all
+    answer: [0]
+    explanation: The gap between what students think they need and the help they get is one we can close.
+    section: when-the-struggle-is-the-learning
+
+  - id: m12-generation
+    type: single
+    prompt: What is the generation effect, as Bjork and Bjork describe it?
+    options:
+      - The long-term benefit of working out an answer yourself rather than being given it
+      - The tendency of AI to generate wrong answers
+      - The difference between how generations of students learn
+      - Learning more by rereading than by testing yourself
+    answer: [0]
+    explanation: Being handed an answer you could have generated yourself robs you of "a powerful learning opportunity", which is exactly what an assistant offers to do.
+    section: when-the-struggle-is-the-learning
+
+  - id: m12-rule
+    type: single
+    prompt: What rule does the module suggest giving students about when to use AI?
+    options:
+      - Use AI for the parts of the work that aren't the point of the exercise, and do the point yourself
+      - Never use AI for anything
+      - Use AI for everything, then check it
+      - Use AI only when the professor is not looking
+    answer: [0]
+    explanation: In an essay, the argument is the point, so a grammar check is fine and an outline may not be. Your policy says which is which.
+    section: when-the-struggle-is-the-learning
+
+  - id: m12-checking
+    type: multiple
+    prompt: Which checking habits does the module suggest teaching by name? Select all that apply.
+    options:
+      - Check any fact you'll rely on
+      - Check that every source exists and says what's claimed
+      - Check any number by working it out another way
+      - Check the answer by asking the same AI whether it is sure
+    answer: [0, 1, 2]
+    explanation: Asking the same assistant whether it's sure is not a check; it tends to agree with you (module 3).
+    section: checking
+
+  - id: m12-disclosure
+    type: single
+    prompt: Which of these is the more useful disclosure?
+    options:
+      - I asked Claude to explain an R error message, then fixed the code myself.
+      - I used ChatGPT for help.
+      - I used AI.
+      - No AI was harmed in this assignment.
+    answer: [0]
+    explanation: A good disclosure says which tool, what it was asked to do, and what the student did.
+    section: saying-how-you-used-it
+
+  - id: m12-tutor-limit
+    type: single
+    prompt: In the worked example, Claude kept tutoring when the tired student asked for the answer. What limit of a tutor prompt does the module point out?
+    options:
+      - The student wrote the rules and can open a new chat without them, so it helps students who want to learn rather than controlling the ones who don't
+      - Claude always ignores tutor prompts
+      - Tutor prompts only work in statistics
+      - Tutor prompts send the chat to the professor
+    answer: [0]
+    explanation: It's a tool for willing students, not a control. That's why you hand it out and explain why.
+    section: a-tutor-not-an-answer-machine
+
+  - id: m12-grade-why
+    type: single
+    prompt: What do students learn from grading an AI-written answer with your rubric?
+    options:
+      - That fluent writing can hide weak reasoning, and what your rubric means
+      - That AI answers are always wrong
+      - That they no longer need to study
+      - How to make AI answers pass a detector
+    answer: [0]
+    explanation: In the example, the answer earns full marks for clarity while making two conceptual errors.
+    section: grade-the-ai
+
+  - id: m12-privacy
+    type: single
+    prompt: What does the module suggest telling students about privacy?
+    options:
+      - Where the training setting is, and not to paste anyone else's work or personal information into an AI tool
+      - That AI tools never keep anything
+      - That only paid plans are private
+      - Nothing, because privacy is the institution's job
+    answer: [0]
+    explanation: On Claude's personal plans, training is the student's choice, and most students have never looked at the setting.
+    section: privacy-for-students
+
+  - id: m12-access
+    type: single
+    prompt: If an assignment depends on AI, what does the module say every student needs?
+    options:
+      - The same access, through an institutional tool or a task the free tier can handle
+      - A paid subscription bought by the student
+      - Their own laptop with a local model
+      - Nothing; students can choose not to do the assignment
+    answer: [0]
+    explanation: The work should reward what students do, not which plan they're on.
+    section: not-everyone-has-the-same-ai
+
+  - id: m12-4d
+    type: single
+    prompt: What are the four parts of the AI Fluency framework by Dakan and Feller?
+    options:
+      - Delegation, Description, Discernment and Diligence
+      - Detection, Deterrence, Discipline and Disclosure
+      - Drafting, Debugging, Deploying and Documenting
+      - Data, Design, Delivery and Decisions
+    answer: [0]
+    explanation: Deciding what to hand to AI, asking clearly, judging what comes back, and using it responsibly.
+    section: a-framework-if-you-want-one

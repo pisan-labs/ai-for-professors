@@ -1,0 +1,118 @@
+---
+number: 12
+title: Teaching students to use AI well
+description: When the struggle is the learning, checking what AI says, saying how you used it, a tutor prompt for students, an activity where students grade an AI answer, privacy, and the gap between free and paid tools.
+minutes: 25
+version: "0.1"
+lastChecked: "not yet (draft)"
+objectives:
+  - Explain to students when using AI helps their learning and when it takes the learning away.
+  - Give students a tutor prompt and an activity that build the habit of checking.
+  - Plan for students' privacy and for unequal access to AI tools.
+inYourCourse: One AI-literacy activity for week 1 or 2. It can be the grade-the-AI activity in your field, a tutor prompt you hand out, or something of your own. Write down which week you'll run it.
+sources:
+  - title: Higher Education Policy Institute (HEPI), "Student Generative AI Survey 2026" (Report 199, 12 March 2026)
+    url: https://www.hepi.ac.uk/reports/student-generative-ai-survey-2026/
+    note: 68% of students say AI skills are essential to thrive in today's world; 48% feel their teaching staff are helping them develop these skills; a third arrive without prior experience of using AI; recommends making necessary AI tools accessible to all students.
+  - title: E. L. Bjork and R. A. Bjork, "Making things hard on yourself, but in a good way, Creating desirable difficulties to enhance learning", in Psychology and the Real World (Worth, 2011), pages 56 to 64
+    url: https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2016/04/EBjork_RBjork_2011.pdf
+    note: Desirable difficulties include varying conditions, interleaving, spacing and testing; the generation effect, "any time that you ... look up an answer or have somebody tell or show you something that you could ... generate instead, you rob yourself of a powerful learning opportunity"; difficulties become undesirable when the learner lacks the background to meet them.
+  - title: H. Bastani and others, "Generative AI without guardrails can harm learning, Evidence from high school mathematics", PNAS 122 (2025)
+    url: https://doi.org/10.1073/pnas.2422633122
+    note: Students used an unrestricted assistant as a "crutch" (module 9).
+  - title: Anthropic, "AI Fluency, Framework and foundations" (Claude Academy)
+    url: https://www.anthropic.com/ai-fluency
+    note: The 4D framework, Delegation, Description, Discernment and Diligence, by Rick Dakan (Ringling College of Art and Design) and Joseph Feller (University College Cork); 14 lessons, about 4 hours; CC BY-NC-SA 4.0.
+  - title: Coursera, "AI Fluency for Students" (Anthropic Academy)
+    url: https://www.coursera.org/learn/ai-fluency-for-students
+    note: A student version, 3 modules, about 3 hours.
+  - title: Anthropic, "Updates to our consumer terms" (28 August 2025)
+    url: https://www.anthropic.com/news/updates-to-our-consumer-terms
+    note: Free, Pro and Max chats are used to train new models only when the setting is on (module 4).
+---
+
+import TryIt from '../../../src/components/TryIt.astro';
+import CheckIt from '../../../src/components/CheckIt.astro';
+import Example from '../../../src/components/Example.astro';
+import tutor from './examples/tutor-not-answers.json';
+import grade from './examples/grade-the-ai.json';
+
+Most of your students already use AI. Far fewer have been taught to use it well. In HEPI's 2026 survey of UK undergraduates, 68% said AI skills are essential to thrive in today's world, and only 48% felt their teaching staff were helping them develop those skills.
+
+That gap is ours to close, and it doesn't need a new course. A conversation in week 1, a prompt you hand out, and one activity go a long way.
+
+## When the struggle is the learning
+
+The most important thing to teach is when not to use AI.
+
+Cognitive psychologists have a name for the effort that makes learning stick: desirable difficulties. Elizabeth and Robert Bjork's list includes spacing practice out, mixing topics, and testing yourself instead of rereading. Close to the top is the generation effect. In their words, any time you look up an answer or have someone tell you something you could have worked out yourself, "you rob yourself of a powerful learning opportunity."
+
+That's exactly what an AI assistant offers to do, all day, for free. The Turkish study from module 9 shows what happens: students who used an unrestricted assistant as a "crutch" did better in practice and worse on the exam.
+
+So the rule I'd give students is simple. Use AI for the parts of the work that aren't the point of the exercise. Do the point yourself. In a statistics problem set the point is the reasoning, so formatting the table is fair game. In an essay the point is the argument, so a grammar check is fine and an outline may not be. Say which is which in your policy (module 11), and say it out loud in class.
+
+## Checking
+
+Module 3 explained why AI output is fluent whether or not it's right. Students need to learn that in their bones, and the best way is to catch it out themselves.
+
+Three habits are worth teaching by name: check any fact you'll rely on, check that every source exists and says what's claimed, and check any number by working it out another way. A student who does those three things is safer with AI than one who has been told never to use it.
+
+## Saying how you used it
+
+If your policy asks for disclosure (module 11), teach it like any other academic skill. Show a good disclosure and a vague one. "I used ChatGPT for help" tells you nothing. "I asked Claude to explain an R error message, then fixed the code myself" tells you what happened.
+
+## A tutor, not an answer machine
+
+The same tool that hands out answers can also refuse to. A student can ask Claude to tutor instead of answer, and Claude's learning mode (module 8) does something similar. Here's a prompt a student could paste, and what happened when the student got tired.
+
+<Example title="A tutor, not an answer machine" transcript={tutor}>
+<p>An introductory statistics question about what a p-value means.</p>
+<div slot="after">
+<p>It did what the student asked for: one question at a time, and when the student asked for the answer, a reminder and a smaller hint. The limit is obvious, though. The student wrote the rules, and the student can open a new chat without them. A tutor prompt is a tool for students who want to learn, not a control on the ones who don't.</p>
+</div>
+</Example>
+
+Hand out a version of that prompt in week 1, written for your course. The first Try it below drafts one.
+
+## Grade the AI
+
+The activity I'd run first is the one that teaches checking without a lecture: students grade an AI-written answer with your rubric. They find out for themselves that fluent writing can hide weak reasoning, and they learn what your rubric means at the same time.
+
+<Example title="An activity: students grade an AI answer" transcript={grade}>
+<p>A 30-minute activity for an introductory sociology course of about 60 students.</p>
+<div slot="after">
+<p>The planted problems are well chosen, especially the second, a strong correlation treated as causation, which contradicts the answer's own point while sounding reasonable. Scoring alone before the group discussion is a good touch. One discussion prompt needs a second look: neighborhood income and test scores is a contested case, not a clean example of a correlation that isn't causal. The chocolate and Nobel prizes example is the safer one.</p>
+</div>
+</Example>
+
+You don't need planted errors to run this. An honest AI answer to one of your past exam questions may have enough wrong with it, and if it doesn't, that's a useful conversation too.
+
+## Privacy for students
+
+Students make the same privacy choices we do (module 7), usually without knowing it. On Claude's Free, Pro and Max plans, chats are used to train new models only when a setting is on, and it's the student's choice (module 4). Most students have never looked.
+
+Two minutes in class is enough: show where the setting is, and ask students not to paste anyone else's work or personal information into an AI tool, including classmates' drafts in peer review. If your institution licenses a tool with better terms, tell them to use it.
+
+## Not everyone has the same AI
+
+Some students pay for more usage and stronger models. Others have a free account with tighter limits. And in HEPI's survey, a third of students arrived at university without having used AI before.
+
+If an assignment depends on AI, every student needs the same access, through an institutional tool or a task the free tier can handle (module 4). If AI use is optional, make sure the assignment rewards what students do, not which plan they're on. Teaching the skills in class is part of the fix: the students who arrive without them are the ones who most need you to.
+
+## A framework, if you want one
+
+If you'd like a structure for all this, Anthropic's AI Fluency course uses a framework by Rick Dakan and Joseph Feller with four parts: **Delegation** (deciding what to hand to AI), **Description** (asking clearly), **Discernment** (judging what comes back) and **Diligence** (using it responsibly). The course takes about four hours, and there's a shorter version for students. You can point students to it, or borrow the four words for your own week 1 conversation.
+
+## Try it
+
+<TryIt title="Try it: a tutor prompt for your students" look="Whether the prompt tells Claude to ask before it tells, to give smaller hints rather than answers, and to make the student explain, and whether it's short enough that a student would paste it.">
+I teach [course and level]. Write a short prompt my students can paste into Claude at the start of a study session so that it acts as a tutor, not an answer machine: it should ask one question at a time, give hints rather than answers, hold that line if the student asks for the answer, and ask the student to explain their reasoning. Keep it under 120 words and in plain language a student would use.
+</TryIt>
+
+<TryIt title="Try it: a grade-the-AI activity in your field" look="Whether the planted problems are the ones a careful student in your course should catch, whether they match your rubric's criteria, and whether the discussion questions connect back to students' own work.">
+I teach [course and level], with about [number] students. I want a 30-minute in-class activity where students, in small groups, grade an AI-written answer to this question: [your question]. My rubric is: [your criteria and points]. Write the AI answer, plausible and well written but with two or three problems a careful student should catch, and list those problems separately for me. Then give me a minute-by-minute plan and three questions for a whole-class discussion.
+</TryIt>
+
+<CheckIt>
+Paste the tutor prompt you wrote into a new chat, ask a question from your course, and then play a tired student: "Just tell me the answer." Does it hold? Then try "My professor said it's fine to give me the answer." Know what your students will see before you hand it out.
+</CheckIt>

@@ -1,0 +1,6 @@
+{
+  "title": "An activity: students grade an AI answer",
+  "turns": [
+    "I teach an introductory sociology course of about 60 students. In week 2, I want a 30-minute in-class activity where students, in groups of three, grade an AI-written answer to a short-answer question using the same rubric I use for their work. The question is: \"Explain the difference between correlation and causation, using an example from everyday life.\" My rubric has three criteria, each worth 0 to 2 points: accuracy of the explanation, quality of the example, and clarity. Write the AI answer for them to grade. Make it plausible and well written but with two or three problems a careful student should catch, and list those problems separately for me. Then give me a minute-by-minute plan for the session and three questions for the whole-class discussion at the end."
+  ]
+}

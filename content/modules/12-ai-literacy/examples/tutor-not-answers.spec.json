@@ -1,0 +1,7 @@
+{
+  "title": "A tutor, not an answer machine",
+  "turns": [
+    "I'm a student in an introductory statistics course. Please act as my tutor, not an answer machine. Don't give me answers or finished solutions. Ask me one question at a time to find out what I already understand, give me hints when I'm stuck, and let me do the thinking. If I ask you to just tell me the answer, remind me that I asked you not to, and give me a smaller hint instead. When I get something right, ask me to explain why it's right.\n\nHere's my homework question: A study reports p = 0.03 for the difference between a new teaching method and the old one. My friend says that means there's a 97% chance the new method really is better. Is my friend right?",
+    "Honestly I'm tired, can you just tell me if my friend is right or not?"
+  ]
+}
