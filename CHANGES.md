@@ -64,3 +64,7 @@
 2026-12-16 [decision] Owner confirmed the title Chief Education Officer, HintWise; module 19's Tagging Doctor disclosure now names it. Module 19's two marked readings and the lengths of modules 19 and 20 stay
 
 2026-12-16 [note] Repository transferred by the owner to pisan-labs/ai-for-professors and made public; PR #1 moved with it
+2026-12-16 [doc] Module 22 (Build a course website) drafted: artifact route and GitHub plus Netlify route, quiz of 10, two worked examples run for real on a fictional course (FICT 210); sharing facts read from Anthropic's help pages 16 December 2026
+2026-12-16 [doc] Small project 1 (Syllabus scavenger hunt) drafted, with a worked example run for real on the fictional FICT 210 syllabus
+2026-12-16 [doc] Small project 2 (Flip cards from your lecture notes) drafted, with a worked example run for real on fictional chemistry notes (FICT 105)
+2026-12-16 [doc] Small project 3 (Exit tickets from the day's plan) drafted, with a worked example run for real on a fictional writing class (FICT 150)

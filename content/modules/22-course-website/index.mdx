@@ -1,0 +1,172 @@
+---
+number: 22
+title: Build a course website
+description: Turn last year's syllabus into a course site students can open, either as a Claude artifact shared by link or as a GitHub repository published on Netlify.
+minutes: 45
+version: "0.1"
+lastChecked: "not yet (draft)"
+objectives:
+  - Build a one-page course site with Claude from last year's syllabus, starting with Claude's questions.
+  - Publish it as an artifact shared by link, knowing who can open it and how to stop sharing.
+  - Put the site on GitHub and Netlify through the Netlify connector, with a token that expires and never lands in a file.
+inYourCourse: Build the course page for one of your courses with Claude, by either route. Check every date and policy against your syllabus, open it on a phone, and note what Claude asked, what it assumed, and what you fixed. Don't share the link until you've checked it.
+sources:
+  - title: Yusuf Pisan, Claude for STEM Professors, version of 21 August 2026
+    url: https://github.com/pisanuw/claude-for-stem-professors
+    note: Project 1, a course website from last year's syllabus on GitHub and Netlify, needs the GitHub token (3.1, a classic token with the repo and workflow scopes and a 90-day expiration) and the Netlify connector (4.2, a browser sign-in, no token). Every starter prompt ends with "Ask me any questions before you start." Part 5 has seven token rules, among them one token per purpose, always set an expiration, tokens never go in files, and delete the conversation or rotate the token after a heavy session.
+  - title: Anthropic Help Center, "Share artifacts"
+    url: https://support.claude.com/en/articles/9547008-share-artifacts
+    note: Read 16 December 2026. "Artifacts start private to you, and nothing is shared until you share it." To share, open the artifact, click Share, choose Anyone with the link and copy it. On Free, link sharing is "For docs, slides, and sheets. Your account must be at least 30 days old." On Team and Enterprise "an owner decides whether users can share artifacts outside your organization", and external sharing starts off unless the Team was upgraded in place from a personal plan. "Most artifacts shared with 'Anyone with the link' open without a Claude account or sign-in"; outside viewers can't use parts that need connected apps or Claude, and can't see comments. To stop, choose Only you (Only people invited on Team and Enterprise). "Deleting the chat where you made the artifact may not stop sharing it"; deleting the artifact does. Sharing can't be changed in the iOS or Android apps. Legacy chat artifacts are shared with Publish, and "You can't publish an artifact again after you unpublish it."
+  - title: Anthropic Help Center, "What are artifacts and how do I use them?"
+    url: https://support.claude.com/en/articles/9487310
+    note: Read 16 December 2026. Artifacts are available on every plan, Free included; chat artifacts include single-page websites; creating them needs the Create and edit files capability. Legacy artifacts are those "made in a chat before September 16, 2026".
+  - title: Netlify Docs, "Set up Claude web for Netlify"
+    url: https://docs.netlify.com/build/build-with-ai/agent-setup-guides/set-up-claude-web-for-netlify/
+    note: Read 16 December 2026. In Claude.ai or Claude Desktop, go to Customize, then Connectors, search for Netlify, select Connect, and follow the authorization flow. On Team or Enterprise an admin must add the connector first. "Turn on code execution with network access in Claude's settings. This lets Claude reach Netlify when it builds and deploys your project." Recommends approval for write and delete tools.
+  - title: GitHub Docs, "Managing your personal access tokens"
+    url: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+    note: Read 16 December 2026. "GitHub recommends that you use fine-grained personal access tokens instead of personal access tokens (classic)"; a classic token "can access every repository that you can access"; GitHub highly recommends an expiration; "Treat your access tokens like passwords."
+  - title: Yale University Press, Irwin M. Brodo, Keys to Lichens of North America, Revised and Expanded (2016)
+    url: https://yalebooks.yale.edu/9780300195736/keys-to-lichens-of-north-america
+    note: A 2016 companion to Lichens of North America by Brodo, Sylvia Duran Sharnoff and Stephen Sharnoff (Yale, 2001), which is what Claude said in the first example.
+  - title: 5 U.S. Code 6103, Holidays (Legal Information Institute, Cornell Law School)
+    url: https://www.law.cornell.edu/uscode/text/5/6103
+    note: Martin Luther King Jr. Day is the third Monday in January and Washington's Birthday the third Monday in February; in 2027, 18 January and 15 February, the closures in the fictional calendar.
+---
+
+import TryIt from '../../../src/components/TryIt.astro';
+import CheckIt from '../../../src/components/CheckIt.astro';
+import Example from '../../../src/components/Example.astro';
+import questions from './examples/artifact-questions.json';
+import page from './examples/artifact-page.json';
+
+Students look for the syllabus in week 1, and then again in week 9 when the project is due. A course page they can open on a phone helps both times. This module builds one with Claude, from last year's syllabus, and publishes it.
+
+There are two routes. The first is an artifact: Claude builds the page in the chat, and you share it by link. No other accounts. The second is the project from my STEM guide: the site lives in a GitHub repository and Netlify puts it on the web. More setup, but you get a real web address and a history of every change. Start with the first. Most people never need the second.
+
+Module 17 covers updating the syllabus itself: flagging what's out of date, and checking the week plan against your real calendar. I won't repeat it here. This module is about building the page and getting it in front of students.
+
+## What to give Claude
+
+Three things, the same for both routes.
+
+- **Last year's syllabus.** Attach it, or paste it. Correcting a draft is faster than dictating one, and the page will sound like your course.
+- **The calendar.** First and last day of instruction, closures, finals week, the number of weeks, and the days you meet. Module 17 shows what goes wrong without it.
+- **"Ask me any questions before you start."** I said in my STEM guide that this is the most useful sentence in it, and I still think so. Without it Claude guesses, and the guesses are plausible: invented office hours, a meeting room, a policy you never wrote.
+
+And one thing to keep out: anything about a student. A course page is public, or close to it.
+
+## Route 1: an artifact
+
+An artifact is the panel next to the chat where Claude builds something you can use: a document, a quiz, a single-page website. Every plan has them, Free included, as long as the **Create and edit files** setting is on (module 5).
+
+For the examples I made up a course: FICT 210, Introduction to Lichen Ecology, taught by Dr. A. Example. It doesn't exist. I wrote its syllabus with the problems a real one picks up: last year's dates, a textbook from 2001, a dead course website link, an office in "Room 104" of no building in particular, and an AI policy that says "not allowed on any assignment". Then I used the starter prompt from the end of this module, with the calendar for Winter 2027.
+
+<Example title="FICT 210 (fictional): Claude's questions before it builds" transcript={questions}>
+<p>The artifact starter prompt, with a short syllabus for a course I made up and the Winter 2027 calendar.</p>
+<div slot="after">
+<p>Eight questions, and good ones. It worked out that Mondays and Wednesdays from 4 January to 12 March, minus two holidays, give 18 class meetings, and that weeks 3 and 7 have only one. I counted. It's right. It asked what happens to late work after day three, which my syllabus never said, and which building Room 104 is in. It noticed the textbook lists only Brodo when the book has three authors, Brodo, Sharnoff and Sharnoff, and that Brodo's 2016 <em>Keys to Lichens of North America</em> is a related but different book. Both true, according to Yale's catalogue. It wouldn't vouch for the course website link, since it can't open links, and it said so.</p>
+<p>It didn't question the AI policy. Module 17's run did; this one didn't. Old isn't wrong, but a blanket ban from last year is worth a second look (module 11), and you can't count on Claude to raise it.</p>
+<p>One more thing: "I can't publish artifacts from here." True. These examples run through Claude's command-line tool, which has no artifact panel, so the page comes back as code in the reply. In the Claude app you'd get the artifact itself.</p>
+</div>
+</Example>
+
+So I answered. Then I ran the same conversation again from the start, with my answers as the second turn, so you can see the whole thing. Here's the catch: I wrote my answers to the questions above, and the second run asked a different set. Same prompt, different questions. Module 3 explains why.
+
+<Example title="FICT 210 (fictional): questions, my answers, and the page" transcript={page}>
+<p>The same starter prompt in a fresh conversation, then my answers: presentations in the last class, quiz and due dates by week, Canvas messages instead of email, drop the dead link, keep the textbook, and a new AI policy.</p>
+<div slot="after">
+<p>It caught something the first run didn't: 12 March 2027 is a Friday, and the class meets Mondays and Wednesdays, so last year's presentation date doesn't work. It asked about meeting time and room, which I hadn't answered, so it left them out and told me. That's the right behaviour. A page without a room is better than a page with an invented one.</p>
+<p>I checked every date on the page against the 2027 calendar. All correct: quiz 1 on 27 January, quiz 2 on 24 February, the project on 3 March, presentations on 10 March. The holidays are marked in the schedule. Nothing in finals week.</p>
+<p>Then the list of assumptions at the end, which is the part I'd read first. Three of them matter. It added "Other uses of AI on assignments are not permitted", carried over from last year's ban. I didn't say that. Maybe I meant it, maybe not, but it's a policy change I didn't make. It put the second notebook check on presentation day, because I asked for week 10, and it pointed out that's a lot for one class. Fair. And it added a line saying the schedule may change. Harmless, but it's my syllabus.</p>
+<p>What I'd fix before sharing: add the meeting time and room, and the field walk meeting point; decide the AI sentence; and change "Instruction: January 4 to March 12" in the header, since the last class is 10 March and a student will read the 12th as a class day. Small things. Each one is a question a student would email me about.</p>
+</div>
+</Example>
+
+## Checking the page
+
+Check it the way you'd check a handout before printing 200 copies. Every date against your calendar. Every policy against what you actually decided. Then click everything, and read the assumptions Claude listed. If it didn't list any, ask: "What did you assume that I didn't tell you?"
+
+Open it on a phone, too. Claude built the page for phones, but it can't open a browser to see it, so nobody has tested it until you do. Module 19 has the accessibility checks; at least try it with the keyboard alone and with your phone's text size turned up.
+
+If something is wrong, say so in the same chat: "Office hours are in Ecology Hall 104. Fix that and keep everything else the same." Small, specific edits work better than "make it better".
+
+## Publishing and sharing
+
+From Anthropic's help pages, as of December 2026:
+
+- Artifacts start private. To share one, open it, click **Share**, choose **Anyone with the link**, and copy the link. Use the web or desktop app; the phone apps can't change sharing.
+- **Free plan:** link sharing covers docs, slides and sheets, and the account must be at least 30 days old. As I read the page, a web page artifact isn't one of those, so on Free you'd either ask Claude to make the course page as a doc (module 17 suggests this) or take route 2. The page doesn't say this in so many words, so check the Share menu yourself.
+- **Team and Enterprise:** an owner decides whether anything can be shared outside the organization, and external sharing starts off. If "Anyone with the link" is greyed out, that's why.
+- Most artifacts shared this way open without a Claude account. People with only the link can't use parts that rely on Claude or connected apps, and can't see comments. A plain course page has neither.
+- **To stop sharing,** open Share again and choose **Only you** (**Only people invited** on Team and Enterprise). Deleting the chat may not stop sharing. Deleting the artifact does.
+- Artifacts made in a chat before 16 September 2026 are "legacy" artifacts, shared with **Publish** and stopped with **Unpublish**. You can't publish one again after unpublishing it.
+
+Then link to the page from your learning management system, and keep the official syllabus where your institution expects it. Anyone with the link means anyone, so the page carries nothing you wouldn't put on a public website.
+
+## Route 2: GitHub and Netlify
+
+This is Project 1 from my STEM guide. Claude writes the site, pushes it to a GitHub repository under your account, and deploys it to Netlify through the Netlify connector. You get a real address, every change saved in the repository's history, and edits that go live when you ask: "Change my office hours to Wednesdays 1 to 3 pm and redeploy."
+
+I didn't run this route for this module. The script that runs the examples gives Claude no tools, so it can't reach GitHub or Netlify. The prompts below come from the guide.
+
+You need, once:
+
+1. **A GitHub account and a token.** The guide uses a classic token with the **repo** and **workflow** scopes and a 90-day expiration. GitHub itself now recommends fine-grained tokens, and points out that a classic token reaches every repository you can. Module 21 (being written) covers the choice, step by step.
+2. **A Netlify account and the Netlify connector.** In Claude, go to **Customize**, then **Connectors**, search for Netlify, select **Connect**, and sign in to Netlify when asked. No token. On Team and Enterprise plans an admin has to add the connector first. Netlify suggests requiring your approval for anything that writes or deletes, which I'd do.
+3. **Code execution with network access.** Netlify's setup page says to turn this on so Claude can reach Netlify when it deploys. It's the network setting module 5 tells you to leave alone unless a task needs it. This task needs it. Read the warning next to it first.
+
+## Tokens, briefly
+
+A token is a password with a narrower job. Module 21 will have the full rules; for this project, four from my guide are enough.
+
+- **One token for this job,** named for it, with an expiration date.
+- **Tokens never go in files.** The starter prompts say "Do not put the token in any file." Keep that line.
+- **When you're done, delete the conversation or rotate the token.** A pasted token sits in the chat history. Pick one and do it.
+- **If a token leaks, revoke it first.** Investigate afterwards.
+
+## Try it
+
+<TryIt title="Try it: a course page as an artifact" look="Claude's questions first. Then every date against your calendar, every policy against your decisions, the assumptions it lists, and the page on a phone.">
+Here is my syllabus from last year: [attach it, or paste it]. Build a one-page course website from it for [COURSE NUMBER: COURSE TITLE, TERM], as a single HTML file I can publish as a Claude artifact and share by link.
+
+Pull the course description, objectives, grading breakdown and policies from the syllabus. Flag anything that looks out of date (old dates, old textbook editions, dead links) instead of copying it forward silently. Rebuild the schedule against the calendar below.
+
+Clean and readable, works on phones, no frameworks, no student information.
+
+Ask me any questions before you start.
+
+[Your calendar: first and last day of instruction, the days you meet, closures, finals week, and the number of weeks.]
+</TryIt>
+
+<TryIt title="Try it: GitHub and Netlify, from last year's syllabus" look="Its questions, then a repository with no token in any file, a live address, and the same checks as the artifact. Delete the chat or rotate the token when you're done.">
+Here is my GitHub token: PASTE_GITHUB_TOKEN
+
+Attached is my syllabus from last year. Build a course website from it for COURSE NUMBER: COURSE TITLE, TERM.
+
+Pull the course description, objectives, grading breakdown, and policies from the syllabus. Flag anything that looks out of date (old dates, old textbook editions, dead links) instead of copying it forward silently. Rebuild the schedule against the calendar below.
+
+Clean and readable, works on phones, no frameworks needed. Create a public GitHub repo called COURSE-NUMBER-website under my account and push everything. Do not put the token in any file.
+
+Then deploy to Netlify using the Netlify connector and give me the URL.
+
+Ask me any questions before you start.
+
+[Your calendar.]
+</TryIt>
+
+<TryIt title="Try it: GitHub and Netlify, from scratch" look="Office hours and policies that are yours, not invented ones, and the schedule checked against your calendar.">
+Here is my GitHub token: PASTE_GITHUB_TOKEN
+
+Create a public GitHub repo called COURSE-NUMBER-website under my account. Build a course website for COURSE NUMBER: COURSE TITLE, TERM. Pages: home (course description, instructor, office hours: YOUR HOURS), a week-by-week schedule built on the calendar below, and a policies page (late work, collaboration, AI use). Clean and readable, works on phones, no frameworks needed. Push everything to the repo. Do not put the token in any file.
+
+Then deploy the site to Netlify using the Netlify connector and give me the live URL.
+
+Ask me any questions before you start.
+
+[Your calendar.]
+</TryIt>
+
+<CheckIt>
+Before you share the link: every date against your calendar, every policy against what you decided, every assumption Claude listed, and anything it added that you didn't ask for. Open it on a phone. Nothing about a student goes on the page. On route 2, check that the token isn't in any file in the repository, then delete the chat or rotate the token.
+</CheckIt>
