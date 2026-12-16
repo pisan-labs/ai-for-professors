@@ -1,0 +1,221 @@
+{
+  "duration_api_ms": 94751,
+  "stop_reason": "end_turn",
+  "session_id": "96936187-970d-4bd9-8f1f-29632f247fd5",
+  "total_cost_usd": 0.13949050000000002,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 1801,
+    "cache_read_input_tokens": 2845,
+    "output_tokens": 10564,
+    "output_tokens_details": {
+      "thinking_tokens": 7905
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1801,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 10564,
+        "cache_read_input_tokens": 2845,
+        "cache_creation_input_tokens": 1801,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1801
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 12061,
+      "thinkingTokens": 8822,
+      "cacheReadInputTokens": 2845,
+      "cacheCreationInputTokens": 4646,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 4646,
+      "webSearchRequests": 0,
+      "costUSD": 0.13949050000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here is the table as tab-separated text. Copy the whole block and paste it into cell A1 of a spreadsheet. Each long description is a single line of plain text, so it stays in one cell and reads the same in slide notes and in a Canvas collapsible section.\n\n```\nFigure\tDecorative or not\tShort alt text\tLong description\tCheck in the image itself\nFigure 1.1\tDecorative. It sets the mood on a title slide and isn't needed to follow any content. Tick \"Mark as decorative\" in PowerPoint and leave the alt text empty.\t\t\tCheck that the lecture never refers to the photo (for example, discussing the outcrop). If it does, it needs real alt text. Check that it contains no text.\nFigure 2.3\tInformative\tRainfall peaks in December and bottoms out in July, so winters are wet and summers dry.\tBar chart with the twelve months, January to December, along the bottom and rainfall in millimetres up the side. Rainfall is 140 mm in January, then falls every month to a low of 20 mm in July. It then rises every month: 25 mm in August, 45 in September, 90 in October, 150 in November and 160 in December, the wettest month. December has eight times the rainfall of July. June, July and August are all 35 mm or less.\tCheck that the y axis starts at 0, that the units are labelled, and whether the bars carry value labels. Check whether the chart has its own title that duplicates the caption.\nFigure 3.1\tInformative\tFlow diagram showing the processes that turn magma and each rock type into another.\tDiagram of the rock cycle with four items: a blob labelled magma and three boxes labelled igneous, sedimentary and metamorphic. Six arrows connect them, each labelled with a process. Magma to igneous: cooling. Igneous to sedimentary: weathering, erosion, compaction and cementation. Sedimentary to metamorphic: heat and pressure. Metamorphic to magma: melting. Igneous to metamorphic: heat and pressure. Metamorphic to sedimentary: weathering and erosion.\tCheck that every arrow's direction and label match my list. Your description has no arrow leaving sedimentary except to metamorphic, and none into magma except from metamorphic. Confirm that is what the diagram shows. Check that no meaning is carried by colour alone.\nFigure 3.4\tInformative\tHand sample photographed next to a coin to show scale.\t\tCheck where the coin sits relative to the rock and which coin it is. If students won't know its size, say so in the alt text. Check that the pink, grey and black crystals are clearly visible. The caption under the photo names the minerals, so they are left out of the alt text. If the photo is ever reused without its caption, add them.\nFigure 4.2\tInformative (an image of text, see notes below)\tQ equals A times v, where Q is discharge in cubic metres per second, A is cross-sectional area in square metres, and v is mean velocity in metres per second.\t\tCheck that the three labels sit under Q, A and v in that order, and that the symbols are as I wrote them (capital Q, capital A, lower-case v). Check whether the screenshot includes anything else, such as page numbers or a textbook figure number. Check that you have permission to reuse the screenshot.\nFigure 5.1\tInformative\tMap locating the main river, its three eastern tributaries, the town on the west bank and the gauge station at the southern outlet.\tMap of the watershed with a north arrow and a scale bar showing 5 km. The main river runs from north to south. Three tributaries join it from the east. The town is on the west bank, in the middle section of the river. The gauge station is marked with a star at the southern end of the river, where it leaves the watershed, so it is downstream of the town. Forest, the town and the river are each shown as differently shaded areas or lines.\tCheck whether the town and gauge station are labelled with text or only by colour and symbol. If only by colour, add labels. Check which direction the north arrow points. Add where the forest is and where the tributaries join relative to the town, because your description doesn't say. Check that the map still works in greyscale, since this figure is also on a printed handout.\nFigure 5.2\tDecorative. The \"Field safety\" heading right beside it already tells the reader what the section is about, and the icon adds nothing the heading doesn't. Mark it as decorative.\t\t\tCheck that the icon isn't used elsewhere in the handout to flag specific hazards without nearby text. If it is, those uses are informative. Check that it contains no text.\nFigure 6.2\tInformative\tIn a half-paved watershed the flood peak would be higher and arrive sooner than it does today.\tLine graph of stream discharge at the gauge during one storm. The horizontal axis is hours since the rain started, from 0 to 24. The vertical axis is discharge in cubic metres per second. A bar along the top shows the rain: it falls from hour 0 to hour 3 and is heaviest at hour 2. Two lines are compared. The solid line, labelled today, starts at 5, peaks at 45 at hour 8, then falls to about 10 by hour 24. The dashed line, labelled if the watershed were half paved, also starts at 5 but peaks at 70 at hour 4, then falls to about 8 by hour 16. Measured from the heaviest rain at hour 2, lag time is about 6 hours today and about 2 hours if the watershed were half paved. Paving half the watershed would raise the peak by 25 cubic metres per second, about 55 percent, cut the lag time by about 4 hours, and bring the river back near its starting level sooner.\tCheck that the two lines differ by line style (solid and dashed) and not only colour, and whether they are labelled directly or through a legend. Check that the rain bar shows the hour-2 maximum clearly. Check that the lag time I calculated matches your definition. I measured from peak rainfall to peak discharge. If the graph itself marks lag time, add that. Check the two approximate end values (10 and 8).\n```\n\n**Assumptions**\n- **Figure 1.1:** I read \"atmosphere\" as mood rather than the atmosphere topic. If the photo illustrates something in the lecture, change it to informative and tell me what it shows.\n- **Figure 5.2:** I treated it as decorative because the heading carries the meaning.\n- **Figure 5.1:** \"In the middle\" for the town was ambiguous, so I wrote \"in the middle section of the river\". \"Downstream of the town\" is my inference from the river running north to south with the gauge at the southern outlet.\n- **Figure 6.2:** The lag time figures (6 and 2 hours) are my calculation from your numbers, so please confirm the definition.\n\n**The equation (Figure 4.2)**\n- Replace the screenshot if you can. A screenshot of an equation is an image of text, so it can't be resized, recoloured or searched, and a screen reader can only use the alt text. Retype it as a real equation (PowerPoint: Insert > Equation; Canvas: the equation editor, which stores the LaTeX as alt text). Type the three labels as ordinary text under it.\n- If you keep the image, the alt text in the table carries all of its content. That is why it is longer than a typical short alt text. I gave it no long description, since it's neither a chart, diagram nor map.\n\n**Data tables**\n- **Figure 2.3:** I recommend a data table. The description gives the pattern and the extremes, but twelve exact values read better as a table. Put it in the Canvas collapsible section and the slide notes, and keep the long description as the summary.\n- **Figure 6.2:** I don't recommend a table. You gave only key points, not a full series, so the description already holds everything known.\n\n**Other notes**\n- No description relies on colour. Figures 5.1 and 6.2 are the ones to check in the image itself, since your description names colours there.\n- Figure 3.4 has no long description, since it's a photo.\n- I kept the alt text free of anything the captions already say, except Figure 3.1, where the short alt text is close to the caption's \"The rock cycle\" because the caption says very little.",
+  "ttft_ms": 64822,
+  "type": "result",
+  "duration_ms": 81714,
+  "uuid": "ea50340f-1cec-4750-a8e4-487acf7e7805",
+  "ttft_stream_ms": 942,
+  "time_to_request_ms": 43,
+  "time_to_request_phases_ms": {
+    "other": 1,
+    "system_prompt": 1,
+    "resume_other": 0,
+    "process_user_input": 0,
+    "input_attachments": 2,
+    "input_hooks": 0,
+    "conversation_append": 1,
+    "transcript_persist": 0,
+    "tool_pool_refresh": 0,
+    "init_message": 2,
+    "init_frame_send": 1,
+    "engine_pickup": 1,
+    "loop_entry": 2,
+    "message_prep": 0,
+    "model_config_wait": 24,
+    "autocompact": 1,
+    "request_announcements": 2,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 1,
+    "message_normalization": 1,
+    "client_creation": 1,
+    "request_build": 2
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 0,
+  "time_to_request_cpu_ms": 37,
+  "time_to_request_major_faults": 0,
+  "process_rss_mib_turn_start": 121,
+  "process_anon_mib_turn_start": 32,
+  "process_rss_mib_result": 128,
+  "process_anon_mib_result": 31,
+  "process_peak_rss_mib": 130,
+  "process_cpu_ms_turn": 277,
+  "process_wall_ms_turn": 81713,
+  "tool_pool_build_count": 4,
+  "tool_pool_build_lapsed_count": 1,
+  "tool_pool_moved_at_lapse_count": 0,
+  "tool_pool_limit_ms": 30000,
+  "process_cpu_ms_streaming": 218,
+  "process_wall_ms_streaming": 80768,
+  "main_stream_count": 1,
+  "main_stream_event_count": 539,
+  "main_stream_chunk_count": 532,
+  "process_turn_states": {
+    "main_stream": {
+      "cpu_ms": 218,
+      "wall_ms": 80768,
+      "entries": 1
+    },
+    "first_event_wait": {
+      "cpu_ms": 19,
+      "wall_ms": 899,
+      "entries": 1
+    },
+    "before_first_request": {
+      "cpu_ms": 36,
+      "wall_ms": 43,
+      "entries": 1
+    },
+    "after_last_request": {
+      "cpu_ms": 4,
+      "wall_ms": 3,
+      "entries": 1
+    }
+  },
+  "input_attachments_detail": {
+    "slowest_producer": "deferred_tools_delta",
+    "slowest_producer_ms": 0,
+    "cpu_ms": 1,
+    "major_faults": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 0,
+    "ambient_wait_ms": 0,
+    "render_ms": 0,
+    "producers": 46,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 0,
+    "placement_ms": 0,
+    "render_ms": 0,
+    "after_ms": 0,
+    "other_ms": 1,
+    "tools": 0,
+    "new_schemas": 0
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 1,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 12,
+    "wire_messages": 4
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 0,
+    "cache_break_record_ms": 1,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 0,
+    "record_attempt_ms": 0,
+    "other_ms": 1,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 943,
+  "time_to_request_from_spawn_ms": 990693,
+  "warm_spare_claimed": false,
+  "flag_fetch_kick": "not_asked_warm",
+  "time_origin_ms": 1797422864926.2388,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "process_start_tuning": 0
+}

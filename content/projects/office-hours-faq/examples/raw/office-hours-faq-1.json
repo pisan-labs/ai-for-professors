@@ -1,0 +1,221 @@
+{
+  "duration_api_ms": 14653,
+  "stop_reason": "end_turn",
+  "session_id": "42a7c69f-655a-4208-8aae-5097de6e2822",
+  "total_cost_usd": 0.028005999999999996,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2583,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1767,
+    "output_tokens_details": {
+      "thinking_tokens": 1029
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2583,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1767,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 2583,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2583
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 1767,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 2583,
+      "webSearchRequests": 0,
+      "costUSD": 0.028005999999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1029,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 2583,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Before I build it, I have a few questions. I've included a default for each, so you can reply \"go with defaults\" if you like.\n\n**1. Borderline questions.** The syllabus only partly answers these four. Should I include them with a tightly worded answer, or leave them out and list them for you?\n- **Office hours when not stuck.** The syllabus says \"no appointment needed\" but never says what the visit is for. *Default: include. The answer says no appointment is needed and quotes the syllabus, without claiming anything about purpose.*\n- **Making up a missed lab.** The syllabus says labs can't be submitted late and the lowest two lab grades are dropped. It doesn't mention make-ups or illness. *Default: leave out and list for you.*\n- **Three days late with two late days already used.** You have four late days and two left, so this needs three. The syllabus says late work gets no credit after the late days run out, but not whether partial coverage counts. *Default: leave out and list for you.*\n- **Setting up accommodations.** The syllabus only says to send you your letter in the first two weeks. It says nothing about the Disability Resources side. *Default: include, covering only the part about sending you the letter.*\n\n**2. Clearly not covered.** As things stand, these will go on your \"needs an answer\" list and stay off the page:\n- lecture recordings\n- calculators in exams (the syllabus only mentions the handwritten note page)\n- the waitlist\n- when the midterm is graded\n- whether there's a curve (the syllabus only says \"university scale\")\n\nTell me if I've misread any of them.\n\n**3. Headings.** Unless you object, I'll use: *Getting help* (office hours, Discord), *Grading, labs and late work*, *Collaboration and AI*, *Exams*, and *Course materials*, with accommodations under *Getting help*.\n\n**4. Hosting.** One HTML file works as a link only once it's hosted somewhere, such as GitHub Pages, your UW web space, or another static host. I can't host it from here. Do you already have a place, or should I include brief instructions?\n\n**5. Look.** Do you want any particular title or styling, or should I keep it plain and neutral? By default it will have a light and dark theme following the student's device, and no analytics, cookies or storage of any kind.",
+  "ttft_ms": 8693,
+  "type": "result",
+  "duration_ms": 14711,
+  "uuid": "38664667-1f37-4a88-9030-61886c4083d7",
+  "ttft_stream_ms": 457,
+  "time_to_request_ms": 56,
+  "time_to_request_phases_ms": {
+    "other": 2,
+    "system_prompt": 0,
+    "resume_other": 0,
+    "process_user_input": 1,
+    "input_attachments": 2,
+    "input_hooks": 1,
+    "conversation_append": 0,
+    "transcript_persist": 2,
+    "tool_pool_refresh": 0,
+    "init_message": 3,
+    "init_frame_send": 1,
+    "engine_pickup": 1,
+    "loop_entry": 3,
+    "message_prep": 0,
+    "model_config_wait": 29,
+    "autocompact": 1,
+    "request_announcements": 6,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 1,
+    "message_normalization": 0,
+    "client_creation": 1,
+    "request_build": 2
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 6,
+  "time_to_request_cpu_ms": 57,
+  "time_to_request_major_faults": 0,
+  "process_rss_mib_turn_start": 116,
+  "process_anon_mib_turn_start": 31,
+  "process_rss_mib_result": 123,
+  "process_anon_mib_result": 28,
+  "process_peak_rss_mib": 126,
+  "process_cpu_ms_turn": 173,
+  "process_wall_ms_turn": 14711,
+  "tool_pool_build_count": 3,
+  "tool_pool_build_lapsed_count": 0,
+  "tool_pool_moved_at_lapse_count": 0,
+  "tool_pool_limit_ms": 30000,
+  "process_cpu_ms_streaming": 99,
+  "process_wall_ms_streaming": 14250,
+  "main_stream_count": 1,
+  "main_stream_event_count": 195,
+  "main_stream_chunk_count": 188,
+  "process_turn_states": {
+    "main_stream": {
+      "cpu_ms": 99,
+      "wall_ms": 14250,
+      "entries": 1
+    },
+    "first_event_wait": {
+      "cpu_ms": 13,
+      "wall_ms": 400,
+      "entries": 1
+    },
+    "before_first_request": {
+      "cpu_ms": 57,
+      "wall_ms": 56,
+      "entries": 1
+    },
+    "after_last_request": {
+      "cpu_ms": 4,
+      "wall_ms": 5,
+      "entries": 1
+    }
+  },
+  "input_attachments_detail": {
+    "slowest_producer": "deferred_tools_delta",
+    "slowest_producer_ms": 0,
+    "cpu_ms": 2,
+    "major_faults": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 0,
+    "ambient_wait_ms": 0,
+    "render_ms": 0,
+    "producers": 46,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 0,
+    "placement_ms": 0,
+    "render_ms": 0,
+    "after_ms": 0,
+    "other_ms": 1,
+    "tools": 0,
+    "new_schemas": 0
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 0,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 8,
+    "wire_messages": 2
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 1,
+    "cache_break_record_ms": 0,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 1,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 457,
+  "time_to_request_from_spawn_ms": 976959,
+  "warm_spare_claimed": false,
+  "flag_fetch_kick": "not_asked_warm",
+  "time_origin_ms": 1797422851163.9128,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "process_start_tuning": 0
+}

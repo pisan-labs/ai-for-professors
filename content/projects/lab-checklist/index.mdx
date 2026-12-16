@@ -1,0 +1,62 @@
+---
+title: A bench checklist from your lab procedure
+description: Turn a lab or studio procedure you paste into a printable step-by-step checklist, with each safety check at the step where it applies and clear "stop and ask" points.
+minutes: 20
+order: 10
+lastChecked: "not yet (draft)"
+youGet: A one-page checklist students tick off at the bench, one action per line, with your safety instructions moved to the steps they belong to, marked stop-and-ask points, a table for readings and a separate list of gaps for you to check.
+relatedModules: [16, 17]
+sources:
+  - title: American Chemical Society, Committee on Chemical Safety, "Safety in Academic Chemistry Laboratories", 8th edition (2017)
+    url: https://www.acs.org/SACL
+    note: Read 16 December 2026, from the copy hosted by the ACS Division of Chemical Health and Safety (dchas.org). Written for first- and second-year university students. RAMP is "Recognize hazards. Assess the risks of hazards. Minimize the risks of hazards. Prepare for emergencies."; "ask your instructor before beginning the experiment if you have any concerns about laboratory hazards"; "Never pipet by mouth"; "always wear chemical splash goggles when handling corrosives"; eyewash and safety shower "accessible from any point within a 10-second time frame"; "Never put chemicals into a sink or down the drain unless your instructor has told you that local regulations allow these substances to be put into the sanitary sewer system"; a section on hair and apparel asks for closed-toe shoes and long hair constrained. The booklet says it "cannot be assumed that all necessary warning and precautionary measures are contained in this document".
+  - title: US Occupational Safety and Health Administration, 29 CFR 1910.1450, "Occupational exposure to hazardous chemicals in laboratories"
+    url: https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1450
+    note: Read 16 December 2026. Applies to "all employers engaged in the laboratory use of hazardous chemicals"; employers must "develop and carry out the provisions of a written Chemical Hygiene Plan", including "Standard operating procedures relevant to safety and health considerations". It is written for employees and does not mention students.
+  - title: Yusuf Pisan, Claude for STEM Professors, version of 21 August 2026
+    url: https://github.com/pisanuw/claude-for-stem-professors
+    note: Every starter prompt ends with "Ask me any questions before you start."
+---
+
+import lab from './examples/lab-checklist.json';
+
+A procedure is written to be read before the lab. A checklist is written to be used during it, with wet gloves, a partner asking what step you're on and a burette that won't stop dripping. Most of my lab handouts are the first kind. Students skim them at the bench and miss the one line that mattered.
+
+So this project turns a procedure into a checklist: one action per line, each safety instruction at the step where it applies, and "stop and ask" points where a student should put things down and get you.
+
+One rule does most of the work: Claude doesn't get to write safety rules. It moves yours, and it lists anything it thinks is missing separately, for you to check against your department's official procedure. I think a checklist with a confident safety step that nobody approved is worse than no checklist.
+
+## The starter prompt
+
+<TryIt title="Try it: a bench checklist from your procedure" look="Its questions first. Then every safety line against your procedure, word for word, every stop-and-ask point, and the 'missing' list against your official procedures.">
+Here is the procedure for one of my labs. Turn it into a step-by-step checklist students can print and tick off at the bench. One action per line, with a checkbox. Put each safety check at the step where it applies, not only at the top. Mark "stop and ask" points where a student should stop and get the instructor or a TA before going on. Use only my procedure for the safety content: don't add new safety rules to the checklist. If you think something is missing or unsafe, list it separately at the end for me to check against our official procedures. It should fit on one printed page, two sides at most.
+
+Ask me any questions before you start.
+
+[Paste the procedure, including its safety section.]
+</TryIt>
+
+## What came back
+
+I wrote a titration procedure for FICT 115, General Chemistry Lab, a course I made up: how much acetic acid is in vinegar. The procedure is mine and fictional too, not any institution's. I answered Claude's questions in a second turn, including my four stop-and-ask points.
+
+<Example title="A bench checklist for a vinegar titration (a fictional chemistry lab)" transcript={lab}>
+<p>The starter prompt with my eight-step procedure, then my answers: first-year non-majors in pairs, my four stop-and-ask points, a readings table, plain text for Word, my wording for numbers and safety.</p>
+<div slot="after">
+<p>Its first question found a hole in my procedure. Step 1 lists everything to collect except the vinegar and the phenolphthalein, which steps 4 and 5 use. It left a blank line for me to say where they are. Good.</p>
+<p>The checklist kept to my words. "Never pipette by mouth" sits under the pipetting step, the ethanol warning under the phenolphthalein, my numbers unchanged. It added one stop-and-ask point, "the air bubble will not clear", and told me so.</p>
+<p>Then its list of gaps, which it kept out of the checklist as asked. My safety section covers NaOH on skin but not in the eyes, though it says NaOH is corrosive to eyes. Nothing on gloves, closed-toe shoes or tied-back hair. Nothing on disposing of the waste beaker. Every one is fair. ACS's safety booklet for first-year students covers eyewash, shoes and hair; my procedure doesn't.</p>
+<p>Two things it missed. My step 7 sends the titrated solutions down the sink. ACS says nothing goes down the drain unless local regulations allow it. That's exactly the kind of line that's different at every institution, and it didn't question it. And it put my skin-contact rule under "STOP & ASK" at the top. A student who reads "stop and ask" first might go looking for the TA with NaOH on their arm. I'd split it: rinse first, then tell us.</p>
+</div>
+</Example>
+
+<CheckIt>
+Check every safety line, the stop-and-ask points and the "missing" list against your institution's official procedure for this lab, not against Claude and not against this page. In the US, OSHA requires employers whose labs use hazardous chemicals to keep a written Chemical Hygiene Plan with standard operating procedures. It's written for employees, not students, but your department's safety officer will know where it is and what applies to your lab. Do the lab yourself with the checklist in hand before students do. Procedures are usually fine to paste; leave out student names and incident reports.
+</CheckIt>
+
+## Then try
+
+- "Here's what our safety officer said about your list. Update the checklist, and show me only the lines that changed."
+- "Write a five-question pre-lab quiz from the safety lines, each answer on the checklist."
+- "Make a version for the TA: the same steps, with what to watch for at each stop-and-ask point."
+- Try it on a studio procedure: a kiln firing, a darkroom, a band saw. The same rule applies: Claude moves your safety lines, it doesn't write them.

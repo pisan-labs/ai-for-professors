@@ -1,0 +1,221 @@
+{
+  "duration_api_ms": 48031,
+  "stop_reason": "end_turn",
+  "session_id": "6adc12d7-5e2e-41b9-9e2c-6f092b61f733",
+  "total_cost_usd": 0.07766139999999999,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 1520,
+    "cache_read_input_tokens": 2334,
+    "output_tokens": 4938,
+    "output_tokens_details": {
+      "thinking_tokens": 3091
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1520,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 4,
+        "output_tokens": 4938,
+        "cache_read_input_tokens": 2334,
+        "cache_creation_input_tokens": 1520,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1520
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 6200,
+      "thinkingTokens": 3729,
+      "cacheReadInputTokens": 2334,
+      "cacheCreationInputTokens": 3854,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 3854,
+      "webSearchRequests": 0,
+      "costUSD": 0.07766139999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 1,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here is the checklist, followed by notes for you. Only the checklist is meant to be pasted into Word.\n\n---\n\n**FICT 115 – Experiment 6: How much acetic acid is in vinegar?**\nNames: ______________________ / ______________________ Date: __________ Section: ______\n\n**ALL LAB LONG**\n☐ Splash goggles and lab coat on the whole time\n☐ No food or drink in the lab\n\n**STOP & ASK the instructor or TA, at any step, for:**\n- any spill or skin contact (NaOH on skin: rinse with water for 15 minutes and tell the instructor)\n- broken glass\n- a burette that leaks at the stopcock\n\n---\n\n**1. COLLECT EQUIPMENT**\n☐ 50 mL burette\n☐ Burette clamp and stand\n☐ Three 250 mL Erlenmeyer flasks\n☐ 10 mL volumetric pipette and pipette bulb\n☐ Funnel\n☐ 100 mL beaker of 0.10 M NaOH\n⚠ 0.10 M NaOH is corrosive to skin and eyes.\n☐ Waste beaker\n☐ Wash bottle of distilled water\n☐ Sheet of white paper\n☐ Vinegar and phenolphthalein: get from ______________________ (instructor fills in)\n\n**2. RINSE THE BURETTE**\n☐ Rinse the burette with about 5 mL NaOH, draining through the tip into the waste beaker\n☐ Rinse it a second time the same way\n\n**3. SET UP THE BURETTE**\n☐ Clamp the burette to the stand\n☐ Fill with NaOH through the funnel to just above the 0.00 mL mark\n☐ Remove the funnel\n☐ Drain a little NaOH into the waste beaker until there is no air bubble in the tip and the reading is between 0 and 1 mL\n🛑 STOP & ASK: the air bubble will not clear\n☐ Record the initial reading to two decimal places (table below)\n\n**4. PREPARE THE VINEGAR (each titration)**\n☐ Transfer 10.00 mL vinegar into a flask using the pipette and bulb\n⚠ Never pipette by mouth.\n☐ Add about 50 mL distilled water\n☐ Add 3 drops phenolphthalein\n⚠ Phenolphthalein solution contains ethanol: keep it away from flames.\n\n**5. TITRATE**\n☐ Put the flask on the white paper under the burette\n☐ Add NaOH while swirling until a faint pink colour lasts for 30 seconds\n☐ Record the final reading and work out the volume used\n\n**6. REPEAT**\n☐ Repeat steps 4 and 5 with the other two flasks, refilling the burette when needed\n☐ Check: do your three volumes agree within 0.10 mL?\n☐ If not, do a fourth titration\n🛑 STOP & ASK: readings still do not agree after the fourth titration\n\n**7. CLEAN UP**\n☐ Pour titrated solutions down the sink with running water\n☐ Pour leftover NaOH into the labelled waste container, NOT the sink\n☐ Rinse the burette with distilled water\n☐ Leave the burette upside down in the clamp with the stopcock open\n\n**8. BEFORE YOU LEAVE**\n☐ Wash your hands\n\n**BURETTE READINGS (mL, two decimal places)**\n\n| Titration | Initial reading | Final reading | Volume used |\n|---|---|---|---|\n| 1 | | | |\n| 2 | | | |\n| 3 | | | |\n| 4 (only if needed) | | | |\n\n---\n\n**Notes for you (not for students)**\n\n**Stop-and-ask points I added beyond your four:** only one, \"air bubble will not clear\" in step 3. Your procedure implies it, since students must get rid of the bubble before they can record the initial reading. Delete it if you don't want it.\n\n**Assumptions I made:**\n- I put your spill/skin/glass/leak stops in a box at the top so they cover every step. I repeated stops at a step only where they are specific to it.\n- I added a blank line in step 1 for vinegar and phenolphthalein, because your list omits them but steps 4 and 5 use them. Please fill in where students get them.\n- I split compound steps so each line is one action. I kept your wording for all numbers and safety instructions. The ⚠ lines are your safety statements, moved to the steps where they apply.\n- The table has an initial reading for every trial because students may refill the burette between titrations.\n- I wrote \"work out the volume used\" for the volume column, which is simple subtraction and not a calculation section.\n\n**Possible gaps to check against your official procedures (I did not add any of these to the checklist):**\n1. Your safety paragraph covers NaOH on skin but not NaOH in the eyes, even though it says NaOH is corrosive to eyes. There is also nothing on where to rinse (sink, eyewash).\n2. It doesn't say how to dispose of the contents of the waste beaker (the NaOH rinses and drained portions). Step 7 only covers \"leftover NaOH.\"\n3. It doesn't say what to do with broken glass or where to put it, or how to clean up a spill. The checklist only tells students to stop and ask.\n4. There is no mention of gloves, closed-toe shoes or tied-back hair.\n5. Handling of vinegar and phenolphthalein isn't covered beyond the flame warning.\n6. There's no instruction on what to do if the endpoint is overshot (dark pink).",
+  "ttft_ms": 24965,
+  "type": "result",
+  "duration_ms": 36513,
+  "uuid": "60f593aa-db17-4c52-95da-3b29ea19abf4",
+  "ttft_stream_ms": 556,
+  "time_to_request_ms": 40,
+  "time_to_request_phases_ms": {
+    "other": 1,
+    "system_prompt": 1,
+    "resume_other": 0,
+    "process_user_input": 0,
+    "input_attachments": 1,
+    "input_hooks": 0,
+    "conversation_append": 1,
+    "transcript_persist": 0,
+    "tool_pool_refresh": 0,
+    "init_message": 2,
+    "init_frame_send": 1,
+    "engine_pickup": 0,
+    "loop_entry": 4,
+    "message_prep": 0,
+    "model_config_wait": 21,
+    "autocompact": 1,
+    "request_announcements": 1,
+    "query_setup": 0,
+    "model_gates": 0,
+    "tool_schema_build": 0,
+    "message_normalization": 2,
+    "client_creation": 3,
+    "request_build": 1
+  },
+  "turn_start_resume_kind": "none",
+  "process_turn_index": 0,
+  "time_to_request_loop_lag_ms": 0,
+  "time_to_request_cpu_ms": 39,
+  "time_to_request_major_faults": 0,
+  "process_rss_mib_turn_start": 122,
+  "process_anon_mib_turn_start": 33,
+  "process_rss_mib_result": 130,
+  "process_anon_mib_result": 32,
+  "process_peak_rss_mib": 131,
+  "process_cpu_ms_turn": 231,
+  "process_wall_ms_turn": 36513,
+  "tool_pool_build_count": 4,
+  "tool_pool_build_lapsed_count": 1,
+  "tool_pool_moved_at_lapse_count": 0,
+  "tool_pool_limit_ms": 30000,
+  "process_cpu_ms_streaming": 176,
+  "process_wall_ms_streaming": 35951,
+  "main_stream_count": 1,
+  "main_stream_event_count": 354,
+  "main_stream_chunk_count": 348,
+  "process_turn_states": {
+    "main_stream": {
+      "cpu_ms": 176,
+      "wall_ms": 35951,
+      "entries": 1
+    },
+    "first_event_wait": {
+      "cpu_ms": 10,
+      "wall_ms": 515,
+      "entries": 1
+    },
+    "before_first_request": {
+      "cpu_ms": 40,
+      "wall_ms": 40,
+      "entries": 1
+    },
+    "after_last_request": {
+      "cpu_ms": 5,
+      "wall_ms": 7,
+      "entries": 1
+    }
+  },
+  "input_attachments_detail": {
+    "slowest_producer": "deferred_tools_delta",
+    "slowest_producer_ms": 0,
+    "cpu_ms": 1,
+    "major_faults": 0,
+    "setup_ms": 0,
+    "prompt_producers_ms": 0,
+    "ambient_start_ms": 0,
+    "ambient_wait_ms": 0,
+    "render_ms": 0,
+    "producers": 46,
+    "token_counts": 0
+  },
+  "tool_schema_build_detail": {
+    "betas_ms": 0,
+    "waits_ms": 0,
+    "placement_ms": 0,
+    "render_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "tools": 0,
+    "new_schemas": 0
+  },
+  "message_normalization_detail": {
+    "before_ms": 0,
+    "normalize_ms": 2,
+    "images_ms": 0,
+    "post_process_ms": 0,
+    "after_ms": 0,
+    "other_ms": 0,
+    "messages": 12,
+    "wire_messages": 4
+  },
+  "request_build_detail": {
+    "records_ms": 0,
+    "system_ms": 0,
+    "headers_ms": 0,
+    "cache_break_record_ms": 1,
+    "plans_ms": 0,
+    "retry_setup_ms": 0,
+    "sent_build_ms": 0,
+    "record_attempt_ms": 0,
+    "other_ms": 0,
+    "sent_build_safety_context_ms": 0,
+    "sent_build_cache_breakpoints_ms": 0,
+    "sent_build_surrogate_scan_ms": 0
+  },
+  "first_content_frame_ms": 556,
+  "time_to_request_from_spawn_ms": 989327,
+  "warm_spare_claimed": false,
+  "flag_fetch_kick": "not_asked_warm",
+  "time_origin_ms": 1797422863545.7603,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "process_start_tuning": 0
+}
