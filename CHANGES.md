@@ -22,3 +22,5 @@
 2026-12-16 [doc] Module 10 drafted: detectors (Liang, Turnitin, Vanderbilt, WSU, Waterloo, Perkins, Weber-Wulff, OpenAI, Jabarian-Imas, Fleckenstein, Adelphi); two examples; 10-question quiz.
 2026-12-16 [note] Perkins 2024: 17.4% is the mean drop in accuracy; accuracy after manipulation was 22.1%. Several secondary summaries misread it.
 2026-12-16 [doc] Module 10 fact check applied: 805 tests not samples, short-passage claim softened, Adelphi history attributed to the family, novice not trainee, grammar point as an open question, version history fallible (AIAS revisited). WSU figures checked against the memo directly.
+2026-12-16 [code] Policy builder: src/scripts/policy-core.ts builds the text (unit-tested: no em dashes, skips empty rows, placeholder why), PolicyBuilder.astro renders it; nothing stored or sent (e2e checks no off-site requests).
+2026-12-16 [doc] Module 11 drafted: stance, AIAS revisited labels, disclosure, APA (Sep 2025) and MLA (Aug 2025) citation, why; example drafts a policy then finds 15 loopholes; 10-question quiz.

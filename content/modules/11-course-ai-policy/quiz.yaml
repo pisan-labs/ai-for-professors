@@ -1,0 +1,122 @@
+draw: 5
+pass: 4
+questions:
+  - id: m11-institution
+    type: multiple
+    prompt: Which of these should you find out before you write your course AI policy? Select all that apply.
+    options:
+      - What your institution's AI guidance says about course policies
+      - What your institution's academic integrity policy says happens when rules are broken
+      - Which AI tools your institution licenses
+      - Which AI detector your colleagues prefer
+    answer: [0, 1, 2]
+    explanation: Your policy says what's allowed; the integrity policy handles breaches; a licensed tool may have better privacy terms. Module 10 covers detectors.
+    section: start-with-your-institution
+
+  - id: m11-no-ai-home
+    type: single
+    prompt: Why does the module call "No AI" for take-home work "a hope, not a rule"?
+    options:
+      - You can't see the work happen, and detectors can't reliably tell you
+      - Students are not allowed to work at home
+      - No institution allows a No AI policy
+      - AI tools don't work outside campus networks
+    answer: [0]
+    explanation: Choose No AI for work you can supervise, such as an in-class exam.
+    section: pick-a-stance
+
+  - id: m11-labels
+    type: single
+    prompt: Why label each assignment rather than set one rule for the whole course?
+    options:
+      - Different assignments are for different things, so they deserve different rules
+      - Students prefer longer policies
+      - Institutions require at least five labels
+      - Labels let a detector check each assignment
+    answer: [0]
+    explanation: A problem set, an in-class exam and a term paper teach different things.
+    section: label-each-assignment
+
+  - id: m11-aias-level1
+    type: single
+    prompt: In the revised AI Assessment Scale, where do the authors say Level 1 (No AI) assessments belong?
+    options:
+      - In supervised settings where the absence of AI can be assured
+      - On take-home essays, enforced by detectors
+      - Only in online courses
+      - Nowhere; the revision removed Level 1
+    answer: [0]
+    explanation: They moved away from relying on honor systems or detection tools for take-home work.
+    section: label-each-assignment
+
+  - id: m11-colors
+    type: single
+    prompt: Why did the revised AI Assessment Scale drop its original traffic-light colors?
+    options:
+      - Red and green implied that some levels were better than others
+      - Colors are not accessible in any form
+      - The authors wanted a scale with only two levels
+      - Institutions asked for a brighter design
+    answer: [0]
+    explanation: The levels are for different jobs, not a ranking. The revision uses a neutral palette.
+    section: label-each-assignment
+
+  - id: m11-planning
+    type: single
+    prompt: According to the revised scale, what does an "AI for planning only" label need in order to work?
+    options:
+      - A task designed so that the planning is what you assess
+      - A detector that checks the final draft
+      - A longer policy
+      - Nothing; the label alone is enough
+    answer: [0]
+    explanation: Declaring the limit isn't enough. The assessment has to look at the planning and how students develop it.
+    section: label-each-assignment
+
+  - id: m11-safe
+    type: single
+    prompt: What makes a disclosure rule work, according to the module?
+    options:
+      - Disclosing permitted use must be safe, so students who disclose aren't worse off than those who stay quiet
+      - Disclosing any AI use should cost a fixed number of points
+      - Only students suspected of AI use should have to disclose
+      - Disclosure should replace citation
+    answer: [0]
+    explanation: If honesty costs points, you've taught students to say nothing. Work is still graded on its quality.
+    section: ask-for-disclosure-not-confession
+
+  - id: m11-author
+    type: single
+    prompt: What do the 2025 APA and MLA guidelines say about listing an AI tool as an author?
+    options:
+      - Neither treats the AI tool as an author; APA lists the company that made the tool in the author position
+      - Both list the AI tool as the first author
+      - APA lists the student and the AI as co-authors
+      - Neither says anything about authorship
+    answer: [0]
+    explanation: APA's reason is that "AI itself cannot be an author." MLA puts the tool in the container element.
+    section: ask-for-disclosure-not-confession
+
+  - id: m11-why
+    type: single
+    prompt: Why does the module recommend explaining the reason for each label?
+    options:
+      - Students follow rules they understand, and arbitrary rules get bent
+      - Reasons make the policy legally binding
+      - Institutions forbid policies without footnotes
+      - A reason lets you skip the labels
+    answer: [0]
+    explanation: For example, the problem sets build the skill the exam tests. Module 9's Turkish study backs that one up.
+    section: explain-why
+
+  - id: m11-loopholes
+    type: single
+    prompt: Claude found fifteen loopholes in the example policy. What does the module suggest you do with a list like that?
+    options:
+      - Fix the gaps that matter for learning, and handle the rest by talking to the student when they come up
+      - Close every loophole, however long the policy gets
+      - Ignore it, because students won't look for loopholes
+      - Replace the policy with a ban on AI
+    answer: [0]
+    explanation: A policy isn't a contract, and a thousand-word policy nobody reads protects no one.
+    section: test-it-like-a-student

@@ -149,6 +149,23 @@ async function firstWrongIndex(labels, right, n) {
   await pp.goto(BASE + 'modules/start-here/');
   await shot(pp, '05-phone-module-1.png');
 
+  // Policy builder (module 11): choices become text, and nothing leaves the site.
+  const offsite = [];
+  const watch = (r) => { if (!r.url().startsWith(BASE)) offsite.push(r.url()); };
+  page.on('request', watch);
+  await page.goto(BASE + 'modules/course-ai-policy/');
+  const pb = page.locator('.policy-builder');
+  await pb.locator('input[name="course"]').fill('PSYC 301');
+  await pb.locator('input[name="stance"][value="disclose"]').check();
+  await pb.locator('input[name="a0"]').fill('Final exam');
+  await pb.locator('select[name="l0"]').selectOption('none');
+  await pb.locator('textarea[name="why"]').fill('The exam checks what you can do on your own.');
+  const policy = await pb.locator('#pb-output').inputValue();
+  ok(policy.includes('In PSYC 301, you may use generative AI tools') && policy.includes('- Final exam: No AI.') && policy.includes('Why: The exam checks'),
+    'policy builder turns choices into text');
+  ok(offsite.length === 0, `policy builder sends nothing off the site${offsite.length ? ': ' + offsite.join(' ') : ''}`);
+  page.off('request', watch);
+
   // Every written module: axe in light and dark, and no sideways scroll at 375 px.
   const written = fs.readdirSync(path.join(__dirname, '../../content/modules'))
     .filter((d) => /^\d\d-/.test(d) && d !== '01-start-here')
