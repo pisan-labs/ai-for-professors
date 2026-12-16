@@ -41,12 +41,12 @@ questions:
     type: single
     prompt: Claude wrote "I believe a 5th (2024) exists" about the course textbook. What did checking show?
     options:
-      - The fifth edition exists, but Norton lists it from July 2025; a hedged guess, one year off
+      - A fifth edition exists, and Norton's UK listing is dated July 2025, so the hedged year may be off
       - There is no fifth edition
       - The fifth edition came out in 2015
       - Claude was exactly right
     answer: [0]
-    explanation: The guess was marked as a guess, which is what made it easy to check.
+    explanation: The guess was marked as a guess, which made it easy to check. You still have to check it.
     section: start-from-last-year
 
   - id: m17-detector
@@ -65,12 +65,12 @@ questions:
     type: single
     prompt: The syllabus didn't say how long the term was. What did Claude do?
     options:
-      - Inferred a ten-week quarter from the mid-March final exam, and marked its dates as estimates
+      - Built a ten-week plan plus finals week, and marked its dates as estimates
       - Assumed a fifteen-week semester
       - Refused to plan without more information
       - Planned twelve weeks with no finals
     answer: [0]
-    explanation: A good inference from a good clue. Without the clue, the STEM guide's warning about fifteen-week semesters applies.
+    explanation: It didn't say why; the mid-March exam date is my guess at the clue. The STEM guide's warning about fifteen-week semesters still applies.
     section: the-calendar
 
   - id: m17-calendar
@@ -82,7 +82,7 @@ questions:
       - Ask for a typical semester and adjust later
       - Leave the dates out and add them after the term starts
     answer: [0]
-    explanation: Inference worked this time. A pasted calendar and a five-minute check work every time.
+    explanation: Inference worked this time. A pasted calendar and a week-by-week check are far more reliable.
     section: the-calendar
 
   - id: m17-analogy
@@ -94,12 +94,12 @@ questions:
       - Ask for the most memorable analogy
       - Ask for an analogy from popular culture
     answer: [0]
-    explanation: The breakdowns are the mistakes students make when an analogy is taken too far.
+    explanation: Many of the breakdowns are the mistakes students make when an analogy is taken too far.
     section: lesson-plans-examples-and-analogies
 
   - id: m17-drift
     type: single
-    prompt: Claude said electrons drift at "about a millimeter per second". What did checking against HyperPhysics show?
+    prompt: Claude said electrons drift at "about a millimeter per second". What did working it out from HyperPhysics' formula show?
     options:
       - For 10 amps in a copper wire about 2 mm across, about a fifth of a millimetre per second; same point, generous number
       - Electrons drift at close to the speed of light
@@ -140,7 +140,7 @@ questions:
       - Only what you'd put on a public web page, so no student names or grades
       - Grades, because the link is hard to guess
       - Student email addresses, so classmates can reach each other
-      - Exam answers, released after the exam
+      - Exam answers, before the exam
     answer: [0]
     explanation: Anyone with the link means anyone. Module 7 covers student data.
     section: a-course-page-shared-by-a-link

@@ -46,3 +46,5 @@
 
 2026-12-16 [doc] Module 17 drafted: last year's syllabus updated (planted problems all caught, textbook year off by one), the calendar trap reported as it happened, analogies, artifact sharing; quiz of 12
 2026-12-16 [note] Course repo created as private pisanuw/ai-for-professors (pisan-labs refused repo creation); main is the first commit, all work on claude/intelligent-fermat-ww34ec, draft PR #1
+
+2026-12-16 [doc] Module 17 fact-check fixes: Claude credited only with what it said (no stated inference), textbook date hedged, sharing caveats for Free and sheets, opinions marked, quiz tightened
