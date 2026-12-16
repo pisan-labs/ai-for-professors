@@ -48,8 +48,9 @@ const tags = [
     <p id="signin-needed" hidden>Sign in (top right) to share, give thumbs up and report. Anyone can look.</p>
     <form id="share-form" novalidate hidden>
       <p>
-        In Claude, publish the artifact first (the Publish button on the artifact), then copy its link. Only claude.ai
-        artifact links can be shared here.
+        In Claude, open the artifact, click <strong>Share</strong>, choose <strong>Anyone with the link</strong>, and copy
+        the link. (Older artifacts have <strong>Publish</strong> instead.) Only claude.ai artifact links can be shared
+        here. Check that the link opens in a private browser window before you share it.
       </p>
       <label for="f-url">Link to the published artifact</label>
       <input id="f-url" name="url" type="url" inputmode="url" placeholder="https://claude.ai/public/artifacts/…" required aria-describedby="e-url" />
@@ -100,7 +101,7 @@ const tags = [
       </li>
       <li><strong>Limits:</strong> five shares a person a day. The link must be a published Claude artifact; the course never hosts the page itself.</li>
       <li>
-        Published artifacts are made and hosted by Anthropic, not by this course. Opening one takes you to claude.ai.
+        Shared artifacts are made and hosted by Anthropic, not by this course. Opening one takes you to claude.ai.
         More in <a href="../about/#privacy">privacy</a>.
       </li>
     </ul>

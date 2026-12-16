@@ -14,7 +14,8 @@
 --   security definer function. No table is readable by a stranger or by anon.
 -- - Sharing, thumbs up and reporting need sign-in, and go through functions
 --   that check and store. A person reads and deletes their own items.
--- - Links are claude.ai artifact links only (question 20).
+-- - Links are claude.ai artifact links only (question 20). Anthropic's help
+--   pages give no link format, so three known forms are accepted.
 -- - The name shown is typed at share time, with consent (question 22).
 -- - 3 reports from different people hide an item until an admin looks; admins
 --   (platform.admins) restore or delete; 5 shares a person a day (question 23).
@@ -32,7 +33,7 @@ create table if not exists app_ai_for_professors.shared_items (
   display_name text not null check (char_length(btrim(display_name)) between 1 and 60 and display_name !~ '[[:cntrl:]]'),
   title text not null check (char_length(btrim(title)) between 3 and 80 and title !~ '[[:cntrl:]]'),
   description text not null default '' check (char_length(description) <= 200 and description !~ '[[:cntrl:]]'),
-  url text not null unique check (url ~ '^https://claude\.ai/(public/artifacts|artifact)/[A-Za-z0-9-]{8,64}/?$'),
+  url text not null unique check (url ~ '^https://claude\.ai/(public/artifacts|artifact|code/artifact)/[A-Za-z0-9-]{8,64}/?$'),
   -- A small project's slug, 'module-NN', or 'other'.
   tag text not null default 'other' check (tag ~ '^[a-z0-9-]{1,40}$'),
   -- The person ticked "my name is shown publicly" and "no student data, my own work".

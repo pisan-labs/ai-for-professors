@@ -23,6 +23,7 @@ test('a good share has no errors', () => assert.deepEqual(validateShare(good), {
 test('links: only claude.ai artifact links', () => {
   assert.ok(LINK_PATTERN.test(good.url));
   assert.ok(LINK_PATTERN.test('https://claude.ai/artifact/abcdef12-3456'));
+  assert.ok(LINK_PATTERN.test('https://claude.ai/code/artifact/abcdef12-3456'));
   for (const bad of ['http://claude.ai/public/artifacts/abcdef123', 'https://claude.ai.evil.com/public/artifacts/abcdef123', 'https://example.com/x', 'https://claude.ai/chat/abcdef12-3456', 'javascript:alert(1)']) {
     assert.ok(validateShare({ ...good, url: bad }).url, bad);
   }

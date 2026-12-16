@@ -20,14 +20,35 @@ import { COURSE } from '../../data/curriculum';
       examples use: Anthropic didn't sponsor it, pay for it or review it.
     </p>
 
-    <h2>What is stored about you</h2>
+    <h2 id="privacy">What is stored about you</h2>
     <p>
-      Right now, nothing leaves your browser. Your progress, quiz scores and notes are kept on this device (in its local
-      storage) so you can come back to them. Clearing your browser's site data removes them.
+      Your progress, quiz scores and notes are kept on this device (in its local storage) so you can come back to them.
+      Clearing your browser's site data removes them. Your "In your course" notes and your capstone text never leave your
+      browser.
     </p>
     <p>
       Later, signing in will copy your progress to HintWise's database so that it follows you to other devices, and so that a
-      certificate can be issued. Your "In your course" notes will stay on your device even then.
+      certificate can be issued.
+    </p>
+    <h3>The gallery</h3>
+    <p>
+      <strong>When you share something in the <a href="../gallery/">gallery</a>, the name you type is shown publicly next to
+      it</strong>, to anyone, signed in or not, along with the title, the line about it and the link. You choose the name, and
+      you tick a box to say you understand it is public. Your email address is never shown. Who gave a thumbs up is not shown,
+      only the count. HintWise stores what you share, your thumbs up and any reports you make, in its database (Supabase, US
+      East), and keeps when you first and last used the course.
+    </p>
+    <p>
+      "Remove" on your own item deletes it at once. Deleting your HintWise account deletes everything you shared, your thumbs
+      up and your reports. To ask for anything else to be taken down, write to
+      <a href="mailto:builder@hintwise.org?subject=AI%20for%20Professors%20gallery">builder@hintwise.org</a>.
+    </p>
+    <h3>"Run it here" boxes</h3>
+    <p>
+      Some modules let you run a prompt against Claude from the page. With the HintWise key (signed in), the prompt goes
+      through HintWise's gateway to Anthropic, and HintWise records the cost of each run, not its text. With your own Anthropic
+      key, the key stays in this browser and goes only to Anthropic, with the prompt; HintWise sees neither. "Forget my key"
+      removes it. Either way, Anthropic's own terms apply to what you send.
     </p>
     <p class="quiz-actions no-print">
       <button type="button" class="button secondary" id="export">Download my progress (JSON)</button>

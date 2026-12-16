@@ -25,7 +25,7 @@ export interface ShareInput {
 }
 
 /** The same pattern as the database's check on shared_items.url. */
-export const LINK_PATTERN = /^https:\/\/claude\.ai\/(public\/artifacts|artifact)\/[A-Za-z0-9-]{8,64}\/?$/;
+export const LINK_PATTERN = /^https:\/\/claude\.ai\/(public\/artifacts|artifact|code\/artifact)\/[A-Za-z0-9-]{8,64}\/?$/;
 export const SHARES_PER_DAY = 5;
 export const REPORTS_TO_HIDE = 3;
 

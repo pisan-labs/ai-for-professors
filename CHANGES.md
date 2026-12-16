@@ -68,3 +68,10 @@
 2026-12-16 [doc] Small project 1 (Syllabus scavenger hunt) drafted, with a worked example run for real on the fictional FICT 210 syllabus
 2026-12-16 [doc] Small project 2 (Flip cards from your lecture notes) drafted, with a worked example run for real on fictional chemistry notes (FICT 105)
 2026-12-16 [doc] Small project 3 (Exit tickets from the day's plan) drafted, with a worked example run for real on a fictional writing class (FICT 150)
+
+2026-12-16 [decision] Owner, "19-26 yes": optional Part 6 (modules 21 to 25) and small projects outside the certificate; a public gallery of claude.ai artifact links with names, thumbs up and reports; Claude in the page on the cheapest model
+2026-12-16 [code] Curriculum: Part 6, Build it (optional), modules 21 to 25; certificate and home meter count the 20 core modules only; small projects collection and pages
+2026-12-16 [code] Platform sign-in and model-call modules copied from claude-built-apps platform/templates/app with their tests (vitest); sign-in stays off until src/lib/backend.json says live
+2026-12-16 [code] Gallery: migration 0001_gallery.sql (not applied; reads only through gallery(), writes through functions, 5 shares a day, hidden at 3 reports, admin restore or delete) with 34 database checks on a scratch PostgreSQL
+2026-12-16 [code] Gallery page with a demo store in the browser until the backend is live; Run it here box (own key now, HintWise key once live) in module 3; e2e for both, and a live-wiring e2e with the database stubbed
+2026-12-16 [doc] About page: the gallery shows the name you type publicly; how to remove an item or ask for a takedown; what Run it here sends where

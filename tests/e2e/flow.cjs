@@ -284,7 +284,18 @@ async function firstWrongIndex(labels, right, n) {
   ok((await page.evaluate(() => localStorage.getItem('hintwise.anthropicKey'))) === null, 'Forget my key removes it from the browser');
   await page.unroute('https://api.anthropic.com/**');
 
-  for (const p of ['gallery/', 'projects/', 'modules/how-llms-work/']) {
+  for (const slug of fs.readdirSync(path.join(__dirname, '../../content/projects'))) {
+    for (const theme of ['light', 'dark']) {
+      await page.evaluate((t) => localStorage.setItem('afp:theme', t), theme);
+      await page.goto(BASE + `projects/${slug}/`);
+      await axe(page, `project ${slug} (${theme})`);
+    }
+    await pp.goto(BASE + `projects/${slug}/`);
+    const over = await pp.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    ok(over <= 0, `375 px, no sideways scroll: /projects/${slug}/ (${over}px over)`);
+  }
+  await page.evaluate(() => localStorage.setItem('afp:theme', 'light'));
+  for (const p of ['gallery/', 'projects/', 'modules/how-llms-work/', 'about/']) {
     await pp.goto(BASE + p);
     const over = await pp.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     ok(over <= 0, `375 px, no sideways scroll: /${p} (${over}px over)`);
