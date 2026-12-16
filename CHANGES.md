@@ -92,3 +92,4 @@
 2026-12-16 [doc] Privacy page says what signing in stores (email, display name; Turnstile on the email-code path) and where Delete my account is; Run it here gives its caps (20 a day, 60 a week)
 2026-12-16 [code] Gallery loads its list once per page load, not three times; live e2e checks fail when the list does not load
 2026-12-16 [doc] Privacy page, review of #15: what the device keeps once signed in, the Google profile, the email-code log (30 days, keyed hashes) and mail service, and what Delete my account does and does not reach
+2026-12-16 [code] e2e waits for the gallery's ?project= preselect instead of reading it at once (it failed against production at 4d9e5d1)

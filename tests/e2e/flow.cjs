@@ -281,7 +281,9 @@ async function firstWrongIndex(labels, right, n) {
   }
   await page.evaluate(() => localStorage.setItem('afp:theme', 'dark'));
   await page.goto(BASE + 'gallery/?project=other');
-  ok((await page.locator('#f-tag').inputValue()) === 'other', '?project= preselects what the item goes with');
+  // The page script sets it once it runs; on a slow live page that can be after the load event.
+  const preselected = await page.waitForFunction(() => document.querySelector('#f-tag')?.value === 'other', null, { timeout: 10000 }).then(() => true, () => false);
+  ok(preselected, `?project= preselects what the item goes with (${await page.locator('#f-tag').inputValue()})`);
   await axe(page, 'gallery (dark)');
   await page.evaluate(() => { localStorage.setItem('afp:theme', 'light'); localStorage.removeItem('afp:gallery-demo:v1'); });
 
