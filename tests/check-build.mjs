@@ -53,5 +53,30 @@ for (const p of descriptions.keys()) {
     if (!csp.includes(hash)) fail(`${p}: an inline script is not in the Content-Security-Policy (${hash})`);
   }
 }
+// sitemap.xml (src/lib/sitemap.mjs): well-formed XML, every page that isn't noindex listed once, no noindex
+// page listed, nothing listed that wasn't built; robots.txt names it.
+{
+  const { JSDOM } = await import('jsdom');
+  const xml = existsSync('dist/sitemap.xml') ? readFileSync('dist/sitemap.xml', 'utf8') : '';
+  if (!xml) fail('dist/sitemap.xml missing');
+  const doc = new new JSDOM('').window.DOMParser().parseFromString(xml, 'application/xml');
+  if (doc.getElementsByTagName('parsererror').length) fail('sitemap.xml is not well-formed XML');
+  if (doc.documentElement.namespaceURI !== 'http://www.sitemaps.org/schemas/sitemap/0.9') fail('sitemap.xml lacks the sitemap namespace');
+  const site = 'https://ai-for-professors.hintwise.org/';
+  const listed = [...doc.getElementsByTagName('loc')].map((l) => l.textContent);
+  const want = [...descriptions.keys()]
+    .filter((p) => !/<meta\s+name="robots"\s+content="[^"]*\bnoindex\b/i.test(readFileSync(p, 'utf8')))
+    .map((p) => site + p.replace(/^dist\/?/, '').replace(/index\.html$/, ''));
+  const noindex = [...descriptions.keys()].filter((p) => /<meta\s+name="robots"\s+content="[^"]*\bnoindex\b/i.test(readFileSync(p, 'utf8')));
+  if (!noindex.some((p) => p.includes('admin'))) fail('the admin page is no longer noindex');
+  for (const p of noindex) if (listed.includes(site + p.replace(/^dist\/?/, '').replace(/index\.html$/, ''))) fail(`sitemap lists a noindex page: ${p}`);
+  for (const u of want) if (!listed.includes(u)) fail(`sitemap misses ${u}`);
+  for (const u of listed) if (!want.includes(u)) fail(`sitemap lists a page that wasn't built or is noindex: ${u}`);
+  if (new Set(listed).size !== listed.length) fail('sitemap lists a page twice');
+  for (const d of doc.getElementsByTagName('lastmod')) if (!/^\d{4}-\d{2}-\d{2}$/.test(d.textContent)) fail(`sitemap lastmod is not a date: ${d.textContent}`);
+  const robots = existsSync('dist/robots.txt') ? readFileSync('dist/robots.txt', 'utf8') : '';
+  if (!robots.includes('Sitemap: https://ai-for-professors.hintwise.org/sitemap.xml') || !/^Allow: \/$/m.test(robots)) fail('robots.txt does not allow all and name the sitemap');
+  console.log(`sitemap: ${listed.length} pages listed, ${noindex.length} noindex left out`);
+}
 console.log(`${descriptions.size} pages checked, ${failures} failures`);
 process.exit(failures ? 1 : 0);

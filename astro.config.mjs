@@ -2,6 +2,8 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import { readFileSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { writeSitemap } from './src/lib/sitemap.mjs';
 import { SIGN_IN_CSS } from './src/lib/platform/signin-styles.ts';
 
 // The HintWise footer (claude-built-apps scripts/site-footer.mjs, copied byte for
@@ -39,6 +41,8 @@ export default defineConfig({
     mdx(),
     // A demo build never loads the analytics script (layouts/Base.astro), so it doesn't ship it either.
     { name: 'afp-demo-without-analytics', hooks: { 'astro:build:done': ({ dir }) => { if (!live) rmSync(new URL('hw-events.js', dir), { force: true }); } } },
+    // sitemap.xml and robots.txt for search engines: every page except noindex ones (src/lib/sitemap.mjs).
+    { name: 'afp-sitemap', hooks: { 'astro:build:done': ({ dir }) => { writeSitemap(fileURLToPath(dir), fileURLToPath(new URL('.', import.meta.url))); } } },
   ],
   // Shiki writes inline style attributes, which the CSP below would block; code blocks stay plain.
   markdown: { syntaxHighlight: false },
