@@ -21,7 +21,7 @@ Take it at [ai-for-professors.hintwise.org](https://ai-for-professors.hintwise.o
 
 Every worked example uses Claude. Module 4 compares the other assistants and explains why.
 
-Your "In your course" notes and your capstone text never leave your browser. If you sign in, the course's administrators can see your name, email address, when you used the course and how many modules you have passed; the [About page](https://ai-for-professors.hintwise.org/about/#privacy) has the details.
+Your "In your course" notes and your capstone text never leave your browser. If you sign in, HintWise's administrators can see your display name, email address, when you first and last used the course, how many module quizzes you have passed, whether you marked the capstone done, and the name for your certificate; the [About page](https://ai-for-professors.hintwise.org/about/#admins) has the details.
 
 ## Reusing the course
 
@@ -31,7 +31,7 @@ Found a mistake, or something out of date? Open an issue. Things in this field c
 
 ## Who made it
 
-Yusuf Pisan, Chief Education Officer at HintWise. Published by HintWise. Not affiliated with or endorsed by any university, and it carries no academic credit.
+Yusuf Pisan, Chief Education Officer at HintWise. Published by HintWise. Not affiliated with or endorsed by any university, and it carries no academic credit. It has no relationship with Anthropic, whose Claude the examples use.
 
 ## For people editing the course
 
