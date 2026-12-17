@@ -82,6 +82,11 @@ test('findLeak catches session context and email addresses, in any case', () => 
     'https://a.b/x?cwd=/home/bob/',
     'PATH=https://x:/home/bob/bin',
     '[link](https://a.b)/home/bob/x',
+    // The web-address exception ends at the token: a space, quote, angle bracket or backslash starts a new one.
+    'see https://x.com and /Users/bob/code',
+    '"https://x.com" "/Users/bob/code"',
+    '<a href="https://x.com">/Users/bob/code</a>',
+    '{"result":"https://x.com\\n/Users/bob/code"}',
   ]) assert.notEqual(findLeak(text), null, text);
 });
 
