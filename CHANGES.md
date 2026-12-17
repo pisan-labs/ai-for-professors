@@ -139,3 +139,4 @@
 2026-12-17 [doc] LICENSE added: the MIT licence the README and LICENSE-content.md already named for the code, copyright Yusuf Pisan
 2026-12-17 [code] sitemap.xml and robots.txt written at build time: every page except noindex ones, lastmod from git when the clone is not shallow
 2026-12-17 [doc] "Run it here" boxes, one run a click, on the flashcards, exit tickets and rubric comment bank projects; prompts sized to the 1024-token reply cap with test runs
+2026-12-17 [code] Fix: Run it here replies keep their line breaks and wrap long words (the answer styles were scoped to elements made in script, so never applied)

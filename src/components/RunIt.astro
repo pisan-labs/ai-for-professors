@@ -169,8 +169,10 @@ const modelName = 'Claude Haiku 5.5';
   .runit-template { font-family: ui-monospace, monospace; background: var(--surface-2); padding: 0.6rem 0.75rem; border-radius: var(--radius); white-space: pre-wrap; }
   .runit-forget { margin-top: 0.5rem; }
   .runit-out { padding-left: 0; list-style: none; }
-  .runit-out li { border-top: 1px solid var(--border); padding-top: 0.5rem; margin-top: 0.5rem; }
-  .runit-out .who { font-weight: 600; margin: 0; }
-  .runit-out .said { white-space: pre-wrap; overflow-wrap: anywhere; }
+  /* The answers are made with createElement, so they carry no scoped-style attribute: reach them with :global
+     under the box's own list (review of #35; before this, replies lost their line breaks). */
+  .runit-out :global(li) { border-top: 1px solid var(--border); padding-top: 0.5rem; margin-top: 0.5rem; }
+  .runit-out :global(.who) { font-weight: 600; margin: 0; }
+  .runit-out :global(.said) { white-space: pre-wrap; overflow-wrap: anywhere; }
   .runit-note { color: var(--muted); font-size: 0.9rem; }
 </style>
