@@ -136,3 +136,4 @@
 2026-12-16 [code] Admin page /admin/ (noindex, not in the menu): admins see this course's signed-in learners, modules passed, capstone and certificate name; 0004_admin.sql adds one read-only function; About says so
 2026-12-17 [doc] README brought up to date: fact-check status per module, Part 6, projects, sign-in features live, what admins see
 2026-12-17 [doc] LICENSE added: the MIT licence the README and LICENSE-content.md already named for the code, copyright Yusuf Pisan
+2026-12-17 [code] sitemap.xml and robots.txt written at build time: every page except noindex ones, lastmod from git when the clone is not shallow
