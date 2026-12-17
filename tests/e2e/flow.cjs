@@ -361,7 +361,19 @@ async function firstWrongIndex(labels, right, n) {
   ok(anthropicCalls[0].body.model === 'claude-haiku-5-5' && anthropicCalls[0].body.thinking?.type === 'disabled' && anthropicCalls[0].body.messages[0].content.includes('main idea of opportunity cost'), 'the fixed prompt carries the topic, on the cheapest model, thinking off');
   ok((await runit.locator('.runit-out').textContent()).includes('Stub answer 3'), 'all three answers are shown');
   await axe(page, 'module 3 with Run it here answers');
-  await runit.locator('.runit-forget').click();
+  // The small projects' boxes run once a click (the owner, 17 December 2026). The key saved above carries over.
+  for (const [slug, topic] of [['flashcards', 'acids and bases'], ['exit-tickets', 'natural selection'], ['rubric-comment-bank', 'lab report, use of evidence']]) {
+    const before = anthropicCalls.length;
+    await page.goto(BASE + `projects/${slug}/`);
+    const box = page.locator('[data-runit]');
+    ok((await box.count()) === 1 && (await box.locator('.runit-go').textContent()).trim() === 'Run it' && !(await box.textContent()).includes('a click'), `${slug}: one Run it here box, one run a click`);
+    if (live) await box.locator('input[value="byok"]').check();
+    await box.locator('.runit-topic').fill(topic);
+    await box.locator('.runit-go').click();
+    await page.waitForFunction(() => document.querySelectorAll('.runit-out li').length === 1, null, { timeout: 15000 });
+    ok(anthropicCalls.length === before + 1 && anthropicCalls.at(-1).body.messages[0].content.includes(topic), `${slug}: one call, with the topic in the fixed prompt (${anthropicCalls.length - before})`);
+  }
+  await page.locator('.runit-forget').click();
   ok((await page.evaluate(() => localStorage.getItem('hintwise.anthropicKey'))) === null, 'Forget my key removes it from the browser');
   await page.unroute('https://api.anthropic.com/**');
 

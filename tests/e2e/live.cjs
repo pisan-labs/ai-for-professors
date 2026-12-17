@@ -44,6 +44,8 @@ const ok = (cond, msg) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); if 
   ok((await page.locator('#signin').textContent()).includes('Sign in with Google'), 'the platform sign-in buttons are mounted');
   await page.goto(BASE + 'modules/how-llms-work/');
   ok(await page.locator('[data-runit] input[value="gateway"]').isEnabled(), 'the HintWise key can be chosen once the backend is live');
+  await page.goto(BASE + 'projects/flashcards/');
+  ok(await page.locator('[data-runit] input[value="gateway"]').isEnabled(), 'a small project\'s box offers the HintWise key too');
   ok(db.some((d) => d.includes('/rest/v1/rpc/gallery')), `the database was reached only through the stub (${[...new Set(db)].join(', ')})`);
   ok(galleryCalls === 1, `the gallery page loads the list once (${galleryCalls} calls)`);
   ok(errors.length === 0, `no page errors or CSP violations${errors.length ? ': ' + errors.join(' | ') : ''}`);

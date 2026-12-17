@@ -138,3 +138,4 @@
 2026-12-17 [doc] README brought up to date: fact-check status per module, Part 6, projects, sign-in features live, what admins see
 2026-12-17 [doc] LICENSE added: the MIT licence the README and LICENSE-content.md already named for the code, copyright Yusuf Pisan
 2026-12-17 [code] sitemap.xml and robots.txt written at build time: every page except noindex ones, lastmod from git when the clone is not shallow
+2026-12-17 [doc] "Run it here" boxes, one run a click, on the flashcards, exit tickets and rubric comment bank projects; prompts sized to the 1024-token reply cap with test runs
