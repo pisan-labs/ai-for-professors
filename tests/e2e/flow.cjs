@@ -336,7 +336,9 @@ async function firstWrongIndex(labels, right, n) {
       status: 200, contentType: 'application/json',
       headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' },
       body: JSON.stringify({ id: 'msg_test', type: 'message', role: 'assistant', model: 'claude-haiku-5-5', stop_reason: 'end_turn', stop_sequence: null,
-        content: [{ type: 'text', text: `Stub answer ${anthropicCalls.length}` }], usage: { input_tokens: 1, output_tokens: 1 } }),
+        // Several lines and one long unbroken address, like a deck of cards with a link: the reply must keep its
+        // line breaks and wrap the address (review of #35).
+        content: [{ type: 'text', text: `Stub answer ${anthropicCalls.length}\nFront: first card\nBack: its answer\nhttps://example.com/${'x'.repeat(300)}` }], usage: { input_tokens: 1, output_tokens: 1 } }),
     });
   });
   await page.goto(BASE + 'modules/how-llms-work/');
@@ -361,7 +363,30 @@ async function firstWrongIndex(labels, right, n) {
   ok(anthropicCalls[0].body.model === 'claude-haiku-5-5' && anthropicCalls[0].body.thinking?.type === 'disabled' && anthropicCalls[0].body.messages[0].content.includes('main idea of opportunity cost'), 'the fixed prompt carries the topic, on the cheapest model, thinking off');
   ok((await runit.locator('.runit-out').textContent()).includes('Stub answer 3'), 'all three answers are shown');
   await axe(page, 'module 3 with Run it here answers');
-  await runit.locator('.runit-forget').click();
+  // The small projects' boxes run once a click (the owner, 17 December 2026). The key saved above carries over.
+  for (const [slug, topic] of [['flashcards', 'acids and bases'], ['exit-tickets', 'natural selection'], ['rubric-comment-bank', 'lab report, use of evidence']]) {
+    const before = anthropicCalls.length;
+    await page.goto(BASE + `projects/${slug}/`);
+    const box = page.locator('[data-runit]');
+    ok((await box.count()) === 1 && (await box.locator('.runit-go').textContent()).trim() === 'Run it' && !(await box.textContent()).includes('a click'), `${slug}: one Run it here box, one run a click`);
+    if (live) await box.locator('input[value="byok"]').check();
+    await box.locator('.runit-topic').fill(topic);
+    await box.locator('.runit-go').click();
+    await page.waitForFunction(() => document.querySelectorAll('.runit-out li').length === 1, null, { timeout: 15000 });
+    await page.waitForTimeout(500); // let any extra call arrive before counting
+    ok(anthropicCalls.length === before + 1 && anthropicCalls.at(-1).body.messages[0].content.includes(topic), `${slug}: one call, with the topic in the fixed prompt (${anthropicCalls.length - before})`);
+    const said = await box.locator('.said').evaluate((el) => {
+      const cs = getComputedStyle(el);
+      return { ws: cs.whiteSpace, wrap: cs.overflowWrap, lines: Math.round(el.getBoundingClientRect().height / parseFloat(cs.lineHeight || '20')) };
+    });
+    ok(said.ws === 'pre-wrap' && said.wrap === 'anywhere' && said.lines >= 4, `${slug}: the reply keeps its line breaks and wraps long words (${JSON.stringify(said)})`);
+    await axe(page, `project ${slug} with a Run it here answer`);
+    await page.setViewportSize({ width: 320, height: 800 });
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    ok(over <= 0, `${slug}, 320 px: a long address in the reply causes no sideways scroll (${over}px over)`);
+    await page.setViewportSize({ width: 1280, height: 900 });
+  }
+  await page.locator('.runit-forget').click();
   ok((await page.evaluate(() => localStorage.getItem('hintwise.anthropicKey'))) === null, 'Forget my key removes it from the browser');
   await page.unroute('https://api.anthropic.com/**');
 

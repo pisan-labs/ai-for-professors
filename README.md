@@ -12,7 +12,7 @@ Take it at [ai-for-professors.hintwise.org](https://ai-for-professors.hintwise.o
 - Part 6, optional: accounts and tokens, a course website, a practice-problem app, a Canvas assistant, and scheduled jobs with Claude Code.
 - Worked examples run in Claude for real and pasted as they came back, each with its date and how it was run.
 - Ten small projects (flashcards, exit tickets, a rubric comment bank and more), 15 to 25 minutes each.
-- "Run it here" in module 3: try a prompt yourself, with HintWise's key once you sign in (up to 20 runs a day), or with your own Anthropic key, which stays in your browser.
+- "Run it here" in module 3 and in three small projects (flashcards, exit tickets, the rubric comment bank): try a prompt on your own topic, with HintWise's key once you sign in (up to 20 runs a day and 60 a week), or with your own Anthropic key, which stays in your browser.
 - A short quiz at the end of each module, with instant feedback. Retake it as often as you like.
 - Your progress saved in your browser, and in your HintWise account if you sign in (Google or an emailed code), so it follows you to another device.
 - A gallery where signed-in teachers share the Claude artifacts they built, with their chosen name shown publicly, and give thumbs up to the ones they like. You can remove your own entry.

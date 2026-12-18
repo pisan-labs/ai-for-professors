@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import TryIt from '../../components/TryIt.astro';
 import CheckIt from '../../components/CheckIt.astro';
 import Example from '../../components/Example.astro';
+import RunIt from '../../components/RunIt.astro';
 import { getCollection, render } from 'astro:content';
 import { MODULES } from '../../data/curriculum';
 
@@ -15,7 +16,7 @@ const { entry, prev, next } = Astro.props;
 const { Content } = await render(entry);
 const base = import.meta.env.BASE_URL;
 const related = entry.data.relatedModules.map((n: number) => MODULES.find((m) => m.number === n)!).filter(Boolean);
-const components = { TryIt, CheckIt, Example };
+const components = { TryIt, CheckIt, Example, RunIt };
 ---
 
 <Base title={entry.data.title} description={entry.data.description} current="projects">
